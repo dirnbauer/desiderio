@@ -7,6 +7,24 @@
         <target>Címsor</target>
       </segment>
     </unit>
+    <unit id="follow_on">
+      <segment state="final">
+        <source>Follow us on</source>
+        <target>Kövessen minket itt:</target>
+      </segment>
+    </unit>
+    <unit id="layout.inline">
+      <segment state="final">
+        <source>Inline row</source>
+        <target>Egy sorban</target>
+      </segment>
+    </unit>
+    <unit id="layout.stacked">
+      <segment state="final">
+        <source>Stacked, centered</source>
+        <target>Egymás alatt, középre igazítva</target>
+      </segment>
+    </unit>
     <unit id="description">
       <segment state="final">
         <source>Description</source>
@@ -67,6 +85,42 @@
         <target>Link szövege</target>
       </segment>
     </unit>
+    <unit id="read_article">
+      <segment state="final">
+        <source>Read article</source>
+        <target>Cikk elolvasása</target>
+      </segment>
+    </unit>
+    <unit id="download_episode">
+      <segment state="final">
+        <source>Download episode</source>
+        <target>Epizód letöltése</target>
+      </segment>
+    </unit>
+    <unit id="audio_unsupported">
+      <segment state="final">
+        <source>Your browser does not support the audio element.</source>
+        <target>Az Ön böngészője nem támogatja az audio elemet.</target>
+      </segment>
+    </unit>
+    <unit id="feature">
+      <segment state="final">
+        <source>Feature</source>
+        <target>Funkció</target>
+      </segment>
+    </unit>
+    <unit id="included">
+      <segment state="final">
+        <source>Included</source>
+        <target>Tartalmazza</target>
+      </segment>
+    </unit>
+    <unit id="not_included">
+      <segment state="final">
+        <source>Not included</source>
+        <target>Nem tartalmazza</target>
+      </segment>
+    </unit>
     <unit id="title">
       <segment state="final">
         <source>Title</source>
@@ -89,6 +143,18 @@
       <segment state="final">
         <source>Content</source>
         <target>Tartalom</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer_text">
+      <segment state="final">
+        <source>Disclaimer Text</source>
+        <target>Jogi nyilatkozat szövege</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer.aria">
+      <segment state="final">
+        <source>Legal disclaimer</source>
+        <target>Jogi nyilatkozat</target>
       </segment>
     </unit>
     <unit id="text">
@@ -155,6 +221,12 @@
       <segment state="final">
         <source>Badge Text</source>
         <target>Jelvény szövege</target>
+      </segment>
+    </unit>
+    <unit id="reassurance_text">
+      <segment state="final">
+        <source>Reassurance Text</source>
+        <target>Megnyugtató szöveg</target>
       </segment>
     </unit>
     <unit id="background_image">
@@ -241,6 +313,288 @@
         <target>Jellemző elemek</target>
       </segment>
     </unit>
+    <unit id="feature.included">
+      <segment state="final">
+        <source>Included:</source>
+        <target>Tartalmazza:</target>
+      </segment>
+    </unit>
+    <unit id="feature.notIncluded">
+      <segment state="final">
+        <source>Not included:</source>
+        <target>Nem tartalmazza:</target>
+      </segment>
+    </unit>
+    <unit id="plan.recommended">
+      <segment state="final">
+        <source>Recommended plan</source>
+        <target>Ajánlott csomag</target>
+      </segment>
+    </unit>
+    <unit id="per_month">
+      <segment state="final">
+        <source>/month</source>
+        <target>/hó</target>
+      </segment>
+    </unit>
+    <unit id="per_year">
+      <segment state="final">
+        <source>/year</source>
+        <target>/év</target>
+      </segment>
+    </unit>
+    <unit id="billed_annually">
+      <segment state="final">
+        <source>billed annually</source>
+        <target>éves számlázással</target>
+      </segment>
+    </unit>
+    <unit id="calc.tier">
+      <segment state="final">
+        <source>Tier</source>
+        <target>Sáv</target>
+      </segment>
+    </unit>
+    <unit id="calc.up_to">
+      <segment state="final">
+        <source>Up to</source>
+        <target>Legfeljebb</target>
+      </segment>
+    </unit>
+    <unit id="calc.price_per">
+      <segment state="final">
+        <source>Price per unit</source>
+        <target>Egységár</target>
+      </segment>
+    </unit>
+    <unit id="calc.units">
+      <segment state="final">
+        <source>units</source>
+        <target>egység</target>
+      </segment>
+    </unit>
+    <unit id="calc.requests">
+      <segment state="final">
+        <source>requests</source>
+        <target>kérés</target>
+      </segment>
+    </unit>
+    <unit id="order.subtotal">
+      <segment state="final">
+        <source>Subtotal</source>
+        <target>Részösszeg</target>
+      </segment>
+    </unit>
+    <unit id="order.total">
+      <segment state="final">
+        <source>Total</source>
+        <target>Összesen</target>
+      </segment>
+    </unit>
+    <unit id="view_details">
+      <segment state="final">
+        <source>View details</source>
+        <target>Részletek megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="view_product">
+      <segment state="final">
+        <source>View product</source>
+        <target>Termék megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="view_reviews">
+      <segment state="final">
+        <source>View reviews</source>
+        <target>Értékelések megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="view_reviews.sr">
+      <segment state="final">
+        <source>View %s reviews</source>
+        <target>Értékelések megtekintése itt: %s</target>
+      </segment>
+    </unit>
+    <unit id="aria.price">
+      <segment state="final">
+        <source>Price:</source>
+        <target>Ár:</target>
+      </segment>
+    </unit>
+    <unit id="aria.price_original">
+      <segment state="final">
+        <source>Original price:</source>
+        <target>Eredeti ár:</target>
+      </segment>
+    </unit>
+    <unit id="rating.sr.average">
+      <segment state="final">
+        <source>Average rating %s out of 5</source>
+        <target>Átlagos értékelés: 5-ből %s</target>
+      </segment>
+    </unit>
+    <unit id="rating.sr.rated">
+      <segment state="final">
+        <source>Rated %s out of 5</source>
+        <target>Értékelés: 5-ből %s</target>
+      </segment>
+    </unit>
+    <unit id="apply">
+      <segment state="final">
+        <source>Apply</source>
+        <target>Jelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="apply_link">
+      <segment state="final">
+        <source>Apply Link</source>
+        <target>Jelentkezési link</target>
+      </segment>
+    </unit>
+    <unit id="job.title">
+      <segment state="final">
+        <source>Job Title</source>
+        <target>Pozíció megnevezése</target>
+      </segment>
+    </unit>
+    <unit id="job.department">
+      <segment state="final">
+        <source>Department</source>
+        <target>Részleg</target>
+      </segment>
+    </unit>
+    <unit id="job.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Helyszín</target>
+      </segment>
+    </unit>
+    <unit id="job.employment_type">
+      <segment state="final">
+        <source>Employment Type</source>
+        <target>Foglalkoztatás típusa</target>
+      </segment>
+    </unit>
+    <unit id="job.apply">
+      <segment state="final">
+        <source>Apply now</source>
+        <target>Jelentkezzen most</target>
+      </segment>
+    </unit>
+    <unit id="read_case_study">
+      <segment state="final">
+        <source>Read case study</source>
+        <target>Esettanulmány elolvasása</target>
+      </segment>
+    </unit>
+    <unit id="read_full_case_study">
+      <segment state="final">
+        <source>Read full case study</source>
+        <target>Teljes esettanulmány</target>
+      </segment>
+    </unit>
+    <unit id="case_study">
+      <segment state="final">
+        <source>Case study</source>
+        <target>Esettanulmány</target>
+      </segment>
+    </unit>
+    <unit id="cta.explore">
+      <segment state="final">
+        <source>Explore</source>
+        <target>Fedezze fel</target>
+      </segment>
+    </unit>
+    <unit id="clients.aria">
+      <segment state="final">
+        <source>Clients</source>
+        <target>Ügyfelek</target>
+      </segment>
+    </unit>
+    <unit id="logoGrid.aria">
+      <segment state="final">
+        <source>Our partners</source>
+        <target>Partnereink</target>
+      </segment>
+    </unit>
+    <unit id="cta.verify">
+      <segment state="final">
+        <source>Verify</source>
+        <target>Ellenőrzés</target>
+      </segment>
+    </unit>
+    <unit id="read_full_terms">
+      <segment state="final">
+        <source>Read full terms</source>
+        <target>Teljes feltételek</target>
+      </segment>
+    </unit>
+    <unit id="terms_summary.last_updated">
+      <segment state="final">
+        <source>Last updated</source>
+        <target>Utolsó frissítés</target>
+      </segment>
+    </unit>
+    <unit id="carousel.region">
+      <segment state="final">
+        <source>Highlights carousel</source>
+        <target>Kiemelt tartalmak karusszelje</target>
+      </segment>
+    </unit>
+    <unit id="carousel.slide">
+      <segment state="final">
+        <source>slide</source>
+        <target>dia</target>
+      </segment>
+    </unit>
+    <unit id="carousel.previous">
+      <segment state="final">
+        <source>Previous slide</source>
+        <target>Előző dia</target>
+      </segment>
+    </unit>
+    <unit id="carousel.next">
+      <segment state="final">
+        <source>Next slide</source>
+        <target>Következő dia</target>
+      </segment>
+    </unit>
+    <unit id="carousel.goto">
+      <segment state="final">
+        <source>Go to slide</source>
+        <target>Ugrás a diára:</target>
+      </segment>
+    </unit>
+    <unit id="countdown.days">
+      <segment state="final">
+        <source>Days</source>
+        <target>Nap</target>
+      </segment>
+    </unit>
+    <unit id="countdown.hours">
+      <segment state="final">
+        <source>Hours</source>
+        <target>Óra</target>
+      </segment>
+    </unit>
+    <unit id="countdown.minutes">
+      <segment state="final">
+        <source>Minutes</source>
+        <target>Perc</target>
+      </segment>
+    </unit>
+    <unit id="countdown.seconds">
+      <segment state="final">
+        <source>Seconds</source>
+        <target>Másodperc</target>
+      </segment>
+    </unit>
+    <unit id="countdown.deadline">
+      <segment state="final">
+        <source>Deadline</source>
+        <target>Határidő</target>
+      </segment>
+    </unit>
     <unit id="portrait">
       <segment state="final">
         <source>Portrait</source>
@@ -253,6 +607,36 @@
         <target>Érték</target>
       </segment>
     </unit>
+    <unit id="leaderboard.score">
+      <segment state="final">
+        <source>Score</source>
+        <target>Pontszám</target>
+      </segment>
+    </unit>
+    <unit id="leaderboard.subtitle">
+      <segment state="final">
+        <source>Subtitle</source>
+        <target>Alcím</target>
+      </segment>
+    </unit>
+    <unit id="leaderboard.avatar">
+      <segment state="final">
+        <source>Avatar</source>
+        <target>Profilkép</target>
+      </segment>
+    </unit>
+    <unit id="leaderboard.show_rank">
+      <segment state="final">
+        <source>Show rank numbers</source>
+        <target>Helyezési számok megjelenítése</target>
+      </segment>
+    </unit>
+    <unit id="stat_description">
+      <segment state="final">
+        <source>Context (optional)</source>
+        <target>Kontextus (opcionális)</target>
+      </segment>
+    </unit>
     <unit id="role">
       <segment state="final">
         <source>Role</source>
@@ -263,6 +647,72 @@
       <segment state="final">
         <source>Logo</source>
         <target>Logó</target>
+      </segment>
+    </unit>
+    <unit id="investor_round">
+      <segment state="final">
+        <source>Round / Role</source>
+        <target>Kör / szerep</target>
+      </segment>
+    </unit>
+    <unit id="investor.visit">
+      <segment state="final">
+        <source>Visit</source>
+        <target>Megnyitás</target>
+      </segment>
+    </unit>
+    <unit id="partner.name">
+      <segment state="final">
+        <source>Partner Name</source>
+        <target>Partner neve</target>
+      </segment>
+    </unit>
+    <unit id="partner.kind">
+      <segment state="final">
+        <source>Partner Type</source>
+        <target>Partner típusa</target>
+      </segment>
+    </unit>
+    <unit id="partner.link">
+      <segment state="final">
+        <source>Website</source>
+        <target>Weboldal</target>
+      </segment>
+    </unit>
+    <unit id="partner.visit">
+      <segment state="final">
+        <source>Visit partner website</source>
+        <target>Partner weboldalának megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="publication">
+      <segment state="final">
+        <source>Publication Name</source>
+        <target>Kiadvány neve</target>
+      </segment>
+    </unit>
+    <unit id="publication_logo">
+      <segment state="final">
+        <source>Publication Logo</source>
+        <target>Kiadvány logója</target>
+      </segment>
+    </unit>
+    <unit id="quote_excerpt">
+      <segment state="final">
+        <source>Quote / Excerpt</source>
+        <target>Idézet / részlet</target>
+      </segment>
+    </unit>
+    <unit id="date">
+      <segment state="final">
+        <source>Date</source>
+        <target>Dátum</target>
+      </segment>
+    </unit>
+    <unit id="article_link">
+      <segment state="final">
+        <source>Article Link</source>
+        <target>Cikk linkje</target>
       </segment>
     </unit>
     <unit id="short_description">
@@ -279,8 +729,8 @@
     </unit>
     <unit id="icon_emoji">
       <segment state="final">
-        <source>Icon Emoji or Symbol</source>
-        <target>Ikon, emoji vagy szimbólum</target>
+        <source>Icon Name</source>
+        <target>Ikon neve</target>
       </segment>
     </unit>
     <unit id="navigation_items">
@@ -293,6 +743,18 @@
       <segment state="final">
         <source>Links</source>
         <target>Linkek</target>
+      </segment>
+    </unit>
+    <unit id="separator">
+      <segment state="final">
+        <source>Separator</source>
+        <target>Elválasztó</target>
+      </segment>
+    </unit>
+    <unit id="legal_links.aria">
+      <segment state="final">
+        <source>Legal links</source>
+        <target>Jogi linkek</target>
       </segment>
     </unit>
     <unit id="links_one_per_line">
@@ -317,6 +779,30 @@
       <segment state="final">
         <source>Chart Data (JSON)</source>
         <target>Diagramadatok (JSON)</target>
+      </segment>
+    </unit>
+    <unit id="fill_opacity">
+      <segment state="final">
+        <source>Fill Opacity</source>
+        <target>Kitöltés átlátszatlansága</target>
+      </segment>
+    </unit>
+    <unit id="item.light">
+      <segment state="final">
+        <source>Light</source>
+        <target>Enyhe</target>
+      </segment>
+    </unit>
+    <unit id="item.medium">
+      <segment state="final">
+        <source>Medium</source>
+        <target>Közepes</target>
+      </segment>
+    </unit>
+    <unit id="item.strong">
+      <segment state="final">
+        <source>Strong</source>
+        <target>Erős</target>
       </segment>
     </unit>
     <unit id="show_more_link">
@@ -415,6 +901,24 @@
         <target>Trend</target>
       </segment>
     </unit>
+    <unit id="trend.positive">
+      <segment state="final">
+        <source>Trending up:</source>
+        <target>Emelkedő tendencia:</target>
+      </segment>
+    </unit>
+    <unit id="trend.neutral">
+      <segment state="final">
+        <source>Holding steady:</source>
+        <target>Stabil:</target>
+      </segment>
+    </unit>
+    <unit id="trend.caution">
+      <segment state="final">
+        <source>Needs attention:</source>
+        <target>Figyelmet igényel:</target>
+      </segment>
+    </unit>
     <unit id="image_position">
       <segment state="final">
         <source>Image Position</source>
@@ -499,6 +1003,18 @@
         <target>3 csillag</target>
       </segment>
     </unit>
+    <unit id="item.2_stars">
+      <segment state="final">
+        <source>2 Stars</source>
+        <target>2 csillag</target>
+      </segment>
+    </unit>
+    <unit id="item.1_stars">
+      <segment state="final">
+        <source>1 Star</source>
+        <target>1 csillag</target>
+      </segment>
+    </unit>
     <unit id="item.basic">
       <segment state="final">
         <source>Basic</source>
@@ -527,6 +1043,12 @@
       <segment state="final">
         <source>Bordered</source>
         <target>Keretes</target>
+      </segment>
+    </unit>
+    <unit id="item.boxed">
+      <segment state="final">
+        <source>Boxed</source>
+        <target>Keretben</target>
       </segment>
     </unit>
     <unit id="item.centered">
@@ -605,6 +1127,18 @@
       <segment state="final">
         <source>Stacked</source>
         <target>Egymás alatt</target>
+      </segment>
+    </unit>
+    <unit id="item.inline">
+      <segment state="final">
+        <source>Inline</source>
+        <target>Soron belül</target>
+      </segment>
+    </unit>
+    <unit id="item.grid">
+      <segment state="final">
+        <source>Grid</source>
+        <target>Rács</target>
       </segment>
     </unit>
     <unit id="item.icon_top">
@@ -701,6 +1235,24 @@
       <segment state="final">
         <source>None</source>
         <target>Nincs</target>
+      </segment>
+    </unit>
+    <unit id="item.dot">
+      <segment state="final">
+        <source>Dot</source>
+        <target>Pont</target>
+      </segment>
+    </unit>
+    <unit id="item.pipe">
+      <segment state="final">
+        <source>Pipe</source>
+        <target>Függőleges vonal</target>
+      </segment>
+    </unit>
+    <unit id="item.slash">
+      <segment state="final">
+        <source>Slash</source>
+        <target>Perjel</target>
       </segment>
     </unit>
     <unit id="page.column.main">
@@ -865,6 +1417,12 @@
         <target>Gyakori keresések</target>
       </segment>
     </unit>
+    <unit id="solr.filters">
+      <segment state="final">
+        <source>Search filters</source>
+        <target>Keresési szűrők</target>
+      </segment>
+    </unit>
     <unit id="solr.debug.parsedQuery">
       <segment state="final">
         <source>Parsed Query:</source>
@@ -911,6 +1469,18 @@
       <segment state="final">
         <source>{total, plural, one {Showing result {from} of #.} other {Showing results {from} to {to} of #.}}</source>
         <target>{total, plural, one {Találat: {from} / #.} other {Találatok: {from}-{to} / #.}}</target>
+      </segment>
+    </unit>
+    <unit id="solr.resultsRangeLast">
+      <segment state="final">
+        <source>Showing the last result.</source>
+        <target>Az utolsó találat megjelenítése.</target>
+      </segment>
+    </unit>
+    <unit id="solr.resultsRangeSingle">
+      <segment state="final">
+        <source>Showing result {from}.</source>
+        <target>Találat: {from}.</target>
       </segment>
     </unit>
     <unit id="solr.facet.reset">
@@ -991,6 +1561,36 @@
         <target>Keresési találatok lapozása</target>
       </segment>
     </unit>
+    <unit id="solr.pagination.previous">
+      <segment state="final">
+        <source>Go to previous page</source>
+        <target>Ugrás az előző oldalra</target>
+      </segment>
+    </unit>
+    <unit id="solr.pagination.next">
+      <segment state="final">
+        <source>Go to next page</source>
+        <target>Ugrás a következő oldalra</target>
+      </segment>
+    </unit>
+    <unit id="solr.pagination.page">
+      <segment state="final">
+        <source>Go to page {page}</source>
+        <target>{page}. oldal megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="solr.facets.remove">
+      <segment state="final">
+        <source>Remove filter</source>
+        <target>Szűrő eltávolítása</target>
+      </segment>
+    </unit>
+    <unit id="solr.results.heading">
+      <segment state="final">
+        <source>Search results</source>
+        <target>Keresési találatok</target>
+      </segment>
+    </unit>
     <unit id="solr.resultCount.aria">
       <segment state="final">
         <source>{count, plural, one {# result} other {# results}}</source>
@@ -1021,6 +1621,36 @@
         <target>Skills</target>
       </segment>
     </unit>
+    <unit id="download_file">
+      <segment state="final">
+        <source>Download</source>
+        <target>Letöltés</target>
+      </segment>
+    </unit>
+    <unit id="footer.nav.aria">
+      <segment state="final">
+        <source>Footer navigation</source>
+        <target>Lábléc-navigáció</target>
+      </segment>
+    </unit>
+    <unit id="footer.utility.aria">
+      <segment state="final">
+        <source>Legal and utility links</source>
+        <target>Jogi és kiegészítő linkek</target>
+      </segment>
+    </unit>
+    <unit id="footer.links.aria">
+      <segment state="final">
+        <source>Footer links</source>
+        <target>Lábléc-linkek</target>
+      </segment>
+    </unit>
+    <unit id="footer.qr.alt">
+      <segment state="final">
+        <source>Scan the QR code to download the app</source>
+        <target>Olvassa be a QR-kódot az alkalmazás letöltéséhez</target>
+      </segment>
+    </unit>
     <unit id="preview.uid">
       <segment state="final">
         <source>UID</source>
@@ -1031,6 +1661,342 @@
       <segment state="final">
         <source>Page</source>
         <target>Oldal</target>
+      </segment>
+    </unit>
+    <unit id="stats">
+      <segment state="final">
+        <source>Stats</source>
+        <target>Statisztikák</target>
+      </segment>
+    </unit>
+    <unit id="supporting_text">
+      <segment state="final">
+        <source>Supporting text</source>
+        <target>Kiegészítő szöveg</target>
+      </segment>
+    </unit>
+    <unit id="tabs">
+      <segment state="final">
+        <source>Tabs</source>
+        <target>Fülek</target>
+      </segment>
+    </unit>
+    <unit id="tab_label">
+      <segment state="final">
+        <source>Tab label</source>
+        <target>Fül felirata</target>
+      </segment>
+    </unit>
+    <unit id="content_title">
+      <segment state="final">
+        <source>Content title</source>
+        <target>Tartalom címe</target>
+      </segment>
+    </unit>
+    <unit id="content_description">
+      <segment state="final">
+        <source>Content description</source>
+        <target>Tartalom leírása</target>
+      </segment>
+    </unit>
+    <unit id="tab_image">
+      <segment state="final">
+        <source>Tab image</source>
+        <target>Fül képe</target>
+      </segment>
+    </unit>
+    <unit id="timeline_steps">
+      <segment state="final">
+        <source>Timeline steps</source>
+        <target>Idővonal lépései</target>
+      </segment>
+    </unit>
+    <unit id="step_label">
+      <segment state="final">
+        <source>Step label</source>
+        <target>Lépés felirata</target>
+      </segment>
+    </unit>
+    <unit id="feature_style">
+      <segment state="final">
+        <source>Feature style</source>
+        <target>Funkció stílusa</target>
+      </segment>
+    </unit>
+    <unit id="feature_title">
+      <segment state="final">
+        <source>Feature title</source>
+        <target>Funkció címe</target>
+      </segment>
+    </unit>
+    <unit id="feature_description">
+      <segment state="final">
+        <source>Feature description</source>
+        <target>Funkció leírása</target>
+      </segment>
+    </unit>
+    <unit id="feature_link">
+      <segment state="final">
+        <source>Feature link</source>
+        <target>Funkció linkje</target>
+      </segment>
+    </unit>
+    <unit id="icon">
+      <segment state="final">
+        <source>Icon</source>
+        <target>Ikon</target>
+      </segment>
+    </unit>
+    <unit id="video_url">
+      <segment state="final">
+        <source>Video URL</source>
+        <target>Videó URL-je</target>
+      </segment>
+    </unit>
+    <unit id="video_url.description">
+      <segment state="final">
+        <source>YouTube or Vimeo embed URL</source>
+        <target>YouTube- vagy Vimeo-beágyazási URL</target>
+      </segment>
+    </unit>
+    <unit id="video_file">
+      <segment state="final">
+        <source>Video file</source>
+        <target>Videófájl</target>
+      </segment>
+    </unit>
+    <unit id="video_captions">
+      <segment state="final">
+        <source>Captions file (WebVTT)</source>
+        <target>Feliratfájl (WebVTT)</target>
+      </segment>
+    </unit>
+    <unit id="video_download">
+      <segment state="final">
+        <source>Download the video</source>
+        <target>Videó letöltése</target>
+      </segment>
+    </unit>
+    <unit id="poster_image">
+      <segment state="final">
+        <source>Poster image</source>
+        <target>Előnézeti kép</target>
+      </segment>
+    </unit>
+    <unit id="video_title">
+      <segment state="final">
+        <source>Video title</source>
+        <target>Videó címe</target>
+      </segment>
+    </unit>
+    <unit id="testimonial_video.player_title">
+      <segment state="final">
+        <source>Video testimonial from %s</source>
+        <target>Videós ajánlás: %s</target>
+      </segment>
+    </unit>
+    <unit id="page_groups">
+      <segment state="final">
+        <source>Page groups</source>
+        <target>Oldalcsoportok</target>
+      </segment>
+    </unit>
+    <unit id="group_title">
+      <segment state="final">
+        <source>Group title</source>
+        <target>Csoport címe</target>
+      </segment>
+    </unit>
+    <unit id="page_label">
+      <segment state="final">
+        <source>Page label</source>
+        <target>Oldal felirata</target>
+      </segment>
+    </unit>
+    <unit id="page_link">
+      <segment state="final">
+        <source>Page link</source>
+        <target>Oldal linkje</target>
+      </segment>
+    </unit>
+    <unit id="sitemap.aria">
+      <segment state="final">
+        <source>Sitemap</source>
+        <target>Oldaltérkép</target>
+      </segment>
+    </unit>
+    <unit id="social_links">
+      <segment state="final">
+        <source>Social links</source>
+        <target>Közösségi linkek</target>
+      </segment>
+    </unit>
+    <unit id="platform">
+      <segment state="final">
+        <source>Platform</source>
+        <target>Platform</target>
+      </segment>
+    </unit>
+    <unit id="url">
+      <segment state="final">
+        <source>URL</source>
+        <target>URL</target>
+      </segment>
+    </unit>
+    <unit id="social_links.aria">
+      <segment state="final">
+        <source>Social media</source>
+        <target>Közösségi média</target>
+      </segment>
+    </unit>
+    <unit id="counters">
+      <segment state="final">
+        <source>Counters</source>
+        <target>Számlálók</target>
+      </segment>
+    </unit>
+    <unit id="counter.prefix">
+      <segment state="final">
+        <source>Prefix (optional)</source>
+        <target>Előtag (opcionális)</target>
+      </segment>
+    </unit>
+    <unit id="counter.suffix">
+      <segment state="final">
+        <source>Suffix (optional)</source>
+        <target>Utótag (opcionális)</target>
+      </segment>
+    </unit>
+    <unit id="offer_description">
+      <segment state="final">
+        <source>Offer description</source>
+        <target>Ajánlat leírása</target>
+      </segment>
+    </unit>
+    <unit id="discount_text">
+      <segment state="final">
+        <source>Discount badge text</source>
+        <target>Kedvezményjelvény szövege</target>
+      </segment>
+    </unit>
+    <unit id="original_price">
+      <segment state="final">
+        <source>Original price</source>
+        <target>Eredeti ár</target>
+      </segment>
+    </unit>
+    <unit id="sale_price">
+      <segment state="final">
+        <source>Sale price</source>
+        <target>Akciós ár</target>
+      </segment>
+    </unit>
+    <unit id="stat_columns">
+      <segment state="final">
+        <source>Columns</source>
+        <target>Oszlopok</target>
+      </segment>
+    </unit>
+    <unit id="change">
+      <segment state="final">
+        <source>Change (optional)</source>
+        <target>Változás (opcionális)</target>
+      </segment>
+    </unit>
+    <unit id="stats.aria">
+      <segment state="final">
+        <source>Key statistics</source>
+        <target>Fő statisztikák</target>
+      </segment>
+    </unit>
+    <unit id="team.view_profile">
+      <segment state="final">
+        <source>View profile</source>
+        <target>Profil megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="team.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="team.call">
+      <segment state="final">
+        <source>Call</source>
+        <target>Hívás</target>
+      </segment>
+    </unit>
+    <unit id="team.members_region">
+      <segment state="final">
+        <source>Team members</source>
+        <target>Csapattagok</target>
+      </segment>
+    </unit>
+    <unit id="team.open_positions">
+      <segment state="final">
+        <source>open positions</source>
+        <target>nyitott pozíció</target>
+      </segment>
+    </unit>
+    <unit id="price.regular">
+      <segment state="final">
+        <source>Regular price:</source>
+        <target>Normál ár:</target>
+      </segment>
+    </unit>
+    <unit id="price.now">
+      <segment state="final">
+        <source>Now:</source>
+        <target>Most:</target>
+      </segment>
+    </unit>
+    <unit id="email.form.intro">
+      <segment state="final">
+        <source>A new {title} form submission was sent from {sourceType, select, page {the page {sourcePageTitle}} other {the website}} ({sourcePageUrl}).</source>
+        <target>Új „{title}” űrlapbeküldés érkezett {sourceType, select, page {a(z) „{sourcePageTitle}” oldalról} other {a webhelyről}} ({sourcePageUrl}).</target>
+      </segment>
+    </unit>
+    <unit id="email.form.goodbye">
+      <segment state="final">
+        <source>Best regards,</source>
+        <target>Üdvözlettel:</target>
+      </segment>
+    </unit>
+    <unit id="email.form.signature">
+      <segment state="final">
+        <source>webconsulting &amp; Desiderio</source>
+        <target>webconsulting &amp; Desiderio</target>
+      </segment>
+    </unit>
+    <unit id="email.footer.notice">
+      <segment state="final">
+        <source>This email was sent by {siteName} from URL: {siteUrl} - Please contact your site administrator if you feel you received this email by accident.</source>
+        <target>Ezt az e-mailt a(z) {siteName} küldte a következő URL-ről: {siteUrl} – Ha úgy gondolja, hogy tévedésből kapta ezt az e-mailt, kérjük, forduljon a webhely adminisztrátorához.</target>
+      </segment>
+    </unit>
+    <unit id="email.footer.copyright.webconsulting">
+      <segment state="final">
+        <source>© {year} webconsulting gmbh</source>
+        <target>© {year} webconsulting gmbh</target>
+      </segment>
+    </unit>
+    <unit id="email.footer.copyright.desiderio">
+      <segment state="final">
+        <source>© {year} Desiderio</source>
+        <target>© {year} Desiderio</target>
+      </segment>
+    </unit>
+    <unit id="email.footer.copyright.webconsultingText">
+      <segment state="final">
+        <source>Copyright (c) {year} webconsulting gmbh</source>
+        <target>Copyright (c) {year} webconsulting gmbh</target>
+      </segment>
+    </unit>
+    <unit id="email.footer.copyright.desiderioText">
+      <segment state="final">
+        <source>Copyright (c) {year} Desiderio</source>
+        <target>Copyright (c) {year} Desiderio</target>
       </segment>
     </unit>
     <unit id="pagination.previous">
@@ -1063,6 +2029,546 @@
         <target>%s. oldal, aktuális oldal</target>
       </segment>
     </unit>
+    <unit id="structuredData.defaultAuthor">
+      <segment state="final">
+        <source>Editorial team</source>
+        <target>Szerkesztőség</target>
+      </segment>
+    </unit>
+    <unit id="pages.shadcnPreset">
+      <segment state="final">
+        <source>Theme preset (this page and subpages)</source>
+        <target>Téma-előbeállítás (ez az oldal és aloldalai)</target>
+      </segment>
+    </unit>
+    <unit id="pages.shadcnPreset.description">
+      <segment state="final">
+        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting.</source>
+        <target>Felülírja a webhely egészére érvényes shadcn téma-előbeállítást ennél az oldalnál és az alatta lévő összes oldalnál. Ha üresen hagyja, a szülőoldal vagy a webhely-beállítás értéke öröklődik.</target>
+      </segment>
+    </unit>
+    <unit id="pages.shadcnPreset.inherit">
+      <segment state="final">
+        <source>Inherit (parent page or site setting)</source>
+        <target>Öröklés (szülőoldal vagy webhely-beállítás)</target>
+      </segment>
+    </unit>
+    <unit id="pages.h1SrOnly">
+      <segment state="final">
+        <source>Page-title heading for screen readers only</source>
+        <target>Oldalcím-címsor csak képernyőolvasóknak</target>
+      </segment>
+    </unit>
+    <unit id="pages.h1SrOnly.toggle">
+      <segment state="final">
+        <source>Hide the page-title heading visually</source>
+        <target>Oldalcím-címsor vizuális elrejtése</target>
+      </segment>
+    </unit>
+    <unit id="pages.h1SrOnly.description">
+      <segment state="final">
+        <source>The page templates render one h1 with the page title. By default it is visible above the content. Enable this to render it for screen readers only (sr-only) — use it on pages whose first content element (a hero or header) already shows the title, so the heading is not duplicated.</source>
+        <target>Az oldalsablonok egy h1 címsort jelenítenek meg az oldal címével. Alapértelmezés szerint ez a tartalom fölött látható. Ha bekapcsolja, csak a képernyőolvasók számára jelenik meg (sr-only). Olyan oldalakon használja, amelyek első tartalmi eleme (hero vagy fejléc) már mutatja a címet, így a címsor nem ismétlődik.</target>
+      </segment>
+    </unit>
+    <unit id="captcha.placeholder.button">
+      <segment state="final">
+        <source>Protected against spam</source>
+        <target>Spam ellen védve</target>
+      </segment>
+    </unit>
+    <unit id="captcha.placeholder.note">
+      <segment state="final">
+        <source>Friendly Captcha is disabled in this environment (Development context or test mode) — verification passes automatically.</source>
+        <target>A Friendly Captcha ebben a környezetben ki van kapcsolva (Development kontextus vagy tesztmód) – az ellenőrzés automatikusan sikeres.</target>
+      </segment>
+    </unit>
+    <unit id="aria.dismiss">
+      <segment state="final">
+        <source>Dismiss this notice</source>
+        <target>Értesítés bezárása</target>
+      </segment>
+    </unit>
+    <unit id="lightbox.open">
+      <segment state="final">
+        <source>Show image in full size</source>
+        <target>Kép megjelenítése teljes méretben</target>
+      </segment>
+    </unit>
+    <unit id="lightbox.close">
+      <segment state="final">
+        <source>Close image</source>
+        <target>Kép bezárása</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.slides">
+      <segment state="final">
+        <source>Slides, scrollable</source>
+        <target>Diák, görgethető</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.previous">
+      <segment state="final">
+        <source>Previous slide</source>
+        <target>Előző dia</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.next">
+      <segment state="final">
+        <source>Next slide</source>
+        <target>Következő dia</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.choose">
+      <segment state="final">
+        <source>Choose slide to display</source>
+        <target>Megjelenítendő dia kiválasztása</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.featureSlides">
+      <segment state="final">
+        <source>Feature slides, scrollable</source>
+        <target>Funkciódiák, görgethető</target>
+      </segment>
+    </unit>
+    <unit id="social.aria">
+      <segment state="final">
+        <source>Social media</source>
+        <target>Közösségi média</target>
+      </segment>
+    </unit>
+    <unit id="logoCloud.aria">
+      <segment state="final">
+        <source>Trusted by leading teams</source>
+        <target>Vezető csapatok bíznak bennünk</target>
+      </segment>
+    </unit>
+    <unit id="search.categories.aria">
+      <segment state="final">
+        <source>Popular categories</source>
+        <target>Népszerű kategóriák</target>
+      </segment>
+    </unit>
+    <unit id="aria.pricingTier">
+      <segment state="final">
+        <source>Select pricing tier</source>
+        <target>Ársáv kiválasztása</target>
+      </segment>
+    </unit>
+    <unit id="navbar.dropdown.aria">
+      <segment state="final">
+        <source>Dropdown navigation</source>
+        <target>Legördülő navigáció</target>
+      </segment>
+    </unit>
+    <unit id="a11y.reportBarrier">
+      <segment state="final">
+        <source>Report an accessibility barrier</source>
+        <target>Akadálymentességi probléma bejelentése</target>
+      </segment>
+    </unit>
+    <unit id="trend.down">
+      <segment state="final">
+        <source>Trending down:</source>
+        <target>Csökkenő tendencia:</target>
+      </segment>
+    </unit>
+    <unit id="metric.chart.aria">
+      <segment state="final">
+        <source>%s trend over time</source>
+        <target>%s alakulása az idő függvényében</target>
+      </segment>
+    </unit>
+    <unit id="metric.series.fallback">
+      <segment state="final">
+        <source>Monthly recurring revenue</source>
+        <target>Havi ismétlődő bevétel</target>
+      </segment>
+    </unit>
+    <unit id="metric.unit.fallback">
+      <segment state="final">
+        <source>k USD</source>
+        <target>ezer USD</target>
+      </segment>
+    </unit>
+    <unit id="table.aria.region">
+      <segment state="final">
+        <source>Data table</source>
+        <target>Adattáblázat</target>
+      </segment>
+    </unit>
+    <unit id="progress.aria">
+      <segment state="final">
+        <source>Progress</source>
+        <target>Előrehaladás</target>
+      </segment>
+    </unit>
+    <unit id="status.aria">
+      <segment state="final">
+        <source>Service status</source>
+        <target>Szolgáltatás állapota</target>
+      </segment>
+    </unit>
+    <unit id="status.overall.operational">
+      <segment state="final">
+        <source>All systems operational</source>
+        <target>Minden rendszer működik</target>
+      </segment>
+    </unit>
+    <unit id="status.overall.degraded">
+      <segment state="final">
+        <source>Degraded performance</source>
+        <target>Csökkent teljesítmény</target>
+      </segment>
+    </unit>
+    <unit id="status.overall.outage">
+      <segment state="final">
+        <source>Major outage</source>
+        <target>Jelentős kiesés</target>
+      </segment>
+    </unit>
+    <unit id="status.overall.maintenance">
+      <segment state="final">
+        <source>Under maintenance</source>
+        <target>Karbantartás alatt</target>
+      </segment>
+    </unit>
+    <unit id="status.operational">
+      <segment state="final">
+        <source>Operational</source>
+        <target>Működik</target>
+      </segment>
+    </unit>
+    <unit id="status.degraded">
+      <segment state="final">
+        <source>Degraded</source>
+        <target>Korlátozott</target>
+      </segment>
+    </unit>
+    <unit id="status.outage">
+      <segment state="final">
+        <source>Outage</source>
+        <target>Kiesés</target>
+      </segment>
+    </unit>
+    <unit id="status.maintenance">
+      <segment state="final">
+        <source>Maintenance</source>
+        <target>Karbantartás</target>
+      </segment>
+    </unit>
+    <unit id="table.aria.comparison">
+      <segment state="final">
+        <source>Comparison table</source>
+        <target>Összehasonlító táblázat</target>
+      </segment>
+    </unit>
+    <unit id="trust.label">
+      <segment state="final">
+        <source>Trusted by teams at</source>
+        <target>Ezeknél a cégeknél bíznak bennünk</target>
+      </segment>
+    </unit>
+    <unit id="breadcrumb.aria">
+      <segment state="final">
+        <source>Breadcrumb</source>
+        <target>Morzsamenü</target>
+      </segment>
+    </unit>
+    <unit id="navbar.centered.aria">
+      <segment state="final">
+        <source>Centered navigation</source>
+        <target>Középre igazított navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.icon.aria">
+      <segment state="final">
+        <source>Icon navigation</source>
+        <target>Ikonos navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.main.aria">
+      <segment state="final">
+        <source>Main navigation</source>
+        <target>Fő navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.minimal.aria">
+      <segment state="final">
+        <source>Minimal navigation</source>
+        <target>Minimális navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.mobile.aria">
+      <segment state="final">
+        <source>Mobile navigation</source>
+        <target>Mobilnavigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.mobile.open">
+      <segment state="final">
+        <source>Open menu</source>
+        <target>Menü megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="navbar.sidebar.aria">
+      <segment state="final">
+        <source>Sidebar navigation</source>
+        <target>Oldalsávos navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.split.aria">
+      <segment state="final">
+        <source>Split navigation</source>
+        <target>Osztott navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.stacked.aria">
+      <segment state="final">
+        <source>Stacked navigation</source>
+        <target>Többsoros navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.sticky.aria">
+      <segment state="final">
+        <source>Sticky navigation</source>
+        <target>Rögzített navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.tabbed.aria">
+      <segment state="final">
+        <source>Tabbed navigation</source>
+        <target>Füles navigáció</target>
+      </segment>
+    </unit>
+    <unit id="navbar.transparent.aria">
+      <segment state="final">
+        <source>Transparent navigation</source>
+        <target>Átlátszó navigáció</target>
+      </segment>
+    </unit>
+    <unit id="nav_steps.aria">
+      <segment state="final">
+        <source>Progress steps</source>
+        <target>Folyamat lépései</target>
+      </segment>
+    </unit>
+    <unit id="nav_steps.completed">
+      <segment state="final">
+        <source>(completed)</source>
+        <target>(befejezve)</target>
+      </segment>
+    </unit>
+    <unit id="nav_steps.current">
+      <segment state="final">
+        <source>(current step)</source>
+        <target>(aktuális lépés)</target>
+      </segment>
+    </unit>
+    <unit id="nav_tabs.aria">
+      <segment state="final">
+        <source>Section navigation</source>
+        <target>Szekciónavigáció</target>
+      </segment>
+    </unit>
+    <unit id="nav_toc.aria">
+      <segment state="final">
+        <source>Table of contents</source>
+        <target>Tartalomjegyzék</target>
+      </segment>
+    </unit>
+    <unit id="utility_bar.aria">
+      <segment state="final">
+        <source>Utility navigation</source>
+        <target>Kiegészítő navigáció</target>
+      </segment>
+    </unit>
+    <unit id="footer.aria">
+      <segment state="final">
+        <source>Footer</source>
+        <target>Lábléc</target>
+      </segment>
+    </unit>
+    <unit id="backToTop.label">
+      <segment state="final">
+        <source>Back to top</source>
+        <target>Vissza az oldal tetejére</target>
+      </segment>
+    </unit>
+    <unit id="blog.backToOverview">
+      <segment state="final">
+        <source>Back to overview</source>
+        <target>Vissza az áttekintéshez</target>
+      </segment>
+    </unit>
+    <unit id="a11y.conformance">
+      <segment state="final">
+        <source>WCAG 2.2 Level</source>
+        <target>WCAG 2.2 megfelelési szint:</target>
+      </segment>
+    </unit>
+    <unit id="a11y.contactIntro">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail:</target>
+      </segment>
+    </unit>
+    <unit id="a11y.contactResponse">
+      <segment state="final">
+        <source>We will respond within five working days.</source>
+        <target>Öt munkanapon belül válaszolunk.</target>
+      </segment>
+    </unit>
+    <unit id="consent.acceptAll">
+      <segment state="final">
+        <source>Accept all</source>
+        <target>Összes elfogadása</target>
+      </segment>
+    </unit>
+    <unit id="consent.decline">
+      <segment state="final">
+        <source>Decline</source>
+        <target>Elutasítás</target>
+      </segment>
+    </unit>
+    <unit id="consent.managePreferences">
+      <segment state="final">
+        <source>Manage preferences</source>
+        <target>Beállítások kezelése</target>
+      </segment>
+    </unit>
+    <unit id="consent.savePreferences">
+      <segment state="final">
+        <source>Save preferences</source>
+        <target>Beállítások mentése</target>
+      </segment>
+    </unit>
+    <unit id="consent.categories">
+      <segment state="final">
+        <source>Cookie categories</source>
+        <target>Sütikategóriák</target>
+      </segment>
+    </unit>
+    <unit id="imprint.company">
+      <segment state="final">
+        <source>Company</source>
+        <target>Cég</target>
+      </segment>
+    </unit>
+    <unit id="imprint.contact">
+      <segment state="final">
+        <source>Contact</source>
+        <target>Kapcsolat</target>
+      </segment>
+    </unit>
+    <unit id="imprint.legal">
+      <segment state="final">
+        <source>Legal</source>
+        <target>Jogi adatok</target>
+      </segment>
+    </unit>
+    <unit id="imprint.vat">
+      <segment state="final">
+        <source>VAT</source>
+        <target>Közösségi adószám</target>
+      </segment>
+    </unit>
+    <unit id="social.profile">
+      <segment state="final">
+        <source>Social profile</source>
+        <target>Közösségi profil</target>
+      </segment>
+    </unit>
+    <unit id="social.newTab">
+      <segment state="final">
+        <source>(opens in a new tab)</source>
+        <target>(új lapon nyílik meg)</target>
+      </segment>
+    </unit>
+    <unit id="learn_more">
+      <segment state="final">
+        <source>Learn more</source>
+        <target>További információ</target>
+      </segment>
+    </unit>
+    <unit id="plan.free">
+      <segment state="final">
+        <source>Free</source>
+        <target>Ingyenes</target>
+      </segment>
+    </unit>
+    <unit id="plan.pro">
+      <segment state="final">
+        <source>Pro</source>
+        <target>Pro</target>
+      </segment>
+    </unit>
+    <unit id="directions.to">
+      <segment state="final">
+        <source>Directions to %s</source>
+        <target>Útvonal ide: %s</target>
+      </segment>
+    </unit>
+    <unit id="card.viewGuide">
+      <segment state="final">
+        <source>View automation guide</source>
+        <target>Automatizálási útmutató megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="plan.a">
+      <segment state="final">
+        <source>Plan A</source>
+        <target>A csomag</target>
+      </segment>
+    </unit>
+    <unit id="plan.b">
+      <segment state="final">
+        <source>Plan B</source>
+        <target>B csomag</target>
+      </segment>
+    </unit>
+    <unit id="code.aria">
+      <segment state="final">
+        <source>Code sample</source>
+        <target>Kódminta</target>
+      </segment>
+    </unit>
+    <unit id="carousel.aria.collection">
+      <segment state="final">
+        <source>Content collection</source>
+        <target>Tartalomgyűjtemény</target>
+      </segment>
+    </unit>
+    <unit id="carousel.goto.numbered">
+      <segment state="final">
+        <source>Go to slide %1$s of %2$s</source>
+        <target>%1$s. dia megjelenítése (összesen %2$s)</target>
+      </segment>
+    </unit>
+    <unit id="carousel.status">
+      <segment state="final">
+        <source>Slide %1$s of %2$s</source>
+        <target>%1$s. dia (összesen %2$s)</target>
+      </segment>
+    </unit>
+    <unit id="resource.open">
+      <segment state="final">
+        <source>Open resource</source>
+        <target>Forrás megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="resource.open.named">
+      <segment state="final">
+        <source>Open %s</source>
+        <target>%s megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="video.fallback">
+      <segment state="final">
+        <source>Embedded video</source>
+        <target>Beágyazott videó</target>
+      </segment>
+    </unit>
     <unit id="rte.abbreviation.button">
       <segment state="final">
         <source>Abbreviation</source>
@@ -1091,6 +2597,96 @@
       <segment state="final">
         <source>Edit abbreviation</source>
         <target>Rövidítés szerkesztése</target>
+      </segment>
+    </unit>
+    <unit id="color_field">
+      <segment state="final">
+        <source>Color</source>
+        <target>Szín</target>
+      </segment>
+    </unit>
+    <unit id="shadcn_layout">
+      <segment state="final">
+        <source>Layout</source>
+        <target>Elrendezés</target>
+      </segment>
+    </unit>
+    <unit id="tagline">
+      <segment state="final">
+        <source>Tagline</source>
+        <target>Szlogen</target>
+      </segment>
+    </unit>
+    <unit id="changelog.tag.new">
+      <segment state="final">
+        <source>New</source>
+        <target>Új</target>
+      </segment>
+    </unit>
+    <unit id="changelog.tag.fix">
+      <segment state="final">
+        <source>Fix</source>
+        <target>Javítás</target>
+      </segment>
+    </unit>
+    <unit id="changelog.tag.improvement">
+      <segment state="final">
+        <source>Improvement</source>
+        <target>Fejlesztés</target>
+      </segment>
+    </unit>
+    <unit id="changelog.tag.breaking">
+      <segment state="final">
+        <source>Breaking change</source>
+        <target>Nem kompatibilis változás</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame">
+      <segment state="final">
+        <source>Background</source>
+        <target>Háttér</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.default">
+      <segment state="final">
+        <source>Page background</source>
+        <target>Oldalháttér</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.muted">
+      <segment state="final">
+        <source>Muted surface</source>
+        <target>Visszafogott felület</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.card">
+      <segment state="final">
+        <source>Card surface</source>
+        <target>Kártyafelület</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.accent">
+      <segment state="final">
+        <source>Accent surface</source>
+        <target>Kiemelő felület</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.primary">
+      <segment state="final">
+        <source>Brand (primary)</source>
+        <target>Márkaszín (elsődleges)</target>
+      </segment>
+    </unit>
+    <unit id="appearance.frame.secondary">
+      <segment state="final">
+        <source>Secondary surface</source>
+        <target>Másodlagos felület</target>
+      </segment>
+    </unit>
+    <unit id="appearance.layout.reserved">
+      <segment state="final">
+        <source>Reserved for a future version — currently has no visual effect.</source>
+        <target>Egy későbbi verzióhoz fenntartva – jelenleg nincs vizuális hatása.</target>
       </segment>
     </unit>
   </file>

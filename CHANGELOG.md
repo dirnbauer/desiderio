@@ -4,6 +4,13 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Requires `praetorius/vite-asset-collector` `^2.0.1` (was `^1.18`). Both page shells (`Layouts/Pages/Default`, `Pages/ElementPreview`) add `Main.entry.css` with `<vite:asset.css priority="{false}"/>` and `<vite:asset.font preload="{false}"/>`. 2.x adds entry CSS with priority by default, which would move it in front of `page.includeCSS` (the Corporate preset, site package overrides) and change which rules win; and it preloads every woff2 file the CSS references, 22 font subsets that browsers otherwise fetch only for their unicode-range. Cascade and font loading stay as they were with 1.x. Asset identifiers in the AssetCollector changed (`vite:<uri>`).
+- Manifest keys must be the unresolved `vendor/` paths of an extension: 2.x no longer falls back to the symlink target. `vite-plugin-typo3` 3.x sets `resolve.preserveSymlinks` and builds such keys, also for a package linked into `vendor/` from a development clone.
+
 ## [4.36.0] — unreleased
 
 ### Added

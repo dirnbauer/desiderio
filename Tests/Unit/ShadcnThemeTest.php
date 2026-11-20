@@ -99,6 +99,9 @@ final class ShadcnThemeTest extends TestCase
             '../Resources/Private/Assets/Components.entry.js',
         ], $viteEntrypoints);
         self::assertStringContainsString('vite:asset entry="EXT:desiderio/Resources/Private/Assets/Main.entry.css"', $layout);
+        // vite-asset-collector 2.x defaults: entry CSS ahead of page.includeCSS, woff2 preloads
+        self::assertStringContainsString('<vite:asset.css priority="{false}"/>', $layout);
+        self::assertStringContainsString('<vite:asset.font preload="{false}"/>', $layout);
         self::assertStringContainsString('vite:asset entry="EXT:desiderio/Resources/Private/Assets/Components.entry.js"', $layout);
         self::assertStringNotContainsString('includeCSS', $typoScript);
         self::assertStringNotContainsString('includeJSFooter', $typoScript);

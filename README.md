@@ -15,7 +15,8 @@ integration.
 - TYPO3 CMS `^14.3.6`, PHP `^8.4`, Composer-based installation
 - `friendsoftypo3/content-blocks` `^2.2`
 - `friendsoftypo3/visual-editor` `^1.8` plus the Visual Editor enhancements package
-- `praetorius/vite-asset-collector` `^1.18`
+- `praetorius/vite-asset-collector` `^2.0.1` (Vite 5 or later; `vite-plugin-typo3` 3.x keeps
+  symlinked extensions under their `vendor/` path, which 2.x requires)
 
 Optional, activated by their own site sets when installed: `georgringer/news`,
 `t3g/blog`, `apache-solr-for-typo3/solr`, `in2code/powermail`,

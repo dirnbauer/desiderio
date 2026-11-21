@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -18,7 +19,7 @@
             <f:if condition="{data.image}">
                 <div class="case-study-featured__media">
                     <f:for each="{data.image}" as="fileReference">
-                        <f:image image="{fileReference}" maxWidth="800" alt="{fileReference.alternative}" class="case-study-featured__image" loading="lazy" decoding="async"/>
+                        <f:image image="{fileReference}" maxWidth="800" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 800)}" sizes="(min-width: 1280px) 592px, 100vw" alt="{fileReference.alternative}" class="case-study-featured__image" loading="lazy" decoding="async"/>
                     </f:for>
                 </div>
             </f:if>
@@ -27,7 +28,7 @@
                 <f:if condition="{data.client_logo}">
                     <div class="case-study-featured__logo">
                         <f:for each="{data.client_logo}" as="fileReference">
-                            <f:image image="{fileReference}" maxWidth="200" alt="{fileReference.alternative}" class="case-study-featured__logo-image" loading="lazy" decoding="async"/>
+                            <f:image image="{fileReference}" maxWidth="200" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 200)}" sizes="176px" alt="{fileReference.alternative}" class="case-study-featured__logo-image" loading="lazy" decoding="async"/>
                         </f:for>
                     </div>
                 </f:if>

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -13,7 +14,7 @@
                     <f:if condition="{data.badge}">
                         <span class="product-card__badge">{data -> f:render.text(field: 'badge')}</span>
                     </f:if>
-                    <f:image image="{data.image.0}" maxWidth="480" loading="lazy" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" class="product-card__image" decoding="async"/>
+                    <f:image image="{data.image.0}" maxWidth="480" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 480)}" sizes="352px" loading="lazy" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" class="product-card__image" decoding="async"/>
                 </div>
             </f:if>
             <div class="product-card__body">

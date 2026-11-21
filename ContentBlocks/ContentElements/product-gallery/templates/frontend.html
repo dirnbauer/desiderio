@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -17,7 +18,7 @@
                         <f:if condition="{iter.isFirst}">
                             <div class="product-gallery__stage">
                                 <d:molecule.lightbox src="{f:uri.image(image: fileReference, maxWidth: 1440)}">
-                                    <f:image image="{fileReference}" maxWidth="720" alt="{fileReference.alternative -> f:or(alternative: galleryTitle)}" itemprop="image" class="product-gallery__stage-image" data="{d-gallery-main: 'true'}" loading="lazy" decoding="async"/>
+                                    <f:image image="{fileReference}" maxWidth="720" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 720)}" sizes="(min-width: 1280px) 509px, 100vw" alt="{fileReference.alternative -> f:or(alternative: galleryTitle)}" itemprop="image" class="product-gallery__stage-image" data="{d-gallery-main: 'true'}" loading="lazy" decoding="async"/>
                                 </d:molecule.lightbox>
                             </div>
                         </f:if>
@@ -31,6 +32,7 @@
                                             class="product-gallery__thumb"
                                             data-d-gallery-thumb
                                             data-large-src="{f:uri.image(image: fileReference, maxWidth: 720)}"
+                                            data-large-srcset="{dv:imageSrcset(image: fileReference, maxWidth: 720)}"
                                             data-large-src-2x="{f:uri.image(image: fileReference, maxWidth: 1440)}"
                                             data-thumb-alt="{fileReference.alternative -> f:or(alternative: '{galleryTitle} {iter.cycle}')}"
                                             aria-current="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}"

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -21,7 +22,7 @@
                 <d:molecule.card size="{bentoCardSize}" class="feature-bento__item feature-bento__item--{item.size -> f:or(alternative: 'small')}" attributes="{item -> f:mark.item(collection: 'desiderio_featurebento_items', format: 'array')}">
                     <f:if condition="{item.image.0}">
                         <div class="feature-bento__bg">
-                            <f:image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="800" class="feature-bento__bg-image" loading="lazy" decoding="async"/>
+                            <f:image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="816" srcset="{dv:imageSrcset(image: item.image.0, maxWidth: 816)}" sizes="(min-width: 1280px) 816px, 100vw" class="feature-bento__bg-image" loading="lazy" decoding="async"/>
                         </div>
                     </f:if>
                     <div class="feature-bento__content gap-1.5">

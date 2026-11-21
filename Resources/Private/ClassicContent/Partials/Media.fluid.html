@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -9,10 +10,15 @@
 <f:argument name="maxWidth" type="integer" optional="true" default="1200"/>
 
 <f:if condition="{files}">
+    <f:comment>The media grid fills auto-fit columns (10-classic-content.css): one picture above or below spans the container (1216px), anything beside the text or next to another picture gets at most half of it. srcset offers 0.5x to 2x of maxWidth, so the browser takes the file the column needs.</f:comment>
+    <f:variable name="sizes" value="(min-width: 1280px) 1216px, 100vw"/>
+    <f:if condition="{position} == 'left' || {position} == 'right' || {files -> f:count()} > 1">
+        <f:variable name="sizes" value="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"/>
+    </f:if>
     <div class="ce-fsc-media ce-fsc-media--{position}">
         <f:for each="{files}" as="file">
             <figure class="ce-fsc-media__figure">
-                <f:image image="{file}" class="ce-fsc-media__image" maxWidth="{maxWidth}" alt="{file.alternative}"/>
+                <f:image image="{file}" class="ce-fsc-media__image" maxWidth="{maxWidth}" srcset="{dv:imageSrcset(image: file, maxWidth: maxWidth, densities: '1,0.5,1.5,2')}" sizes="{sizes}" alt="{file.alternative}"/>
                 <f:if condition="{file.description}">
                     <figcaption class="ce-fsc-media__caption">{file.description}</figcaption>
                 </f:if>

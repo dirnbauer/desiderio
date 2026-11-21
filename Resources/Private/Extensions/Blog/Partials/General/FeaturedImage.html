@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -7,7 +8,9 @@
     `priority` marks the picture that opens the page (a post's own picture,
     the first post of a list): it loads at once with a high fetch priority
     instead of lazily, because it is usually the largest paint. Every other
-    picture stays lazy.
+    picture stays lazy. `sizes` only helps with a srcset: it offers 0.5x to
+    2x of maxWidth, so the browser takes the file the box needs at its
+    pixel ratio.
 </f:comment>
 <f:argument name="image" type="object" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
@@ -18,6 +21,7 @@
 <f:if condition="{image}">
     <f:variable name="maxWidth" value="{f:if(condition: settings.maxWidth, then: settings.maxWidth, else: '960')}" />
     <f:variable name="imageSizes" value="{f:if(condition: settings.sizes, then: settings.sizes, else: '(min-width: 1024px) 960px, (min-width: 768px) 80vw, 100vw')}" />
+    <f:variable name="imageSrcset" value="{dv:imageSrcset(image: image, maxWidth: maxWidth, densities: '1,0.5,1.5,2')}" />
     <f:variable name="imageAttributes" value="{sizes: imageSizes, decoding: 'async'}" />
     <f:variable name="imageLoading" value="lazy" />
     <f:if condition="{priority}">
@@ -34,6 +38,7 @@
                     alt="{image.alternative}"
                     title="{image.title}"
                     maxWidth="{maxWidth}"
+                    srcset="{imageSrcset}"
                     additionalAttributes="{imageAttributes}"
                     class="desiderio-blog-media__image block h-auto w-full max-w-full"
                 />
@@ -57,6 +62,7 @@
                     alt="{image.alternative}"
                     title="{image.title}"
                     maxWidth="{maxWidth}"
+                    srcset="{imageSrcset}"
                     additionalAttributes="{imageAttributes}"
                     class="desiderio-blog-media__image size-full object-cover transition-transform duration-300 group-hover/card:scale-[1.03]"
                 />

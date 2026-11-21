@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -21,7 +22,7 @@
                     <f:if condition="{item.image}">
                         <div class="company-culture__image-wrapper">
                             <f:for each="{item.image}" as="fileReference">
-                                <f:image image="{fileReference}" maxWidth="640" alt="{f:if(condition: fileReference.alternative, then: fileReference.alternative, else: item.title)}" class="company-culture__image" loading="lazy" decoding="async"/>
+                                <f:image image="{fileReference}" maxWidth="640" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 640)}" sizes="(min-width: 1280px) 390px, 100vw" alt="{f:if(condition: fileReference.alternative, then: fileReference.alternative, else: item.title)}" class="company-culture__image" loading="lazy" decoding="async"/>
                             </f:for>
                         </div>
                     </f:if>

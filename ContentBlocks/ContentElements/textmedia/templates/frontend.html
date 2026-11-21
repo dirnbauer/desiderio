@@ -25,8 +25,10 @@
                         <f:variable name="imageLoading" value="eager"/>
                         <f:variable name="imageAttributes" value="{decoding: 'async', fetchpriority: 'high'}"/>
                     </f:if>
+                    <f:comment>maxWidth is the 1x file (the box on a wide screen); srcset adds 1.5x and 2x so screens with a higher pixel ratio get sharp text, and sizes follows the grid in frontend.css and the container's gutters.</f:comment>
                     <d:molecule.lightbox src="{f:uri.image(image: data.media.0, maxWidth: 1920)}">
                         <f:image image="{data.media.0}" alt="{f:if(condition: data.media.0.alternative, then: data.media.0.alternative, else: data.header)}" maxWidth="{maxWidth}"
+                                 srcset="{dv:imageSrcset(image: data.media.0, maxWidth: maxWidth)}" sizes="{sizes}"
                                  class="textmedia__media {f:if(condition: data.media_rounded, then: 'textmedia__media--rounded')}" loading="{imageLoading}" additionalAttributes="{imageAttributes}"/>
                     </d:molecule.lightbox>
                 </f:else>
@@ -55,22 +57,22 @@
         <f:switch expression="{data.shadcn_layout}">
             <f:case value="media-left">
                 <div class="textmedia__grid">
-                    <f:render section="media" arguments="{data: data, maxWidth: 640}"/>
+                    <f:render section="media" arguments="{data: data, maxWidth: 640, sizes: '(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), (min-width: 769px) calc(50vw - 40px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)'}"/>
                     <f:render section="content" arguments="{data: data}"/>
                 </div>
             </f:case>
             <f:case value="media-above">
-                <f:render section="media" arguments="{data: data, maxWidth: 1200}"/>
+                <f:render section="media" arguments="{data: data, maxWidth: 1216, sizes: '(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)'}"/>
                 <f:render section="content" arguments="{data: data}"/>
             </f:case>
             <f:case value="media-below">
                 <f:render section="content" arguments="{data: data}"/>
-                <f:render section="media" arguments="{data: data, maxWidth: 1200}"/>
+                <f:render section="media" arguments="{data: data, maxWidth: 1216, sizes: '(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)'}"/>
             </f:case>
             <f:defaultCase>
                 <div class="textmedia__grid">
                     <f:render section="content" arguments="{data: data}"/>
-                    <f:render section="media" arguments="{data: data, maxWidth: 640}"/>
+                    <f:render section="media" arguments="{data: data, maxWidth: 640, sizes: '(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), (min-width: 769px) calc(50vw - 40px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)'}"/>
                 </div>
             </f:defaultCase>
         </f:switch>

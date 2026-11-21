@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -32,7 +33,7 @@
         <f:if condition="{data.cover_image.0}">
             <div class="article-hero__media">
                 <d:molecule.lightbox src="{f:uri.image(image: data.cover_image.0, maxWidth: 2400)}">
-                    <f:image image="{data.cover_image.0}" alt="{f:if(condition: data.cover_image.0.alternative, then: data.cover_image.0.alternative, else: data.header)}" maxWidth="1200" class="article-hero__image" loading="eager" fetchpriority="high" decoding="async"/>
+                    <f:image image="{data.cover_image.0}" alt="{f:if(condition: data.cover_image.0.alternative, then: data.cover_image.0.alternative, else: data.header)}" maxWidth="1216" srcset="{dv:imageSrcset(image: data.cover_image.0, maxWidth: 1216, densities: '1,0.5,1.5,2')}" sizes="(min-width: 1280px) 1216px, 100vw" class="article-hero__image" loading="eager" fetchpriority="high" decoding="async"/>
                 </d:molecule.lightbox>
             </div>
         </f:if>

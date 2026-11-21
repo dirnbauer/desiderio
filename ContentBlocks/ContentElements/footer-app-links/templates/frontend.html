@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -35,7 +36,7 @@
             <f:if condition="{data.qr_image}">
                 <div class="footer-app-links__qr">
                     <f:for each="{data.qr_image}" as="file">
-                        <f:image image="{file}" alt="{f:if(condition: file.alternative, then: file.alternative, else: qrAltFallback)}" width="120" additionalAttributes="{srcset: '{f:uri.image(image: file, width: \'120\')} 1x, {f:uri.image(image: file, width: \'240\')} 2x'}" loading="lazy" decoding="async"/>
+                        <f:image image="{file}" alt="{f:if(condition: file.alternative, then: file.alternative, else: qrAltFallback)}" maxWidth="192" srcset="{dv:imageSrcset(image: file, maxWidth: 192)}" sizes="(min-width: 1600px) 192px, (min-width: 1067px) 12vw, 128px" loading="lazy" decoding="async"/>
                     </f:for>
                 </div>
             </f:if>

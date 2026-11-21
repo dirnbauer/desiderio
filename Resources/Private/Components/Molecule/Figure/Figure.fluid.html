@@ -1,11 +1,15 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <f:comment>
     FAL image with an optional caption. `image` is a FileReference; width and
     height take the same crop notation as f:image ("720c"), `maxImageWidth`
     the processing limit of f:image. The caption comes from the argument or
     the default slot; `ratio` (e.g. "4/3") and `maxWidth` (e.g. "48rem") are
-    applied as inline sizes only when given.
+    applied as inline sizes only when given. The image carries a srcset up to
+    2x of its size, so screens with a higher pixel ratio stay sharp: with
+    `sizes` (the box, e.g. "(min-width: 1280px) 384px, 100vw") it lists file
+    widths, without it pixel densities.
 </f:comment>
 <f:argument name="image" type="object" />
 <f:argument name="alt" type="string" optional="{true}" default="" />
@@ -19,6 +23,7 @@
 <f:argument name="class" type="string" optional="{true}" default="" />
 <f:argument name="imageClass" type="string" optional="{true}" default="" />
 <f:argument name="captionClass" type="string" optional="{true}" default="" />
+<f:argument name="sizes" type="string" optional="{true}" default="" />
 
 <f:variable name="captionContent"><f:slot /></f:variable>
 <f:variable name="captionContent">{f:if(condition: '{captionContent -> f:format.trim()}', then: captionContent, else: caption)}</f:variable>
@@ -27,8 +32,14 @@
 <figure data-slot="figure" class="d-figure {class -> f:format.trim()}" style="{styles -> f:format.trim()}">
     <f:if condition="{width} && {height}">
         <f:then>
-            <f:image image="{image}" width="{width}" height="{height}" alt="{alt}" loading="{loading}" decoding="async" class="d-figure__image {imageClass -> f:format.trim()}" />
+            <f:image image="{image}" width="{width}" height="{height}" srcset="{dv:imageSrcset(image: image, width: width, height: height, descriptor: 'x')}" alt="{alt}" loading="{loading}" decoding="async" class="d-figure__image {imageClass -> f:format.trim()}" />
         </f:then>
+        <f:else if="{maxImageWidth} && {sizes}">
+            <f:image image="{image}" maxWidth="{maxImageWidth}" srcset="{dv:imageSrcset(image: image, maxWidth: maxImageWidth)}" sizes="{sizes}" alt="{alt}" loading="{loading}" decoding="async" class="d-figure__image {imageClass -> f:format.trim()}" />
+        </f:else>
+        <f:else if="{maxImageWidth}">
+            <f:image image="{image}" maxWidth="{maxImageWidth}" srcset="{dv:imageSrcset(image: image, maxWidth: maxImageWidth, descriptor: 'x')}" alt="{alt}" loading="{loading}" decoding="async" class="d-figure__image {imageClass -> f:format.trim()}" />
+        </f:else>
         <f:else>
             <f:image image="{image}" maxWidth="{maxImageWidth}" alt="{alt}" loading="{loading}" decoding="async" class="d-figure__image {imageClass -> f:format.trim()}" />
         </f:else>

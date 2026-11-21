@@ -178,6 +178,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const src = thumb.dataset.largeSrc;
       if (!src) return;
 
+      // The main image may carry a srcset (sharp on high-density screens);
+      // it wins over src, so it has to change with it.
+      main.srcset = thumb.dataset.largeSrcset || '';
       main.src = src;
       main.alt = thumb.dataset.thumbAlt || thumb.dataset.thumbTitle || '';
 

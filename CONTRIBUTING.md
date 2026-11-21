@@ -90,6 +90,13 @@ Desiderio targets **TYPO3 14.3.6+ and PHP 8.4–8.5**. Use the
   Pass custom `data-*` attributes through structured Fluid arguments such as
   `data="{d-gallery-main: 'true'}"`; do not hand-write literal `<img>` tags for
   FAL `FileReference` objects.
+- A picture whose `f:image` size is about its box needs a `srcset`, or it is
+  soft on screens with a pixel ratio of 2. Pass the same size to
+  `dv:imageSrcset` (1x, 1.5x and 2x, never above the source) and describe the
+  box in `sizes`, e.g. `maxWidth="640" srcset="{dv:imageSrcset(image: file,
+  maxWidth: 640)}" sizes="(min-width: 1280px) 592px, 100vw"`. Without `sizes`
+  use `descriptor: 'x'`. Keep `width`/`height` from `f:image`; the 1x entry is
+  the same file as `src`.
 
 ## Translation files
 

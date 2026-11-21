@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -29,7 +30,7 @@
                             </f:if>
                             <f:if condition="{item.image.0}">
                                 <div class="how-to-steps__media">
-                                    <f:image image="{item.image.0}" alt="{f:if(condition: item.image.0.alternative, then: item.image.0.alternative, else: item.title)}" maxWidth="640" class="how-to-steps__image" itemprop="image" loading="lazy" decoding="async"/>
+                                    <f:image image="{item.image.0}" alt="{f:if(condition: item.image.0.alternative, then: item.image.0.alternative, else: item.title)}" maxWidth="640" srcset="{dv:imageSrcset(image: item.image.0, maxWidth: 640)}" sizes="(min-width: 1280px) 520px, 100vw" class="how-to-steps__image" itemprop="image" loading="lazy" decoding="async"/>
                                 </div>
                             </f:if>
                         </div>

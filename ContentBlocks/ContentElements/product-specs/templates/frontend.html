@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -40,7 +41,7 @@
             <f:if condition="{data.image}">
                 <div class="product-specs__media">
                     <f:for each="{data.image}" as="fileReference">
-                        <f:image image="{fileReference}" maxWidth="480" alt="{fileReference.alternative -> f:or(alternative: data.header)}" class="product-specs__image" loading="lazy" decoding="async"/>
+                        <f:image image="{fileReference}" maxWidth="592" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 592)}" sizes="(min-width: 1280px) 592px, 100vw" alt="{fileReference.alternative -> f:or(alternative: data.header)}" class="product-specs__image" loading="lazy" decoding="async"/>
                     </f:for>
                 </div>
             </f:if>

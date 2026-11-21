@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -38,7 +39,7 @@
                         <f:image image="{image}"
                                  class="hero-asymmetric__image"
                                  alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}"
-                                 maxWidth="960"
+                                 maxWidth="960" srcset="{dv:imageSrcset(image: image, maxWidth: 960)}" sizes="(min-width: 1280px) 701px, 100vw"
                                  loading="eager"
                                  fetchpriority="high"
                                  decoding="async"/>

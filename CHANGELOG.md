@@ -4,14 +4,18 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.37.0] — 2026-11-21
 
 ### Changed
+
+- `/ai/ai-assistant` now presents the backend chat this lab runs: **nr-mcp-agent by Netresearch DTT GmbH**, on their nr-llm, in the lab's shadcn/ui skin. The page names and credits Netresearch in the hero, badge, credits and call to action, links `github.com/netresearch/t3x-nr-mcp-agent` and the Netresearch talk pages, says what the chat does here (questions in natural language, tools with approval cards, an activity trace, kept conversations, usage and cost in nr-llm), what webconsulting adds (the skin by CSS only, a configuration seed, the workers in the container) and its limits. Four new live screenshots (start, approval, activity, toolbar) replace the five of the retired `webconsulting/typo3-ai-assistant`, whose install snippet and repository link are gone from every showcase page. The slug stays, so links, menus and translations keep working; title and navigation title read “AI chat by Netresearch”. The AI hub, nr-llm and MCP Server pages follow the new wording, and the nr-llm facts name version 0.51 on PHP 8.5.
+- `{{page:<slug>|<fallback>}}` placeholders link the first slug a page answers, for pages another package may not have created (the Netresearch talk).
+- Powermail forms show server-side errors that carry no field marker (a failed CAPTCHA) also when the client-side error summary is switched off; the form renders `Misc/FormError` always. This was a patch in the lab until now.
 
 - Requires `praetorius/vite-asset-collector` `^2.0.1` (was `^1.18`). Both page shells (`Layouts/Pages/Default`, `Pages/ElementPreview`) add `Main.entry.css` with `<vite:asset.css priority="{false}"/>` and `<vite:asset.font preload="{false}"/>`. 2.x adds entry CSS with priority by default, which would move it in front of `page.includeCSS` (the Corporate preset, site package overrides) and change which rules win; and it preloads every woff2 file the CSS references, 22 font subsets that browsers otherwise fetch only for their unicode-range. Cascade and font loading stay as they were with 1.x. Asset identifiers in the AssetCollector changed (`vite:<uri>`).
 - Manifest keys must be the unresolved `vendor/` paths of an extension: 2.x no longer falls back to the symlink target. `vite-plugin-typo3` 3.x sets `resolve.preserveSymlinks` and builds such keys, also for a package linked into `vendor/` from a development clone.
 
-## [4.36.0] — unreleased
+## [4.36.0] — 2026-11-08
 
 ### Added
 

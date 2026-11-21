@@ -1,0 +1,103 @@
+{
+    "_comment": "The Netresearch AI Chat (nr-mcp-agent) in the lab's shadcn/ui skin, for /ai/ai-assistant. Stateful: the conversations are prepared first with real model calls (a read-only question, then a page draft that waits for approval; capture 'approval' while it waits, approve it, then capture 'activity'). Backend language English, light, Live workspace. Run with --base https://lab-nr.ddev.site --state <signed-in state> --shots Build/Data/feature-screenshots.ai-chat.json.",
+    "shots": [
+        {
+            "name": "feature-ai-assistant-start",
+            "kind": "backend",
+            "url": "/typo3/module/nr/mcp/agent/chat/conversation",
+            "steps": [
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }"
+                },
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }",
+                    "frame": true,
+                    "wait": 3000
+                },
+                {
+                    "click": "text=Which pages sit directly below the Features",
+                    "frame": true,
+                    "wait": 2500
+                }
+            ],
+            "clip": "module",
+            "settle": 1500
+        },
+        {
+            "name": "feature-ai-assistant-approval",
+            "kind": "backend",
+            "url": "/typo3/module/nr/mcp/agent/chat/conversation",
+            "steps": [
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }"
+                },
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }",
+                    "frame": true,
+                    "wait": 3000
+                },
+                {
+                    "click": "text=Create a hidden draft page",
+                    "frame": true,
+                    "wait": 2500
+                }
+            ],
+            "clip": "module",
+            "settle": 1500
+        },
+        {
+            "name": "feature-ai-assistant-activity",
+            "kind": "backend",
+            "url": "/typo3/module/nr/mcp/agent/chat/conversation",
+            "steps": [
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }"
+                },
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }",
+                    "frame": true,
+                    "wait": 3000
+                },
+                {
+                    "click": "text=Create a hidden draft page",
+                    "frame": true,
+                    "wait": 2500
+                },
+                {
+                    "click": "text=Changes of this assignment",
+                    "frame": true,
+                    "wait": 1500
+                },
+                {
+                    "click": "text=Activity",
+                    "frame": true,
+                    "wait": 2000
+                }
+            ],
+            "clip": "module",
+            "settle": 1500
+        },
+        {
+            "name": "feature-ai-assistant-toolbar",
+            "kind": "backend",
+            "url": "/typo3/module/web/layout?id=505",
+            "steps": [
+                {
+                    "evaluate": "() => { const hide = () => document.querySelectorAll('[data-agentation-portal]').forEach((e) => e.style.setProperty('display', 'none', 'important')); hide(); setInterval(hide, 200); }",
+                    "wait": 3000
+                },
+                {
+                    "click": ".ai-chat-toolbar-btn",
+                    "wait": 3000
+                },
+                {
+                    "click": "ai-chat-panel >> text=Which pages sit",
+                    "wait": 3000,
+                    "optional": true
+                }
+            ],
+            "clip": "viewport",
+            "settle": 1500
+        }
+    ]
+}

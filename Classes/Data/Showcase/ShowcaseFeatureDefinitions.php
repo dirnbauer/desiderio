@@ -35,6 +35,9 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseFeatureDefinitions
 {
+    /** The Netresearch AI chat the lab runs as its backend chat. */
+    private const string NR_MCP_AGENT_URL = 'https://github.com/netresearch/t3x-nr-mcp-agent';
+
     /**
      * The Features hub: the 17 tools for websites and editors.
      *
@@ -74,12 +77,12 @@ final class ShowcaseFeatureDefinitions
             'title' => 'AI',
             'navTitle' => 'AI and agents',
             'seoTitle' => 'AI for TYPO3 v14, with people in charge',
-            'description' => '11 AI tools for TYPO3 v14: an assistant that asks before it writes, model setup, AI form logic, agent skills, MCP and agent protocols.',
-            'abstract' => 'The AI tools built in this lab, with live screenshots: an assistant, model setup, AI form logic, skills, MCP, agent protocols and llms.txt.',
+            'description' => '11 AI tools for TYPO3 v14: Netresearch’s AI chat that asks before it writes, model setup, AI form logic, agent skills, MCP and agent protocols.',
+            'abstract' => 'The AI tools in this lab, with live screenshots: an AI chat, model setup, AI form logic, skills, MCP, agent protocols and llms.txt.',
             'badge' => '11 AI tools',
             'header' => 'AI in TYPO3, with people in charge',
-            'subheadline' => 'An assistant, one model setup, AI form logic, agent skills and open agent protocols. The assistant asks before every write.',
-            'primaryButton' => ['text' => 'Meet the assistant', 'link' => '{{page:ai/ai-assistant}}'],
+            'subheadline' => 'An AI chat, one model setup, AI form logic, agent skills and open agent protocols. The chat asks before every write.',
+            'primaryButton' => ['text' => 'Meet the AI chat', 'link' => '{{page:ai/ai-assistant}}'],
             'secondaryButton' => ['text' => 'Read our strategy', 'link' => '{{page:typo3-v14-strategy}}'],
             'image' => ShowcaseHeroPhotos::for('ai'),
             'sections' => [
@@ -126,7 +129,7 @@ final class ShowcaseFeatureDefinitions
     public static function aiCategories(): array
     {
         return [
-            ['label' => 'AI for editors', 'header' => 'AI your editors can control', 'subheadline' => 'An assistant that asks before it writes, one model setup for every extension, and forms that understand what people write.', 'features' => [self::aiAssistant(), self::nrLlmManual(), self::jev()]],
+            ['label' => 'AI for editors', 'header' => 'AI your editors can control', 'subheadline' => 'An AI chat that asks before it writes, one model setup for every extension, and forms that understand what people write.', 'features' => [self::aiAssistant(), self::nrLlmManual(), self::jev()]],
             ['label' => 'Skills and safety', 'header' => 'Reusable skills, checked before they run', 'subheadline' => 'Agent skills your team shares, and security checks for every skill.', 'features' => [self::agenticSkills(), self::skillflow(), self::skillspector()]],
             ['label' => 'Agents and the open web', 'header' => 'Open TYPO3 to agents, within limits you set', 'subheadline' => 'MCP, a permission registry, agent protocols, visual feedback and llms.txt.', 'features' => [self::mcpServer(), self::typo3Abilities(), self::agentNexus(), self::agentation(), self::llmsTxt()]],
         ];
@@ -1138,74 +1141,100 @@ final class ShowcaseFeatureDefinitions
      */
     private static function aiAssistant(): array
     {
+        // The lab's backend chat is Netresearch's nr-mcp-agent (since
+        // 2026-11-20; it replaced webconsulting/typo3-ai-assistant, which had
+        // grown out of it). The slug stays, so links, menus and translations
+        // keep working.
         return [
             'slug' => 'ai-assistant',
-            'product' => 'AI Assistant',
-            'badge' => 'AI Assistant',
-            'title' => 'AI Assistant: ask TYPO3, approve every change',
-            'navTitle' => 'AI assistant for editors',
-            'description' => 'A chat in the TYPO3 v14 backend that answers questions about your site with its own MCP tools and asks before it changes anything.',
-            'abstract' => 'A chat in the TYPO3 backend that answers questions about your installation with its own tools. Every change waits for your approval.',
+            'product' => 'AI chat by Netresearch',
+            'badge' => 'By Netresearch',
+            'title' => 'AI chat by Netresearch: ask TYPO3, approve every change',
+            'navTitle' => 'AI chat by Netresearch',
+            'description' => 'The backend AI chat of this TYPO3 v14 lab is nr-mcp-agent by Netresearch: ask in plain language, approve every change, see usage and cost in nr-llm.',
+            'abstract' => 'This lab’s backend chat is nr-mcp-agent by Netresearch, on their nr-llm. It answers with TYPO3’s own tools and waits for your approval before any change.',
             'hero' => [
-                'header' => 'Ask about your site. Approve every change.',
-                'subheadline' => 'A chat inside the TYPO3 backend that reads your pages and records with your permissions. When it wants to change something, it stops and asks.',
-                'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/dirnbauer/typo3-ai-assistant'],
-                'secondaryButton' => ['text' => 'See the tools', 'link' => '{{page:ai/mcp-server}}'],
-                'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-start-fba0e7bd.webp', 'A chat that knows your installation', 'AI Assistant module: conversation list, empty chat with suggested questions, and details with model, tools and limits.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'header' => 'Ask TYPO3. Approve every change.',
+                'subheadline' => 'The AI chat in this lab is nr-mcp-agent by Netresearch DTT GmbH. Ask in plain language: it looks things up with your permissions and stops before every write.',
+                'primaryButton' => ['text' => 'Get nr-mcp-agent', 'link' => self::NR_MCP_AGENT_URL],
+                'secondaryButton' => ['text' => 'See the Netresearch stack', 'link' => '{{page:ai/netresearch-talk/modular-ai-stack|ai/nr-llm-manual}}'],
+                'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-start-3db0b926.webp', 'Ask in plain language', 'AI Chat module by Netresearch in the shadcn/ui look: the chat list, a question about the pages below Features and the answer as a table of page IDs and titles.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
-            'problem' => ['header' => 'Answers hide behind too many clicks', 'content' => '<p>Which pages sit below Features, and what did the log record last night? Finding out means clicking through page trees, lists and logs. Most AI tools that could help want an API key, broad access and blind trust.</p>'],
+            'problem' => ['header' => 'Answers hide behind too many clicks', 'content' => '<p>Which pages sit below Features, and what did the last change touch? Finding out means clicking through page trees, lists and logs. Many AI tools that could help want broad access and blind trust.</p>'],
             'tour' => [
-                'header' => 'Ask, review, approve',
-                'subheadline' => 'Live screenshots from this TYPO3 v14 lab.',
+                'header' => 'Ask, approve, follow up',
+                'subheadline' => 'Live screenshots from this TYPO3 v14 lab, in our shadcn/ui skin.',
                 'shots' => [
                     [
-                        'tab' => 'Answer',
-                        'title' => 'Answers come from the site’s own tools',
-                        'description' => 'The assistant called <strong>GetPageTree</strong> with your permissions, shows the result it got, then answers in plain words.',
-                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-answer-21458ce7.webp', 'Answers come from the site’s own tools', 'Chat with a question about the Features page tree, three read-only tool calls and the answer that lists every feature page.', 'Live screenshot from the TYPO3 v14 lab.'),
-                    ],
-                    [
                         'tab' => 'Approval',
-                        'title' => 'Every write stops and waits for you',
-                        'description' => 'The proposed <strong>WriteTable</strong> call with its arguments. Nothing is written until you approve; deny, and the assistant carries on without it.',
-                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-approval-d8e9abaf.webp', 'Every write stops and waits for you', 'Approval card for a WriteTable call with its JSON arguments, Deny and Approve buttons, and a waiting notice in the details.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'title' => 'Every write waits for your approval',
+                        'description' => 'A change stops the run and shows an <strong>approval card</strong> in plain words. Nothing is written until you click; cancel, and nothing changes.',
+                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-approval-cdd76457.webp', 'Every write waits for your approval', 'Approval card for a new hidden draft page: location, title, page type, language and visibility, with the buttons Create new page as draft and Cancel.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
-                        'tab' => 'Changes',
-                        'title' => 'See what changed, one click from the editor',
-                        'description' => 'The approved change landed as a <strong>draft in the Staging workspace</strong> and is listed with the conversation, linked to the record editor.',
-                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-changes-9a912e08.webp', 'See what changed, one click from the editor', 'Chat after approval: the WriteTable call, the assistant’s confirmation with a preview link, and every call with its effect in the details column.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'tab' => 'Activity',
+                        'title' => 'Activity and changes, step by step',
+                        'description' => 'The <strong>activity trace</strong> lists each model call, your approval and the tool that ran. The changes of the assignment link to the record.',
+                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-activity-9acfcc6a.webp', 'Activity and changes, step by step', 'Conversation after the approval with the activity panel (model calls, Approved by you, the create_page_draft tool) and the changes of this assignment.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Toolbar',
                         'title' => 'The chat follows you through the backend',
-                        'description' => 'The toolbar dropdown keeps the conversation open across modules and sends <strong>the page you are on</strong> with your next message.',
-                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-5b4526e6.webp', 'The chat follows you through the backend', 'AI Assistant chat in the backend toolbar dropdown, showing the conversation and a badge naming the current page.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'description' => 'The toolbar panel keeps conversations open over any module and knows <strong>the page you are on</strong>.',
+                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-7addd12f.webp', 'The chat follows you through the backend', 'AI Chat panel over the Layout module of the Desiderio page, with conversation tabs, an answer and the current page as context.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    ],
+                    [
+                        'tab' => 'Usage',
+                        'title' => 'Usage and cost in nr-llm',
+                        'description' => 'Every chat turn runs through <strong>nr-llm</strong>, so its overview shows the requests, tokens and estimated cost.',
+                        'image' => ShowcaseBlocks::screenshot('feature-nr-llm-manual-overview-0d0bb65d.webp', 'Usage and cost in nr-llm', 'nr-llm overview with cost, request and token tiles, a requests-by-provider chart, daily requests and setup cards.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                 ],
             ],
             'benefits' => [
-                'header' => 'What you get with AI Assistant',
+                'header' => 'What the Netresearch chat does in this lab',
                 'items' => [
-                    ['icon' => 'message-circle', 'title' => 'Answers from your own installation', 'description' => 'It reads page trees, records, redirects and the system log through the site’s MCP tools, with the permissions of the signed-in user.'],
-                    ['icon' => 'shield-check', 'title' => 'Every write waits for you', 'description' => 'A write pauses the turn and shows the tool and its arguments. Approve and it runs; deny and nothing changes.'],
-                    ['icon' => 'history', 'title' => 'See what changed, then open it', 'description' => 'Every record the assistant wrote is listed with the conversation, one click away from the record editor.'],
-                    ['icon' => 'panel-top', 'title' => 'Follows you through the backend', 'description' => 'The toolbar chat stays open across modules and sends the page and workspace you are on with each message.'],
+                    ['icon' => 'message-circle', 'title' => 'Ask in natural language', 'description' => 'Questions about pages, content and configuration get answers from nr-llm’s built-in tools, with the permissions of the signed-in user.'],
+                    ['icon' => 'shield-check', 'title' => 'Tools with approval cards', 'description' => 'Reading tools run directly. Every writing tool pauses the run and shows an approval card, and nr-llm has no switch to skip it.'],
+                    ['icon' => 'history', 'title' => 'Conversations are kept', 'description' => 'Conversations stay in the list after a reload. Pin, archive or export them, and pick up where you left off.'],
+                    ['icon' => 'chart-column', 'title' => 'Usage and cost visible', 'description' => 'Each turn is an nr-llm request, so the AI overview shows requests, tokens and estimated cost per configuration.'],
                 ],
+            ],
+            'sections' => [
+                ShowcaseBlocks::block('desiderio_benefitcards', [
+                    'eyebrow' => 'Our part',
+                    'header' => 'What webconsulting adds',
+                    'subheadline' => 'The chat is Netresearch’s. We fit it into this lab.',
+                    'columns' => '3',
+                    'items' => [
+                        ['icon' => 'palette', 'title' => 'The shadcn/ui look, by CSS only', 'description' => 'One backend stylesheet maps the chat’s colour tokens to Desiderio’s shadcn/ui theme, in light and dark. No template override, no JavaScript, no fork.', 'link' => ''],
+                        ['icon' => 'database', 'title' => 'A configuration seed', 'description' => 'One repeatable command sets the nr-llm configuration and task, the tool switches and the module rights, so local and production match.', 'link' => ''],
+                        ['icon' => 'server', 'title' => 'Workers in the container', 'description' => 'The production container keeps the chat’s worker running and removes old conversations when it starts.', 'link' => ''],
+                    ],
+                ]),
+                ShowcaseBlocks::block('desiderio_contenthighlight', [
+                    'header' => 'From the Netresearch talk',
+                    'content' => '<p>The talk pages walk through Netresearch’s modular AI stack: nr-llm, nr-vault, this chat, Cowriter and more, with what this lab installs and why.</p>',
+                    'variant' => 'muted',
+                    'alignment' => 'center',
+                    'link' => '{{page:ai/netresearch-talk|ai}}',
+                    'link_text' => 'Read the talk pages',
+                ]),
             ],
             'faq' => [
                 'header' => 'Questions before you install',
-                'subheadline' => 'Setup, requirements, licence and data.',
+                'subheadline' => 'Requirements, limits, licence and data.',
                 'items' => [
-                    ['question' => 'What does it need to run?', 'answer' => 'TYPO3 v14.3 on PHP 8.4, nr-llm 0.35 with one working configuration, and the MCP Server fork 0.9. Composer installs the assistant and the MCP Server from GitHub and nr-llm from Packagist. Then give editors the AI Assistant module.'],
-                    ['question' => 'Can it change content without asking?', 'answer' => 'No. Write tools stay off until an administrator enables them in nr-llm, and each write then waits for your approval. User TSconfig can remove tools per backend group, but it can never add any.'],
-                    ['question' => 'Where does our data go?', 'answer' => 'The tools run inside TYPO3 as the signed-in user. Your question, the tool results and any extracted attachment text go to the provider of your nr-llm configuration. API keys stay encrypted in nr-vault.'],
-                    ['question' => 'What does it cost?', 'answer' => 'The extension is free under GPL-2.0-or-later. You pay your AI provider for the tokens each turn uses, and nr-llm shows usage and estimated cost. By default each user may start 60 turns an hour.'],
+                    ['question' => 'What does it need to run?', 'answer' => 'TYPO3 v13.4 or v14.3 on PHP 8.2 or newer, Netresearch’s nr-llm 0.45 or newer with a model that can call tools, and an nr-llm task for the chat. This lab runs nr-mcp-agent 0.39 on nr-llm 0.51, TYPO3 v14.3 and PHP 8.5.'],
+                    ['question' => 'Can it change content without asking?', 'answer' => 'No. Every call of a writing tool waits for an approval card, and this lab switches on only the editorial writing tools. A page it creates starts hidden.'],
+                    ['question' => 'What are the limits here?', 'answer' => 'Our skin changes colours, fonts and shadows only: radii, spacing and icons stay Netresearch’s, and a chat popped out into its own window shows TYPO3’s colours. The chat uses nr-llm’s built-in tools, not the tools of our MCP Server. Answers appear when a turn ends, and on a phone the chat list keeps its full width.'],
+                    ['question' => 'Where does our data go, and what does it cost?', 'answer' => 'The tools run inside TYPO3 as the signed-in user. Your question and the tool results go to the provider of the nr-llm configuration, and the key stays encrypted in nr-vault. nr-mcp-agent is free under GPL-2.0-or-later; you pay your provider for the tokens.'],
+                    ['question' => 'What happened to our own AI Assistant?', 'answer' => 'webconsulting/typo3-ai-assistant grew out of nr-mcp-agent. Netresearch has since taken the original much further, so this lab runs the original and our extension is no longer installed here.'],
                 ],
             ],
-            'install' => ['header' => 'Install AI Assistant', 'code' => implode("\n", ['composer config repositories.typo3-mcp-server vcs https://github.com/dirnbauer/typo3-mcp-server.git', 'composer config repositories.typo3-abilities vcs https://github.com/dirnbauer/typo3-abilities.git', 'composer config repositories.typo3-ai-assistant vcs https://github.com/dirnbauer/typo3-ai-assistant.git', 'composer require webconsulting/typo3-ai-assistant:^2.0', 'vendor/bin/typo3 extension:setup', '# Needs one working nr-llm configuration (default identifier: backend-assistant).', '# Then open Administration > AI Assistant > Chat.'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-mcp-agent', 'link' => 'https://github.com/netresearch/t3x-nr-mcp-agent', 'text' => '<p>AI Assistant grew out of <a href="https://github.com/netresearch/t3x-nr-mcp-agent">nr-mcp-agent</a>, the backend AI chat that Netresearch DTT GmbH published as open source. Its conversations, toolbar chat and document readers started there, and every answer still runs on their <a href="https://github.com/netresearch/t3x-nr-llm">nr-llm</a>. Thank you very much for this groundwork and for sharing it.</p>'],
-            'cta' => ['header' => 'Put an assistant into your TYPO3 backend', 'description' => 'Install it with Composer, choose an nr-llm configuration and start asking. Every change still waits for your approval.', 'text' => 'Get the extension', 'link' => 'https://github.com/dirnbauer/typo3-ai-assistant'],
+            'install' => ['header' => 'Install the AI chat', 'code' => implode("\n", ['composer require netresearch/nr-mcp-agent', 'vendor/bin/typo3 extension:setup', '# Needs nr-llm with a tool-capable model and a task for the chat:', '# set the task uid as llmTaskUid in the extension configuration.', '# Then open AI > AI Chat in the backend.'])],
+            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-mcp-agent, the AI chat', 'link' => self::NR_MCP_AGENT_URL, 'text' => '<p>The chat on this page is <a href="' . self::NR_MCP_AGENT_URL . '">nr-mcp-agent</a> by Netresearch DTT GmbH, published as open source. It runs on their <a href="https://github.com/netresearch/t3x-nr-llm">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>'],
+            'cta' => ['header' => 'Put Netresearch’s AI chat into your backend', 'description' => 'Install nr-mcp-agent, set up nr-llm and start asking. Every change still waits for your approval.', 'text' => 'Get nr-mcp-agent', 'link' => self::NR_MCP_AGENT_URL],
         ];
     }
 
@@ -1226,7 +1255,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Set up AI once for every TYPO3 extension',
                 'subheadline' => 'Connect a provider once, keep the key encrypted and give every AI feature a named configuration you can test and switch.',
                 'primaryButton' => ['text' => 'Get nr-llm', 'link' => 'https://github.com/netresearch/t3x-nr-llm'],
-                'secondaryButton' => ['text' => 'See the assistant', 'link' => '{{page:ai/ai-assistant}}'],
+                'secondaryButton' => ['text' => 'See the AI chat', 'link' => '{{page:ai/ai-assistant}}'],
                 'image' => ShowcaseBlocks::screenshot('feature-nr-llm-manual-overview-0d0bb65d.webp', 'Usage, cost and setup state at a glance', 'nr-llm overview with cost, request and token tiles, a requests-by-provider chart, daily requests and setup cards.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every AI feature brings its own setup', 'content' => '<p>Each AI extension wants its own provider settings, its own place for the API key and its own bill. Switching models means touching every extension. Nobody can say what AI costs the site in total.</p>'],
@@ -1275,7 +1304,7 @@ final class ShowcaseFeatureDefinitions
                 'items' => [
                     ['question' => 'Which AI providers can we use?', 'answer' => 'OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter, Azure OpenAI, local Ollama and any OpenAI-compatible server. This lab runs on OpenAI. Switching means a new provider record and model, not new code.'],
                     ['question' => 'Where are the API keys stored?', 'answer' => 'In nr-vault, encrypted with AES-256-GCM envelope encryption. The provider record holds only a vault identifier, and the backend shows \'Configured\' instead of the key. nr-vault logs every access to a secret.'],
-                    ['question' => 'Which TYPO3 and PHP versions?', 'answer' => 'nr-llm supports TYPO3 13.4 and 14.3 on PHP 8.2 or newer, and this lab runs version 0.35 on TYPO3 v14.3 with PHP 8.4. Netresearch publishes it under GPL-2.0-or-later.'],
+                    ['question' => 'Which TYPO3 and PHP versions?', 'answer' => 'nr-llm supports TYPO3 13.4 and 14.3 on PHP 8.2 or newer, and this lab runs version 0.51 on TYPO3 v14.3 with PHP 8.5. Netresearch publishes it under GPL-2.0-or-later.'],
                     ['question' => 'How do we keep AI costs under control?', 'answer' => 'Each configuration can cap requests, tokens and cost per day, and user budgets cap spending per backend user. The overview shows 30 days of requests, tokens and estimated cost per provider.'],
                 ],
             ],
@@ -1498,7 +1527,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Let Claude and Cursor work safely in TYPO3',
                 'subheadline' => 'Claude, Cursor and Codex get structured tools for pages, records and files. Writes follow TYPO3 permissions and, on production, land in a workspace first.',
                 'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/dirnbauer/typo3-mcp-server'],
-                'secondaryButton' => ['text' => 'See the assistant', 'link' => '{{page:ai/ai-assistant}}'],
+                'secondaryButton' => ['text' => 'Compare agent paths', 'link' => '{{page:ai/netresearch-talk/agent-paths|ai}}'],
                 'image' => ShowcaseBlocks::screenshot('feature-mcp-server-connect-756d6fe9.webp', 'Step-by-step setup for Claude, Cursor and Codex', 'MCP Server module, Connect a client tab: server URL with copy button and numbered steps to add TYPO3 to Claude.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Copy and paste is not an AI workflow', 'content' => '<p>Your team already works in Claude or Cursor, but TYPO3 content reaches them by copy and paste. Direct database access is out of the question. So the assistant guesses, and someone retypes its answer in the backend.</p>'],

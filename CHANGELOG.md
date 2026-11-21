@@ -4,6 +4,22 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.38.0] — 2026-11-21
+
+### Added
+
+- `dv:imageSrcset` ViewHelper: the `srcset` of an `f:image` call — the same picture, crop and file format at 1x, 1.5x and 2x of the size the call asks for (`maxWidth`/`maxHeight`, or `width`/`height` with `c`/`m`). It never asks for more pixels than the (cropped) source has, lists each file once with its real width (`w`, with a `sizes` attribute) or its real density (`descriptor: 'x'`), resolves Extbase file references like `f:image`, and returns nothing for SVG or when there is only one file, so `f:image` drops the attribute. The 1x entry is the same processed file as `src`; `width`, `height`, lazy loading, the WebP conversion and the Visual Editor's image overlay stay as they were.
+- `d:molecule.figure` takes `sizes`; with it the image lists file widths, without it pixel densities.
+
+### Fixed
+
+- Pictures were soft on screens with a pixel ratio of 2: `f:image` rendered one file of about the box's size, and the browser upscaled it. The text-and-media element showed media beside the text as a 640 px file for a 592 px box (358 px on phones), so screenshots with small UI text — all ten on the Netresearch talk pages — looked blurred. It now offers 640, 960 and 1280 px (above or below the text: 1216, 1824 and 2432 px) with `sizes` that follow its grid; a 2x desktop takes 1280 px, a 2x phone 960 px, a 1x screen the same file as before. The lightbox keeps its 1920 px file.
+- The same cause, found by measuring every element preview at 1440 and 1920 px: about-us, article-hero, awards, brand-story, card-overlay, case-study-card (picture and logo), case-study-featured (picture and logo), case-study-grid, client-list, company-culture, contact-split, cta-with-image, demo-request, download-form, feature-bento, footer-app-links (its QR code was 120 px for a box of 128–192 px), gallery (stage and thumbnails), hero-asymmetric, hero-carousel, how-to-steps, infographic, investor-grid, logo-grid, partner-grid, press-mentions, pricing-enterprise, product-card, product-comparison, product-feature, product-gallery, product-grid, product-hero, product-specs, rating-display, team and team-with-bio (figure), team-member and testimonial-featured (logo) now carry a srcset and `sizes` from their measured box. Where the old size was smaller than the box itself (article-hero, feature-bento, investor-grid, pricing-enterprise, product-specs) the 1x size now matches the box. Large pictures (card-overlay, gallery, article-hero) also offer a half-size file, so phones load less than before.
+- Classic content (Text & Media, Text & Images, Images) offers 0.5x to 2x of its 1200/1440 px with `sizes` by position and number of files; the blog's featured images had a `sizes` attribute without a srcset and now get one.
+- The gallery and product-gallery browsers swap the stage picture's `srcset` with its `src`, so a thumbnail click shows the chosen picture on every screen.
+
+Left as they were, on purpose: elements whose single file already covers a pixel ratio of 2 (feature-split, feature-highlight, feature-image, feature-tabs, feature-accordion, feature-alternating, blog-teasers, certifications, content-carousel, hero-app, hero-illustration, hero-saas, hero-product, logo-carousel, logo-cloud), full-bleed hero and banner photos whose source is the limit (hero, hero-stacked, hero-parallax, header-banner, team-cta), the existing hand-written 1x/2x lists (avatars, cards, team), CSS background images, video posters, the backend previews and EXT:news templates (sizes come from news settings; no lab page to verify them).
+
 ## [4.37.0] — 2026-11-21
 
 ### Changed

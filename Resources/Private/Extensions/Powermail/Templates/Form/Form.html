@@ -50,9 +50,8 @@
                         </header>
                     </f:if>
 
-                    <f:if condition="{settings.validation.errorSummary.mode} != 'off'">
-                        <f:render partial="Misc/FormError" arguments="{_all}" />
-                    </f:if>
+                    <!-- Server rejections must remain visible when the client summary is disabled. -->
+                    <f:render partial="Misc/FormError" arguments="{_all}" />
 
                     <div class="d-powermail-client-errors hidden mb-6" data-powermail-error-summary hidden role="alert">
                         <h3 class="mb-2 font-medium text-destructive" data-powermail-error-summary-title>

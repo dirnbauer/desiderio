@@ -40,6 +40,9 @@
                                             </li>
                                         </ul>
                                     </f:if>
+                                    <f:if condition="!{singleError.arguments.marker}">
+                                        <f:translate key="validationerror_{singleError.message}" extensionName="Powermail">{singleError.message}</f:translate>
+                                    </f:if>
                                 </f:else>
                             </f:if>
                         </li>

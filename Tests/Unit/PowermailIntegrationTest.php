@@ -128,6 +128,10 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringContainsString('data-powermail-server-error-summary', $formError);
         self::assertStringContainsString('role="alert"', $formError);
         self::assertStringNotContainsString('aria-live=', $formError);
+        // A server rejection (a failed CAPTCHA has no field marker) must stay
+        // visible when the client-side summary is switched off.
+        self::assertStringContainsString('<f:translate key="validationerror_{singleError.message}" extensionName="Powermail">{singleError.message}</f:translate>', $formError);
+        self::assertMatchesRegularExpression('#</header>\s*</f:if>\s*<!--[^>]*-->\s*<f:render partial="Misc/FormError" arguments="\{_all\}" />#', $form);
 
         $input = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Field/Input.html');
         $fieldLabel = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/FieldLabel.html');

@@ -149,6 +149,11 @@ once every seeded page exists:
           example ``{{page:technical-features}}``, or any other live page with
           that slug below the root, such as the Powermail demo pages
           (``{{page:desiderio-powermail/callback}}``).
+    *   - ``{{page:<slug>|<fallback>}}``
+        - The first of the slugs that a page answers, for a page another
+          package may or may not have created:
+          ``{{page:ai/netresearch-talk|ai}}`` links the talk where it exists
+          and the AI hub otherwise.
 
 Text after the placeholder stays: ``{{page:ai/agentic-skills/code-migration}}#typo3-rector``
 links an element's anchor, and ``{{page:search}}&tx_solr%5Bq%5D=Desiderio``

@@ -1241,9 +1241,11 @@ final class SeedStyleguidePagesCommand extends Command
         $linked = [];
         array_walk_recursive($content, static function (mixed $value) use (&$linked, $slugsByLinkKey): void {
             if (is_string($value) && preg_match_all('/\{\{page:([^}]+)\}\}/', $value, $matches) > 0) {
-                foreach ($matches[1] as $key) {
-                    if (isset($slugsByLinkKey[$key])) {
-                        $linked[$slugsByLinkKey[$key]] = true;
+                foreach ($matches[1] as $placeholder) {
+                    foreach (self::placeholderCandidates($placeholder) as $key) {
+                        if (isset($slugsByLinkKey[$key])) {
+                            $linked[$slugsByLinkKey[$key]] = true;
+                        }
                     }
                 }
             }
@@ -1638,6 +1640,37 @@ final class SeedStyleguidePagesCommand extends Command
     }
 
     /**
+     * The slugs a {{page:…}} placeholder names, in the order to try them:
+     * {{page:ai/netresearch-talk|ai}} links the talk, or /ai when this
+     * installation has no talk page.
+     *
+     * @return list<string>
+     */
+    private static function placeholderCandidates(string $placeholder): array
+    {
+        return array_values(array_filter(
+            array_map(trim(...), explode('|', $placeholder)),
+            static fn(string $slug): bool => $slug !== ''
+        ));
+    }
+
+    /**
+     * The page uid of the first slug of a {{page:…}} placeholder that a page answers.
+     *
+     * @param array<string, int> $linkTargets
+     */
+    private static function resolvePlaceholder(string $placeholder, array $linkTargets): ?int
+    {
+        foreach (self::placeholderCandidates($placeholder) as $slug) {
+            if (isset($linkTargets[$slug])) {
+                return $linkTargets[$slug];
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * The {{page:<slug>}} targets in the values that no page answers.
      *
      * @param list<array<array-key, mixed>> $valueSets
@@ -1649,9 +1682,9 @@ final class SeedStyleguidePagesCommand extends Command
         $unresolved = [];
         array_walk_recursive($valueSets, static function (mixed $value) use (&$unresolved, $linkTargets): void {
             if (is_string($value) && preg_match_all('/\{\{page:([^}]+)\}\}/', $value, $matches) > 0) {
-                foreach ($matches[1] as $slug) {
-                    if (!isset($linkTargets[$slug])) {
-                        $unresolved[$slug] = true;
+                foreach ($matches[1] as $placeholder) {
+                    if (self::resolvePlaceholder($placeholder, $linkTargets) === null) {
+                        $unresolved[$placeholder] = true;
                     }
                 }
             }
@@ -1820,7 +1853,8 @@ final class SeedStyleguidePagesCommand extends Command
                 continue;
             }
 
-            // {{page:<slug>}} names a page of this site, {{site:<identifier>}}
+            // {{page:<slug>}} names a page of this site ({{page:<slug>|<other>}}
+            // falls back to the next slug when a page is missing), {{site:<identifier>}}
             // the root of another site and {{site:<identifier>/<slug>}} a page
             // in it (addSiteLinkTargets keys those as "site:…"). Both become
             // t3://page links, so TYPO3 writes them in the reader's language;
@@ -1828,10 +1862,12 @@ final class SeedStyleguidePagesCommand extends Command
             $values[$key] = (string)preg_replace_callback(
                 '/\{\{(page|site):([^}]+)\}\}/',
                 static function (array $matches) use ($linkTargets): string {
-                    $target = $matches[1] === 'site' ? 'site:' . $matches[2] : $matches[2];
+                    $uid = $matches[1] === 'site'
+                        ? ($linkTargets['site:' . $matches[2]] ?? null)
+                        : self::resolvePlaceholder($matches[2], $linkTargets);
 
-                    return isset($linkTargets[$target])
-                        ? 't3://page?uid=' . $linkTargets[$target]
+                    return $uid !== null
+                        ? 't3://page?uid=' . $uid
                         : 'https://github.com/dirnbauer/desiderio';
                 },
                 $value
@@ -1893,8 +1929,10 @@ final class SeedStyleguidePagesCommand extends Command
         $slugs = [];
         array_walk_recursive($valueSets, static function (mixed $value) use (&$slugs): void {
             if (is_string($value) && preg_match_all('/\{\{page:([^}]+)\}\}/', $value, $matches) > 0) {
-                foreach ($matches[1] as $slug) {
-                    $slugs[$slug] = true;
+                foreach ($matches[1] as $placeholder) {
+                    foreach (self::placeholderCandidates($placeholder) as $slug) {
+                        $slugs[$slug] = true;
+                    }
                 }
             }
         });

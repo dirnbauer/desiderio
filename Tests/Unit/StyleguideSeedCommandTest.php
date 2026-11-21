@@ -129,6 +129,31 @@ final class StyleguideSeedCommandTest extends AbstractStyleguideSeedingTestCase
         self::assertSame('https://github.com/dirnbauer/desiderio', $fields['fallback_link'] ?? null);
     }
 
+    public function testAPagePlaceholderFallsBackToTheNextSlug(): void
+    {
+        $block = [
+            'ctype' => 'desiderio_contenthighlight',
+            'colPos' => 0,
+            'fields' => [
+                'link' => '{{page:ai/netresearch-talk|ai}}',
+                'present' => '{{page:ai/netresearch-talk|ai}}',
+                'content' => '<p><a href="{{page:missing|also-missing}}">x</a></p>',
+            ],
+        ];
+
+        $resolved = $this->invokeMethod($this->createCommand(), 'substituteLinkPlaceholders', [$block, ['ai' => 2229]]);
+        $withTalk = $this->invokeMethod($this->createCommand(), 'substituteLinkPlaceholders', [$block, ['ai' => 2229, 'ai/netresearch-talk' => 8927]]);
+
+        self::assertIsArray($resolved);
+        self::assertIsArray($withTalk);
+        self::assertSame('t3://page?uid=2229', $resolved['fields']['link'] ?? null);
+        self::assertSame('t3://page?uid=8927', $withTalk['fields']['present'] ?? null);
+        self::assertSame('<p><a href="https://github.com/dirnbauer/desiderio">x</a></p>', $resolved['fields']['content'] ?? null);
+
+        $unresolved = $this->invokeMethod($this->createCommand(), 'unresolvedPagePlaceholders', [[$block['fields']], ['ai' => 2229]]);
+        self::assertSame(['missing|also-missing'], $unresolved);
+    }
+
     public function testSitePlaceholdersLinkRootPagesAndDropMissingSites(): void
     {
         $block = [

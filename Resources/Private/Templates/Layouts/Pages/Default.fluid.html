@@ -21,7 +21,16 @@
     href="{di:iconFont(library: site.configuration.settings.desiderio.shadcn.iconLibrary)}"
     priority="1"
 />
-<vite:asset entry="EXT:desiderio/Resources/Private/Assets/Main.entry.css"/>
+<f:comment>
+    Version 2 of the Vite asset collector adds entry CSS with priority, ahead
+    of page.includeCSS (presets, site package overrides), and preloads every
+    woff2 file the CSS references (22 subsets, most of them only fetched for
+    their unicode-range). Both stay off, as with 1.x.
+</f:comment>
+<vite:asset entry="EXT:desiderio/Resources/Private/Assets/Main.entry.css">
+    <vite:asset.css priority="{false}"/>
+    <vite:asset.font preload="{false}"/>
+</vite:asset>
 <f:comment>
     The stored theme applies before the first paint (no light flash for a
     visitor who chose dark); desiderio.js keeps switching it later.

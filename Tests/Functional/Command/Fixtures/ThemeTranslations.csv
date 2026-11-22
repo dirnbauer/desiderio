@@ -1,0 +1,13 @@
+"pages",
+,"uid","pid","title","slug","doktype","deleted","hidden","sys_language_uid","l10n_parent","l10n_source","t3ver_wsid","tx_desiderio_shadcn_preset","tx_desiderio_h1_sronly"
+,1,0,"Root","/",1,0,0,0,0,0,0,"b0",1
+,2,0,"Root de","/",1,0,0,1,1,1,0,"",0
+,3,0,"Root zh","/",1,0,1,2,1,1,0,"",1
+,4,1,"Chapter","/chapter",1,0,0,0,0,0,0,"forest",0
+,5,1,"Chapter de","/kapitel",1,0,0,1,4,4,0,"ember",0
+,6,1,"Plain","/plain",1,0,0,0,0,0,0,"",0
+,7,1,"Plain de","/schlicht",1,0,0,1,6,6,0,"",0
+,8,1,"Deleted translation","/geloescht",1,1,0,1,6,6,0,"aurora",0
+"be_users",
+,"uid","pid","username","admin"
+,1,0,"admin",1

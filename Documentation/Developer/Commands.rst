@@ -43,6 +43,11 @@ belongs in ``Classes/Seeding/``.
     *   - ``desiderio:migrate-rte-content``
         - Report legacy plain-text fields that need RTE markup; ``--apply``
           writes the conversion.
+    *   - ``desiderio:theme:sync-translations``
+        - Copy each page's theme fields (preset, screen-reader-only title) to
+          its translations, for pages translated before 4.39.0;
+          ``--dry-run`` lists them. Not a seeder: it repairs real pages, also
+          in Production.
 
 ..  code-block:: bash
     :caption: Typical invocations
@@ -52,6 +57,7 @@ belongs in ``Classes/Seeding/``.
     vendor/bin/typo3 desiderio:starter:seed
     vendor/bin/typo3 desiderio:blog:seed-pages --root=<blog-root-uid> [--layout=classic|modern]
     vendor/bin/typo3 desiderio:news:seed-taxonomy --storage-pid=<news-storage-pid>
+    vendor/bin/typo3 desiderio:theme:sync-translations [--dry-run]
 
 Seed commands write FAL assets under :file:`fileadmin/desiderio-styleguide/` or
 :file:`fileadmin/desiderio-starter/`. Re-running a seeder overwrites

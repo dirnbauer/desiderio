@@ -36,6 +36,14 @@ foreach ([
 
 $GLOBALS['TCA']['pages']['columns']['tx_desiderio_shadcn_preset'] = [
     'exclude' => true,
+    // The theme is the same in every language. Translations follow the
+    // default language: TYPO3 copies the value to them when the page is
+    // saved or translated, and the field is not offered on a translation.
+    // The body tag reads the field through the rootline, which uses the
+    // translated page records, so an empty translation would fall back to
+    // the site setting (desiderio:theme:sync-translations repairs pages
+    // translated before 4.39.0).
+    'l10n_mode' => 'exclude',
     'label' => 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pages.shadcnPreset',
     'description' => 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pages.shadcnPreset.description',
     'config' => [

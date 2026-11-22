@@ -2067,8 +2067,8 @@
     </unit>
     <unit id="pages.shadcnPreset.description">
       <segment state="final">
-        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting.</source>
-        <target>Felülírja a webhely egészére érvényes shadcn téma-előbeállítást ennél az oldalnál és az alatta lévő összes oldalnál. Ha üresen hagyja, a szülőoldal vagy a webhely-beállítás értéke öröklődik.</target>
+        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting. Translations of the page use the same preset.</source>
+        <target>Felülírja a webhely egészére érvényes shadcn téma-előbeállítást ennél az oldalnál és az alatta lévő összes oldalnál. Ha üresen hagyja, a szülőoldal vagy a webhely-beállítás értéke öröklődik. Az oldal fordításai ugyanezt az előbeállítást használják.</target>
       </segment>
     </unit>
     <unit id="pages.shadcnPreset.inherit">

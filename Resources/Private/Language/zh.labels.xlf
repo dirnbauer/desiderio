@@ -2067,8 +2067,8 @@
     </unit>
     <unit id="pages.shadcnPreset.description">
       <segment state="final">
-        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting.</source>
-        <target>为本页及其下所有页面覆盖全站的 shadcn 主题预设。留空则继承父页面或站点设置。</target>
+        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting. Translations of the page use the same preset.</source>
+        <target>为本页及其下所有页面覆盖全站的 shadcn 主题预设。留空则继承父页面或站点设置。本页的各语言版本使用同一预设。</target>
       </segment>
     </unit>
     <unit id="pages.shadcnPreset.inherit">

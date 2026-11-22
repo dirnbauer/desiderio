@@ -2079,8 +2079,8 @@
     </unit>
     <unit id="pages.shadcnPreset.description">
       <segment state="final">
-        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting.</source>
-        <target>Überschreibt das seitenweite shadcn-Theme-Preset für diese Seite und alle Unterseiten. Leer lassen, um von der übergeordneten Seite oder der Site-Einstellung zu erben.</target>
+        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting. Translations of the page use the same preset.</source>
+        <target>Überschreibt das seitenweite shadcn-Theme-Preset für diese Seite und alle Unterseiten. Leer lassen, um von der übergeordneten Seite oder der Site-Einstellung zu erben. Übersetzungen der Seite verwenden dasselbe Preset.</target>
       </segment>
     </unit>
     <unit id="pages.shadcnPreset.inherit">

@@ -1738,7 +1738,7 @@
     </unit>
     <unit id="pages.shadcnPreset.description">
       <segment>
-        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting.</source>
+        <source>Overrides the site-wide shadcn theme preset for this page and everything below it. Leave empty to inherit from the parent page or the site setting. Translations of the page use the same preset.</source>
       </segment>
     </unit>
     <unit id="pages.shadcnPreset.inherit">

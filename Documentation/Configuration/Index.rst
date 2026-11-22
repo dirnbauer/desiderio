@@ -191,6 +191,13 @@ slide``). Leave the field empty to fall back to the parent page or
 ``desiderio.shadcn.preset``. The styleguide seeder uses this field to give
 each demo chapter its own theme.
 
+The preset is the same in every language of a page (``l10n_mode`` exclude,
+since 4.39.0): translations take the default language's value when the page
+is saved or translated, and the field is not offered on a translation. Run
+``vendor/bin/typo3 desiderio:theme:sync-translations`` once after updating to
+4.39.0, so pages translated earlier follow their default language too; until
+then such a translation renders the site setting's preset.
+
 ..  _configuration-search:
 
 Search

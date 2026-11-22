@@ -4,6 +4,16 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.39.0] — 2026-11-22
+
+### Fixed
+
+- A page's theme preset (`pages.tx_desiderio_shadcn_preset`) now applies in every language. The field had no `l10n_mode`, so a translation kept its own value from the moment it was created — usually empty — and the body tag, which reads the preset through the translated rootline, fell back to the site setting: the showcase rendered preset b0 at `/` and lagoon at `/de/`, `/zh/` and `/hu/`, and every chapter with its own preset lost it in the other languages. The field is `l10n_mode` exclude now, like the screen-reader-only title: TYPO3 copies the default language's value to the translations when a page is saved or translated, and the backend no longer offers the field on a translation. The field description says so in en, de, zh and hu.
+
+### Added
+
+- `desiderio:theme:sync-translations [--dry-run]` repairs pages translated before this release: it lists every live translation whose theme fields (all `tx_desiderio_*` page fields with `l10n_mode` exclude: the preset and the screen-reader-only title) differ from its default page, and hands those default pages to the DataHandler, which copies the fields the same way a save does. Hidden translations are included, deleted ones and workspace versions are not; a second run finds nothing. Run it once after the update and flush the page cache. On the lab showcase it fixed 45 values on 15 pages in 41 s.
+
 ## [4.38.0] — 2026-11-21
 
 ### Added

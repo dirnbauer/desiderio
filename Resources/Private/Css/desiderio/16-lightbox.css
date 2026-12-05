@@ -15,9 +15,12 @@
     cursor: zoom-in;
     border-radius: inherit;
 }
+/* The trigger fills containers that clip their overflow (text & media, product
+   gallery), so an outline drawn outside the button was cut off and keyboard focus
+   was invisible. Draw it inside the button instead (typo3-accessibility: 3px). */
 .d-lightbox:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 3px solid var(--ring);
+    outline-offset: -3px;
 }
 
 .d-lightbox-dialog {

@@ -817,6 +817,12 @@ final class StyleguideFixtureResolver
             return $value;
         }
 
+        // A Link given as {url, title, target, class} becomes a typolink, as in the
+        // starter seeder; joined with line breaks it was "#lea-fischer\nView …".
+        if ($fieldConfig !== null && ($fieldConfig['type'] ?? '') === 'Link') {
+            return $this->fieldNormalizer->normalizeStarterArrayForField($value, $fieldConfig);
+        }
+
         if ($field === 'row_data' && !$this->fieldNormalizer->containsNestedArray($value)) {
             return $this->fieldNormalizer->formatFlatScalarList($value, '|');
         }

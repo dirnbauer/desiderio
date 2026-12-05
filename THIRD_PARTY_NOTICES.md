@@ -33,11 +33,13 @@ scripts or file names record it.
 | `Resources/Public/Styleguide/People/` (43) | portraits of the 40 fictional people of the demo cast | generated, service not recorded | 2026-09-27 |
 | `Resources/Public/Styleguide/Heroes/` (10) | hero photos of the showcase pages | generated, service not recorded | 2026-09-27 to 2026-11-05 |
 | `Resources/Public/Styleguide/Blog/` (3) | blog post images | generated, service not recorded | 2026-10-04 |
-| `Resources/Public/Styleguide/Audio/editorial-brief.wav` | demo audio | generated, service not recorded | 2026-05-17 |
-| `Resources/Public/Styleguide/Video/` (film and poster), `Build/Film/audio/voice-*.mp3` | product film "Desiderio in 90 seconds": screen recordings of Desiderio with narration in a synthetic voice (ElevenLabs library voice "George") and a generated music bed | ElevenLabs text-to-speech and ElevenLabs Music through fal.ai (`Build/Scripts/generate-film-audio.mjs`) | 2026-07-11 to 2026-11-04 |
+| `Resources/Public/Styleguide/Video/` (film and poster) | product film "Desiderio in 90 seconds": screen recordings of Desiderio with narration in a synthetic voice (ElevenLabs library voice "George") and a generated music bed | ElevenLabs text-to-speech and ElevenLabs Music through fal.ai (`Build/Scripts/generate-film-audio.mjs`) | 2026-07-11 to 2026-11-04 |
 
-The music bed itself is not distributed (see the Music Terms below). `Build/Film/audio/music.mp3`
-stays on the machine that renders the film and is listed in `.gitignore`.
+Generated audio ships only inside the finished film. The music bed and the 14 voice takes in
+`Build/Film/audio/` stay on the machine that renders the film and are listed in `.gitignore`;
+`Build/Film/audio/narration.json` (the script and timings) is committed.
+`Resources/Public/Styleguide/Audio/editorial-brief.wav` is not generator output: a two-second
+440 Hz sine tone made for the audio element's demo.
 
 `Resources/Public/Styleguide/Logos/Fictional/` holds 22 logos of invented brands, written as
 SVG for this package. `Frontend/`, `Backend/` and `Mcp/` are screenshots taken by webconsulting

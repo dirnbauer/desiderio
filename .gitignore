@@ -37,6 +37,7 @@ Build/VisualQa/report/
 Build/Film/assets/
 Build/Film/out/
 
-# The film's music bed (ElevenLabs Music) is mixed into the film but not distributed on its own:
-# the ElevenLabs Music Terms prohibit making music output available for others to reuse.
-Build/Film/audio/music.mp3
+# The film's music bed (ElevenLabs Music) and voice takes (ElevenLabs text to speech) are mixed
+# into the film but not distributed on their own: the ElevenLabs Music Terms prohibit making music
+# output available for others to reuse, and generated audio ships only inside a finished film.
+Build/Film/audio/*.mp3

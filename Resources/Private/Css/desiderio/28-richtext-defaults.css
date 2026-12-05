@@ -1,0 +1,86 @@
+/* Shared defaults for content-block rich text (.d-richtext): headings and
+   tables. Everything here has zero specificity (:where()), so an element's own
+   rule always wins; it fills in where an element says nothing. The Visual
+   Editor's copies and the "desiderio" RTE preset's content stylesheet follow
+   from the build (Build/Scripts/lib/richtext-css.mjs).
+
+   Headings. 107 of 120 content blocks style no heading in their rich text, so
+   an h2 there rendered as body text. The values are the ones the 13 blocks
+   that do style headings agree on (sharedRichTextLook(); the vote is in
+   docs/reports/2026-12-overhaul/wp9-rte-parity.md, and
+   Tests/JavaScript/RichTextEditing.test.mjs fails when this file and the vote
+   part ways): foreground ink, semibold, snug, text-base, 24px after a block. */
+:where(.d-richtext) :where(h2, h3, h4, h5, h6) {
+    color: var(--foreground);
+    font-size: var(--d-text-base);
+    font-weight: var(--d-weight-semibold);
+    line-height: var(--d-leading-snug);
+}
+
+:where(.d-richtext) > * + :where(h2, h3, h4, h5, h6) {
+    margin-block-start: var(--d-spacing-lg);
+}
+
+/* Tables. No content block styled them: cells ran into each other. This is
+   the classic table of 10-classic-content.css (frame, row lines, header row,
+   caption) one step smaller, for the narrower text of content blocks: the
+   size is the element's, cells take xs/sm padding. The frame scrolls inside
+   the element when the table is wider (overflow-x), instead of widening the
+   page. CKEditor stores a table in figure.table: the figure is the frame and
+   the table fills it (Tailwind's .table utility would make the figure a
+   table). A bare <table> from older content is its own frame, as in classic
+   content. */
+:where(.d-richtext) :where(figure.table) {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background);
+}
+
+:where(.d-richtext) :where(figure.table > table) {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+:where(.d-richtext) :where(table:not(figure.table > table)) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background);
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+:where(.d-richtext) :where(th, td) {
+    border-block-end: 1px solid var(--border);
+    padding: var(--d-spacing-xs) var(--d-spacing-sm);
+    text-align: start;
+    vertical-align: top;
+}
+
+:where(.d-richtext) :where(th) {
+    background: var(--muted);
+    color: var(--foreground);
+    font-weight: var(--d-weight-semibold);
+}
+
+:where(.d-richtext) :where(tr:last-child > td) {
+    border-block-end: 0;
+}
+
+/* The caption sits inside the frame, under the last row. */
+:where(.d-richtext) :where(figure.table > figcaption, caption) {
+    border-block-start: 1px solid var(--border);
+    padding: var(--d-spacing-xs) var(--d-spacing-sm);
+    color: var(--muted-foreground);
+    font-size: var(--d-text-xs);
+    text-align: start;
+    white-space: normal;
+}

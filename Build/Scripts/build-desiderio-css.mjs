@@ -177,12 +177,15 @@ function writeContents(file, rules, note) {
 writeContents('rte-contents-desiderio.css', [
   contentsSource('base.css'),
   rulesForEditor(partial('24-richtext-lists.css'), CORE_WRAPPERS),
+  // The zero-specificity defaults for headings and tables, before the vote
+  // (whose heading values they share), as on the page.
+  rulesForEditor(partial('28-richtext-defaults.css'), CORE_WRAPPERS),
   contentBlockLook.css,
   sectionText,
   rulesForEditor(partial('27-richtext-style-classes.css'), CORE_WRAPPERS),
   contentsSource('editor.css'),
   contentsSource('content-blocks.css'),
-], `Preset "desiderio": the rich-text look shared by ${contentBlockLook.elements} content blocks (their frontend.css), Resources/Private/Css/rte-contents/, 24-richtext-lists.css, 27-richtext-style-classes.css, the text rules of 22-modern-base.css, theme tokens of shadcn-theme.css.`);
+], `Preset "desiderio": the rich-text look shared by ${contentBlockLook.elements} content blocks (their frontend.css), Resources/Private/Css/rte-contents/, 24-richtext-lists.css, 27-richtext-style-classes.css, 28-richtext-defaults.css, the text rules of 22-modern-base.css, theme tokens of shadcn-theme.css.`);
 
 writeContents('rte-contents-classic.css', [
   contentsSource('base.css'),

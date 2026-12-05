@@ -187,3 +187,47 @@ test('"Muted" in content-block rich text is the muted ink, not Tailwind\'s surfa
   assert.ok(css.includes('.d-richtext .text-muted{color: var(--muted-foreground)}'));
   assert.ok(css.includes(`.d-richtext ${EDITABLE} .text-muted{color: var(--muted-foreground)}`), 'and in the Visual Editor');
 });
+
+test('the shared heading defaults are the vote of the blocks that style headings, with zero specificity', () => {
+  const elements = blockCss.flatMap((path) => {
+    const own = filesUnder(join(dirname(path), '..', 'templates'), (file) => file.endsWith('.html')).map((file) => readFileSync(file, 'utf8'));
+    if (!own.some((template) => /class="[^"]*\bd-richtext\b/.test(template))) return [];
+    return [{ name: path.split('/').at(-3), profile: richTextProfile(readFileSync(path, 'utf8'), wrapperClassesFromTemplates(own)) }];
+  });
+  const look = sharedRichTextLook(elements);
+  const vote = (target, property) => look.table.find((entry) => entry.target === target && entry.property === property)?.value;
+  const defaults = parseCss(stripComments(read('Resources/Private/Css/desiderio/28-richtext-defaults.css')));
+  const declarations = (selector) => {
+    const rule = defaults.find((node) => node.type === 'rule' && node.selector.replace(/\s+/g, ' ') === selector);
+    assert.ok(rule, selector);
+    return Object.fromEntries(splitTopLevel(rule.body, ';').map((line) => line.split(/:\s*/).map((part) => part.trim())));
+  };
+  const headings = declarations(':where(.d-richtext) :where(h2, h3, h4, h5, h6)');
+  for (const level of ['h2', 'h3', 'h4', 'h5', 'h6']) {
+    for (const property of ['color', 'font-size', 'font-weight', 'line-height']) {
+      assert.equal(headings[property], vote(level, property), `${level} ${property}: 28-richtext-defaults.css and the vote part ways`);
+    }
+    assert.equal(declarations(':where(.d-richtext) > * + :where(h2, h3, h4, h5, h6)')['margin-block-start'], vote(`> * + ${level}`, 'margin-block-start'));
+  }
+  // Zero specificity: every selector of the file is :where() around anything that counts.
+  for (const node of defaults.filter((entry) => entry.type === 'rule')) {
+    for (const selector of splitTopLevel(node.selector, ',')) {
+      assert.match(selector, /^:where\([^)]*\)(\s*(>\s*\*\s*\+\s*)?:where\(.*\))?$/, `${selector} is not zero specificity`);
+    }
+  }
+  // And the editor copies are there (desiderio.css) and in the form's stylesheet.
+  const css = read('Resources/Public/Css/desiderio.css');
+  assert.ok(css.includes(`:where(.d-richtext) ${EDITABLE} :where(h2,h3,h4,h5,h6)`));
+  assert.ok(css.includes(`:where(.d-richtext) ${EDITABLE} :where(figure.table)`));
+  assert.ok(read('Resources/Public/Css/rte-contents-desiderio.css').includes(`${CONTENTS_ROOT} :where(figure.table){display: block`));
+});
+
+test('both presets load the stored-markup plugin (<em> for italics, no list-item ids)', () => {
+  const module = "{ module: '@webconsulting/desiderio/Rte/stored-markup-plugin.js', exports: ['ItalicAsEm', 'NoListItemIds'] }";
+  assert.ok(read('Configuration/RTE/Desiderio.yaml').includes(module));
+  const lab = join(root, '../site_package/Configuration/RTE/Default.yaml');
+  if (statSync(lab, { throwIfNoEntry: false })) assert.ok(readFileSync(lab, 'utf8').includes(module));
+  const plugin = read('Resources/Public/JavaScript/Rte/stored-markup-plugin.js');
+  assert.match(plugin, /model: 'italic',\s*view: 'em',\s*converterPriority: 'high'/);
+  assert.match(plugin, /skipListItemIds: true/);
+});

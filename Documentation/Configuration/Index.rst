@@ -16,6 +16,7 @@ sets. Edit the values in :guilabel:`Site Management > Settings`.
     Extensions
     IconFonts
     VisualEditor
+    RichTextEditor
 
 ..  _configuration-site-settings:
 

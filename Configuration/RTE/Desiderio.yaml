@@ -25,6 +25,15 @@ editor:
       - { module: '@ckeditor/ckeditor5-basic-styles', exports: ['Code'] }
       - { module: '@ckeditor/ckeditor5-language', exports: ['TextPartLanguage'] }
       - { module: '@webconsulting/desiderio/Rte/abbreviation-plugin.js', exports: ['Abbreviation'] }
+      # Stored HTML keeps <em> and gets no data-list-item-id: a save changes
+      # only what the editor edited (Resources/Public/JavaScript/Rte/stored-markup-plugin.js).
+      # Accepted: CKEditor still rewrites four things on the first save of a
+      # record, none of which a reader sees: adjacent lists of one type are
+      # merged, nested inline elements may change order (<strong><em> as
+      # <em><strong>, <cite><a> as <a><cite>), a text-part language span gets
+      # dir="ltr", and <li><p>text</p></li> becomes <li>text</li>. See
+      # EXT:desiderio Documentation/Configuration/RichTextEditor.rst.
+      - { module: '@webconsulting/desiderio/Rte/stored-markup-plugin.js', exports: ['ItalicAsEm', 'NoListItemIds'] }
 
     # CKEditor's hidden Strikethrough plugin consumes <del> and serializes it
     # as <s>. Desiderio instead exposes semantic deleted text through the

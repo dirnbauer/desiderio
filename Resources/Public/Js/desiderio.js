@@ -2529,4 +2529,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  // A code block wider than its column scrolls sideways, and keyboard users
+  // can scroll it only when it takes focus (WCAG 2.1.1; axe
+  // scrollable-region-focusable on 16 blog posts, QA crawl 2026-12-05).
+  // Prism does this for highlighted blocks; a plain <pre> from the rich-text
+  // editor gets it here, and only while it overflows.
+  const preFocus = () => {
+    document.querySelectorAll('pre').forEach(pre => {
+      const ours = 'dScrollFocus' in pre.dataset;
+      if (!ours && pre.hasAttribute('tabindex')) {
+        return;
+      }
+      if (pre.scrollWidth > pre.clientWidth + 1) {
+        pre.setAttribute('tabindex', '0');
+        pre.dataset.dScrollFocus = '';
+      } else if (ours) {
+        pre.removeAttribute('tabindex');
+        delete pre.dataset.dScrollFocus;
+      }
+    });
+  };
+  preFocus();
+  let preFocusFrame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(preFocusFrame);
+    preFocusFrame = requestAnimationFrame(preFocus);
+  }, { passive: true });
 });

@@ -13,16 +13,19 @@
       longer reach the copy. Build/Scripts/lib/richtext-css.mjs copies every
       rule that is scoped to a rich-text wrapper (.d-richtext,
       .ce-fsc__richtext, .ce-bodytext and the element classes that sit next
-      to .d-richtext in the templates) with ".ck-content.ck-editor__editable"
+      to .d-richtext in the templates) with
+      ".ck.ck-content.ck-editor__editable.ck-editor__editable_inline"
       inserted after the wrapper: the copies of the partials go to the end of
       desiderio.css, the copies of a content block's rules to a generated
       section at the end of its own frontend.css (Content Blocks loads that
       file only with the element, and a copy must apply exactly where its
-      original does). Each copy is two classes more specific than its
+      original does). Each copy is four classes more specific than its
       original, so Desiderio's own rules keep their order among themselves
       and win over CKEditor's content defaults (".ck-content blockquote",
-      0-1-1) and its inline-editable rules (".ck.ck-editor__editable_inline
-      > :first-child", 0-3-0).
+      0-1-1), its inline-editable rules (".ck.ck-editor__editable_inline
+      > :first-child", 0-3-0; ".ck.ck-editor__editable .table td", 0-3-1)
+      and the resets in this file, even where the original has zero
+      specificity (28-richtext-defaults.css).
 
    2. CKEditor's content defaults (editor.css of EXT:rte_ckeditor) paint
       things the published page never has: a 5px quote bar with 1.5em
@@ -66,7 +69,7 @@
 }
 
 /* 0-1-2: above CKEditor's ".ck-content blockquote" (0-1-1), below every
-   generated Desiderio copy (at least 0-3-0). revert-layer hands the property
+   generated Desiderio copy (at least 0-4-0). revert-layer hands the property
    back to the layered styles, which is what the published page shows when
    no unlayered rule sets it. */
 :where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content blockquote {

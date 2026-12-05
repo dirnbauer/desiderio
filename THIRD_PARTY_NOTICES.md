@@ -19,18 +19,68 @@ licence. Each notice travels with the package.
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
 
-## What is not third-party material
+## Generated material
 
-- The demo images in `Resources/Public/Styleguide/` outside `Unsplash/` (`People/`, `Heroes/`,
-  `Library/`, `Blog/`, `Strategy/`, `Logos/Fictional/` and the others) were generated for
-  this package with image models from committed prompts, or drawn by hand; the people,
-  businesses and logos in them are invented. `Frontend/`, `Backend/` and `Mcp/` are
-  screenshots taken by webconsulting of its own TYPO3 installations; they show the user
-  interfaces of TYPO3 and of the extensions installed there.
-- The product film (`Resources/Public/Styleguide/Video/`) and its sound (`Build/Film/audio/`)
-  were made for this package: narration with an ElevenLabs library voice and a generated
-  music bed, both produced through the ElevenLabs models on fal.ai.
-  `Resources/Public/Styleguide/Audio/editorial-brief.wav` is generated demo audio.
+These files were made for Desiderio with generative services. They are not third-party
+works and carry no third-party licence. Whether they are protected by copyright at all
+depends on the law where they are used. The service is named where the repository's history,
+scripts or file names record it.
+
+| Files | What | Service | Date added |
+|---|---|---|---|
+| `Resources/Public/Styleguide/Library/` (49) | element-library demo photos, badges, illustrations (`lib-*`) | OpenAI `gpt-image-2`, prompts in `Build/Data/library-image-prompts.json` | 2026-07-25 |
+| `Resources/Public/Styleguide/Strategy/` (6) | editorial images of the strategy page | OpenAI `gpt-image-2.5` (commit `7590d9bf`; `Build/Scripts/generate-strategy-images.mjs` is a Gemini variant of the same job) | 2026-09-26 |
+| `Resources/Public/Styleguide/People/` (43) | portraits of the 40 fictional people of the demo cast | generated, service not recorded | 2026-09-27 |
+| `Resources/Public/Styleguide/Heroes/` (10) | hero photos of the showcase pages | generated, service not recorded | 2026-09-27 to 2026-11-05 |
+| `Resources/Public/Styleguide/Blog/` (3) | blog post images | generated, service not recorded | 2026-10-04 |
+| `Resources/Public/Styleguide/Audio/editorial-brief.wav` | demo audio | generated, service not recorded | 2026-05-17 |
+| `Resources/Public/Styleguide/Video/` (film and poster), `Build/Film/audio/voice-*.mp3` | product film "Desiderio in 90 seconds": screen recordings of Desiderio with narration in a synthetic voice (ElevenLabs library voice "George") and a generated music bed | ElevenLabs text-to-speech and ElevenLabs Music through fal.ai (`Build/Scripts/generate-film-audio.mjs`) | 2026-07-11 to 2026-11-04 |
+
+The music bed itself is not distributed (see the Music Terms below). `Build/Film/audio/music.mp3`
+stays on the machine that renders the film and is listed in `.gitignore`.
+
+`Resources/Public/Styleguide/Logos/Fictional/` holds 22 logos of invented brands, written as
+SVG for this package. `Frontend/`, `Backend/` and `Mcp/` are screenshots taken by webconsulting
+of its own TYPO3 installations; they show the user interfaces of TYPO3 and of the extensions
+installed there.
+
+### Terms of the services, as published
+
+- **OpenAI** (API), [OpenAI Services Agreement](https://openai.com/policies/services-agreement/),
+  updated 1 December 2025, effective 1 January 2026, read 2026-12-05, section 4.1: "As between
+  Customer and OpenAI, to the extent permitted by applicable law, Customer: (a) retains all
+  ownership rights in Input; and (b) owns all Output. OpenAI hereby assigns to Customer all
+  OpenAI's right, title, and interest, if any, in and to Output." The
+  [Service Terms](https://openai.com/policies/service-terms/) and the
+  [Usage Policies](https://openai.com/policies/usage-policies/) (effective 20 November 2026)
+  require no label for generated images.
+- **Google Gemini API**, [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms),
+  effective 23 March 2026, read 2026-12-05, "Use of Generated Content": "Some of our Services
+  allow you to generate original content. Google won't claim ownership over that content." The
+  [Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy)
+  (last modified 17 December 2024) forbids "Misrepresenting the provenance of generated content
+  by claiming it was created solely by a human, in order to deceive"; this file names the
+  material as generated.
+- **ElevenLabs through fal.ai** (models `fal-ai/elevenlabs/tts/multilingual-v2` and
+  `fal-ai/elevenlabs/music`, both marked "Commercial use" on their fal.ai model pages, read
+  2026-12-05). [fal.ai Terms of Service](https://fal.ai/terms), last updated 8 September 2026:
+  "Company does not represent, warrant, or covenant that any Output Content will be original,
+  will not infringe rights of any third party (including intellectual property rights), or
+  otherwise entitle Company to any intellectual property rights in any Output Content."
+  [ElevenLabs Terms of Service (EEA)](https://elevenlabs.io/terms-of-use-eu), last updated
+  9 October 2026: "if you access or use our Services through a paid subscription plan (such a
+  user, a "Paid User"), you may use the Services for commercial purposes". The
+  [ElevenLabs Music Terms](https://elevenlabs.io/music-terms) (9 October 2026) allow, on every
+  paid plan, "All online and offline commercial use … except film, TV, radio, and Studio Games"
+  and prohibit "Music Library Creation and Distribution", a Music Library being "any
+  collection of Output, in whole or in part, made available to third parties for those third
+  parties to use, license, download, or incorporate into their content". Applied here: the
+  music exists only mixed into the films, and no music file is distributed on its own. The
+  [Prohibited Use Policy](https://elevenlabs.io/use-policy) (9 October 2026), section 10: "You
+  must clearly disclose when people are interacting with AI where required by law or where
+  failing to do so would materially mislead them." Applied here: the narration is named as a
+  synthetic voice in this file. The films narrate product tours and are not presented as a
+  person speaking, so the policy requires no label in the films themselves.
 
 ## Compatibility with GPL-2.0-or-later
 

@@ -8,6 +8,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The product film's music bed (`Build/Film/audio/music.mp3`, ElevenLabs Music) is no longer part of the repository. The ElevenLabs Music Terms allow the music inside the film but prohibit making the output available for others to reuse. `render-film.mjs` uses the file when it is present locally and is listed in `.gitignore`. `THIRD_PARTY_NOTICES.md` now lists every generated asset with its service and the terms that cover it.
+
 - Remix Icon is back on 4.8.0, its last Apache-2.0 release, and pinned there. 4.9.0 changed the library's licence to the "Remix Icon License v1.0", whose restrictions (no standalone sale, no competing icon library, no logo use) cannot be combined with the GPL, and the bundled font had carried that licence in a file named `LICENSE-APACHE-2.0.txt`. Font, stylesheet and licence text are re-synced from 4.8.0. No Desiderio template or setting uses one of the 41 glyphs that exist only in 4.9.
 
 ### Added

@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Data;
 
 /**
- * Portrait fixtures sourced from Unsplash collection #25880.
+ * Portrait fixtures for every portrait or avatar field the seeders fill.
  *
- * Files live under Resources/Public/Styleguide/Unsplash/People/ and are
- * referenced by styleguide fixtures, starter definitions, and seed commands.
+ * They come from Desiderio's generated cast of fictional people in
+ * Resources/Public/Styleguide/People/. Until 4.27 this pool was 40 stock
+ * portraits of real people whose individual source was not recorded; next
+ * to invented names and quotes they could not stay (see THIRD_PARTY_NOTICES.md).
  */
 final class StyleguidePortraitAssets
 {
-    public const int UNSPLASH_COLLECTION_ID = 25880;
 
-    private const string RELATIVE_DIRECTORY = 'Resources/Public/Styleguide/Unsplash/People';
+    private const string RELATIVE_DIRECTORY = 'Resources/Public/Styleguide/People';
 
-    private const string TEAM_GRID_PREFIX = 'team-grid-';
 
     /**
      * @return list<string> Relative extension paths (without EXT:desiderio/ prefix).
@@ -28,7 +28,7 @@ final class StyleguidePortraitAssets
             return [];
         }
 
-        $files = glob($directory . '/' . self::TEAM_GRID_PREFIX . '*.jpg');
+        $files = glob($directory . '/*.jpg');
         if ($files === false) {
             return [];
         }
@@ -58,8 +58,8 @@ final class StyleguidePortraitAssets
             'file' => $file,
             'title' => $label . ' portrait',
             'alternative' => 'Portrait photo of ' . $label . '.',
-            'description' => 'Portrait-style photo from Unsplash collection #' . self::UNSPLASH_COLLECTION_ID . '.',
-            'source' => 'https://unsplash.com/collections/' . self::UNSPLASH_COLLECTION_ID,
+            'description' => 'Illustrative portrait, generated.',
+            'source' => '',
         ];
     }
 
@@ -102,7 +102,7 @@ final class StyleguidePortraitAssets
     private static function readableLabelFromFile(string $file): string
     {
         $basename = pathinfo($file, PATHINFO_FILENAME);
-        $basename = preg_replace('/^team-grid-\d+$/', 'Team member', $basename) ?? $basename;
+        $basename = preg_replace('/(-portrait)?-[0-9a-f]{8}$/', '', $basename) ?? $basename;
         $basename = str_replace(['-', '_'], ' ', $basename);
 
         return ucwords(trim($basename));

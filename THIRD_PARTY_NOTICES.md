@@ -17,7 +17,7 @@ licence. Each notice travels with the package.
 | [Phosphor Icons font](#icon-fonts) | `@phosphor-icons/web` | 2.1.2 | MIT | `Resources/Public/IconFonts/phosphor/` |
 | [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
-| [Unsplash photographs](#unsplash) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
+| [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
 
 ## Generated material
 
@@ -407,12 +407,37 @@ The official HugeIcons webfont is not redistributed; its licence agreement forbi
 
 ## Unsplash photographs
 
-- Source: <https://unsplash.com>; each photograph's page, photographer and credit are recorded
-  where it is seeded: `Classes/Seeding/StyleguideDemoAssets.php`,
-  `Classes/Data/StyleguidePortraitAssets.php`, `Classes/Data/Showcase/ShowcaseBlocks.php`,
-  `Classes/Data/StarterSiteDefinitions.php`; the photographer's name is also part of most
-  file names
-- Licence: Unsplash License, <https://unsplash.com/license>. Attribution is not required;
-  the credits are kept as a courtesy.
-- Used in: `Resources/Public/Styleguide/Unsplash/` and `Resources/Public/Styleguide/Unsplash/People/`
-  (demo content for the styleguide and the starter sites)
+Licence: Unsplash License, <https://unsplash.com/license>. It allows copying, modifying and
+distributing the photographs, including commercially, without attribution; the credits below
+are given anyway. All files are in `Resources/Public/Styleguide/Unsplash/`; the seeders write
+the same credit into each file reference (`Classes/Seeding/StyleguideDemoAssets.php`,
+`Classes/Data/Showcase/ShowcaseBlocks.php::UNSPLASH_CREDITS` and the element fixtures).
+
+| File | Photographer | Source |
+|---|---|---|
+| `dashboard-neil-fernandez.jpg` | Neil Fernandez | <https://unsplash.com/photos/a-modern-laptop-displaying-a-dark-themed-dashboard-6-0ajRI1cgs> |
+| `desk-logan-weaver.jpg` | LOGAN WEAVER | @LGNWVR | <https://unsplash.com/photos/a-modern-desk-setup-with-laptop-and-books-xjyHDnA93Pk> |
+| `facade-fabian-kleiser.jpg` | Fabian Kleiser | <https://unsplash.com/photos/glass-facade-of-a-modern-office-building-V5vF94h52r0> |
+| `forest-marvin-meyer.jpg` | Marvin Meyer | <https://unsplash.com/photos/green-trees-on-forest-during-daytime-qLTsA_plc1k> |
+| `laptop-glenn-carstens-peters.jpg` | Glenn Carstens-Peters | <https://unsplash.com/photos/person-using-macbook-pro-npxXWgQ33ZQ> |
+| `laptop-mimi-thian.jpg` | Mimi Thian | <https://unsplash.com/photos/macbook-on-womans-lap-i5cd_SlY8XY> |
+| `office-deliberate-directions.jpg` | Deliberate Directions | <https://unsplash.com/photos/modern-office-space-with-glass-walls-and-light-decor-wlHBYkK2y4k> |
+| `office-e-vos.jpg` | E Vos | <https://unsplash.com/photos/modern-office-interior-with-glass-walls-and-walkways-V_yQ8IyCmYY> |
+| `office-turquo-cabbit.jpg` | Turquo Cabbit | <https://unsplash.com/photos/modern-office-building-interior-with-multiple-floors-QkGDA4Q4Vdk> |
+| `planning-blue-sky.jpg` | blue sky | <https://unsplash.com/photos/four-men-gathered-around-a-whiteboard-with-sticky-notes-MLWk6FFWURU> |
+| `river-marvin-meyer.jpg` | Marvin Meyer | <https://unsplash.com/photos/people-walking-beside-river-WpCviXDvoyQ> |
+| `whiteboard-vitaly-gariev.jpg` | Vitaly Gariev | <https://unsplash.com/photos/team-collaborating-around-a-whiteboard-in-an-office-CdTQI-Nh7J4> |
+| `workspace-david-kristianto.jpg` | David Kristianto | <https://unsplash.com/photos/a-modern-organized-workspace-with-a-laptop-aN8yRTfGYXY> |
+| `workspace-marvin-meyer.jpg` | Marvin Meyer | <https://unsplash.com/photos/people-sitting-down-near-table-with-assorted-laptop-computers-SYTO3xs06fU> |
+
+None of these photographs shows a person next to a name, a role or a quote. The site's AI notice
+says that names and quotes in the demo content are invented and that the people in the stock
+photographs have no connection to them (`footer.aiNotice.text` in
+`Resources/Private/Language/*locallang.xlf`).
+
+Removed in this release: 77 further photographs in `Unsplash/` and `Unsplash/People/` whose
+photographer and photo page were never recorded. Among them were 43 portraits of real people
+that were shown next to invented names, roles and quotes. Their source could not be
+established (the Unsplash collection #25880 they were said to come from no longer exists), so
+they could not be shown to be licensed. Portrait and avatar fields now use the generated cast
+in `Styleguide/People/`, and the other places use generated images from `Styleguide/Library/`.

@@ -8,10 +8,10 @@
             "name": "GPL-2.0-or-later licence",
             "issuer": "Open source",
             "badge_image": {
-                "file": "Resources/Public/Styleguide/Unsplash/compliance-gdpr-laptop.jpg",
-                "title": "Open source development workspace",
-                "alternative": "Two people pointing at a laptop screen.",
-                "description": "Photo: Unsplash."
+                "file": "Resources/Public/Styleguide/Library/lib-badge-data-privacy-b35e3dbc.webp",
+                "title": "Data privacy seal",
+                "alternative": "Circular certification seal with a fingerprint inside a shield.",
+                "description": "Generated illustration image."
             },
             "description": "<p>Free to use, change and share. Every <a href=\"https://packagist.org\">Composer</a> install includes the <strong>full source</strong> of all 244 elements.</p>",
             "link": "https://github.com/dirnbauer/desiderio"
@@ -20,10 +20,10 @@
             "name": "PHPStan level 8",
             "issuer": "Static analysis",
             "badge_image": {
-                "file": "Resources/Public/Styleguide/Unsplash/compliance-soc2-dashboard.jpg",
-                "title": "Code analysis dashboard",
-                "alternative": "A laptop showing an analytics dashboard with charts.",
-                "description": "Photo: Unsplash."
+                "file": "Resources/Public/Styleguide/Library/lib-editorial-server-aisle-09eb392a.webp",
+                "title": "Data-centre aisle",
+                "alternative": "A clean data-centre aisle with rows of equipment racks.",
+                "description": "Generated illustration image."
             },
             "description": "<p>All PHP code passes <strong>PHPStan level 8</strong> on every commit, without a baseline.</p>",
             "link": "https://github.com/dirnbauer/desiderio"
@@ -32,10 +32,10 @@
             "name": "CI on PHP 8.4 and 8.5",
             "issuer": "GitHub Actions",
             "badge_image": {
-                "file": "Resources/Public/Styleguide/Unsplash/compliance-iso-security.jpg",
-                "title": "Continuous integration review",
-                "alternative": "A person using a laptop and a smartphone at a desk.",
-                "description": "Photo: Unsplash."
+                "file": "Resources/Public/Styleguide/Library/lib-badge-iso-27001-53e2e8cc.webp",
+                "title": "Security seal",
+                "alternative": "Circular certification seal with a padlock and shield.",
+                "description": "Generated illustration image."
             },
             "description": "<p><strong>Unit and functional tests</strong> run on every supported PHP version before a release is tagged.</p>",
             "link": "https://github.com/dirnbauer/desiderio"
@@ -44,10 +44,10 @@
             "name": "Automated template audit",
             "issuer": "Desiderio toolchain",
             "badge_image": {
-                "file": "Resources/Public/Styleguide/Unsplash/compliance-hipaa-health.jpg",
-                "title": "Doctor with a smartphone",
-                "alternative": "A doctor with a stethoscope holding a smartphone.",
-                "description": "Photo: Unsplash."
+                "file": "Resources/Public/Styleguide/Library/lib-badge-accessibility-2a65dfb7.webp",
+                "title": "Accessibility seal",
+                "alternative": "Circular certification seal with a standing figure inside a ring.",
+                "description": "Generated illustration image."
             },
             "description": "<p>No inline styles and no fixed colours in any of the <strong>244 content elements</strong>.</p>",
             "link": "https://github.com/dirnbauer/desiderio"

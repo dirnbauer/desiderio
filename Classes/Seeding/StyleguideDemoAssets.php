@@ -80,11 +80,11 @@ final class StyleguideDemoAssets
                 'source' => 'https://unsplash.com/photos/person-using-macbook-pro-npxXWgQ33ZQ',
             ],
             [
-                'file' => 'Resources/Public/Styleguide/Unsplash/customer-enterprise.jpg',
-                'title' => 'Distribution centre',
-                'alt' => 'A large distribution centre with loading bays.',
-                'credit' => 'Unsplash image used as demo cover photography.',
-                'source' => 'https://unsplash.com/',
+                'file' => 'Resources/Public/Styleguide/Library/lib-hero-warehouse-1b365db7.webp',
+                'title' => 'Warehouse aisle',
+                'alt' => 'A worker with a tablet walking between shelving racks in a warehouse.',
+                'credit' => 'Generated illustration image.',
+                'source' => '',
             ],
             [
                 'file' => 'Resources/Public/Styleguide/Unsplash/office-turquo-cabbit.jpg',

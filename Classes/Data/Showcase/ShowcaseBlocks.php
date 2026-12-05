@@ -19,6 +19,29 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseBlocks
 {
+    /**
+     * The Unsplash photos Desiderio ships, each with its photographer and photo
+     * page (THIRD_PARTY_NOTICES.md lists the same). Only these may be used.
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    public const array UNSPLASH_CREDITS = [
+        'dashboard-neil-fernandez.jpg' => ['Neil Fernandez', 'https://unsplash.com/photos/a-modern-laptop-displaying-a-dark-themed-dashboard-6-0ajRI1cgs'],
+        'desk-logan-weaver.jpg' => ['LOGAN WEAVER | @LGNWVR', 'https://unsplash.com/photos/a-modern-desk-setup-with-laptop-and-books-xjyHDnA93Pk'],
+        'facade-fabian-kleiser.jpg' => ['Fabian Kleiser', 'https://unsplash.com/photos/glass-facade-of-a-modern-office-building-V5vF94h52r0'],
+        'forest-marvin-meyer.jpg' => ['Marvin Meyer', 'https://unsplash.com/photos/green-trees-on-forest-during-daytime-qLTsA_plc1k'],
+        'laptop-glenn-carstens-peters.jpg' => ['Glenn Carstens-Peters', 'https://unsplash.com/photos/person-using-macbook-pro-npxXWgQ33ZQ'],
+        'laptop-mimi-thian.jpg' => ['Mimi Thian', 'https://unsplash.com/photos/macbook-on-womans-lap-i5cd_SlY8XY'],
+        'office-deliberate-directions.jpg' => ['Deliberate Directions', 'https://unsplash.com/photos/modern-office-space-with-glass-walls-and-light-decor-wlHBYkK2y4k'],
+        'office-e-vos.jpg' => ['E Vos', 'https://unsplash.com/photos/modern-office-interior-with-glass-walls-and-walkways-V_yQ8IyCmYY'],
+        'office-turquo-cabbit.jpg' => ['Turquo Cabbit', 'https://unsplash.com/photos/modern-office-building-interior-with-multiple-floors-QkGDA4Q4Vdk'],
+        'planning-blue-sky.jpg' => ['blue sky', 'https://unsplash.com/photos/four-men-gathered-around-a-whiteboard-with-sticky-notes-MLWk6FFWURU'],
+        'river-marvin-meyer.jpg' => ['Marvin Meyer', 'https://unsplash.com/photos/people-walking-beside-river-WpCviXDvoyQ'],
+        'whiteboard-vitaly-gariev.jpg' => ['Vitaly Gariev', 'https://unsplash.com/photos/team-collaborating-around-a-whiteboard-in-an-office-CdTQI-Nh7J4'],
+        'workspace-david-kristianto.jpg' => ['David Kristianto', 'https://unsplash.com/photos/a-modern-organized-workspace-with-a-laptop-aN8yRTfGYXY'],
+        'workspace-marvin-meyer.jpg' => ['Marvin Meyer', 'https://unsplash.com/photos/people-sitting-down-near-table-with-assorted-laptop-computers-SYTO3xs06fU'],
+    ];
+
     public const string REPO_URL = 'https://github.com/dirnbauer/desiderio';
     public const string CREATE_URL = 'https://ui.shadcn.com/create';
 
@@ -176,12 +199,17 @@ final class ShowcaseBlocks
      */
     public static function unsplash(string $filename, string $title, string $alternative): array
     {
+        $credit = self::UNSPLASH_CREDITS[$filename] ?? null;
+        if ($credit === null) {
+            throw new \InvalidArgumentException(sprintf('No recorded photographer and source for Unsplash photo "%s".', $filename), 1765000001);
+        }
+
         return [
             'file' => 'Resources/Public/Styleguide/Unsplash/' . $filename,
             'title' => $title,
             'alternative' => $alternative,
-            'description' => 'Photo from the seeded Unsplash demo collection.',
-            'source' => 'https://unsplash.com/collections/25880',
+            'description' => 'Photo by ' . $credit[0] . ' on Unsplash.',
+            'source' => $credit[1],
         ];
     }
 
@@ -200,20 +228,6 @@ final class ShowcaseBlocks
             'alternative' => $alternative,
             'description' => $description,
             'source' => '',
-        ];
-    }
-
-    /**
-     * @return ShowcaseMedia
-     */
-    public static function portrait(string $filename, string $name): array
-    {
-        return [
-            'file' => 'Resources/Public/Styleguide/Unsplash/' . $filename,
-            'title' => $name . ' portrait',
-            'alternative' => 'Portrait photo of ' . $name . '.',
-            'description' => 'Portrait photo from the seeded Unsplash demo collection.',
-            'source' => 'https://unsplash.com/collections/25880',
         ];
     }
 }

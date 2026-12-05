@@ -646,17 +646,17 @@ final class StarterSiteDefinitions
     private static function caseStudyImage(string $client): array
     {
         [$file, $title, $alternative] = match ($client) {
-            'nordline' => ['client-vertex-financial.jpg', 'Onboarding paperwork', 'Printed forms, a pen and a calculator on a white desk.'],
-            'helio' => ['client-lumen-health.jpg', 'A doctor with a smartphone', 'A doctor in a white coat with a stethoscope holds a smartphone in both hands.'],
-            default => ['customer-engineering.jpg', 'Engineering at a production line', 'An engineer works on a laptop in a lab full of machines and cables.'],
+            'nordline' => ['lib-editorial-notes-79c619d6.webp', 'Onboarding notes', 'Hands writing in a notebook beside a laptop and a coffee cup.'],
+            'helio' => ['lib-editorial-support-call-b3d1784f.webp', 'A support call', 'A person wearing a headset at a tidy desk.'],
+            default => ['lib-editorial-site-visit-ddb77f80.webp', 'On site', 'Two colleagues in hi-vis vests reviewing a tablet outdoors.'],
         };
 
         return [
-            'file' => 'Resources/Public/Styleguide/Unsplash/' . $file,
+            'file' => 'Resources/Public/Styleguide/Library/' . $file,
             'title' => $title,
             'alternative' => $alternative,
-            'description' => 'Photo: Unsplash.',
-            'source' => 'https://unsplash.com',
+            'description' => 'Generated illustration image.',
+            'source' => '',
         ];
     }
 

@@ -15,18 +15,22 @@ final class StyleguidePortraitAssetsTest extends TestCase
         $files = StyleguidePortraitAssets::teamGridPortraitFiles();
 
         self::assertGreaterThanOrEqual(4, count($files));
-        self::assertStringContainsString('Resources/Public/Styleguide/Unsplash/People/team-grid-', $files[0]);
+        self::assertStringStartsWith('Resources/Public/Styleguide/People/', $files[0]);
+        foreach ($files as $file) {
+            self::assertStringNotContainsString('Unsplash', $file, 'portrait fields use the generated cast, never stock photos of real people');
+        }
     }
 
-    public function testFileReferenceForMemberUsesUnsplashCollectionMetadata(): void
+    public function testFileReferenceForMemberUsesTheGeneratedCast(): void
     {
         $reference = StyleguidePortraitAssets::fileReferenceForMember('Mara Stein', 0);
 
         self::assertNotSame('', $reference['file']);
-        self::assertStringContainsString('team-grid-', $reference['file']);
+        self::assertStringStartsWith('Resources/Public/Styleguide/People/', $reference['file']);
         self::assertStringContainsString('Mara Stein', $reference['title']);
         self::assertStringContainsString('Mara Stein', $reference['alternative']);
-        self::assertStringContainsString((string)StyleguidePortraitAssets::UNSPLASH_COLLECTION_ID, $reference['description']);
+        self::assertSame('Illustrative portrait, generated.', $reference['description']);
+        self::assertSame('', $reference['source']);
     }
 
     public function testCorporateStarterTeamMembersShipPortraitFixtures(): void

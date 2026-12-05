@@ -114,11 +114,15 @@ every asset and fails on a diff. Details:
 - [Changelog](Documentation/Changelog/Index.rst)
 - [Contributing](CONTRIBUTING.md)
 
-## License
+## Licence
 
-GPL-2.0-or-later. See [LICENSE](LICENSE). Bundled icon webfonts keep their own
-licenses; see
-[Documentation/Configuration/IconFonts.rst](Documentation/Configuration/IconFonts.rst).
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+How the icon fonts were checked for redistribution: [Documentation/Configuration/IconFonts.rst](Documentation/Configuration/IconFonts.rst).
 
 ### Reproducible asset toolchain
 

@@ -65,8 +65,8 @@ distributable TYPO3 package (verified June 2026):
         - allowed
     *   - Remix Icon
         - Apache-2.0
-        - ``remixicon``
-        - allowed
+        - ``remixicon`` 4.8.0, pinned
+        - allowed (4.8.0 and earlier only)
     *   - HugeIcons
         - proprietary font / MIT SVG data
         - generated in-house, see below
@@ -93,6 +93,18 @@ distributable TYPO3 package (verified June 2026):
     :file:`Resources/Public/IconFonts/hugeicons/LICENSE-MIT.txt` documents that
     provenance. Never re-add the hugeicons CDN link or copy their official font
     files into the package; ``IconRegistryTest`` pins both rules.
+
+..  warning::
+
+    **Remix Icon stays at 4.8.0.** From 4.9.0 (January 2026) the library
+    ships under the "Remix Icon License v1.0" instead of Apache-2.0. That
+    licence forbids selling the icons as a standalone product, using them to
+    build another icon library and using them as a logo, which cannot be
+    combined with Desiderio's GPL. The change is upstream commit
+    ``f526a922dd`` of 25 January 2026; 4.8.0 (commit ``8e543a8983``,
+    29 December 2025) is the last Apache-2.0 release. :file:`package.json`
+    therefore pins ``"remixicon": "4.8.0"`` exactly. Do not raise it in an
+    update. If the library ever returns to an open licence, check that first.
 
 ..  _configuration-icon-fonts-updating:
 

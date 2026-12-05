@@ -6,6 +6,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Remix Icon is back on 4.8.0, its last Apache-2.0 release, and pinned there. 4.9.0 changed the library's licence to the "Remix Icon License v1.0", whose restrictions (no standalone sale, no competing icon library, no logo use) cannot be combined with the GPL, and the bundled font had carried that licence in a file named `LICENSE-APACHE-2.0.txt`. Font, stylesheet and licence text are re-synced from 4.8.0. No Desiderio template or setting uses one of the 41 glyphs that exist only in 4.9.
+
 ### Added
 
 - The Themes page shows the two menu options of the create page on ui.shadcn.com. Every preset card and every row of the comparison table states the preset's **Menu** (Default or Inverted, Solid or Translucent) and **Menu accent** (Subtle or Bold), read from the same class that writes the body tag (`MenuAppearance`), so the page says what a site on that preset renders. A new section below the table has the two controls of the create page next to a menu specimen: choosing a value sets `data-menu-color` / `data-menu-accent` on the page, and the specimen and the real navigation follow. Nothing is stored, and without JavaScript the controls stay hidden. Labels in en, de, zh and hu.

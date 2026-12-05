@@ -13,6 +13,11 @@ import { fileURLToPath } from 'node:url';
  * forbids redistributing their icon font as part of downloadable packages.
  * Instead, Build/Scripts/build-hugeicons-font.mjs generates an own webfont
  * from the MIT-licensed @hugeicons/core-free-icons SVG data.
+ *
+ * Remix Icon is pinned to 4.8.0 in package.json: it is the last Apache-2.0
+ * release. 4.9.0 and later carry the "Remix Icon License v1.0", whose
+ * restrictions the GPL does not allow. Do not raise the pin; see
+ * Documentation/Configuration/IconFonts.rst.
  */
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const targetRoot = join(root, 'Resources/Public/IconFonts');

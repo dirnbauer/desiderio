@@ -15,7 +15,7 @@ licence. Each notice travels with the package.
 | [Lucide icon font](#icon-fonts) | `lucide-static` | 1.61.0 | ISC | `Resources/Public/IconFonts/lucide/` |
 | [Tabler Icons font](#icon-fonts) | `@tabler/icons-webfont` | 3.49.0 | MIT | `Resources/Public/IconFonts/tabler/` |
 | [Phosphor Icons font](#icon-fonts) | `@phosphor-icons/web` | 2.1.2 | MIT | `Resources/Public/IconFonts/phosphor/` |
-| [Remix Icon font](#icon-fonts) | `remixicon` | 4.9.1 | **Remix Icon License v1.0** (not Apache-2.0, see below) | `Resources/Public/IconFonts/remixicon/` |
+| [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
 
@@ -41,13 +41,10 @@ licence. Each notice travels with the package.
   modifying and distributing them, including commercially, without attribution, but it is not
   an open-content licence: the photographs may not be sold without significant modification
   or compiled into a service that competes with Unsplash. They are not covered by the GPL.
-- The **Remix Icon License v1.0** that `remixicon` 4.9.0 and later carry forbids selling the
-  icons as a standalone product, using them to build a competing icon library, and using them
-  as a logo. These are restrictions the GPL does not allow on the program itself; whether the
-  font can stay in a GPL package as a separate, aggregated work is listed for the owner in the
-  licence report. Releases up to 4.8.0 were Apache-2.0. Note that the file is still named
-  `LICENSE-APACHE-2.0.txt` although it holds the Remix Icon License, and that the `license`
-  field of the `remixicon` npm package still says Apache-2.0.
+- Remix Icon 4.8.0 is Apache-2.0, which is compatible with GPL version 3. In this
+  GPL-2.0-or-later package it is combined through the "or later" option. Releases from
+  4.9.0 on carry the "Remix Icon License v1.0", which is not compatible with the GPL, so
+  `package.json` pins 4.8.0 (see `Documentation/Configuration/IconFonts.rst`).
 
 <a id="tailwind"></a>
 
@@ -351,7 +348,7 @@ font. How each was checked for redistribution is described in
 | Lucide | `lucide-static` 1.61.0 | ISC | Lucide Icons and Contributors | `lucide/LICENSE-ISC.txt` |
 | Tabler Icons | `@tabler/icons-webfont` 3.49.0 | MIT | Paweł Kuna | `tabler/LICENSE-MIT.txt` |
 | Phosphor Icons | `@phosphor-icons/web` 2.1.2 (regular weight) | MIT | Phosphor Icons | `phosphor/LICENSE-MIT.txt` |
-| Remix Icon | `remixicon` 4.9.1 | Remix Icon License v1.0 | Remix Design | `remixicon/LICENSE-APACHE-2.0.txt` (misnamed, see above) |
+| Remix Icon | `remixicon` 4.8.0 ([Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) tag v4.8.0, commit `8e543a8`) | Apache-2.0 | RemixIcon.com | `remixicon/LICENSE-APACHE-2.0.txt` |
 | HugeIcons | own webfont compiled from the MIT SVG data of `@hugeicons/core-free-icons` 4.3.5; 32 retired glyphs from 4.2.0 (`Build/hugeicons/published-4.2.0.woff2`, provenance in `Tests/Fixtures/Hugeicons/provenance.json`) | MIT | HugeIcons | `hugeicons/LICENSE-MIT.txt` |
 
 The official HugeIcons webfont is not redistributed; its licence agreement forbids that.

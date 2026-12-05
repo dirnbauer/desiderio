@@ -31,3 +31,63 @@
         --d-section-y: var(--d-spacing-xl);
     }
 }
+
+
+/* The reading page (pages.layout = 1, "Frontend layout: Reading page"):
+   documentation and long how-to pages. Text, notes, steps and code share one
+   measure on one left edge; tables, figures in a row (stats) and the hero keep
+   the full container. The elements follow half the page rhythm, so a page of
+   many short sections reads as one text and still shows where a section
+   ends. */
+body[data-page-layout="1"] {
+    --d-section-y: var(--d-spacing-2xl);
+    --d-reading-measure: 46rem;
+}
+
+@media (max-width: 47.99rem) {
+    body[data-page-layout="1"] {
+        --d-section-y: var(--d-spacing-xl);
+    }
+}
+
+body[data-page-layout="1"] .desiderio-section > .desiderio-container {
+    max-width: 80rem;
+    margin-inline: auto;
+}
+
+body[data-page-layout="1"] .desiderio-section:not(
+        .data-table-section, .stats, .header-page,
+        [class*="hero"], [class*="feature-"], [class*="pricing"]
+    ) > .desiderio-container > * {
+    max-width: var(--d-reading-measure);
+}
+
+/* A text without a picture is one column at the measure, not half a grid. */
+body[data-page-layout="1"] .textmedia__grid:not(:has(.textmedia__media-wrapper)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* On the reading page every element starts at the same left edge: elements
+   that centre their heading or their body by design (the accordion, a FAQ)
+   start at the edge of the text like everything else. */
+body[data-page-layout="1"] .desiderio-section > .desiderio-container > :is(h2, [class$="__headline"], [class*="__intro"]) {
+    text-align: start;
+}
+
+body[data-page-layout="1"] .desiderio-section > .desiderio-container > * {
+    margin-inline-start: 0;
+}
+
+body[data-page-layout="1"] .accordion-section .accordion {
+    width: 100%;
+    margin-inline: 0;
+}
+
+/* A process panel (the steps of a how-to) holds its content at the measure,
+   so on the reading page the panel ends where its content ends: the same
+   3rem beyond the text on the right as on the left, instead of an empty
+   right half. Evidence panels (the stats band) stay as wide as the page. On
+   narrow screens the expression falls back to the panel's usual 0.5rem. */
+body[data-page-layout="1"] .desiderio-section.how-to-steps::before {
+    inset-inline-end: max(0.5rem, 100% - max(0rem, (100% - 80rem) / 2) - 2rem - var(--d-reading-measure) - 3rem);
+}

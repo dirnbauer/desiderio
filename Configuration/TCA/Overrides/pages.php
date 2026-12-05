@@ -88,3 +88,15 @@ ExtensionManagementUtility::addFieldsToPalette(
     'tx_desiderio_h1_sronly',
     'after:title',
 );
+
+// "Frontend layout" (pages.layout) had no meaning in Desiderio. Its first
+// layout is now the reading page: text, notes and code keep one measure on one
+// left edge, tables and heroes keep the full width, and the elements follow a
+// tighter rhythm (body[data-page-layout="1"], 03-article-layout.css). For
+// documentation, guides and long how-to pages.
+foreach ($GLOBALS['TCA']['pages']['columns']['layout']['config']['items'] ?? [] as $index => $item) {
+    if ((string)($item['value'] ?? '') === '1') {
+        $GLOBALS['TCA']['pages']['columns']['layout']['config']['items'][$index]['label'] = 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pages.layout.reading';
+    }
+}
+$GLOBALS['TCA']['pages']['columns']['layout']['description'] = 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pages.layout.description';

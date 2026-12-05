@@ -61,3 +61,23 @@ ExtensionManagementUtility::addFieldsToPalette(
 // AfterTcaCompilationEvent — NOT here — because some CType items (e.g. felogin's
 // "login") are registered by extensions that load after Desiderio, so a static
 // override at this point would silently miss them.
+
+// "Space before: joined to the element above". The element continues the one
+// above it: no seam between them and only the reading gap, so a heading sits
+// on its table and a text on the code it introduces (22-modern-base.css).
+ExtensionManagementUtility::addTcaSelectItem('tt_content', 'space_before_class', [
+    'label' => 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:appearance.space.joined',
+    'value' => 'joined',
+]);
+
+// An element looks the same in every language: its surface and its spacing
+// belong to the page's design, not to the text. With l10n_mode "exclude" a
+// translation shows the original's values (and DataHandler copies them on
+// save), as the element anchor above already does. Before, a translation kept
+// the spacing it was created with, and a later change to the original never
+// reached it.
+foreach (['frame_class', 'space_before_class', 'space_after_class'] as $appearanceField) {
+    if (isset($GLOBALS['TCA']['tt_content']['columns'][$appearanceField])) {
+        $GLOBALS['TCA']['tt_content']['columns'][$appearanceField]['l10n_mode'] = 'exclude';
+    }
+}

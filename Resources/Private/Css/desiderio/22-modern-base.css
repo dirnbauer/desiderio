@@ -614,6 +614,25 @@ body[data-section-seam="none"] {
     --d-seam-grow: none;
 }
 
+/* Space before: joined to the element above (space_before_class=joined).
+   The element continues the one above it, as a heading continues into its
+   table or a text into the code it introduces: no seam between them, and
+   only the reading gap instead of two section paddings. The seam pieces read
+   their content from these properties, so switching them off here is the
+   same switch body[data-section-seam="none"] uses. Elements follow their
+   #c<uid> anchor and, when named, a second anchor. */
+.desiderio-section.frame-space-before-joined {
+    --d-seam-line: none;
+    --d-seam-mark: none;
+    padding-block-start: var(--d-spacing-lg);
+}
+
+.desiderio-section:has(+ .desiderio-section.frame-space-before-joined),
+.desiderio-section:has(+ a[id] + .desiderio-section.frame-space-before-joined),
+.desiderio-section:has(+ a[id] + a[id] + .desiderio-section.frame-space-before-joined) {
+    padding-block-end: 0;
+}
+
 /* ------------------------------------------------------------------ */
 /*  4. Surfaces                                                        */
 /* ------------------------------------------------------------------ */

@@ -244,6 +244,8 @@ final class ContentBlockTemplateConformanceTest extends AbstractContentBlockTest
             'sys_language_uid' => true,
             'relations' => true,
             'systemProperties' => true,
+            // The element's name, offered to every element in the Appearance tab (tt_content.php).
+            'tx_desiderio_anchor' => true,
         ];
 
         $blocks = glob(self::CONTENT_BLOCKS_DIR . '/*', GLOB_ONLYDIR);

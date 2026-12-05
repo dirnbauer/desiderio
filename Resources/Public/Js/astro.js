@@ -317,7 +317,9 @@
     this.initReveal(root);
     this.initCounters(root);
     this.initHighlight(root);
+    this.initCopyBlocks(root);
     this.initCopy(root);
+    this.initTargetDetails();
     this.initTilt(root);
     this.initMarquee(root);
     this.initCarousel(root);
@@ -519,6 +521,67 @@
       element.dataset.astroLanguageNormalized = language;
       element.innerHTML = highlightCode(source, language);
     });
+  };
+
+  // Code boxes inside rich text (a step's commands) get the copy button the
+  // code block element renders: [data-astro-copy-blocks] names the button,
+  // [data-astro-copied-label] the confirmation. The button sits in a slim
+  // bar above the code, never over it, so a long command stays readable to
+  // its last character.
+  AstroRuntime.prototype.initCopyBlocks = function (scope) {
+    scope.querySelectorAll('[data-astro-copy-blocks]').forEach(function (root) {
+      var label = root.dataset.astroCopyBlocks || 'Copy';
+      var copied = root.dataset.astroCopiedLabel || label;
+
+      root.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.closest('[data-astro-copy-root]')) {
+          return;
+        }
+
+        var box = document.createElement('div');
+        var bar = document.createElement('div');
+        var button = document.createElement('button');
+
+        box.className = 'd-copy-box';
+        box.dataset.astroCopyRoot = '';
+        bar.className = 'd-copy-box__bar';
+        pre.parentNode.insertBefore(box, pre);
+        box.appendChild(bar);
+        box.appendChild(pre);
+
+        button.type = 'button';
+        button.className = 'd-copy-button';
+        button.dataset.astroCopy = '';
+        button.dataset.copiedLabel = copied;
+        button.textContent = label;
+        bar.appendChild(button);
+      });
+    });
+  };
+
+  // A link to an item inside a closed <details> (an accordion item, a
+  // disclosure) opens it, on arrival and on every later jump in the page.
+  AstroRuntime.prototype.initTargetDetails = function () {
+    if (this.targetDetailsReady) {
+      return;
+    }
+
+    this.targetDetailsReady = true;
+
+    var openTarget = function () {
+      var id = decodeURIComponent(window.location.hash.slice(1));
+      var target = id ? document.getElementById(id) : null;
+      var details = target ? target.closest('details') : null;
+
+      while (details) {
+        details.open = true;
+        details = details.parentElement ? details.parentElement.closest('details') : null;
+      }
+
+    };
+
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
   };
 
   AstroRuntime.prototype.initCopy = function (scope) {

@@ -18,9 +18,10 @@
                 <d:atom.typography tag="div" variant="muted" class="how-to-steps__intro d-richtext" attributes="{itemprop: 'description'}">{data -> f:render.text(field: 'description')}</d:atom.typography>
             </f:if>
 
-            <ol class="how-to-steps__list" role="list">
+            <f:comment>A named element (tx_desiderio_anchor) names its steps too, so "#name-3" links step 3 in every language. The copy labels are for the commands a step may carry (astro.js adds the button).</f:comment>
+            <ol class="how-to-steps__list" role="list" data-astro-copy-blocks="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copy', default: 'Copy')}" data-astro-copied-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copied', default: 'Copied')}">
                 <f:for each="{data.items}" as="item" iteration="iter">
-                    <li class="how-to-steps__item" itemscope itemprop="step" itemtype="https://schema.org/HowToStep"{item -> f:mark.item(collection: 'desiderio_howtosteps_items')}>
+                    <li class="how-to-steps__item"<f:if condition="{data.tx_desiderio_anchor}"> id="{data.tx_desiderio_anchor}-{iter.cycle}"</f:if> itemscope itemprop="step" itemtype="https://schema.org/HowToStep"{item -> f:mark.item(collection: 'desiderio_howtosteps_items')}>
                         <div class="how-to-steps__number" aria-hidden="true">{iter.cycle}</div>
                         <div class="how-to-steps__content">
                             <meta itemprop="position" content="{iter.cycle}" />

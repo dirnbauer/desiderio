@@ -12,12 +12,12 @@
         </f:if>
 
         <div class="code-block">
-            <f:if condition="{data.filename} || {data.language}">
-                <div class="code-block__header">
-                    <f:if condition="{data.filename}"><span class="code-block__filename">{data -> f:render.text(field: 'filename')}</span></f:if>
-                    <f:if condition="{data.language}"><span class="code-block__language">{data -> f:render.text(field: 'language')}</span></f:if>
-                </div>
-            </f:if>
+            <f:comment>The header row holds the copy button, so the button never covers the code (astro.js copies the code of this block).</f:comment>
+            <div class="code-block__header">
+                <f:if condition="{data.filename}"><span class="code-block__filename">{data -> f:render.text(field: 'filename')}</span></f:if>
+                <f:if condition="{data.language}"><span class="code-block__language">{data -> f:render.text(field: 'language')}</span></f:if>
+                <button type="button" class="d-copy-button code-block__copy" data-astro-copy data-copied-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copied', default: 'Copied')}">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copy', default: 'Copy')}</button>
+            </div>
             <f:comment><!--
                 Visual editor: the code field is a plain Textarea (no RTE). In edit
                 mode we route it through f:render.text so it becomes an inline

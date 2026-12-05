@@ -153,3 +153,11 @@
         white-space: normal;
     }
 }
+
+/* The copy button closes the header row, after the file name and language. */
+.code-block__copy {
+    margin-inline-start: auto;
+}
+.code-block__language + .code-block__copy {
+    margin-inline-start: 0;
+}

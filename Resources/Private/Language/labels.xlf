@@ -2331,5 +2331,30 @@
         <source>Yearly</source>
       </segment>
     </unit>
+    <unit id="code.copy">
+      <segment>
+        <source>Copy</source>
+      </segment>
+    </unit>
+    <unit id="code.copied">
+      <segment>
+        <source>Copied</source>
+      </segment>
+    </unit>
+    <unit id="appearance.space.joined">
+      <segment>
+        <source>Joined to the element above</source>
+      </segment>
+    </unit>
+    <unit id="pages.layout.reading">
+      <segment>
+        <source>Reading page: one text measure, tighter rhythm</source>
+      </segment>
+    </unit>
+    <unit id="pages.layout.description">
+      <segment>
+        <source>Reading page: text, notes, steps and code share one width on one left edge; tables and the hero keep the full width. For documentation and how-to pages.</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

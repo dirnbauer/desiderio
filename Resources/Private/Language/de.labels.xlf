@@ -2797,5 +2797,35 @@
         <target>Jährlich</target>
       </segment>
     </unit>
+    <unit id="code.copy">
+      <segment state="final">
+        <source>Copy</source>
+        <target>Kopieren</target>
+      </segment>
+    </unit>
+    <unit id="code.copied">
+      <segment state="final">
+        <source>Copied</source>
+        <target>Kopiert</target>
+      </segment>
+    </unit>
+    <unit id="appearance.space.joined">
+      <segment state="final">
+        <source>Joined to the element above</source>
+        <target>Mit dem Element darüber verbunden</target>
+      </segment>
+    </unit>
+    <unit id="pages.layout.reading">
+      <segment state="final">
+        <source>Reading page: one text measure, tighter rhythm</source>
+        <target>Leseseite: eine Textbreite, engerer Rhythmus</target>
+      </segment>
+    </unit>
+    <unit id="pages.layout.description">
+      <segment state="final">
+        <source>Reading page: text, notes, steps and code share one width on one left edge; tables and the hero keep the full width. For documentation and how-to pages.</source>
+        <target>Leseseite: Text, Hinweise, Schritte und Code teilen eine Breite an einer linken Kante; Tabellen und der Hero behalten die volle Breite. Für Dokumentation und Anleitungen.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

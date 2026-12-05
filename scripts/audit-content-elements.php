@@ -489,7 +489,7 @@ foreach (scandir($elementsDir) as $entry) {
     foreach ($tplDataRefs as $field => $_) {
         // frame_class + the space fields come from the Desiderio/Appearance
         // basic, not the element's own fields: — declared there, consumed here.
-        if (in_array($field, ['uid', 'pid', 'header', 'header_position', 'header_link', 'header_layout', 'subheader', 'CType', 'tx_desiderio', 'frame_class', 'space_before_class', 'space_after_class'], true)) continue;
+        if (in_array($field, ['uid', 'pid', 'header', 'header_position', 'header_link', 'header_layout', 'subheader', 'CType', 'tx_desiderio', 'tx_desiderio_anchor', 'frame_class', 'space_before_class', 'space_after_class'], true)) continue;
         if (!isset($topDefs[$field])) {
             $problems[$entry][] = ['type' => 'template_undeclared_field', 'field' => $field];
             $summary['template_undeclared_field']++;

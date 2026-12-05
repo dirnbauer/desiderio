@@ -2779,5 +2779,35 @@
         <target>每年</target>
       </segment>
     </unit>
+    <unit id="code.copy">
+      <segment state="final">
+        <source>Copy</source>
+        <target>复制</target>
+      </segment>
+    </unit>
+    <unit id="code.copied">
+      <segment state="final">
+        <source>Copied</source>
+        <target>已复制</target>
+      </segment>
+    </unit>
+    <unit id="appearance.space.joined">
+      <segment state="final">
+        <source>Joined to the element above</source>
+        <target>与上方元素相连</target>
+      </segment>
+    </unit>
+    <unit id="pages.layout.reading">
+      <segment state="final">
+        <source>Reading page: one text measure, tighter rhythm</source>
+        <target>阅读页：统一文本宽度，更紧凑的节奏</target>
+      </segment>
+    </unit>
+    <unit id="pages.layout.description">
+      <segment state="final">
+        <source>Reading page: text, notes, steps and code share one width on one left edge; tables and the hero keep the full width. For documentation and how-to pages.</source>
+        <target>阅读页：正文、提示、步骤和代码使用同一宽度并左对齐；表格和首屏区域保持全宽。适用于文档和操作指南页面。</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

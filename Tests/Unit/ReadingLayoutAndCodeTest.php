@@ -104,5 +104,6 @@ final class ReadingLayoutAndCodeTest extends TestCase
         $built = self::file('Resources/Public/Css/desiderio.css');
         self::assertStringContainsString('frame-space-before-joined', $built, 'run Build/Scripts/build-desiderio-css.mjs');
         self::assertStringContainsString('data-page-layout="1"', $built);
+        self::assertMatchesRegularExpression('/\.textmedia--media-above \.textmedia__media-wrapper \{\s*overflow-x: auto;/', $css, 'a wide figure scrolls on a phone instead of shrinking');
     }
 }

@@ -315,14 +315,14 @@
     </unit>
     <unit id="matrix.lead">
       <segment state="final">
-        <source>Type, corner radius, control density, focus-ring width and elevation. Colour is only part of what a preset decides.</source>
-        <target>Betűtípus, sarokkerekítés, vezérlősűrűség, fókuszgyűrű-vastagság és kiemelés. A szín csak egy része annak, amiről egy előbeállítás dönt.</target>
+        <source>Type, corner radius, control density, focus-ring width, elevation and how menus are painted. Colour is only part of what a preset decides.</source>
+        <target>Betűtípus, sarokkerekítés, vezérlősűrűség, fókuszgyűrű-vastagság, kiemelés és a menük megjelenése. A szín csak egy része annak, amiről egy előbeállítás dönt.</target>
       </segment>
     </unit>
     <unit id="matrix.caption">
       <segment state="final">
-        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation and icon library.</source>
-        <target>A Desiderio %d téma-előbeállításának összehasonlítása címsorbetű, törzsszövegbetű, fix szélességű betű, sarokkerekítés, vezérlősűrűség, fókuszgyűrű-vastagság, kiemelés és ikonkönyvtár szerint.</target>
+        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
+        <target>A Desiderio %d téma-előbeállításának összehasonlítása címsorbetű, törzsszövegbetű, fix szélességű betű, sarokkerekítés, vezérlősűrűség, fókuszgyűrű-vastagság, kiemelés, ikonkönyvtár, menüszín és menühangsúly szerint.</target>
       </segment>
     </unit>
     <unit id="matrix.column.preset">
@@ -359,6 +359,168 @@
       <segment state="final">
         <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
         <target>Az előbeállítások közül %d a &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;ui.shadcn.com create oldaláról&lt;/a&gt; származik, %d pedig saját előbeállítás, amelyet a WCAG 2.2 kontrasztcéljaihoz generáltunk. Egy teljes webhelyre a webhely-beállításokban, a &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; értékkel állíthatja be, egy oldalra és az alatta lévő összes oldalra pedig az oldaltulajdonságok &lt;strong&gt;Téma-előbeállítás&lt;/strong&gt; mezőjével. A beállítás a rootline mentén lefelé öröklődik, így egy kampány-részfa ugyanazon a telepítésen belül eltérő megjelenést kaphat. Egyikhez sem kell újraépítés: a tokenek futásidejű CSS-változók. Az Ön által a create oldalon tervezett témák &lt;code&gt;custom&lt;/code&gt; értékként kerülnek be.</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default">
+      <segment state="final">
+        <source>Default / Solid</source>
+        <target>Alapértelmezett / Tömör</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default-translucent">
+      <segment state="final">
+        <source>Default / Translucent</source>
+        <target>Alapértelmezett / Áttetsző</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted">
+      <segment state="final">
+        <source>Inverted / Solid</source>
+        <target>Invertált / Tömör</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted-translucent">
+      <segment state="final">
+        <source>Inverted / Translucent</source>
+        <target>Invertált / Áttetsző</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.subtle">
+      <segment state="final">
+        <source>Subtle</source>
+        <target>Finom</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>Erőteljes</target>
+      </segment>
+    </unit>
+    <unit id="fact.menu">
+      <segment state="final">
+        <source>Menu</source>
+        <target>Menü</target>
+      </segment>
+    </unit>
+    <unit id="fact.menuAccent">
+      <segment state="final">
+        <source>Menu accent</source>
+        <target>Menühangsúly</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.title">
+      <segment state="final">
+        <source>Menu and menu accent</source>
+        <target>Menü és menühangsúly</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.lead">
+      <segment state="final">
+        <source>The two menu options of the create page decide how every menu that opens over the page is painted. Choose a combination here, then open the navigation at the top: it follows.</source>
+        <target>A create oldal két menübeállítása határozza meg, hogyan jelenik meg minden menü, amely az oldal fölött nyílik meg. Válasszon itt egy kombinációt, majd nyissa meg a felső navigációt: az is követi.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.reset">
+      <segment state="final">
+        <source>Reset menus</source>
+        <target>Menük visszaállítása</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.stage">
+      <segment state="final">
+        <source>Example dropdown menu with an open submenu, painted in the chosen menu colour and menu accent</source>
+        <target>Példa legördülő menüre nyitott almenüvel, a kiválasztott menüszínnel és menühangsúllyal</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted">
+      <segment state="final">
+        <source>Inverted</source>
+        <target>Invertált</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted.text">
+      <segment state="final">
+        <source>On a light page the menus take the dark scheme of the preset.</source>
+        <target>Világos oldalon a menük az előbeállítás sötét sémáját veszik fel.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent">
+      <segment state="final">
+        <source>Translucent</source>
+        <target>Áttetsző</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent.text">
+      <segment state="final">
+        <source>The page shows through the menu, blurred.</source>
+        <target>Az oldal elmosódva átlátszik a menün.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>Erőteljes</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold.text">
+      <segment state="final">
+        <source>The highlighted item takes the primary colour instead of the accent tint.</source>
+        <target>A kiemelt elem az elsődleges színt kapja a hangsúlyszín árnyalata helyett.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.note">
+      <segment state="final">
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
+        <target>Webhelyenként a webhely-beállításokban, a &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; és a &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; értékkel állíthatja be őket. Mindkettő alapértéke &lt;code&gt;preset&lt;/code&gt;: a create oldalról származó előbeállítás saját értékpárt hoz magával, a saját előbeállítások az Alapértelmezett / Tömör és a Finom értéket használják. Az itt választott beállítás addig érvényes, amíg el nem hagyja az oldalt.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.account">
+      <segment state="final">
+        <source>My account</source>
+        <target>Fiókom</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.profile">
+      <segment state="final">
+        <source>Profile</source>
+        <target>Profil</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.settings">
+      <segment state="final">
+        <source>Settings</source>
+        <target>Beállítások</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.invite">
+      <segment state="final">
+        <source>Invite users</source>
+        <target>Felhasználók meghívása</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.statusBar">
+      <segment state="final">
+        <source>Show status bar</source>
+        <target>Állapotsor megjelenítése</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.signOut">
+      <segment state="final">
+        <source>Sign out</source>
+        <target>Kijelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>Üzenet</target>
       </segment>
     </unit>
   </file>

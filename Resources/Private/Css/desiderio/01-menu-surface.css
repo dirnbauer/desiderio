@@ -4,8 +4,9 @@
 
 /*
  * Every menu that pops over the page — the header's dropdowns and flyouts,
- * the "More" panel, the home-page mega menu, the language and colour-scheme
- * menus — carries two classes:
+ * the "More" panel, the language and colour-scheme menus, the submenu of the
+ * Dropdown navbar element, Solr's sorting menu and its search suggestions —
+ * carries two classes:
  *
  *   d-menu-surface   the tokens: menu colour (default / inverted /
  *                    translucent) and menu accent (subtle / bold), the two
@@ -93,6 +94,32 @@ body :is(.d-menu-surface, .d-menu-surface--wide) :focus-visible {
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
     isolation: isolate;
+}
+
+/*
+ * A row of a menu that has no stylesheet of its own to carry it (Solr's
+ * sorting menu, built from utilities): resting ink, the highlight under
+ * pointer, focus and press, and the current choice. The same tokens the
+ * header's rows read, so menu accent and menu colour reach these rows too.
+ */
+.d-menu-row {
+    color: var(--d-menu-muted, var(--muted-foreground));
+}
+
+.d-menu-row:is(:hover, :focus-visible, :active) {
+    color: var(--d-menu-highlight-foreground, var(--accent-foreground));
+    background-color: var(--d-menu-highlight, var(--accent));
+}
+
+.d-menu-row.is-current,
+.d-menu-row.is-current:hover {
+    color: var(--d-menu-accent-foreground, var(--accent-foreground));
+    background-color: var(--d-menu-accent, var(--accent));
+}
+
+.d-menu-row:focus-visible {
+    outline: var(--d-ring-width, 2px) solid var(--d-menu-ring, var(--ring));
+    outline-offset: calc(-1 * var(--d-ring-width, 2px));
 }
 
 /* The blur layer sits behind the content as its own box: a backdrop-filter

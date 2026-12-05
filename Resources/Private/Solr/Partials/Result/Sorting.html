@@ -14,22 +14,27 @@
             <span class="transition-transform group-open/sorting:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm" /></span>
         </summary>
 
-        <div class="absolute left-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-md sm:right-0 sm:left-auto">
+        <f:comment>
+            A menu surface (01-menu-surface.css): d-menu-popover paints the
+            panel and d-menu-row its rows, so the menu follows the site's menu
+            colour and menu accent like the header's menus.
+        </f:comment>
+        <div class="d-menu-surface d-menu-popover absolute left-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden p-1 sm:right-0 sm:left-auto">
             <f:for each="{resultSet.sortings}" as="sorting">
                 <f:if condition="{sorting.isResetOption}">
                     <f:then>
-                        <a class="solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:bg-muted active:text-foreground {f:if(condition: '{sorting.selected}', then: 'bg-muted text-foreground', else: 'text-muted-foreground')}" href="{s:uri.sorting.removeSorting()}">{sorting.label}</a>
+                        <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors {f:if(condition: '{sorting.selected}', then: 'is-current')}" href="{s:uri.sorting.removeSorting()}">{sorting.label}</a>
                     </f:then>
                     <f:else>
                         <f:if condition="{sorting.selected}">
                             <f:then>
-                                <a class="solr-ajaxified flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:bg-muted" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.oppositeDirection)}" aria-current="true">
+                                <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors is-current font-medium" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.oppositeDirection)}" aria-current="true">
                                     <span>{sorting.label}</span>
                                     <span aria-hidden="true">{f:if(condition: '{sorting.isAscDirection}', then: 'asc', else: 'desc')}</span>
                                 </a>
                             </f:then>
                             <f:else>
-                                <a class="solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:bg-muted active:text-foreground" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}">{sorting.label}</a>
+                                <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}">{sorting.label}</a>
                             </f:else>
                         </f:if>
                     </f:else>

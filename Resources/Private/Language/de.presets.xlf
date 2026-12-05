@@ -315,14 +315,14 @@
     </unit>
     <unit id="matrix.lead">
       <segment state="final">
-        <source>Type, corner radius, control density, focus-ring width and elevation. Colour is only part of what a preset decides.</source>
-        <target>Schrift, Eckenradius, Dichte der Bedienelemente, Breite des Fokusrings und Schattentiefe. Die Farbe ist nur ein Teil dessen, was ein Preset festlegt.</target>
+        <source>Type, corner radius, control density, focus-ring width, elevation and how menus are painted. Colour is only part of what a preset decides.</source>
+        <target>Schrift, Eckenradius, Dichte der Bedienelemente, Breite des Fokusrings, Schattentiefe und das Aussehen der Menüs. Die Farbe ist nur ein Teil dessen, was ein Preset festlegt.</target>
       </segment>
     </unit>
     <unit id="matrix.caption">
       <segment state="final">
-        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation and icon library.</source>
-        <target>Vergleich der %d Desiderio-Theme-Presets nach Überschriftenschrift, Fließtextschrift, Monospace-Schrift, Eckenradius, Dichte der Bedienelemente, Breite des Fokusrings, Schattentiefe und Icon-Bibliothek.</target>
+        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
+        <target>Vergleich der %d Desiderio-Theme-Presets nach Überschriftenschrift, Fließtextschrift, Monospace-Schrift, Eckenradius, Dichte der Bedienelemente, Breite des Fokusrings, Schattentiefe, Icon-Bibliothek, Menüfarbe und Menü-Akzent.</target>
       </segment>
     </unit>
     <unit id="matrix.column.preset">
@@ -359,6 +359,168 @@
       <segment state="final">
         <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
         <target>%d der Presets stammen von der &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;Create-Seite auf ui.shadcn.com&lt;/a&gt;, %d sind hauseigene Presets, erzeugt nach den Kontrastzielen von WCAG 2.2. Legen Sie ein Preset für die ganze Website mit &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in den Site-Einstellungen fest. Oder wählen Sie es für eine Seite samt Unterseiten im Feld &lt;strong&gt;Theme-Preset&lt;/strong&gt; der Seiteneigenschaften. Der Wert wird entlang der Rootline vererbt, so kann ein Kampagnen-Teilbaum in derselben Installation anders aussehen. Beides braucht keinen neuen Build: Die Tokens sind CSS Custom Properties zur Laufzeit. Was Sie selbst auf der Create-Seite gestalten, tragen Sie als &lt;code&gt;custom&lt;/code&gt; ein.</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default">
+      <segment state="final">
+        <source>Default / Solid</source>
+        <target>Standard / Deckend</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default-translucent">
+      <segment state="final">
+        <source>Default / Translucent</source>
+        <target>Standard / Transluzent</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted">
+      <segment state="final">
+        <source>Inverted / Solid</source>
+        <target>Invertiert / Deckend</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted-translucent">
+      <segment state="final">
+        <source>Inverted / Translucent</source>
+        <target>Invertiert / Transluzent</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.subtle">
+      <segment state="final">
+        <source>Subtle</source>
+        <target>Dezent</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>Kräftig</target>
+      </segment>
+    </unit>
+    <unit id="fact.menu">
+      <segment state="final">
+        <source>Menu</source>
+        <target>Menü</target>
+      </segment>
+    </unit>
+    <unit id="fact.menuAccent">
+      <segment state="final">
+        <source>Menu accent</source>
+        <target>Menü-Akzent</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.title">
+      <segment state="final">
+        <source>Menu and menu accent</source>
+        <target>Menü und Menü-Akzent</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.lead">
+      <segment state="final">
+        <source>The two menu options of the create page decide how every menu that opens over the page is painted. Choose a combination here, then open the navigation at the top: it follows.</source>
+        <target>Die beiden Menüoptionen der Create-Seite legen fest, wie jedes Menü aussieht, das sich über der Seite öffnet. Wählen Sie hier eine Kombination und öffnen Sie dann die Navigation oben: Sie folgt.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.reset">
+      <segment state="final">
+        <source>Reset menus</source>
+        <target>Menüs zurücksetzen</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.stage">
+      <segment state="final">
+        <source>Example dropdown menu with an open submenu, painted in the chosen menu colour and menu accent</source>
+        <target>Beispiel eines Aufklappmenüs mit geöffnetem Untermenü, in der gewählten Menüfarbe und mit dem gewählten Menü-Akzent</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted">
+      <segment state="final">
+        <source>Inverted</source>
+        <target>Invertiert</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted.text">
+      <segment state="final">
+        <source>On a light page the menus take the dark scheme of the preset.</source>
+        <target>Auf einer hellen Seite übernehmen die Menüs das dunkle Farbschema des Presets.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent">
+      <segment state="final">
+        <source>Translucent</source>
+        <target>Transluzent</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent.text">
+      <segment state="final">
+        <source>The page shows through the menu, blurred.</source>
+        <target>Die Seite scheint unscharf durch das Menü.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>Kräftig</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold.text">
+      <segment state="final">
+        <source>The highlighted item takes the primary colour instead of the accent tint.</source>
+        <target>Der hervorgehobene Eintrag erhält die Primärfarbe statt des Akzenttons.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.note">
+      <segment state="final">
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
+        <target>Für eine Website legen Sie beides mit &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; und &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in den Site-Einstellungen fest. Beide stehen ab Werk auf &lt;code&gt;preset&lt;/code&gt;: Ein Preset von der Create-Seite bringt sein eigenes Paar mit, die hauseigenen Presets verwenden Standard / Deckend mit Dezent. Ihre Auswahl hier gilt, bis Sie die Seite verlassen.</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.account">
+      <segment state="final">
+        <source>My account</source>
+        <target>Mein Konto</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.profile">
+      <segment state="final">
+        <source>Profile</source>
+        <target>Profil</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.settings">
+      <segment state="final">
+        <source>Settings</source>
+        <target>Einstellungen</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.invite">
+      <segment state="final">
+        <source>Invite users</source>
+        <target>Nutzer einladen</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.statusBar">
+      <segment state="final">
+        <source>Show status bar</source>
+        <target>Statusleiste anzeigen</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.signOut">
+      <segment state="final">
+        <source>Sign out</source>
+        <target>Abmelden</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>Nachricht</target>
       </segment>
     </unit>
   </file>

@@ -19,10 +19,25 @@
     overflow-y: auto;
     list-style: none;
     color: var(--popover-foreground);
-    background: var(--popover);
-    border: 1px solid var(--border);
+    background: var(--d-menu-bg, var(--popover));
+    border: 1px solid var(--d-menu-separator, var(--border));
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
+}
+
+/* The list is a menu surface (desiderio.js gives it d-menu-surface and
+   d-menu-popover), so it follows the site's menu colour and menu accent.
+   It scrolls, and the blur layer d-menu-popover puts behind a translucent
+   menu would scroll away with the options; the list blurs its backdrop
+   itself instead. The header's menus cannot do that (a backdrop-filter
+   would clip their fixed flyouts); this list has nothing inside to clip. */
+.d-solr-suggest.d-menu-popover {
+    -webkit-backdrop-filter: var(--d-menu-backdrop, none);
+    backdrop-filter: var(--d-menu-backdrop, none);
+}
+
+.d-solr-suggest.d-menu-popover::before {
+    content: none;
 }
 
 .d-solr-suggest[hidden] {
@@ -59,13 +74,13 @@
 .d-solr-suggest__option:hover,
 .d-solr-suggest__option:focus-visible,
 .d-solr-suggest__option.is-active {
-    color: var(--accent-foreground);
-    background: var(--accent);
+    color: var(--d-menu-highlight-foreground, var(--accent-foreground));
+    background: var(--d-menu-highlight, var(--accent));
 }
 
 .d-solr-suggest__option:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--d-menu-ring, var(--ring)) 50%, transparent);
 }
 
 .d-solr-suggest__term,
@@ -115,7 +130,7 @@
 .d-solr-suggest__content {
     display: -webkit-box;
     overflow: hidden;
-    color: var(--muted-foreground);
+    color: var(--d-menu-muted, var(--muted-foreground));
     font-size: 0.8125rem;
     line-height: 1.4;
     -webkit-box-orient: vertical;
@@ -124,7 +139,7 @@
 
 .d-solr-suggest__group {
     padding: 0.625rem 0.75rem 0.25rem;
-    color: var(--muted-foreground);
+    color: var(--d-menu-muted, var(--muted-foreground));
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.4;
@@ -135,5 +150,13 @@
     color: var(--d-link, var(--primary));
     background: transparent;
     font-weight: 700;
+}
+
+/* Menu accent "bold": the highlighted option is the primary pair. Muted and
+   link-coloured text were chosen for the popover and would sink into a
+   primary fill, so everything in the row takes the row's own ink; the match
+   keeps its weight. */
+body[data-menu-accent="bold"] .d-solr-suggest.d-menu-surface .d-solr-suggest__option:is(:hover, :focus-visible, .is-active) :is(.d-solr-suggest__content, .d-solr-suggest__mark) {
+    color: inherit;
 }
 

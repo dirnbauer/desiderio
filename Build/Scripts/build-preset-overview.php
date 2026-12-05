@@ -24,10 +24,12 @@ declare(strict_types=1);
  *      the surfaces of whichever preset the surrounding site runs.
  *
  *   2. Resources/Private/Templates/Partials/Pages/PresetOverview.fluid.html
- *      The cards and the comparison matrix. Fonts, corner radius, control
- *      density, focus-ring width and elevation are read out of the tokens;
- *      the icon library comes from IconRegistry; only the prose sentences
- *      ("best for") are written by hand here.
+ *      The cards, the comparison matrix and the menu lab. Fonts, corner
+ *      radius, control density, focus-ring width and elevation are read out
+ *      of the tokens; the icon library comes from IconRegistry, menu colour
+ *      and menu accent from MenuAppearance; only the prose sentences ("best
+ *      for") are written by hand here. The menu lab is the pair of menu
+ *      controls of the create page with a menu specimen next to them.
  *
  *   3. Resources/Private/Language/presets.xlf
  *      Every sentence and label of the partial, which renders them through
@@ -298,6 +300,20 @@ if ($missingIcons !== []) {
     exit(1);
 }
 
+// Menu colour and menu accent, the two menu options of the create page. They
+// are not tokens in the stylesheet: a create code carries them, and
+// MenuAppearance resolves them for the body tag. The page asks the same class,
+// so it states what a site on that preset renders. Both files are plain PHP
+// (the TYPO3 names they import are only type hints), so no autoloader is needed.
+require_once $root . '/Classes/Theme/ShadcnPresetCode.php';
+require_once $root . '/Classes/Theme/MenuAppearance.php';
+
+/** @var array<string, array{menuColor: string, menuAccent: string}> $menus */
+$menus = [];
+foreach ($cssPresetIds as $id) {
+    $menus[$id] = \Webconsulting\Desiderio\Theme\MenuAppearance::resolve($id);
+}
+
 // ------------------------------------------------- the element-scoped CSS
 
 /**
@@ -510,6 +526,58 @@ function elevationLabel(string $shadow): string
     };
 }
 
+/**
+ * English names of the menu colours, worded as the create page words them:
+ * colour, then surface.
+ *
+ * @return array<string, string> setting value => English label
+ */
+function menuColorNames(): array
+{
+    return [
+        'default' => 'Default / Solid',
+        'default-translucent' => 'Default / Translucent',
+        'inverted' => 'Inverted / Solid',
+        'inverted-translucent' => 'Inverted / Translucent',
+    ];
+}
+
+/** @return array<string, string> setting value => English label */
+function menuAccentNames(): array
+{
+    return ['subtle' => 'Subtle', 'bold' => 'Bold'];
+}
+
+function menuColorLabel(string $menuColor): string
+{
+    return label('menu.color.' . $menuColor, menuColorNames()[$menuColor]);
+}
+
+function menuAccentLabel(string $menuAccent): string
+{
+    return label('menu.accent.' . $menuAccent, menuAccentNames()[$menuAccent]);
+}
+
+/**
+ * The options of one menu control, in the order of the site setting's enum
+ * (without "preset", which is not a look but "ask the preset").
+ *
+ * @param array<string, string> $names
+ */
+function menuOptions(string $unitPrefix, array $names): string
+{
+    $options = '';
+    foreach ($names as $value => $name) {
+        $options .= sprintf(
+            "\n                            <option value=\"%s\">%s</option>",
+            escape($value),
+            label($unitPrefix . $value, $name)
+        );
+    }
+
+    return $options;
+}
+
 function escape(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -532,6 +600,8 @@ foreach ($displayIds as $id) {
         'ring' => $scope['d-ring-width'] ?? '',
         'elevation' => elevationLabel($scope['d-surface-shadow'] ?? ''),
         'icons' => iconLabel($iconLibraries[$id]),
+        'menu' => menuColorLabel($menus[$id]['menuColor']),
+        'menuAccent' => menuAccentLabel($menus[$id]['menuAccent']),
         'isDefault' => $id === $defaultPreset,
     ];
 }
@@ -572,6 +642,8 @@ foreach ($rows as $row) {
                             <dt>%18$s</dt><dd>%7$s</dd>
                             <dt>%19$s</dt><dd>%8$s</dd>
                             <dt>%20$s</dt><dd>%9$s</dd>
+                            <dt>%22$s</dt><dd>%23$s</dd>
+                            <dt>%24$s</dt><dd>%25$s</dd>
                             <dt>%21$s</dt><dd>%10$s</dd>
                         </dl>
                     </article>
@@ -596,7 +668,11 @@ HTML,
         label('fact.corners', 'Corners'),
         label('fact.controls', 'Controls'),
         label('fact.icons', 'Icons'),
-        label('fact.bestFor', 'Best for')
+        label('fact.bestFor', 'Best for'),
+        label('fact.menu', 'Menu'),
+        $row['menu'],
+        label('fact.menuAccent', 'Menu accent'),
+        $row['menuAccent']
     );
 }
 
@@ -619,6 +695,8 @@ foreach ($rows as $row) {
                                     <d:molecule.tableCell>%8$s</d:molecule.tableCell>
                                     <d:molecule.tableCell>%9$s</d:molecule.tableCell>
                                     <d:molecule.tableCell>%10$s</d:molecule.tableCell>
+                                    <d:molecule.tableCell>%11$s</d:molecule.tableCell>
+                                    <d:molecule.tableCell>%12$s</d:molecule.tableCell>
                                 </d:molecule.tableRow>
 HTML,
         escape($row['id']),
@@ -630,7 +708,9 @@ HTML,
         $row['density'],
         escape($row['ring']),
         $row['elevation'],
-        escape($row['icons'])
+        escape($row['icons']),
+        $row['menu'],
+        $row['menuAccent']
     );
 }
 
@@ -643,8 +723,8 @@ $text = [
     'title' => label('overview.title', '%d presets, one set of content', [$total]),
     'lead' => label('overview.lead', 'Every card below is rendered live in the preset it names — same components, same markup, only different tokens. Switching a preset repaints the site and never touches a word of content. Switch this page to dark mode and all %d cards switch with it: each preset ships its own dark token set.', [$total]),
     'matrixTitle' => label('matrix.title', 'What actually differs'),
-    'matrixLead' => label('matrix.lead', 'Type, corner radius, control density, focus-ring width and elevation. Colour is only part of what a preset decides.'),
-    'caption' => label('matrix.caption', 'Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation and icon library.', [$total]),
+    'matrixLead' => label('matrix.lead', 'Type, corner radius, control density, focus-ring width, elevation and how menus are painted. Colour is only part of what a preset decides.'),
+    'caption' => label('matrix.caption', 'Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.', [$total]),
     'colPreset' => label('matrix.column.preset', 'Preset'),
     'colKey' => label('matrix.column.key', 'Key'),
     'colHeadings' => label('fact.headings', 'Headings'),
@@ -655,6 +735,30 @@ $text = [
     'colRing' => label('matrix.column.focusRing', 'Focus ring'),
     'colElevation' => label('matrix.column.elevation', 'Elevation'),
     'colIcons' => label('fact.icons', 'Icons'),
+    'colMenu' => label('fact.menu', 'Menu'),
+    'colMenuAccent' => label('fact.menuAccent', 'Menu accent'),
+    'labTitle' => label('menuLab.title', 'Menu and menu accent'),
+    'labLead' => label('menuLab.lead', 'The two menu options of the create page decide how every menu that opens over the page is painted. Choose a combination here, then open the navigation at the top: it follows.'),
+    'labReset' => label('menuLab.reset', 'Reset menus'),
+    'labStage' => inlineLabel('menuLab.stage', 'Example dropdown menu with an open submenu, painted in the chosen menu colour and menu accent'),
+    'labInverted' => label('menuLab.term.inverted', 'Inverted'),
+    'labInvertedText' => label('menuLab.term.inverted.text', 'On a light page the menus take the dark scheme of the preset.'),
+    'labTranslucent' => label('menuLab.term.translucent', 'Translucent'),
+    'labTranslucentText' => label('menuLab.term.translucent.text', 'The page shows through the menu, blurred.'),
+    'labBold' => label('menuLab.term.bold', 'Bold'),
+    'labBoldText' => label('menuLab.term.bold.text', 'The highlighted item takes the primary colour instead of the accent tint.'),
+    'labNote' => label(
+        'menuLab.note',
+        'Set them for a site with <code>desiderio.shadcn.menuColor</code> and <code>desiderio.shadcn.menuAccent</code> in the site settings. Both default to <code>preset</code>: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.'
+    ),
+    'itemAccount' => label('menuLab.item.account', 'My account'),
+    'itemProfile' => label('menuLab.item.profile', 'Profile'),
+    'itemSettings' => label('menuLab.item.settings', 'Settings'),
+    'itemInvite' => label('menuLab.item.invite', 'Invite users'),
+    'itemStatusBar' => label('menuLab.item.statusBar', 'Show status bar'),
+    'itemSignOut' => label('menuLab.item.signOut', 'Sign out'),
+    'itemEmail' => label('menuLab.item.email', 'Email'),
+    'itemMessage' => label('menuLab.item.message', 'Message'),
     'note' => label(
         'matrix.note',
         '%d of the presets come from the <a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener">create page on ui.shadcn.com</a> and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with <code>desiderio.shadcn.preset</code> in the site settings, or for one page and everything below it with the <strong>Theme preset</strong> field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as <code>custom</code>.',
@@ -664,6 +768,16 @@ $text = [
 
 // shadcn/ui's TableHead classes, as d:molecule.tableCell renders a header cell.
 $headClass = 'h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground';
+
+// The two menu controls of the create page. The selects offer exactly the
+// looks the site settings offer; "preset" is left out because it is not a
+// look. desiderio.js ([data-d-menu-lab]) writes the choice to
+// data-menu-color / data-menu-accent on <body>, the attributes the site
+// settings render, so the specimen and every real menu on the page follow.
+// Without JavaScript the controls stay hidden and the specimen shows the
+// site's own setting.
+$menuColorOptions = menuOptions('menu.color.', menuColorNames());
+$menuAccentOptions = menuOptions('menu.accent.', menuAccentNames());
 
 $partial = <<<HTML
 <html
@@ -737,6 +851,8 @@ $partial = <<<HTML
                             <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colRing']}</th>
                             <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colElevation']}</th>
                             <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colIcons']}</th>
+                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colMenu']}</th>
+                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colMenuAccent']}</th>
                         </d:molecule.tableRow>
                     </d:molecule.tableHeader>
                     <tbody data-slot="table-body" class="[&_tr:last-child]:border-0">{$matrixRows}
@@ -748,6 +864,77 @@ $partial = <<<HTML
 
         <p class="typography typography--muted preset-note">
             <f:format.raw>{$text['note']}</f:format.raw>
+        </p>
+    </d:layout.container>
+</d:layout.section>
+
+<d:layout.section background="muted" spacing="lg" class="menu-lab-section">
+    <d:layout.container>
+        <header class="preset-matrix__head">
+            <h2 id="menu-lab-title" class="typography typography--h2">{$text['labTitle']}</h2>
+            <p class="typography typography--lead preset-overview__lead">
+                {$text['labLead']}
+            </p>
+        </header>
+
+        <f:comment>
+            The menu colour and menu accent of the create page, to try out.
+            The specimen is built from the same two classes every real menu
+            carries (d-menu-surface, d-menu-popover), so it cannot look
+            different from the menus of the site. It is a picture of a menu,
+            not a menu: nothing in it can be activated, so it is one image
+            for assistive technology, and its rows only react to the pointer.
+        </f:comment>
+        <div class="menu-lab" data-d-menu-lab>
+            <div class="menu-lab__controls" role="group" aria-labelledby="menu-lab-title" data-d-menu-lab-controls hidden>
+                <label class="menu-lab__control">
+                    <span class="menu-lab__control-label">{$text['colMenu']}</span>
+                    <select class="menu-lab__select" data-d-menu-lab-control="menuColor" autocomplete="off">{$menuColorOptions}
+                    </select>
+                    <span class="menu-lab__control-icon" aria-hidden="true"><d:atom.icon name="menu" size="sm"/></span>
+                </label>
+                <label class="menu-lab__control">
+                    <span class="menu-lab__control-label">{$text['colMenuAccent']}</span>
+                    <select class="menu-lab__select" data-d-menu-lab-control="menuAccent" autocomplete="off">{$menuAccentOptions}
+                    </select>
+                    <span class="menu-lab__control-icon" aria-hidden="true"><d:atom.icon name="sparkles" size="sm"/></span>
+                </label>
+                <button type="button" class="btn btn--outline btn--sm menu-lab__reset" data-d-menu-lab-reset disabled>{$text['labReset']}</button>
+            </div>
+
+            <div class="menu-lab__stage" role="img" aria-label="{$text['labStage']}">
+                <div class="menu-lab__backdrop" aria-hidden="true">
+                    <span class="menu-lab__disc"></span>
+                    <span class="menu-lab__bars"><span></span><span></span><span></span><span></span><span></span></span>
+                    <span class="menu-lab__lines"><span></span><span></span><span></span><span></span></span>
+                </div>
+                <div class="menu-lab__menus" aria-hidden="true">
+                    <div class="menu-lab__menu d-menu-surface d-menu-popover">
+                        <span class="menu-lab__heading">{$text['itemAccount']}</span>
+                        <span class="menu-lab__item"><d:atom.icon name="user" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemProfile']}</span><span class="menu-lab__shortcut">⇧⌘P</span></span>
+                        <span class="menu-lab__item"><d:atom.icon name="settings" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemSettings']}</span><span class="menu-lab__shortcut">⌘S</span></span>
+                        <span class="menu-lab__item is-highlighted"><d:atom.icon name="users" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemInvite']}</span><d:atom.icon name="chevron-right" size="xs" class="menu-lab__icon"/></span>
+                        <span class="menu-lab__separator"></span>
+                        <span class="menu-lab__item"><d:atom.icon name="check" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemStatusBar']}</span></span>
+                        <span class="menu-lab__separator"></span>
+                        <span class="menu-lab__item"><d:atom.icon name="arrow-right" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemSignOut']}</span><span class="menu-lab__shortcut">⇧⌘Q</span></span>
+                    </div>
+                    <div class="menu-lab__menu menu-lab__menu--sub d-menu-surface d-menu-popover">
+                        <span class="menu-lab__item is-highlighted"><d:atom.icon name="mail" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemEmail']}</span></span>
+                        <span class="menu-lab__item"><d:atom.icon name="message-circle" size="sm" class="menu-lab__icon"/><span class="menu-lab__item-label">{$text['itemMessage']}</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <dl class="menu-lab__terms">
+                <dt>{$text['labInverted']}</dt><dd>{$text['labInvertedText']}</dd>
+                <dt>{$text['labTranslucent']}</dt><dd>{$text['labTranslucentText']}</dd>
+                <dt>{$text['labBold']}</dt><dd>{$text['labBoldText']}</dd>
+            </dl>
+        </div>
+
+        <p class="typography typography--muted preset-note">
+            <f:format.raw>{$text['labNote']}</f:format.raw>
         </p>
     </d:layout.container>
 </d:layout.section>

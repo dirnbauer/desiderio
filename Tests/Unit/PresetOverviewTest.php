@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
+use Webconsulting\Desiderio\Theme\MenuAppearance;
+use Webconsulting\Desiderio\Theme\ShadcnPresetCode;
 
 /**
  * The themes page is generated from shadcn-theme.css
@@ -113,6 +115,100 @@ final class PresetOverviewTest extends TestCase
             'EXT:desiderio/Resources/Public/Css/preset-samples.css',
             $partial,
             'The overview partial no longer loads the element-scoped preset stylesheet, so every card would render in the site preset.'
+        );
+    }
+
+    /**
+     * Menu colour and menu accent are no tokens: a create code carries them and
+     * MenuAppearance resolves them for the body tag. The page has to state what
+     * that class resolves, in the card and in the matrix row of each preset.
+     */
+    public function testOverviewStatesTheMenuOptionsEveryPresetResolvesTo(): void
+    {
+        $partial = self::partial();
+        $label = 'presets.xlf:%s" />';
+
+        foreach (self::presetIds() as $preset) {
+            $resolved = MenuAppearance::resolve($preset);
+            $color = sprintf($label, 'menu.color.' . $resolved['menuColor']);
+            $accent = sprintf($label, 'menu.accent.' . $resolved['menuAccent']);
+
+            self::assertSame(1, preg_match(
+                sprintf('/<article class="preset-card" data-shadcn-preset-sample="%s">(.*?)<\/article>/s', preg_quote($preset, '/')),
+                $partial,
+                $card,
+            ), $preset);
+            self::assertStringContainsString($color, $card[1], sprintf('The card of "%s" states another menu colour than a site on that preset renders.', $preset));
+            self::assertStringContainsString($accent, $card[1], sprintf('The card of "%s" states another menu accent than a site on that preset renders.', $preset));
+
+            self::assertSame(1, preg_match(
+                sprintf('/<d:molecule\.tableRow>\s*<th[^>]*>\s*<span class="preset-matrix__dot" data-shadcn-preset-sample="%s">(.*?)<\/d:molecule\.tableRow>/s', preg_quote($preset, '/')),
+                $partial,
+                $row,
+            ), $preset);
+            self::assertStringContainsString($color, $row[1], sprintf('The matrix row of "%s" lacks its menu colour.', $preset));
+            self::assertStringContainsString($accent, $row[1], sprintf('The matrix row of "%s" lacks its menu accent.', $preset));
+        }
+    }
+
+    /**
+     * The menu lab is the pair of menu controls of the create page. It may
+     * offer every look the site settings offer and no other, because it writes
+     * the same two body attributes the settings render.
+     */
+    public function testMenuLabOffersExactlyTheLooksOfTheSiteSettings(): void
+    {
+        $partial = self::partial();
+
+        foreach (['menuColor' => ShadcnPresetCode::MENU_COLORS, 'menuAccent' => ShadcnPresetCode::MENU_ACCENTS] as $control => $looks) {
+            self::assertSame(1, preg_match(
+                sprintf('/<select[^>]*data-d-menu-lab-control="%s"[^>]*>(.*?)<\/select>/s', $control),
+                $partial,
+                $select,
+            ), $control);
+            preg_match_all('/<option value="([^"]+)">/', $select[1], $options);
+            $offered = $options[1];
+            sort($offered);
+            sort($looks);
+            self::assertSame($looks, $offered, sprintf('The %s control and the site setting offer different looks.', $control));
+        }
+
+        // Without JavaScript the controls could not do anything: they stay hidden.
+        self::assertMatchesRegularExpression('/<div class="menu-lab__controls"[^>]*data-d-menu-lab-controls hidden>/', $partial);
+        // The specimen is painted by the classes of the real menus, not by rules of its own.
+        self::assertSame(2, substr_count($partial, 'd-menu-surface d-menu-popover'));
+        self::assertMatchesRegularExpression('/<div class="menu-lab__stage" role="img" aria-label="\{f:translate\(/', $partial);
+        self::assertStringContainsString('<div class="menu-lab__menus" aria-hidden="true">', $partial);
+
+        $script = (string)file_get_contents(self::EXTENSION_ROOT . '/Resources/Public/Js/desiderio.js');
+        self::assertStringContainsString("document.querySelectorAll('[data-d-menu-lab]')", $script);
+        // The attributes the lab writes are the ones the site settings render.
+        foreach (['menuColor' => 'data-menu-color', 'menuAccent' => 'data-menu-accent'] as $key => $attribute) {
+            self::assertStringContainsString($key . ': body.dataset.' . $key, $script);
+            self::assertStringContainsString($attribute . '="%s"', (string)file_get_contents(self::EXTENSION_ROOT . '/Classes/Theme/MenuAppearance.php'));
+        }
+    }
+
+    /**
+     * Inside a section, a class ending in "__panel" or "__card" is painted as a
+     * card (Resources/Private/Tailwind/desiderio.css). The lab's wrappers are
+     * no cards.
+     */
+    public function testMenuLabBorrowsNoCardStylingByName(): void
+    {
+        preg_match_all('/class="([^"]*menu-lab[^"]*)"/', self::partial(), $classes);
+        self::assertNotEmpty($classes[1]);
+        foreach ($classes[1] as $class) {
+            foreach (explode(' ', $class) as $name) {
+                self::assertDoesNotMatchRegularExpression('/__(panel|card)$/', $name, $name);
+            }
+        }
+    }
+
+    private static function partial(): string
+    {
+        return (string)file_get_contents(
+            self::EXTENSION_ROOT . '/Resources/Private/Templates/Partials/Pages/PresetOverview.fluid.html'
         );
     }
 

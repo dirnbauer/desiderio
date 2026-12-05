@@ -83,18 +83,26 @@
     color: var(--d-foreground);
 }
 /* role="list" in the template, as above. The menu grows out of its
-   trigger (top start corner), never from nothing. */
+   trigger (top start corner), never from nothing.
+
+   The panel is a menu surface: the template gives it d-menu-surface and
+   d-menu-popover (01-menu-surface.css), which paint background, text colour
+   and border and follow the site's menu colour and menu accent. Only what
+   is this element's own stays here: the corner radius, and no shadow while
+   the list sits in the flow on phones. position: relative is for the blur
+   layer of a translucent menu, which is positioned against the panel. */
 .navbar-dropdown__submenu {
     display: none;
+    position: relative;
     min-width: 12rem;
     margin: var(--d-spacing-1) 0 0;
-    background: var(--d-popover);
-    color: var(--popover-foreground);
-    border: 1px solid var(--d-border);
-    border-radius: var(--d-radius-lg);
     padding: var(--d-spacing-1);
     list-style: none;
     transform-origin: top left;
+}
+.navbar-dropdown__submenu.d-menu-popover {
+    border-radius: var(--d-radius-lg);
+    box-shadow: none;
 }
 .navbar-dropdown__submenu:dir(rtl) {
     transform-origin: top right;
@@ -127,15 +135,15 @@
     display: block;
     padding: var(--d-spacing-2) var(--d-spacing-3);
     font-size: var(--d-text-sm);
-    color: var(--d-muted-foreground);
+    color: var(--d-menu-muted, var(--d-muted-foreground));
     text-decoration: none;
     border-radius: var(--d-radius-md);
     transition: background-color var(--d-motion-fast) var(--d-ease), color var(--d-motion-fast) var(--d-ease);
 }
 @media (hover: hover) and (pointer: fine) {
     a.navbar-dropdown__sublink:hover {
-        background: var(--d-accent);
-        color: var(--d-foreground);
+        background: var(--d-menu-highlight, var(--d-accent));
+        color: var(--d-menu-highlight-foreground, var(--d-foreground));
     }
 }
 /* Phones: the submenu opens in the flow like an accordion. The open item
@@ -162,8 +170,10 @@
         top: 100%;
         inset-inline-start: 0;
         margin-top: 0;
-        box-shadow: var(--d-shadow-md);
         z-index: 50;
+    }
+    .navbar-dropdown__submenu.d-menu-popover {
+        box-shadow: var(--d-shadow-md);
     }
 }
 /* Touch: 44px rows for the links; the 24px chevron button gets a taller

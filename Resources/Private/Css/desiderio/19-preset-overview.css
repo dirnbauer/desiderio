@@ -201,3 +201,301 @@
     margin-top: 1.5rem;
     max-width: 75ch;
 }
+
+/* --------------------------------------------------------- the menu lab */
+
+/* The menu colour and menu accent of the create page, to try out: two
+   controls and a menu specimen. Only the rows of the specimen are styled
+   here. Its surface is d-menu-surface / d-menu-popover (01-menu-surface.css),
+   the classes of every real menu, so what it shows is what a site gets. */
+
+/* One column in reading order: controls, what they change, what the words
+   mean. From 64rem the specimen moves beside the other two. */
+.menu-lab {
+    display: grid;
+    gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+    .menu-lab {
+        grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "controls stage"
+            "terms stage";
+    }
+
+    .menu-lab__controls { grid-area: controls; }
+    .menu-lab__stage { grid-area: stage; }
+    .menu-lab__terms { grid-area: terms; }
+}
+
+.menu-lab__controls {
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* A control of the create page: the name of the option above its value. The
+   select fills the whole box, so the whole box opens the picker and carries
+   the focus ring; name and icon lie on top of it and let the pointer through. */
+.menu-lab__control {
+    position: relative;
+    display: block;
+    color: var(--card-foreground);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+}
+
+.menu-lab__control:hover {
+    border-color: color-mix(in oklch, var(--foreground) 35%, var(--border));
+}
+
+.menu-lab__control-label {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+    pointer-events: none;
+}
+
+.menu-lab__select {
+    appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 1.875rem 3rem 0.75rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: var(--d-weight-medium);
+    line-height: 1.25;
+    color: inherit;
+    text-overflow: ellipsis;
+    background-color: transparent;
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+.menu-lab__select:focus-visible {
+    outline: var(--d-ring-width, 2px) solid var(--ring);
+    outline-offset: 2px;
+}
+
+.menu-lab__select option {
+    color: var(--popover-foreground);
+    background-color: var(--popover);
+}
+
+.menu-lab__control-icon {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    display: inline-flex;
+    color: var(--muted-foreground);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.menu-lab__reset {
+    justify-self: start;
+    margin-top: 0.25rem;
+}
+
+.menu-lab__terms {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: var(--d-leading-normal);
+}
+
+.menu-lab__terms dt {
+    margin-top: 0.875rem;
+    font-weight: var(--d-weight-medium);
+}
+
+.menu-lab__terms dt:first-child {
+    margin-top: 0;
+}
+
+.menu-lab__terms dd {
+    margin: 0;
+    color: var(--muted-foreground);
+}
+
+/* A piece of page for the menu to hang over. Without something behind it a
+   translucent menu and a solid one look the same, so the stage sets a disc
+   in the primary colour, bars in the chart colours and lines of "text"
+   under and around the menu. All of it is
+   decoration and all of it is tokens: it repaints with the preset. */
+.menu-lab__stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 24rem;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    /* The card colour, as the controls: in a muted section --background is
+       the section's own tint, and a menu wants a page to hang over. */
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.menu-lab__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+/* Sits under the top left corner of the menu, where a menu hangs from its
+   trigger: the corner of the stage shows it plain, the menu shows it through
+   itself when it is translucent. */
+.menu-lab__disc {
+    position: absolute;
+    top: -3.5rem;
+    left: -3.5rem;
+    width: 14rem;
+    height: 14rem;
+    background-color: var(--primary);
+    border-radius: 9999px;
+}
+
+.menu-lab__bars {
+    position: absolute;
+    right: clamp(1rem, 4vw, 2.5rem);
+    bottom: 0;
+    left: clamp(1rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    height: 45%;
+}
+
+.menu-lab__bars > span {
+    flex: 1 1 0;
+    border-radius: calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0 0;
+}
+
+.menu-lab__bars > :nth-child(1) { height: 55%; background-color: var(--chart-1); }
+.menu-lab__bars > :nth-child(2) { height: 90%; background-color: var(--chart-2); }
+.menu-lab__bars > :nth-child(3) { height: 40%; background-color: var(--chart-3); }
+.menu-lab__bars > :nth-child(4) { height: 70%; background-color: var(--chart-4); }
+.menu-lab__bars > :nth-child(5) { height: 100%; background-color: var(--chart-5); }
+
+.menu-lab__lines {
+    position: absolute;
+    top: clamp(1rem, 4vw, 2.5rem);
+    right: clamp(1rem, 4vw, 2.5rem);
+    display: grid;
+    gap: 0.75rem;
+    width: 28%;
+}
+
+.menu-lab__lines > span {
+    height: 0.625rem;
+    background-color: color-mix(in oklch, var(--foreground) 80%, transparent);
+    border-radius: 9999px;
+}
+
+.menu-lab__lines > :nth-child(2) { width: 82%; }
+.menu-lab__lines > :nth-child(3) { width: 94%; }
+.menu-lab__lines > :nth-child(4) { width: 48%; }
+
+.menu-lab__menus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.375rem;
+}
+
+/* position: relative for the blur layer of d-menu-popover (::before), which
+   the header's menus get from being absolutely positioned. */
+.menu-lab__menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 15rem;
+    max-width: 100%;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+/* The submenu opens level with the row that owns it. */
+.menu-lab__menu--sub {
+    width: 10.5rem;
+    margin-top: 5.75rem;
+}
+
+.menu-lab__heading {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: var(--d-weight-medium);
+    color: var(--d-menu-muted, var(--muted-foreground));
+}
+
+.menu-lab__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.375rem 0.5rem;
+    color: var(--popover-foreground);
+    border-radius: calc(var(--radius) - 2px);
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.menu-lab__item-label {
+    flex: 1 1 auto;
+}
+
+.menu-lab__icon,
+.menu-lab__shortcut {
+    flex: 0 0 auto;
+    color: var(--d-menu-muted, var(--muted-foreground));
+}
+
+.menu-lab__shortcut {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+/* The highlight of a menu row: the hovered row, and the row whose submenu is
+   open. This is the pair menu accent "bold" turns primary. */
+.menu-lab__item:hover,
+.menu-lab__item.is-highlighted {
+    color: var(--d-menu-highlight-foreground, var(--accent-foreground));
+    background-color: var(--d-menu-highlight, var(--accent));
+}
+
+.menu-lab__item:is(:hover, .is-highlighted) :is(.menu-lab__icon, .menu-lab__shortcut) {
+    color: inherit;
+}
+
+.menu-lab__separator {
+    height: 1px;
+    margin: 0.25rem -0.25rem;
+    background-color: var(--d-menu-separator, var(--border));
+}
+
+@media (max-width: 34rem) {
+    .menu-lab__menu--sub {
+        margin-top: 0;
+        margin-left: 2rem;
+    }
+
+    /* No room beside the menu: half-covered lines read as a fault. */
+    .menu-lab__lines {
+        display: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-lab__control,
+    .menu-lab__item {
+        transition: none;
+    }
+}

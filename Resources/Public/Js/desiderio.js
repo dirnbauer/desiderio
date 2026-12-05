@@ -311,6 +311,59 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------ */
+  /*  4a. Menu colour and menu accent (themes page)                      */
+  /* ------------------------------------------------------------------ */
+  // The two menu options of the create page, to try out. The controls write
+  // data-menu-color / data-menu-accent on <body>, the attributes the site
+  // settings render, so every menu on the page follows: the specimen next
+  // to the controls and the navigation above. Nothing is stored; a reload
+  // shows the site's own setting again.
+  document.querySelectorAll('[data-d-menu-lab]').forEach(lab => {
+    if (!body || 'dMenuLabReady' in lab.dataset) return;
+    lab.dataset.dMenuLabReady = '';
+
+    const site = {
+      menuColor: body.dataset.menuColor || 'default',
+      menuAccent: body.dataset.menuAccent || 'subtle',
+    };
+    const controls = [...lab.querySelectorAll('[data-d-menu-lab-control]')]
+      .filter(control => control.dataset.dMenuLabControl in site);
+    const reset = lab.querySelector('[data-d-menu-lab-reset]');
+
+    const sync = () => {
+      let changed = false;
+      controls.forEach(control => {
+        const key = control.dataset.dMenuLabControl;
+        const value = body.dataset[key] || site[key];
+        control.value = value;
+        changed = changed || value !== site[key];
+      });
+      // Disabled rather than hidden: nothing below it moves when it wakes up.
+      if (reset) reset.disabled = !changed;
+    };
+
+    controls.forEach(control => {
+      control.addEventListener('change', () => {
+        // Only a value the control offers reaches the attribute.
+        if ([...control.options].some(option => option.value === control.value)) {
+          body.dataset[control.dataset.dMenuLabControl] = control.value;
+        }
+        sync();
+      });
+    });
+
+    reset?.addEventListener('click', () => {
+      // The button disables itself; the first control takes the focus it held.
+      controls[0]?.focus({ preventScroll: true });
+      Object.assign(body.dataset, site);
+      sync();
+    });
+
+    lab.querySelector('[data-d-menu-lab-controls]')?.removeAttribute('hidden');
+    sync();
+  });
+
+  /* ------------------------------------------------------------------ */
   /*  5. Click-outside                                                   */
   /* ------------------------------------------------------------------ */
   document.addEventListener('click', e => {
@@ -1038,7 +1091,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       anchor.classList.add('d-solr-suggest-anchor');
       this.list = document.createElement('ul');
-      this.list.className = 'd-solr-suggest';
+      // A menu surface: it follows the site's menu colour and menu accent
+      // (01-menu-surface.css), like the header's menus it opens next to.
+      this.list.className = 'd-solr-suggest d-menu-surface d-menu-popover';
       this.list.id = listId;
       this.list.setAttribute('role', 'listbox');
       this.list.hidden = true;

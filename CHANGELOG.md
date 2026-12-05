@@ -4,6 +4,18 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- The Themes page shows the two menu options of the create page on ui.shadcn.com. Every preset card and every row of the comparison table states the preset's **Menu** (Default or Inverted, Solid or Translucent) and **Menu accent** (Subtle or Bold), read from the same class that writes the body tag (`MenuAppearance`), so the page says what a site on that preset renders. A new section below the table has the two controls of the create page next to a menu specimen: choosing a value sets `data-menu-color` / `data-menu-accent` on the page, and the specimen and the real navigation follow. Nothing is stored, and without JavaScript the controls stay hidden. Labels in en, de, zh and hu.
+- `d-menu-row`: a menu row for menus without a stylesheet of their own (resting ink, highlight, current choice, focus ring), reading the menu tokens.
+
+### Changed
+
+- Three more menus are menu surfaces and follow `desiderio.shadcn.menuColor` and `desiderio.shadcn.menuAccent`: the submenu of the Dropdown navbar element, Solr's sorting menu and Solr's search suggestions. Until now only the menus of the site header did. With the default options they look as before, except that the sorting menu takes the theme's corner radius and marks the current sorting with the accent pair instead of the muted one.
+- Not changed, on purpose: navigation that sits in the page instead of opening over it (the Navbar, Icon navbar, Tabbed navbar, Mobile navbar, Sidebar navbar and Mega menu elements). The two options are about menus that pop over the page, as on the create page.
+
 ## [4.39.0] — 2026-11-22
 
 ### Fixed

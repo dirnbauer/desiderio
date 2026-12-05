@@ -315,14 +315,14 @@
     </unit>
     <unit id="matrix.lead">
       <segment state="final">
-        <source>Type, corner radius, control density, focus-ring width and elevation. Colour is only part of what a preset decides.</source>
-        <target>字体、圆角半径、控件密度、焦点环宽度和阴影层级。颜色只是预设决定的内容之一。</target>
+        <source>Type, corner radius, control density, focus-ring width, elevation and how menus are painted. Colour is only part of what a preset decides.</source>
+        <target>字体、圆角半径、控件密度、焦点环宽度、阴影层级以及菜单的呈现方式。颜色只是预设决定的内容之一。</target>
       </segment>
     </unit>
     <unit id="matrix.caption">
       <segment state="final">
-        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation and icon library.</source>
-        <target>按标题字体、正文字体、等宽字体、圆角半径、控件密度、焦点环宽度、阴影层级和图标库比较 %d 个 Desiderio 主题预设。</target>
+        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
+        <target>按标题字体、正文字体、等宽字体、圆角半径、控件密度、焦点环宽度、阴影层级、图标库、菜单颜色和菜单强调比较 %d 个 Desiderio 主题预设。</target>
       </segment>
     </unit>
     <unit id="matrix.column.preset">
@@ -359,6 +359,168 @@
       <segment state="final">
         <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
         <target>其中 %d 个预设来自 &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;ui.shadcn.com 的 create 页面&lt;/a&gt;，另外 %d 个是按 WCAG 2.2 对比度目标生成的自有预设。您可以在站点设置中通过 &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; 为整个站点设置预设，也可以在页面属性的&lt;strong&gt;主题预设&lt;/strong&gt;字段中为单个页面及其下所有页面设置。该设置会沿 rootline 向下继承，因此在同一个安装中，活动子树可以使用不同的外观。两种方式都无需重新构建：这些令牌是运行时的 CSS 自定义属性。您自己在 create 页面上设计的主题，以 &lt;code&gt;custom&lt;/code&gt; 录入。</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default">
+      <segment state="final">
+        <source>Default / Solid</source>
+        <target>默认 / 实色</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.default-translucent">
+      <segment state="final">
+        <source>Default / Translucent</source>
+        <target>默认 / 半透明</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted">
+      <segment state="final">
+        <source>Inverted / Solid</source>
+        <target>反色 / 实色</target>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted-translucent">
+      <segment state="final">
+        <source>Inverted / Translucent</source>
+        <target>反色 / 半透明</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.subtle">
+      <segment state="final">
+        <source>Subtle</source>
+        <target>柔和</target>
+      </segment>
+    </unit>
+    <unit id="menu.accent.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>醒目</target>
+      </segment>
+    </unit>
+    <unit id="fact.menu">
+      <segment state="final">
+        <source>Menu</source>
+        <target>菜单</target>
+      </segment>
+    </unit>
+    <unit id="fact.menuAccent">
+      <segment state="final">
+        <source>Menu accent</source>
+        <target>菜单强调</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.title">
+      <segment state="final">
+        <source>Menu and menu accent</source>
+        <target>菜单与菜单强调</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.lead">
+      <segment state="final">
+        <source>The two menu options of the create page decide how every menu that opens over the page is painted. Choose a combination here, then open the navigation at the top: it follows.</source>
+        <target>create 页面的两个菜单选项决定了在页面上方打开的每个菜单的外观。在这里选择一种组合，然后打开顶部导航：它会随之变化。</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.reset">
+      <segment state="final">
+        <source>Reset menus</source>
+        <target>重置菜单</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.stage">
+      <segment state="final">
+        <source>Example dropdown menu with an open submenu, painted in the chosen menu colour and menu accent</source>
+        <target>带有已展开子菜单的下拉菜单示例，采用所选的菜单颜色和菜单强调</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted">
+      <segment state="final">
+        <source>Inverted</source>
+        <target>反色</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.inverted.text">
+      <segment state="final">
+        <source>On a light page the menus take the dark scheme of the preset.</source>
+        <target>在浅色页面上，菜单采用预设的深色方案。</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent">
+      <segment state="final">
+        <source>Translucent</source>
+        <target>半透明</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.translucent.text">
+      <segment state="final">
+        <source>The page shows through the menu, blurred.</source>
+        <target>页面经模糊处理后透过菜单显现。</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold">
+      <segment state="final">
+        <source>Bold</source>
+        <target>醒目</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.term.bold.text">
+      <segment state="final">
+        <source>The highlighted item takes the primary colour instead of the accent tint.</source>
+        <target>高亮的菜单项使用主色，而不是强调色调。</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.note">
+      <segment state="final">
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
+        <target>在站点设置中通过 &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; 和 &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; 为站点设定这两项。两者默认均为 &lt;code&gt;preset&lt;/code&gt;：来自 create 页面的预设自带一组取值，自有预设则使用“默认 / 实色”和“柔和”。您在此处的选择在离开页面前一直有效。</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.account">
+      <segment state="final">
+        <source>My account</source>
+        <target>我的账户</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.profile">
+      <segment state="final">
+        <source>Profile</source>
+        <target>个人资料</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.settings">
+      <segment state="final">
+        <source>Settings</source>
+        <target>设置</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.invite">
+      <segment state="final">
+        <source>Invite users</source>
+        <target>邀请用户</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.statusBar">
+      <segment state="final">
+        <source>Show status bar</source>
+        <target>显示状态栏</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.signOut">
+      <segment state="final">
+        <source>Sign out</source>
+        <target>退出登录</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>电子邮件</target>
+      </segment>
+    </unit>
+    <unit id="menuLab.item.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>消息</target>
       </segment>
     </unit>
   </file>

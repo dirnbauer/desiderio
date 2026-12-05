@@ -116,11 +116,24 @@ expand inline. The menu reads ``levels = 3`` of
 ``lib.desiderioPageDataProcessing``.
 
 ``desiderio.shadcn.menuColor`` and ``desiderio.shadcn.menuAccent`` are the
-menu options of the create page on ui.shadcn.com and apply to the dropdowns,
-flyouts and the language and colour-scheme menus. The
+menu options of the create page on ui.shadcn.com and apply to every menu
+that opens over the page: the header's dropdowns and flyouts, the language
+and colour-scheme menus, the submenu of the Dropdown navbar element, Solr's
+sorting menu and Solr's search suggestions. Navigation that sits in the page
+(the other navbar elements, the Mega menu element) is not a menu in this
+sense and keeps its own colours. The
 default ``preset`` decodes them from the preset's create code
 (:file:`Classes/Theme/ShadcnPresetCode.php`): ``b4hb38Fyj`` has inverted
 menus, ``b6G5977cw`` translucent ones, the house presets the defaults.
+
+The Themes page (page layout *Desiderio themes*) states both values for
+every preset and has the two controls of the create page to try them: they
+change the page you are looking at until you leave it, and nothing else.
+A menu of your own follows the options when its panel carries the classes
+``d-menu-surface d-menu-popover`` and its rows read
+``--d-menu-highlight``, ``--d-menu-highlight-foreground`` and
+``--d-menu-muted`` (or carry ``d-menu-row``); see
+:file:`Resources/Private/Css/desiderio/01-menu-surface.css`.
 
 *   ``inverted`` shows the menus in the preset's dark colours on a light
     page, as the create page does; a dark page needs no change. The colours

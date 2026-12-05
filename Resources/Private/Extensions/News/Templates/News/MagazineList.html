@@ -106,13 +106,13 @@
 
                         <f:if condition="{settings.list.useLoadMore}">
                             <f:then>
-                                <f:render partial="List/LoadMore" arguments="{newsList: news, settings: settings, contentObjectData: contentObjectData, skipFirst: 1}"/>
+                                <f:render partial="List/LoadMore" arguments="{newsList: news, settings: settings, contentObjectData: contentObjectData, skipFirst: 1, headingLevel: '4'}"/>
                             </f:then>
                             <f:else>
                                 <d:layout.grid cols="3" gap="md" class="items-stretch">
                                     <f:for each="{news}" as="newsItem" iteration="iterator">
                                         <f:if condition="{iterator.index} > 0">
-                                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, headingLevel: '4'}" />
                                         </f:if>
                                     </f:for>
                                 </d:layout.grid>

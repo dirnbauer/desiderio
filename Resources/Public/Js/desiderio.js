@@ -1066,6 +1066,8 @@ document.addEventListener('DOMContentLoaded', () => {
     tx_news_domain_model_news: input.dataset.dSolrTypeLabelNews || 'News',
     tt_address: input.dataset.dSolrTypeLabelAddresses || 'Addresses',
     tx_skillflow_skill: input.dataset.dSolrTypeLabelSkills || 'Skills',
+    // Skillflow indexes the skill records of nr_llm under their own table.
+    tx_nrllm_skill: input.dataset.dSolrTypeLabelSkills || 'Skills',
   });
 
   class DesiderioSolrSuggest {
@@ -2555,4 +2557,26 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelAnimationFrame(preFocusFrame);
     preFocusFrame = requestAnimationFrame(preFocus);
   }, { passive: true });
+
+  // Keyboard focus that moves into an embedded frame (a map, a demo) leaves
+  // this document, so the <iframe> matches neither :focus-visible nor
+  // :focus-within and showed no ring (WP22 keyboard walk). While the frame
+  // holds the focus (it is then this document's activeElement) it carries
+  // data-d-frame-focus, which 20-molecules.css rings like every other control.
+  const frameFocus = () => {
+    document.querySelectorAll('iframe[data-d-frame-focus]').forEach(frame => {
+      if (frame !== document.activeElement) {
+        delete frame.dataset.dFrameFocus;
+      }
+    });
+    const active = document.activeElement;
+    if (active instanceof HTMLIFrameElement) {
+      active.dataset.dFrameFocus = '';
+    }
+  };
+  const laterFrameFocus = () => setTimeout(frameFocus, 0);
+  window.addEventListener('blur', laterFrameFocus);
+  window.addEventListener('focus', frameFocus);
+  document.addEventListener('focusin', frameFocus);
+  document.addEventListener('focusout', laterFrameFocus);
 });

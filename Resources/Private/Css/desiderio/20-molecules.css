@@ -124,3 +124,34 @@
     font-size: var(--d-text-sm, 0.875rem);
     font-weight: var(--d-weight-medium, 500);
 }
+
+/* Tab panels (molecule TabsContent) are a tab stop of their own (tabindex="0",
+   the WAI-ARIA tabs pattern: Tab moves from the tab row into the panel), but
+   the generated shadcn markup gives them `outline-none` and no focus style, so
+   keyboard focus vanished on the feature-tabs element and every other tabs
+   element. Desiderio's ring: the --ring colour (at least 3:1 against
+   background, card and muted in every preset, Build/Scripts/audit-theme-contrast.php)
+   and the preset's --d-ring-width, never thinner than 2px (one preset sets 1px).
+   Drawn inside the panel, as on the lightbox button (16-lightbox.css): a panel
+   fills its section, which may clip what lies outside it. */
+[data-slot="tabs-content"]:focus-visible {
+    outline: max(2px, var(--d-ring-width, 2px)) solid var(--ring);
+    outline-offset: calc(-1 * max(2px, var(--d-ring-width, 2px)));
+    border-radius: var(--radius, 0.375rem);
+}
+
+/* Elements whose keyboard focus sits inside the browser's own controls: a
+   native video or audio player, a date or time field and an embedded frame
+   (map, demo). The focused part lives in a shadow tree or another document,
+   so the element itself never matches :focus-visible and showed no ring
+   (WP22 keyboard walk of the styleguide: 68 films, the audio player, the
+   booking form's date, the map and the Typewright frame). :focus-within
+   matches the element while focus is anywhere inside it. Same ring, drawn
+   inside for the reason given above.
+   An embedded frame gets data-d-frame-focus from desiderio.js instead: focus
+   in another document leaves no CSS state on the <iframe>. */
+:is(video[controls], audio[controls], iframe, input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])):focus-within,
+iframe[data-d-frame-focus] {
+    outline: max(2px, var(--d-ring-width, 2px)) solid var(--ring);
+    outline-offset: calc(-1 * max(2px, var(--d-ring-width, 2px)));
+}

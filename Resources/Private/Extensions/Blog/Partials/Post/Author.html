@@ -9,6 +9,12 @@
 <f:argument name="author" type="T3G\AgencyPack\Blog\Domain\Model\Author" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
 
+<f:comment>
+    The biography, job title and location are in the language of the author
+    record, which may not be the page's (authors are not translated): they
+    carry that language (di:blog.contentLanguage, WCAG 3.1.2).
+</f:comment>
+<f:variable name="authorLang" value="{di:blog.contentLanguage(record: author)}" />
 <f:spaceless>
     <article class="min-w-0" data-blog-author="{author.uid}" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
         <div class="grid gap-4 sm:grid-cols-[3rem_minmax(0,1fr)] sm:items-start">
@@ -30,7 +36,7 @@
                             <f:render section="ProfileLink" arguments="{_all}" contentAs="content">{author.name}</f:render>
                         </d:atom.typography>
                         <f:if condition="{author.title} || {author.location}">
-                            <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                            <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" lang="{authorLang}">
                                 <f:if condition="{author.title}"><span itemprop="jobTitle">{author.title}</span></f:if>
                                 <f:if condition="{author.title} && {author.location}"><span class="size-1 rounded-full bg-muted-foreground/50" aria-hidden="true"></span></f:if>
                                 <f:if condition="{author.location}"><span itemprop="homeLocation">{author.location}</span></f:if>
@@ -38,7 +44,7 @@
                         </f:if>
                     </div>
                     <f:if condition="{author.bio}">
-                        <div class="prose prose-sm max-w-none text-muted-foreground" itemprop="description"><f:format.html>{author.bio}</f:format.html></div>
+                        <div class="prose prose-sm max-w-none text-muted-foreground" itemprop="description" lang="{authorLang}"><f:format.html>{author.bio}</f:format.html></div>
                     </f:if>
                     <div class="flex flex-wrap items-center gap-2">
                         <f:if condition="{author.website} || {author.twitter} || {author.linkedin} || {author.xing} || {author.instagram}">

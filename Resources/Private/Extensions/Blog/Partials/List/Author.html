@@ -15,6 +15,7 @@
     link of its own above it. The picture sits next to the name it shows, so
     it carries no text of its own.
 </f:comment>
+<f:variable name="authorLang" value="{di:blog.contentLanguage(record: author)}" />
 <div class="h-full" data-blog-author="{author.uid}">
 <d:molecule.card class="relative h-full border-border bg-card transition-colors hover:border-primary/40">
     <d:molecule.cardContent class="flex h-full flex-col gap-4">
@@ -28,12 +29,12 @@
                     <blogvh:link.author author="{author}" class="!no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40 after:absolute after:inset-0 after:content-['']" />
                 </d:atom.typography>
                 <f:if condition="{author.title}">
-                    <p class="text-sm text-muted-foreground">{author.title}</p>
+                    <p class="text-sm text-muted-foreground" lang="{authorLang}">{author.title}</p>
                 </f:if>
             </div>
         </div>
         <f:if condition="{author.bio}">
-            <p class="text-sm leading-6 text-muted-foreground text-pretty" itemprop="description">
+            <p class="text-sm leading-6 text-muted-foreground text-pretty" itemprop="description" lang="{authorLang}">
                 <f:format.crop maxCharacters="220" append="&nbsp;[…]">{author.bio}</f:format.crop>
             </p>
         </f:if>

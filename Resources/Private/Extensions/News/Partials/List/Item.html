@@ -8,6 +8,18 @@
 <f:argument name="newsItem" type="GeorgRinger\News\Domain\Model\News" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
 <f:argument name="iterator" type="array" optional="true"/>
+<f:argument name="headingLevel" type="string" optional="true" description="Overrides settings.list.itemHeadingLevel for a template that nests the list below its own heading (MagazineList)"/>
+
+<f:comment>
+    The title's heading level comes from settings.list.itemHeadingLevel
+    (site setting desiderio.news.listHeadingLevel, 2 to 4, default 2), so a
+    list that follows the page's h1 directly does not jump to h3.
+</f:comment>
+<f:switch expression="{f:if(condition: headingLevel, then: headingLevel, else: settings.list.itemHeadingLevel)}">
+    <f:case value="3"><f:variable name="itemHeadingTag" value="h3"/></f:case>
+    <f:case value="4"><f:variable name="itemHeadingTag" value="h4"/></f:case>
+    <f:defaultCase><f:variable name="itemHeadingTag" value="h2"/></f:defaultCase>
+</f:switch>
 
 <article class="article articletype-{newsItem.type}{f:if(condition: newsItem.istopnews, then: ' topnews')} group/card h-full min-w-0" itemscope="itemscope" itemtype="https://schema.org/NewsArticle">
     <n:excludeDisplayedNews newsItem="{newsItem}"/>
@@ -64,7 +76,7 @@
             </div>
 
             <header class="flex flex-col gap-3">
-                <d:atom.typography tag="h3" variant="h4" class="text-balance text-lg leading-snug tracking-normal" attributes="{itemprop: 'headline'}">
+                <d:atom.typography tag="{itemHeadingTag}" variant="h4" class="text-balance text-lg leading-snug tracking-normal" attributes="{itemprop: 'headline'}">
                     <f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1" pageUid="{settings.detailPid}" arguments="{news: newsItem}" title="{newsItem.title}" class="rounded-md text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40" itemprop="url">
                         {newsItem.title}
                     </f:link.action>

@@ -18,6 +18,7 @@
 <f:argument name="settings" type="array" optional="true"/>
 <f:argument name="contentObjectData" type="array" optional="true"/>
 <f:argument name="skipFirst" type="integer" optional="true"/>
+<f:argument name="headingLevel" type="string" optional="true" description="Passed to List/Item; see there"/>
 
 <f:variable name="skipFirst" value="{skipFirst -> f:or(alternative: 0)}"/>
 <f:variable name="initialCount" value="{settings.list.initialCount -> f:or(alternative: 6)}"/>
@@ -42,7 +43,7 @@
             <f:for each="{newsList}" as="newsItem" iteration="iterator">
                 <f:if condition="{iterator.index} >= {skipFirst}">
                     <div data-news-loadmore="item" data-index="{iterator.index}">
-                        <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}"/>
+                        <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, headingLevel: headingLevel}"/>
                     </div>
                 </f:if>
             </f:for>

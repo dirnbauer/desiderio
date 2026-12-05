@@ -57,7 +57,7 @@
                                     <f:else><span class="font-medium text-foreground" itemprop="name">{author.name}</span></f:else>
                                 </f:if>
                                 <f:if condition="{author.title}">
-                                    <span class="text-muted-foreground" itemprop="jobTitle">{author.title}</span>
+                                    <span class="text-muted-foreground" itemprop="jobTitle" lang="{di:blog.contentLanguage(record: author)}">{author.title}</span>
                                 </f:if>
                             </span>
                         </li>

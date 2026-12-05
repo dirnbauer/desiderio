@@ -17,6 +17,9 @@ plugin.tx_news {
       # Progressive "Load more" on news/blog list views.
       # Editors tune the default in site settings and can still override it per plugin.
       useLoadMore = {$desiderio.news.useLoadMore}
+      # Heading level of the item titles (h2 to h4, partial List/Item):
+      # 2 by default, as a list mostly follows the page's h1 directly.
+      itemHeadingLevel = {$desiderio.news.listHeadingLevel}
       initialCount = 6
       loadMoreCount = 3
 

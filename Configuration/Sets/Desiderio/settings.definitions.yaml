@@ -270,6 +270,13 @@ settings:
     default: false
     category: desiderio.news
 
+  desiderio.news.listHeadingLevel:
+    label: 'Heading level of news list items'
+    description: 'The heading level (2 to 4) of each news title in list views. 2 fits a list that follows the page title directly; 3 fits a list placed below a section heading. Keeps the heading order without a gap.'
+    type: int
+    default: 2
+    category: desiderio.news
+
   # --------------------------------------------------------------- Tracking
   desiderio.tracking.enabled:
     label: 'Tracking scripts present'

@@ -13,6 +13,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Powermail fields show their help text. A field's description used to be a tooltip on its label, which touch screens and most screen readers never showed. It is now a line below the control (`Partials/Form/FieldDescription.html`, with the id Powermail's own templates use), and every control of the field points at it with `aria-describedby` through the new `di:powermail.describedBy` ViewHelper, next to the error message the validation adds there. Checkbox and radio groups do the same. A field without a description renders exactly as before.
+- Powermail 14.3: the form and the confirmation's submit form pass `requestToken`, so the new request-token option (off by default) can be turned on; the upload field's kept file carries `respectSubmittedDataValue="false"`, so an upload survives a failed validation with its name. Both attributes are harmless on earlier 14.x releases.
 - Three more menus are menu surfaces and follow `desiderio.shadcn.menuColor` and `desiderio.shadcn.menuAccent`: the submenu of the Dropdown navbar element, Solr's sorting menu and Solr's search suggestions. Until now only the menus of the site header did. With the default options they look as before, except that the sorting menu takes the theme's corner radius and marks the current sorting with the accent pair instead of the muted one.
 - Not changed, on purpose: navigation that sits in the page instead of opening over it (the Navbar, Icon navbar, Tabbed navbar, Mobile navbar, Sidebar navbar and Mega menu elements). The two options are about menus that pop over the page, as on the create page.
 

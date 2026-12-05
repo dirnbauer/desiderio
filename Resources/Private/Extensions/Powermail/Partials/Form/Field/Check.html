@@ -15,7 +15,7 @@
 
 <d:molecule.fieldSet class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:if condition="{field.css} != 'nolabel'">
-        <d:molecule.fieldLegend mandatory="{field.mandatory}" title="{field.description}">
+        <d:molecule.fieldLegend mandatory="{field.mandatory}">
             <vh:string.escapeLabels>{field.title}</vh:string.escapeLabels>
         </d:molecule.fieldLegend>
     </f:if>
@@ -30,7 +30,7 @@
                             value="{setting.value}"
                             checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
                             id="powermail_field_{field.marker}_{index.cycle}"
-                            additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index)}"
+                            additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
                             class="{checkboxInputClass -> f:format.trim()}" />
                         <di:icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
                     </d:molecule.checkboxControl>
@@ -41,6 +41,7 @@
             </div>
         </f:for>
     </div>
+    <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
 </d:molecule.fieldSet>
 </html>

@@ -23,7 +23,7 @@
                 class="{selectClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
                 id="powermail_field_{field.marker}"
                 autocomplete="{vh:string.autocomplete(field: field)}"
-                additionalAttributes="{vh:validation.validationDataAttribute(field: field)}"
+                additionalAttributes="{vh:validation.validationDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
                 multiple="{field.multiselectForField}"
                 value="{vh:misc.prefillField(field: field, mail: mail)}" />
         </f:then>
@@ -35,13 +35,14 @@
                     class="{selectNativeClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
                     id="powermail_field_{field.marker}"
                     autocomplete="{vh:string.autocomplete(field: field)}"
-                    additionalAttributes="{vh:validation.validationDataAttribute(field: field)}"
+                    additionalAttributes="{vh:validation.validationDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
                     multiple="{field.multiselectForField}"
                     value="{vh:misc.prefillField(field: field, mail: mail)}" />
                 <di:icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
             </d:molecule.selectNative>
         </f:else>
     </f:if>
+    <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
 </d:molecule.field>
 </html>

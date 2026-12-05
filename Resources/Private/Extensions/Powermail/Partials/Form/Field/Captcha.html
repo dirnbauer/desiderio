@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers" xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers" xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:argument name="field" type="object" />
 <f:argument name="settings" type="array" optional="{true}" />
 <f:argument name="mail" type="object" optional="{true}" />
@@ -14,10 +14,11 @@
             property="{field.marker}"
             value=""
             class="{inputClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
-            additionalAttributes="{vh:validation.captchaDataAttribute(field: field)}"
+            additionalAttributes="{vh:validation.captchaDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
             id="powermail_field_{field.marker}" />
         <vh:validation.captcha field="{field}" alt="captcha" class="{captchaImageClass -> f:format.trim()}" id="powermail_captchaimage" />
     </div>
+    <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
 </d:molecule.field>
 </html>

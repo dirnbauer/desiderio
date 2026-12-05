@@ -7,7 +7,7 @@
 <f:argument name="field" type="object" />
 
 <f:if condition="{field.css} != 'nolabel'">
-    <d:molecule.fieldLabel for="powermail_field_{field.marker}" mandatory="{field.mandatory}" title="{field.description}">
+    <d:molecule.fieldLabel for="powermail_field_{field.marker}" mandatory="{field.mandatory}">
         <vh:string.escapeLabels>{field.title}</vh:string.escapeLabels>
     </d:molecule.fieldLabel>
 </f:if>

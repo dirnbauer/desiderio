@@ -13,6 +13,7 @@ use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
 use Webconsulting\Desiderio\Command\PowermailDemoSeeder;
 use Webconsulting\Desiderio\Data\PowermailDemoFormDefinitions;
 use Webconsulting\Desiderio\Seeding\DatabaseSchemaHelper;
+use Webconsulting\Desiderio\ViewHelpers\Powermail\DescribedByViewHelper;
 
 final class PowermailIntegrationTest extends TestCase
 {
@@ -250,6 +251,99 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringContainsString('friendlyCaptchaTestMode', $friendlyCaptcha);
         self::assertStringContainsString('class="frc-captcha"', $friendlyCaptcha);
         self::assertStringContainsString('configuration_missing', $friendlyCaptcha);
+    }
+
+    /**
+     * A field's help text is visible below its control and tied to it for
+     * screen readers. Before, it was only a tooltip on the label.
+     */
+    public function testEveryControlPointsAtTheVisibleDescriptionOfItsField(): void
+    {
+        $partials = __DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/';
+        $description = (string)file_get_contents($partials . 'FieldDescription.html');
+        self::assertStringContainsString('<f:if condition="{field.description}">', $description, 'No empty paragraph for a field without help text.');
+        self::assertStringContainsString('id="' . DescribedByViewHelper::ID_PREFIX . '{field.marker}"', $description);
+
+        foreach (['Input', 'Textarea', 'Select', 'Country', 'Date', 'Password', 'Location', 'Check', 'Radio', 'File', 'Captcha'] as $name) {
+            $partial = (string)file_get_contents($partials . 'Field/' . $name . '.html');
+            self::assertStringContainsString('di:powermail.describedBy(field: field)', $partial, $name . ' does not connect its control to the description.');
+            self::assertSame(1, substr_count($partial, '<f:render partial="Form/FieldDescription" arguments="{field: field}" />'), $name . ' must render the description exactly once.');
+            self::assertLessThan(
+                strpos($partial, '<f:render partial="Misc/FieldError"'),
+                strpos($partial, '<f:render partial="Form/FieldDescription"'),
+                $name . ': the description comes before the error message.'
+            );
+            self::assertStringContainsString('xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"', $partial, $name);
+            self::assertStringNotContainsString('title="{field.description}"', $partial, $name . ' still shows the description as a tooltip.');
+            // Every control of the field carries the attribute, not just the first.
+            self::assertSame(
+                substr_count($partial, 'additionalAttributes='),
+                substr_count($partial, 'di:powermail.describedBy(field: field)'),
+                $name . ' has a control without the description.'
+            );
+        }
+
+        self::assertStringNotContainsString('title="{field.description}"', (string)file_get_contents($partials . 'FieldLabel.html'));
+    }
+
+    public function testTheDescribedByViewHelperAddsTheDescriptionOnlyWhereThereIsOne(): void
+    {
+        $field = static fn(string $description, string $marker = 'phone'): object => new class ($description, $marker) {
+            public function __construct(private readonly string $description, private readonly string $marker) {}
+
+            public function getDescription(): string
+            {
+                return $this->description;
+            }
+
+            public function getMarker(): string
+            {
+                return $this->marker;
+            }
+        };
+        $render = static function (object $field, mixed $chained): array {
+            $viewHelper = new DescribedByViewHelper();
+            $viewHelper->setArguments(['field' => $field]);
+            // The attributes arrive as the chained value, as in the templates.
+            $viewHelper->setRenderChildrenClosure(static fn(): mixed => $chained);
+
+            return $viewHelper->render();
+        };
+
+        self::assertSame(['aria-describedby' => 'powermail_field_description_phone'], $render($field('Include the country code.'), null));
+        self::assertSame(
+            ['data-powermail-required' => 'true', 'aria-describedby' => 'hint powermail_field_description_phone'],
+            $render($field('Include the country code.'), ['data-powermail-required' => 'true', 'aria-describedby' => 'hint']),
+            'What is already there stays, and stays first.'
+        );
+        self::assertSame(
+            ['aria-describedby' => 'powermail_field_description_phone'],
+            $render($field('Include the country code.'), ['aria-describedby' => 'powermail_field_description_phone']),
+            'The id is not listed twice.'
+        );
+        self::assertSame(['data-x' => '1'], $render($field('   '), ['data-x' => '1']), 'A blank description is none.');
+        self::assertSame([], $render($field(''), null));
+        self::assertSame(['data-x' => '1'], $render(new \stdClass(), ['data-x' => '1']), 'Anything that is no field leaves the attributes alone.');
+    }
+
+    /**
+     * Powermail 14.3: request tokens (off by default) need the token on the
+     * forms that submit, and a kept upload must not be overridden by the
+     * submitted value after a failed validation.
+     */
+    public function testTemplatesCarryWhatPowermail143Added(): void
+    {
+        $root = __DIR__ . '/../../Resources/Private/Extensions/Powermail/';
+        $form = (string)file_get_contents($root . 'Templates/Form/Form.html');
+        $confirmation = (string)file_get_contents($root . 'Templates/Form/Confirmation.html');
+
+        self::assertSame(1, substr_count($form, 'requestToken="{requestToken}"'));
+        self::assertSame(1, preg_match('/<f:form\s+action="create"[^>]*requestToken="\{requestToken\}"/s', $confirmation), 'The form that creates the mail needs the token.');
+        self::assertSame(1, substr_count($confirmation, 'requestToken="{requestToken}"'), 'The form that goes back to editing does not submit a mail.');
+        self::assertStringContainsString(
+            '<f:form.hidden property="{field.marker}." value="{file}" respectSubmittedDataValue="false" />',
+            (string)file_get_contents($root . 'Partials/Form/Field/File.html')
+        );
     }
 
     public function testPowermailTemplatesDeclareDesiderioComponentNamespaceWhenUsingDViewHelpers(): void

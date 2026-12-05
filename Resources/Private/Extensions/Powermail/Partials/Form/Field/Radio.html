@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers" xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers" xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:argument name="field" type="object" />
 <f:argument name="settings" type="array" optional="{true}" />
 <f:argument name="mail" type="object" optional="{true}" />
@@ -9,7 +9,7 @@
 
 <d:molecule.fieldSet class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:if condition="{field.css} != 'nolabel'">
-        <d:molecule.fieldLegend mandatory="{field.mandatory}" title="{field.description}">
+        <d:molecule.fieldLegend mandatory="{field.mandatory}">
             <vh:string.escapeLabels>{field.title}</vh:string.escapeLabels>
         </d:molecule.fieldLegend>
     </f:if>
@@ -23,7 +23,7 @@
                             value="{setting.value}"
                             checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
                             id="powermail_field_{field.marker}_{index.cycle}"
-                            additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index)}"
+                            additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
                             class="{radioInputClass -> f:format.trim()}" />
                         <span class="{radioDotClass -> f:format.trim()}"></span>
                     </d:molecule.radioControl>
@@ -34,6 +34,7 @@
             </div>
         </f:for>
     </div>
+    <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
 </d:molecule.fieldSet>
 </html>

@@ -3,5 +3,5 @@
     "header": "Install Desiderio with two commands",
     "language": "Bash",
     "filename": "terminal",
-    "code": "# Require the package (TYPO3 14.3+, PHP 8.4+) — free, GPL-2.0-or-later, no license key\ncomposer require webconsulting/desiderio\n\n# Seed the full styleguide: 244 elements across 10 groups,\n# each chapter page running its own theme preset\nvendor/bin/typo3 desiderio:styleguide:seed\n\n# Optional: a lean starter page tree instead\nvendor/bin/typo3 desiderio:starter:seed\n"
+    "code": "# Require the package (TYPO3 14.3+, PHP 8.4+) — free, GPL-2.0-or-later, no license key\n# Desiderio and the Visual Editor enhancements it requires are not on Packagist\ncomposer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git\ncomposer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git\ncomposer require webconsulting/desiderio\n\n# Seed the full styleguide: 244 elements across 10 groups,\n# each chapter page running its own theme preset\nvendor/bin/typo3 desiderio:styleguide:seed\n\n# Optional: a lean starter page tree instead\nvendor/bin/typo3 desiderio:starter:seed\n"
 }

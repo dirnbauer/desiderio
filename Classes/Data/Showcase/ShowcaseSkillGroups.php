@@ -293,7 +293,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-upgrade-effort-model',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-upgrade-effort-model-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-upgrade-effort-model-skill',
                     'superfeature' => false,
                     'icon' => 'chart',
                     'title' => 'Estimate the effort',
@@ -307,7 +307,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-project-upgrade',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-project-upgrade-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-project-upgrade-skill',
                     'superfeature' => false,
                     'icon' => 'settings',
                     'title' => 'Upgrade a deployed project',
@@ -366,7 +366,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-extension-upgrade',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-extension-upgrade-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-extension-upgrade-skill',
                     'superfeature' => false,
                     'icon' => 'component',
                     'title' => 'Bring one extension to v14',
@@ -554,7 +554,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-ckeditor5',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-ckeditor5-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-ckeditor5-skill',
                     'superfeature' => false,
                     'icon' => 'file-text',
                     'title' => 'Set up the rich-text editor',
@@ -613,7 +613,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-vite',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-vite-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-vite-skill',
                     'superfeature' => false,
                     'icon' => 'zap',
                     'title' => 'Build the assets with Vite',
@@ -672,7 +672,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-typoscript-ref',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-typoscript-ref-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-typoscript-ref-skill',
                     'superfeature' => false,
                     'icon' => 'file-code',
                     'title' => 'Write and review TypoScript',
@@ -700,7 +700,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-ddev',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-ddev-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-ddev-skill',
                     'superfeature' => false,
                     'icon' => 'settings',
                     'title' => 'Run TYPO3 locally with DDEV',
@@ -759,7 +759,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-a11y',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-a11y-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-a11y-skill',
                     'superfeature' => false,
                     'icon' => 'users',
                     'title' => 'Use proven frontend patterns',
@@ -905,7 +905,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-site-conformance',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-site-conformance-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-site-conformance-skill',
                     'superfeature' => false,
                     'icon' => 'list-checks',
                     'title' => 'Check the project repository',
@@ -936,7 +936,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-testing',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-testing-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-testing-skill',
                     'superfeature' => false,
                     'icon' => 'badge-check',
                     'title' => 'Prove a bug with a test',
@@ -964,7 +964,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-conformance',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-conformance-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-conformance-skill',
                     'superfeature' => false,
                     'icon' => 'list-checks',
                     'title' => 'Score an extension',
@@ -1023,7 +1023,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-docs',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-docs-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-docs-skill',
                     'superfeature' => false,
                     'icon' => 'book-open',
                     'title' => 'Write docs for docs.typo3.org',
@@ -1037,7 +1037,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'typo3-core-contributions',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/typo3-core-contributions-skill',
+                    'upstream' => 'https://github.com/lufox-digital/typo3-core-contributions-skill',
                     'superfeature' => false,
                     'icon' => 'handshake',
                     'title' => 'Contribute to the TYPO3 Core',
@@ -1051,7 +1051,7 @@ final class ShowcaseSkillGroups
                 [
                     'name' => 'enterprise-readiness',
                     'owner' => self::NETRESEARCH,
-                    'upstream' => 'https://github.com/netresearch/enterprise-readiness-skill',
+                    'upstream' => 'https://github.com/lufox-digital/enterprise-readiness-skill',
                     'superfeature' => false,
                     'icon' => 'shield',
                     'title' => 'Harden the supply chain',

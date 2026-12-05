@@ -106,4 +106,16 @@ final class ReadingLayoutAndCodeTest extends TestCase
         self::assertStringContainsString('data-page-layout="1"', $built);
         self::assertMatchesRegularExpression('/\.textmedia--media-above \.textmedia__media-wrapper \{\s*overflow-x: auto;/', $css, 'a wide figure scrolls on a phone instead of shrinking');
     }
+
+    public function testTheFilmIsOneWideUnitOnTheReadingPage(): void
+    {
+        $css = self::file('Resources/Private/Css/desiderio/03-article-layout.css');
+        // The player keeps the full container (no reading measure) ...
+        self::assertMatchesRegularExpression('/body\[data-page-layout="1"\] \.desiderio-section:not\([^)]*\[class\*="feature-"\][^)]*\) > \.desiderio-container > \* \{\s*max-width: var\(--d-reading-measure\);/s', $css);
+        // ... and the heading and lead stay centred over it, after the rules that start-align every intro.
+        $rule = 'body[data-page-layout="1"] .desiderio-section.feature-video > .desiderio-container > .feature-video__intro {';
+        self::assertMatchesRegularExpression('/' . preg_quote($rule, '/') . '\s*margin-inline: auto;\s*text-align: center;/', $css);
+        self::assertGreaterThan(strpos($css, '> :is(h2, [class$="__headline"], [class*="__intro"]) {'), strpos($css, $rule));
+        self::assertStringContainsString('.desiderio-section.feature-video > .desiderio-container > .feature-video__intro', self::file('Resources/Public/Css/desiderio.css'), 'run Build/Scripts/build-desiderio-css.mjs');
+    }
 }

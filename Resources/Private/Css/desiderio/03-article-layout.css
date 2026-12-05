@@ -78,6 +78,15 @@ body[data-page-layout="1"] .desiderio-section > .desiderio-container > * {
     margin-inline-start: 0;
 }
 
+/* The film is one of the wide elements of a reading page, like the hero, a
+   table or a figure: its player keeps the full container, and its eyebrow,
+   heading and lead stay centred over the player as on every other page,
+   instead of starting at the text edge beside a centred player. */
+body[data-page-layout="1"] .desiderio-section.feature-video > .desiderio-container > .feature-video__intro {
+    margin-inline: auto;
+    text-align: center;
+}
+
 body[data-page-layout="1"] .accordion-section .accordion {
     width: 100%;
     margin-inline: 0;

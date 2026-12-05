@@ -108,8 +108,16 @@ final class ImageSrcsetViewHelper extends AbstractViewHelper
             if ((string)$this->arguments['fileExtension'] !== '') {
                 $instructions['fileExtension'] = (string)$this->arguments['fileExtension'];
             }
-            $processed = $this->imageService->applyProcessingInstructions($image, $instructions);
-            $uri = $this->imageService->getImageUri($processed);
+            // A processing error costs this one width, not the page: on
+            // 2026-12-05 a temporary file in typo3temp/assets/images vanished
+            // while the core processed it, and the TypeError from
+            // ImageProcessingResult::getRealPath() answered HTTP 500.
+            try {
+                $processed = $this->imageService->applyProcessingInstructions($image, $instructions);
+                $uri = $this->imageService->getImageUri($processed);
+            } catch (\Throwable) {
+                continue;
+            }
             $width = (int)$processed->getProperty('width');
             if ($uri === '' || $width <= 0) {
                 continue;

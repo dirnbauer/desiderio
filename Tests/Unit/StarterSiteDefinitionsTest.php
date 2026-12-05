@@ -101,6 +101,9 @@ final class StarterSiteDefinitionsTest extends TestCase
     public function testStarterContentUsesExistingContentBlocks(): void
     {
         $knownCtypes = $this->loadKnownContentBlockTypeNames();
+        // The search page places EXT:solr's results plugin, as the desiderio
+        // site's /search does; it is the one block that is not Desiderio's own.
+        $knownCtypes['solr_pi_results'] = true;
 
         foreach (StarterSiteDefinitions::all() as $starter) {
             foreach ($this->collectContentBlocks($starter) as $block) {

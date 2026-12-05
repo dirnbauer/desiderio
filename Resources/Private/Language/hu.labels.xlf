@@ -2720,13 +2720,13 @@
       </segment>
     </unit>
     <unit id="appearance.anchor">
-      <segment state="translated">
+      <segment state="final">
         <source>Anchor</source>
         <target>Horgony</target>
       </segment>
     </unit>
     <unit id="appearance.anchor.description">
-      <segment state="translated">
+      <segment state="final">
         <source>A name for links to this element, for example pricing for #pricing. Lowercase letters, digits, hyphens and underscores; the same in every language.</source>
         <target>Az erre az elemre mutató hivatkozások neve, például pricing a #pricing hivatkozáshoz. Kisbetűk, számjegyek, kötőjelek és aláhúzásjelek; minden nyelven azonos.</target>
       </segment>

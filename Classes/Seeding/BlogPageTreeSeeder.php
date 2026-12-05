@@ -318,6 +318,10 @@ final readonly class BlogPageTreeSeeder
             'bio' => 'The TYPO3 team at webconsulting maintains the Desiderio blog templates.',
             'posts' => '',
             'details_page' => 0,
+            // EXT:blog's ImageProvider (named as a string: EXT:blog is optional
+            // here): an author without a picture of its own shows the initial,
+            // where the empty value made EXT:blog ask gravatar.com.
+            'avatar_provider' => 'T3G\\AgencyPack\\Blog\\AvatarProvider\\ImageProvider',
         ];
 
         $connection = $this->connectionPool->getConnectionForTable('tx_blog_domain_model_author');

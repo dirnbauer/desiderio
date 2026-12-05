@@ -50,7 +50,7 @@
                 <ul role="list" class="desiderio-blog-modern-post__authors">
                     <f:for each="{post.authors}" as="author">
                         <li class="desiderio-blog-modern-post__author" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
-                            <d:atom.avatar src="{blogvh:uri.avatar(author: author, size: 96)}" alt="" size="default"/>
+                            <d:atom.avatar src="{di:blog.authorAvatar(author: author, size: 96)}" fallback="{author.name -> f:format.case(mode: 'upper') -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}" alt="" size="default"/>
                             <span class="flex flex-col">
                                 <f:if condition="{author.detailsPage} || {settings.authorUid}">
                                     <f:then><blogvh:link.author rel="author" author="{author}" class="font-medium text-foreground !no-underline hover:text-link"><span itemprop="name">{author.name}</span></blogvh:link.author></f:then>

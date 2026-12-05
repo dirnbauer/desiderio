@@ -19,7 +19,7 @@ use Webconsulting\Desiderio\Data\StyleguideShowcasePages;
  */
 final class ShowcaseAiChatPageTest extends TestCase
 {
-    private const string REPOSITORY = 'https://github.com/netresearch/t3x-nr-mcp-agent';
+    private const string REPOSITORY = 'https://github.com/lufox-digital/t3x-nr-mcp-agent';
 
     public function testThePageKeepsItsSlugAndNamesNetresearch(): void
     {

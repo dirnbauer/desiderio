@@ -64,7 +64,7 @@
                 <f:for each="{post.authors}" as="author" iteration="authorIterator">
                     <f:if condition="{authorIterator.isFirst}">
                         <span class="desiderio-blog-modern-card__author" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
-                            <d:atom.avatar src="{blogvh:uri.avatar(author: author, size: 64)}" alt="" size="sm" class="size-6"/>
+                            <d:atom.avatar src="{di:blog.authorAvatar(author: author, size: 64)}" fallback="{author.name -> f:format.case(mode: 'upper') -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}" alt="" size="sm" class="size-6"/>
                             <span itemprop="name">{author.name}</span>
                         </span>
                     </f:if>

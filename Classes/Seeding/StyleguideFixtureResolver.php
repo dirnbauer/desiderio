@@ -171,6 +171,14 @@ final class StyleguideFixtureResolver
                 continue;
             }
 
+            // The readable anchor of the shared Appearance palette, which no
+            // block declares itself: the table of contents on a showcase page
+            // links to the anchors its neighbours' fixtures set.
+            if ($field === 'tx_desiderio_anchor' && is_string($value)) {
+                $resolvedFields[$field] = trim($value);
+                continue;
+            }
+
             $scalarField = $this->resolveScalarField($field, $definition['fields']);
             if ($scalarField === null) {
                 continue;

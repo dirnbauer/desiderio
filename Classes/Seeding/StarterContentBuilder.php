@@ -140,7 +140,7 @@ final readonly class StarterContentBuilder
             }
 
             $resolvedFields[$storageField] = is_array($value)
-                ? $this->fieldNormalizer->normalizeStarterArrayForScalarField($value)
+                ? $this->fieldNormalizer->normalizeStarterArrayForField($value, $fieldConfig)
                 : $this->fieldNormalizer->normalizeStarterFieldValue($value, $fieldConfig);
         }
 
@@ -211,7 +211,7 @@ final readonly class StarterContentBuilder
             }
 
             $normalizedItem[$field] = is_array($value)
-                ? $this->fieldNormalizer->normalizeStarterArrayForScalarField($value)
+                ? $this->fieldNormalizer->normalizeStarterArrayForField($value, $fieldConfig)
                 : $this->fieldNormalizer->normalizeStarterFieldValue($value, $fieldConfig);
         }
 

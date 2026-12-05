@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:blogvh="http://typo3.org/ns/T3G/AgencyPack/Blog/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -19,7 +20,7 @@
                         </d:atom.badge>
                         <f:comment>The author's picture and role next to the name, as the post's author box shows them.</f:comment>
                         <div class="flex items-center gap-4">
-                            <d:atom.avatar src="{blogvh:uri.avatar(author: author, size: 128)}" alt="" size="xl" class="bg-muted"/>
+                            <d:atom.avatar src="{di:blog.authorAvatar(author: author, size: 128)}" fallback="{author.name -> f:format.case(mode: 'upper') -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}" alt="" size="xl" class="bg-muted"/>
                             <div class="flex min-w-0 flex-col gap-1">
                                 <d:atom.typography tag="h2" variant="h2" class="text-balance">{author.name}</d:atom.typography>
                                 <f:if condition="{author.title}">

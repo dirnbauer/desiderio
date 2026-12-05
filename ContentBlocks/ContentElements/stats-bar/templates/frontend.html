@@ -22,12 +22,13 @@
                 </header>
             </f:if>
 
-            <dl class="stats-bar__items">
+            <f:comment>A list, not a dl: each row also holds the progress bar, which a dl may not contain (axe definition-list, QA crawl 2026-12-05).</f:comment>
+            <ul class="stats-bar__items" role="list">
                 <f:for each="{data.items}" as="item">
-                    <div class="stats-bar__item" data-astro-reveal="slide-up"{item -> f:mark.item(collection: 'desiderio_statsbar_items')}>
+                    <li class="stats-bar__item" data-astro-reveal="slide-up"{item -> f:mark.item(collection: 'desiderio_statsbar_items')}>
                         <div class="stats-bar__meta">
-                            <dt class="stats-bar__label">{item -> f:render.text(field: 'label')}</dt>
-                            <dd class="stats-bar__value">{item -> f:render.text(field: 'value')}</dd>
+                            <p class="stats-bar__label">{item -> f:render.text(field: 'label')}</p>
+                            <p class="stats-bar__value">{item -> f:render.text(field: 'value')}</p>
                         </div>
                         <div
                             class="stats-bar__track"
@@ -39,9 +40,9 @@
                         >
                             <div class="stats-bar__fill" style="width: {item.percentage}%"></div>
                         </div>
-                    </div>
+                    </li>
                 </f:for>
-            </dl>
+            </ul>
         </div>
     </d:layout.container>
 </d:layout.section>

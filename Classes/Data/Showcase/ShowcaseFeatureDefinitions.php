@@ -284,7 +284,7 @@ final class ShowcaseFeatureDefinitions
             ],
             'install' => ['header' => 'Install Astryx for TYPO3', 'code' => implode("\n", ['# astryx-typo3 and the packages it builds on are not on Packagist', 'composer config repositories.astryx-typo3 vcs https://github.com/dirnbauer/astryx-typo3.git', 'composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git', 'composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git', 'composer require webconsulting/astryx-typo3', '', '# extension:setup cannot add the tt_content columns once the table is this wide:', '# dry run first, then --apply (the script expects the DDEV docroot /var/www/html)', 'ddev exec php vendor/webconsulting/astryx-typo3/Build/Scripts/apply-schema.php', 'ddev exec php vendor/webconsulting/astryx-typo3/Build/Scripts/apply-schema.php --apply', '', '# Add webconsulting/astryx-typo3 and webconsulting/astryx-typo3-content-elements', '# to config/sites/<site>/config.yaml, then seed the showcase:', 'ddev exec vendor/bin/typo3 astryx-typo3:site:seed --content'])],
             // packages/astryx_typo3/THIRD_PARTY_NOTICES.md: Astryx is MIT, © Meta Platforms, Inc.
-            'credits' => ['names' => ['Meta’s Astryx team'], 'project' => 'Astryx', 'link' => 'https://github.com/facebook/astryx'],
+            'credits' => ['names' => ['Meta’s Astryx team'], 'project' => 'Astryx', 'link' => 'https://github.com/meta/astryx'],
             'cta' => ['header' => 'See all 250 elements on the live site', 'description' => 'Browse the ten chapters and the 25 theme pages of the Astryx lab site. Then install it from GitHub.', 'text' => 'See the elements', 'link' => '{{site:astryx-typo3/components}}'],
         ];
     }
@@ -762,7 +762,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
                     ['question' => 'What does the install involve?', 'answer' => 'Require the package with Composer and run extension:setup. There are no database tables and no site set. For AI images, store the provider key in nr-llm and set up an image configuration.'],
-                    ['question' => 'Which versions does it support?', 'answer' => 'TYPO3 v14.3 LTS and PHP 8.4 or newer with the GD extension. AI generation uses nr-llm 0.34 or 0.35. It has no compatibility layers for older TYPO3 versions.'],
+                    ['question' => 'Which versions does it support?', 'answer' => 'TYPO3 v14.3 LTS and PHP 8.4 or newer with the GD extension. AI generation uses nr-llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2). It has no compatibility layers for older TYPO3 versions.'],
                     ['question' => 'What does it cost?', 'answer' => 'The extension is free under GPL-2.0-or-later, and the bundled Filerobot Image Editor is open source. Generated images cost what your provider charges, and nr-llm books the spend per user.'],
                     ['question' => 'Is my image sent to an AI provider?', 'answer' => 'No. Only the prompt is sent; the image you edit stays on your server. Every read and write goes through TYPO3\'s file permissions, and the editor calls no third-party service.'],
                 ],
@@ -860,7 +860,7 @@ final class ShowcaseFeatureDefinitions
             'hero' => [
                 'header' => 'Forms your editors build without a developer',
                 'subheadline' => 'Editors set up fields, steps and receivers in the TYPO3 backend. Every field follows your theme, and Friendly Captcha keeps bots out.',
-                'primaryButton' => ['text' => 'Get the code', 'link' => 'https://github.com/dirnbauer/powermail'],
+                'primaryButton' => ['text' => 'Get the code', 'link' => 'https://github.com/in2code-de/powermail'],
                 'secondaryButton' => ['text' => 'Try the forms', 'link' => '{{page:desiderio-powermail-lab}}'],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-powermail-multistep-c566b100.webp', 'A four-step project request with a step indicator', 'Project request form, step one of four, with fields for name, email, phone, company and role.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
@@ -908,15 +908,15 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'Does Powermail run on TYPO3 v14?', 'answer' => 'Yes, through a maintained fork. Because in2code has no TYPO3 v14 release yet, the fork ports the upstream 13 line to TYPO3 v14.3.6 or newer. It runs on PHP 8.3 to 8.5, and the package name stays in2code/powermail.'],
+                    ['question' => 'Does Powermail run on TYPO3 v14?', 'answer' => 'Yes. The lab runs in2code\'s TYPO3 v14 releases, Powermail 14.3 and Powermail Conditions 14.0, on TYPO3 14.3 and PHP 8.5. They come from in2code\'s Early Access Packagist, which needs a token from in2code. The lab applies four small patches, kept in its repository under <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/tree/main/patches">patches/</a>: one lets Powermail accept the default-language form of a translated plugin, three add to Powermail Conditions an event for rule operators of other extensions, a site set with the prerender flag, and a frontend that waits for the condition endpoint.'],
                     ['question' => 'Do we need Friendly Captcha keys for testing?', 'answer' => 'Not locally. In the Development context, for example on DDEV, the check is bypassed and a placeholder replaces the widget. In Production the real widget and check always run.'],
                     ['question' => 'What does it cost?', 'answer' => 'Powermail, the forks and the Desiderio templates are free under GPL-2.0-or-later. Friendly Captcha is an external service with its own terms.'],
                     ['question' => 'Where do submissions go?', 'answer' => 'Into your own TYPO3 database. Editors see them in the Powermail backend module and export them as CSV or Excel files.'],
                 ],
             ],
-            'install' => ['header' => 'Install Powermail', 'code' => implode("\n", ['composer config repositories.powermail vcs https://github.com/dirnbauer/powermail.git', 'composer config repositories.friendlycaptcha vcs https://github.com/dirnbauer/friendlycaptcha-typo3.git', 'composer require "in2code/powermail:~14.0.3.3" "studiomitte/friendlycaptcha:~2.3.0.1"', 'vendor/bin/typo3 extension:setup', '# Then add webconsulting/desiderio-powermail to dependencies in config/sites/<site>/config.yaml'])],
-            // The fork ports in2code's Powermail: vendor/in2code/powermail/composer.json
-            // (authors at in2code) and Readme.md (upstream in2code-de/powermail)
+            'install' => ['header' => 'Install Powermail', 'code' => implode("\n", ['# Powermail 14 comes from in2code\'s Early Access Packagist: use the URL and the token in2code gives you', 'composer config repositories.in2code composer https://in2code.repo.packagist.com/<your-organisation>/', 'composer config repositories.friendlycaptcha vcs https://github.com/dirnbauer/friendlycaptcha-typo3.git', 'composer require "in2code/powermail:^14.3" "in2code/powermail_cond:^14.0" "studiomitte/friendlycaptcha:~2.3.0.4"', 'vendor/bin/typo3 extension:setup', '# Then add webconsulting/desiderio-powermail to dependencies in config/sites/<site>/config.yaml'])],
+            // in2code's Powermail 14 (vendor/in2code/powermail/composer.json, authors at
+            // in2code; public repository in2code-de/powermail)
             'credits' => ['names' => ['in2code'], 'project' => 'Powermail', 'link' => 'https://github.com/in2code-de/powermail'],
             'cta' => ['header' => 'Start from six working demo forms', 'description' => 'Contact, newsletter, callback, appointment, support and a four-step project request are ready to try. Each one has spam protection and its own thank-you page.', 'text' => 'Try the forms', 'link' => '{{page:desiderio-powermail-lab}}'],
         ];
@@ -989,7 +989,7 @@ final class ShowcaseFeatureDefinitions
                     ['question' => 'Does form data leave our server?', 'answer' => 'Yes, the values a decision reads go to the Jev API of TypeSafe. Each decision’s state template sets which fields that is. The API token stays on the server in nr-vault and never reaches a browser.'],
                     ['question' => 'What does it cost?', 'answer' => 'The TYPO3 extension is free under GPL-2.0-or-later. Jev is a managed API, so you need a key from TypeSafe. In our lab, 133 calls cost about 0.002 US cents each on average.'],
                     ['question' => 'What happens when Jev is unsure or offline?', 'answer' => 'The form keeps working. Below a decision’s threshold, or when the API is unreachable, the default outcome applies. Fields stay as the editor built them, and mail goes to the form’s own receiver. The run log says why.'],
-                    ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3 LTS and PHP 8.4 or newer, with netresearch/nr-vault for the token. The Powermail features need the TYPO3 v14 forks of powermail and powermail_cond.'],
+                    ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3 LTS and PHP 8.4 or newer, with netresearch/nr-vault for the token. The Powermail features need Powermail 14 and Powermail Conditions 14 from in2code\'s Early Access Packagist.'],
                 ],
             ],
             'install' => ['header' => 'Install Jev', 'code' => implode("\n", ['composer config repositories.webcon-jev vcs https://github.com/dirnbauer/typo3-webcon-jev.git', 'composer require webconsulting/webcon-jev', 'vendor/bin/typo3 extension:setup', '# Put your TypeSafe key into TYPESAFE_API_KEY, then move it into nr-vault:', 'vendor/bin/typo3 webcon-jev:token:import', 'vendor/bin/typo3 webcon-jev:ping'])],
@@ -1434,7 +1434,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'What do I need to run it?', 'answer' => 'TYPO3 v14.3.7 or later with PHP 8.4, nr_llm 0.34 or 0.35 for skills and models, and EXT:solr 14.0.1 for the catalogue. Install it with Composer, run extension:setup and add a skill source in nr_llm.'],
+                    ['question' => 'What do I need to run it?', 'answer' => 'TYPO3 v14.3.7 or later with PHP 8.4, nr_llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2) for skills and models, and EXT:solr 14.0.1 for the catalogue. Install it with Composer, run extension:setup and add a skill source in nr_llm.'],
                     ['question' => 'Does our content leave the server?', 'answer' => 'Only when a skill runs: the page content goes to the model provider you configured. By default, skills run only in a local DDEV installation in Development context. API keys stay in nr_llm’s vault or in environment variables.'],
                     ['question' => 'Can a skill change our pages?', 'answer' => 'Skillflow stores reports and applies nothing itself. With the Claude Code runner, a skill may use only the tools and abilities it declares. Hidden, disabled and orphaned skills never run.'],
                     ['question' => 'How is it licensed?', 'answer' => 'Skillflow is GPL-2.0-or-later, like TYPO3. It is not on Packagist, so add the GitHub repository to Composer first. Imported skills keep their own licences, and the catalogue shows them.'],
@@ -1498,7 +1498,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'What do I need?', 'answer' => 'TYPO3 v14.3 with PHP 8.4 and nr_llm 0.34 or 0.35, which stores the skills. The scheduler and the NVIDIA scanner are optional. Add the GitHub repository to Composer, require the package and run extension:setup.'],
+                    ['question' => 'What do I need?', 'answer' => 'TYPO3 v14.3 with PHP 8.4 and nr_llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2), which stores the skills. The scheduler and the NVIDIA scanner are optional. Add the GitHub repository to Composer, require the package and run extension:setup.'],
                     ['question' => 'Does skill content leave our server?', 'answer' => 'Not by default. The built-in checks run locally, and a check never fetches or runs referenced scripts. Only the optional semantic analysis sends skill content to nr_llm’s default provider, and it is off by default.'],
                     ['question' => 'Can it run on a schedule?', 'answer' => 'Yes. skillspector:check is a normal console command for cron or a scheduler task. It refreshes every report and can email action messages to the addresses you set.'],
                     ['question' => 'How is it licensed?', 'answer' => 'Skillspector is GPL-2.0-or-later, like TYPO3. NVIDIA SkillSpector is a separate program that you install yourself if you want its results.'],

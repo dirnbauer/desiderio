@@ -18,7 +18,7 @@
         <span class="desiderio-blog-byline__authors">
             <f:for each="{post.authors}" as="author" iteration="authorIterator">
                 <f:if condition="{authorIterator.isFirst}">
-                    <d:atom.avatar src="{blogvh:uri.avatar(author: author, size: 64)}" alt="" size="sm" class="size-6"/>
+                    <d:atom.avatar src="{di:blog.authorAvatar(author: author, size: 64)}" fallback="{author.name -> f:format.case(mode: 'upper') -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}" alt="" size="sm" class="size-6"/>
                 </f:if>
                 <span itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
                     <f:if condition="{author.detailsPage} || {settings.authorUid}">

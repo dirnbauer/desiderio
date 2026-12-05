@@ -302,3 +302,15 @@ elementLibraryPreview {
     }
   }
 }
+
+# URL of the site's search results page (desiderio.search.targetPageId, else
+# the home page). The search header and hero search elements send their query
+# here when an editor has not set a form action of their own; their showcase
+# fixtures leave it empty instead of pointing at example.com.
+lib.desiderioSearchUrl = TEXT
+lib.desiderioSearchUrl {
+  typolink {
+    parameter.data = siteSettings:desiderio.search.targetPageId // site:rootPageId
+    returnLast = url
+  }
+}

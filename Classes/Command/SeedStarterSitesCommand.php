@@ -284,6 +284,14 @@ final class SeedStarterSitesCommand extends Command
         array $contentColumns,
         array $additionalDeleteCTypes,
     ): int {
+        // Blocks of other extensions that the definition places (the Solr
+        // results plugin on the search page) are replaced like the Desiderio
+        // ones, so a second run does not add them twice.
+        foreach ($contentBlocks as $block) {
+            if (!str_starts_with($block['ctype'], 'desiderio_') && !in_array($block['ctype'], $additionalDeleteCTypes, true)) {
+                $additionalDeleteCTypes[] = $block['ctype'];
+            }
+        }
         $this->getContentCleaner()->softDeleteSeededContent($pageUid, $now, $additionalDeleteCTypes);
         $created = 0;
 

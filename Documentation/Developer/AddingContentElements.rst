@@ -417,4 +417,4 @@ A Collection child field named ``label`` breaks the backend
 
 For the command reference, more worked examples (``marquee``, ``case-studies``),
 and the full troubleshooting list, see the
-`Innesto manual <https://github.com/dirnbauer/innesto/blob/main/Documentation/AddingContentElements.md>`__.
+`Innesto manual <https://github.com/dirnbauer/innesto/blob/main/Documentation/Usage/Index.rst>`__.

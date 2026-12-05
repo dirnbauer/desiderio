@@ -12,7 +12,12 @@
             <f:if condition="{data.subheadline}">
                 <d:atom.typography variant="lead" class="hero-search__subheadline">{data -> f:render.text(field: 'subheadline')}</d:atom.typography>
             </f:if>
-            <form class="hero-search__form" action="{f:uri.typolink(parameter: data.form_action.url)}" method="get" role="search">
+            <f:comment>Without a form action of its own, the query goes to the site's search page (lib.desiderioSearchUrl).</f:comment>
+            <f:if condition="{data.form_action.url}">
+                <f:then><f:variable name="searchFormAction" value="{f:uri.typolink(parameter: data.form_action.url)}"/></f:then>
+                <f:else><f:variable name="searchFormAction" value="{f:cObject(typoscriptObjectPath: 'lib.desiderioSearchUrl')}"/></f:else>
+            </f:if>
+            <form class="hero-search__form" action="{searchFormAction}" method="get" role="search">
                 <label class="sr-only" for="hero-search-input-{data.uid}">{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}</label>
                 <input type="search" id="hero-search-input-{data.uid}" name="q" placeholder="{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}" class="hero-search__input"/>
                 <d:atom.button type="submit" size="lg">

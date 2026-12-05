@@ -160,7 +160,8 @@ final class ShowcasePricingTest extends TestCase
         yield 'installation service' => ['/installation service/i'];
         // Every release is free; the plans sell support (owner decision 2026-09-27).
         // The model page may say that it sells none ("Why no paid early access?").
-        yield 'paid early access' => ['/(?<!no paid )(?<!sell )(?<!no )early[- ]access/i'];
+        // in2code's Early Access Packagist, where Powermail 14 comes from, is not ours.
+        yield 'paid early access' => ['/(?<!no paid )(?<!sell )(?<!no )(?<!in2code\'s )early[- ]access/i'];
     }
 
     #[DataProvider('retiredOffers')]

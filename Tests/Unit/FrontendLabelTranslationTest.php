@@ -68,6 +68,28 @@ final class FrontendLabelTranslationTest extends TestCase
         self::assertSame([], $problems);
     }
 
+    /**
+     * TYPO3 14 skips an XLIFF 2.0 segment in state "initial" or "translated"
+     * while requireApprovedLocalizations is on (the default) and shows the
+     * English text instead: the footer's trademark notice was English on
+     * every Chinese and Hungarian page for that reason (QA crawl 2026-12-05).
+     */
+    #[DataProvider('translationFiles')]
+    public function testEveryTranslatedSegmentIsApproved(string $sourceFile, string $translationFile): void
+    {
+        unset($sourceFile);
+        $xml = simplexml_load_file($translationFile);
+        self::assertNotFalse($xml, $translationFile . ' is valid XML');
+        $xml->registerXPathNamespace('x', 'urn:oasis:names:tc:xliff:document:2.0');
+        $found = $xml->xpath('//x:unit[x:segment[@state="initial" or @state="translated"]]/@id');
+        $ids = [];
+        foreach ($found === false || $found === null ? [] : $found as $id) {
+            $ids[] = (string)$id;
+        }
+
+        self::assertSame([], $ids, 'Units TYPO3 would not load (state initial or translated)');
+    }
+
     public function testThePresetOverviewIsTranslatedCompletely(): void
     {
         $root = dirname(__DIR__, 2) . '/Resources/Private/Language/';

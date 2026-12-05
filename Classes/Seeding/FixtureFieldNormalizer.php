@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\Desiderio\Seeding;
 
+use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
+use TYPO3\CMS\Core\LinkHandling\TypoLinkCodecService;
 use Webconsulting\Desiderio\Data\ContentBlockDefinitionRegistry;
 
 /**
@@ -118,6 +120,49 @@ final class FixtureFieldNormalizer
         }
 
         return '';
+    }
+
+    /**
+     * A fixture value given as an object for one database column. A Link
+     * field's object ({"url": …, "title": …, "target": …}) becomes a typolink
+     * string with its parts encoded as TYPO3 does: joined with line breaks, as
+     * any other list is, the link "#lea-fischer" with the title "View Lea
+     * Fischer's profile" turned into the parameter "#lea-fischer\nView" and
+     * the target "Lea" (QA crawl 2026-12-05).
+     *
+     * @param array<int|string, mixed> $value
+     * @param array<string, mixed> $fieldConfig
+     */
+    public function normalizeStarterArrayForField(array $value, array $fieldConfig): string
+    {
+        if (($fieldConfig['type'] ?? '') === 'Link') {
+            $url = $value['url'] ?? $value['link'] ?? $value['href'] ?? null;
+            if (is_scalar($url)) {
+                return $this->encodeTypoLink(
+                    trim((string)$url),
+                    $this->stringFromMixed($value['target'] ?? ''),
+                    $this->stringFromMixed($value['class'] ?? ''),
+                    $this->stringFromMixed($value['title'] ?? ''),
+                );
+            }
+        }
+
+        return $this->normalizeStarterArrayForScalarField($value);
+    }
+
+    public function encodeTypoLink(string $url, string $target = '', string $class = '', string $title = ''): string
+    {
+        if ($url === '') {
+            return '';
+        }
+
+        return (new TypoLinkCodecService(new NoopEventDispatcher()))->encode([
+            'url' => $url,
+            'target' => $target,
+            'class' => $class,
+            'title' => $title,
+            'additionalParams' => '',
+        ]);
     }
 
     /**

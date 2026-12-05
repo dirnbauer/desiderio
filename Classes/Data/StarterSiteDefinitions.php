@@ -533,7 +533,11 @@ final class StarterSiteDefinitions
     {
         return [
             self::page('Search', 'search', 'Search the ' . self::BRAND . ' site for services, guides, case studies and details on how we deliver our work.', [
-                self::searchHeader('', '', '', '#search', 'Search services, case studies and guides'),
+                // The Solr results plugin brings its own search form, facets and
+                // results (as on the desiderio site's /search). The search header
+                // that stood here alone sent the query to "#search" and showed no
+                // results (QA crawl 2026-12-05).
+                self::block('solr_pi_results', ['header' => 'Search']),
             ], 'DesiderioSearch', true),
             self::page('404', '404', 'The link may be out of date, or the page has moved. Try one of the pages below, or go back to the homepage.', [
                 self::sitemapGrid('Popular pages', self::sitemapGroups(), '3'),
@@ -721,21 +725,6 @@ final class StarterSiteDefinitions
             'eyebrow' => $eyebrow,
             'subheadline' => $subheadline,
             'variant' => $variant,
-        ]);
-    }
-
-    /**
-     * @return StarterBlock
-     */
-    private static function searchHeader(string $header, string $eyebrow, string $subheadline, string $formAction, string $placeholder): array
-    {
-        return self::block('desiderio_searchheader', [
-            'header' => $header,
-            'eyebrow' => $eyebrow,
-            'subheadline' => $subheadline,
-            'form_action' => $formAction,
-            'placeholder' => $placeholder,
-            'button_text' => 'Search',
         ]);
     }
 

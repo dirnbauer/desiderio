@@ -2,11 +2,11 @@
     "_type": "nav",
     "header": "On this page",
     "items": [
-        { "label": "Theming Desiderio", "anchor": "theming-desiderio", "level": "h2" },
-        { "label": "The 15 presets", "anchor": "pick-one-of-15-presets", "level": "h3" },
-        { "label": "Per-page presets", "anchor": "per-page-theme-presets", "level": "h3" },
-        { "label": "OKLCH colour tokens", "anchor": "oklch-color-tokens", "level": "h2" },
-        { "label": "Dark mode", "anchor": "dark-mode", "level": "h2" },
-        { "label": "Custom presets", "anchor": "bring-your-own-preset", "level": "h2" }
+        { "label": "Breadcrumb", "anchor": "breadcrumb", "level": "h2" },
+        { "label": "Mega menu", "anchor": "mega-menu", "level": "h2" },
+        { "label": "Pagination", "anchor": "pagination", "level": "h2" },
+        { "label": "Search header", "anchor": "search-header", "level": "h2" },
+        { "label": "Steps", "anchor": "steps", "level": "h2" },
+        { "label": "Tabs", "anchor": "tabs", "level": "h2" }
     ]
 }

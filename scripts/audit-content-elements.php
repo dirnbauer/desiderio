@@ -465,6 +465,9 @@ foreach (scandir($elementsDir) as $entry) {
 
     foreach ($fixture as $k => $_) {
         if (str_starts_with((string)$k, '_')) continue;
+        // The shared Appearance palette's anchor, which no config.yaml declares;
+        // the seeders keep it (StarterContentBuilder, StyleguideFixtureResolver).
+        if ((string)$k === 'tx_desiderio_anchor') continue;
         if (!isset($topDefs[$k])) {
             $problems[$entry][] = ['type' => 'fixture_extra_field', 'field' => (string)$k];
             $summary['fixture_extra_field']++;

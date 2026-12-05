@@ -35,5 +35,5 @@ grids, animated lists.
 Innesto registers itself as an element library provider, so its blocks appear
 in the picker next to Desiderio's own (:ref:`element-library-hosts`).
 
-See the `step-by-step manual with a worked example and screenshots
-<https://github.com/dirnbauer/innesto/blob/main/Documentation/AddingContentElements.md>`__.
+See the `step-by-step manual with worked examples
+<https://github.com/dirnbauer/innesto/blob/main/Documentation/Usage/Index.rst>`__ in Innesto's documentation.

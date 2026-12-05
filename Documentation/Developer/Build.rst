@@ -229,5 +229,5 @@ Directly with the tools:
 CI covers PHP 8.4 and 8.5 on TYPO3 14.3.6 or newer: composer validity and
 security audit, PHPStan level 8, unit and functional tests, and the generated
 assets check. The `browser QA workflow
-<https://github.com/webconsulting/desiderio/blob/main/.github/workflows/browser-qa.yml>`__
+<https://github.com/dirnbauer/desiderio/blob/main/.github/workflows/browser-qa.yml>`__
 additionally checks the seeded previews at three widths in light and dark mode.

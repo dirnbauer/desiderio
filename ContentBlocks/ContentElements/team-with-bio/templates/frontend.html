@@ -18,7 +18,13 @@
         <ul class="team-with-bio__list" role="list">
             <f:for each="{data.members}" as="member">
                 <li{member -> f:mark.item(collection: 'desiderio_teamwithbio_members')}>
+                    <f:comment>An in-page profile link ("#lea-fischer") needs its target: the member's card starts with that id.</f:comment>
+                    <f:variable name="memberAnchor" value=""/>
+                    <f:if condition="{member.profile_link.url -> f:format.trim(characters: '#', side: 'left')} != {member.profile_link.url}">
+                        <f:variable name="memberAnchor" value="{member.profile_link.url -> f:format.trim(characters: '#', side: 'left')}"/>
+                    </f:if>
                     <article class="team-with-bio__member">
+                        <f:if condition="{memberAnchor}"><span id="{memberAnchor}" aria-hidden="true"></span></f:if>
                         <div class="team-with-bio__image-wrapper">
                             <f:if condition="{member.image}">
                                 <f:then>

@@ -2,6 +2,7 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:blogvh="http://typo3.org/ns/T3G/AgencyPack/Blog/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -19,7 +20,9 @@
         <f:then>
             <ul role="list" class="flex flex-wrap gap-2">
                 <f:for each="{categories}" as="category">
-                    <f:variable name="categoryCount" value="{category.posts -> f:count()}"/>
+                    <f:comment>Counted from the default-language category in the page's language: {category.posts} of a translated category is always empty. A category without posts in this language is left out.</f:comment>
+                    <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid)}"/>
+                    <f:if condition="{categoryCount} > 0">
                     <li id="category-{category.uid}" data-blog-category="{category.uid}" data-active="{f:if(condition: '{currentCategory} == {category.uid}', then: 'true', else: 'false')}">
                         <f:if condition="{currentCategory} == {category.uid}">
                             <f:then>
@@ -38,6 +41,7 @@
                             </f:else>
                         </f:if>
                     </li>
+                    </f:if>
                 </f:for>
             </ul>
         </f:then>

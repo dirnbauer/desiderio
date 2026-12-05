@@ -38,7 +38,7 @@ final class ShowcaseSkillGroups
     /** The skill search another package owns: the hub's first child. */
     public const string SEARCH = 'ai/agentic-skills/find';
 
-    private const string NETRESEARCH = 'Netresearch DTT GmbH';
+    private const string NETRESEARCH = 'Netresearch DTT GmbH (now Lufox Digital GmbH)';
 
     /**
      * The twelve groups, in the order the hub and the menu list them.

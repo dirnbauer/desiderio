@@ -129,8 +129,8 @@ final class StyleguideHomeContentTest extends TestCase
         self::assertSame('/resources', $page['slug']);
         self::assertSame('desiderio_hero', $page['content'][0]['ctype'], 'The films seeder places the lab film after the hero.');
         $hero = $page['content'][0]['fields'];
-        self::assertSame(['{{page:downloads}}', '{{page:typo3-v14-strategy}}'], [$hero['primary_button_link'] ?? null, $hero['secondary_button_link'] ?? null]);
-        self::assertSame(['Download the demo', 'Read the strategy'], [$hero['primary_button_text'] ?? null, $hero['secondary_button_text'] ?? null]);
+        self::assertSame(['{{page:desiderio-powermail/callback}}', '{{page:typo3-v14-strategy}}'], [$hero['primary_button_link'] ?? null, $hero['secondary_button_link'] ?? null]);
+        self::assertSame(['Request a demo', 'Read the strategy'], [$hero['primary_button_text'] ?? null, $hero['secondary_button_text'] ?? null]);
         self::assertSame(
             ['Everything in this lab', 'More sites on this TYPO3 installation', 'Where to go next', 'Questions before you start?'],
             array_map(static fn(array $block): mixed => $block['fields']['header'] ?? null, array_slice($page['content'], 1)),
@@ -139,6 +139,29 @@ final class StyleguideHomeContentTest extends TestCase
         self::assertContains('{{page:usability-slogans}}', array_column($next['fields']['items'], 'link'));
         self::assertSame('3', $next['fields']['columns'] ?? null);
         self::assertSame(0, count($next['fields']['items']) % 3, 'Three columns, no orphan row.');
+    }
+
+    /**
+     * The lab offers no download any more (2026-12-05): the lab is clicked
+     * through online, a copy or a demo is on request. No showcase definition
+     * may link to the old Downloads page or its files again.
+     */
+    public function testNoShowcaseDefinitionOffersTheLabAsADownload(): void
+    {
+        $sources = glob(dirname(__DIR__, 2) . '/Classes/Data/{,Showcase/}*.php', GLOB_BRACE);
+        self::assertIsArray($sources);
+        self::assertNotEmpty($sources);
+        foreach ($sources as $source) {
+            $code = (string)file_get_contents($source);
+            foreach (['{{page:downloads}}', 'fileadmin/_downloads', 'Download the demo', 'install.txt'] as $offer) {
+                self::assertStringNotContainsString($offer, $code, basename($source));
+            }
+        }
+
+        $hero = StyleguideShowcasePages::homeContent()[0]['fields'];
+        self::assertSame(['Request a demo', '{{page:desiderio-powermail/callback}}'], [$hero['primary_button_text'] ?? null, $hero['primary_button_link'] ?? null]);
+        $adopted = StyleguideShowcasePages::adoptedHeroes()['/downloads']['fields'];
+        self::assertSame('{{page:desiderio-powermail/callback}}', $adopted['primary_button_link'] ?? null);
     }
 
     /**

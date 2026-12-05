@@ -84,10 +84,10 @@ final class StyleguideShowcasePages
     {
         return [
             '/downloads' => ShowcaseBlocks::salesHero(
-                'Free download',
-                'Run the whole lab on your laptop',
-                'One script sets up this TYPO3 v14 site in DDEV, with its database, its files and every extension.',
-                ['text' => 'Get install script', 'link' => 'https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt'],
+                'On request',
+                'A copy of the lab, on request',
+                'The whole lab runs online: click through every page here. A copy for your own DDEV, or a guided demonstration, is available on request.',
+                ['text' => 'Request a copy', 'link' => '{{page:desiderio-powermail/callback}}'],
                 ['text' => 'See pricing', 'link' => '{{page:pricing}}'],
                 ShowcaseHeroPhotos::for('downloads'),
             ),
@@ -163,7 +163,7 @@ final class StyleguideShowcasePages
                 'For TYPO3 agencies',
                 'Ship TYPO3 client sites in days, not weeks',
                 '244 finished content elements and 15 theme presets, with backend previews and inline editing, free with every release.',
-                ['text' => 'Download the demo', 'link' => '{{page:downloads}}'],
+                ['text' => 'Request a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
                 ['text' => 'See pricing', 'link' => '{{page:pricing}}'],
                 ShowcaseHeroPhotos::for('home'),
             ),
@@ -381,9 +381,9 @@ final class StyleguideShowcasePages
             // shows no invented testimonials.
             ShowcaseBlocks::block('desiderio_ctabanner', [
                 'header' => 'Build your next TYPO3 site with Desiderio',
-                'description' => 'One command built this demo site, with 10 themed chapters and 244 elements. Download it and run it on your own machine.',
-                'cta_text' => 'Download the demo',
-                'cta_link' => '{{page:downloads}}',
+                'description' => 'One command built this demo site, with 10 themed chapters and 244 elements. Click through it here; a copy or a guided demo is available on request.',
+                'cta_text' => 'Request a demo',
+                'cta_link' => '{{page:desiderio-powermail/callback}}',
                 'bg_style' => 'primary',
             ]),
         ];
@@ -556,7 +556,7 @@ final class StyleguideShowcasePages
                     'items' => [
                         ['icon' => 'sparkles', 'title' => 'shadcn/ui — shadcn', 'description' => 'Components, design tokens, the OKLCH theme model and the preset format all come from shadcn/ui. Desiderio follows it one to one. Thank you.', 'link' => 'https://ui.shadcn.com'],
                         ['icon' => 'zap', 'title' => 'Tailwind CSS — Tailwind Labs', 'description' => 'Tailwind v4 compiles the whole CSS bundle with @source scanning and cascade layers. Nothing runs in the browser. Thank you, Tailwind Labs.', 'link' => 'https://tailwindcss.com'],
-                        ['icon' => 'message-circle', 'title' => 'The AI layer — Netresearch', 'description' => 'nr_llm and nr_vault add LLM access and an encrypted vault for API keys. Thank you, Netresearch DTT GmbH.', 'link' => 'https://github.com/netresearch'],
+                        ['icon' => 'message-circle', 'title' => 'The AI layer — Netresearch', 'description' => 'nr_llm and nr_vault add LLM access and an encrypted vault for API keys. Thank you, Netresearch DTT GmbH (now Lufox Digital GmbH).', 'link' => 'https://github.com/lufox-digital'],
                         ['icon' => 'book-open', 'title' => 'The integration extensions', 'description' => 'The template sets cover Powermail by in2code, News by Georg Ringer, Blog by TYPO3 GmbH and Apache Solr for TYPO3 by dkd. Thank you all.', 'link' => '{{page:features}}'],
                         ['icon' => 'shield-check', 'title' => 'Friendly Captcha — Studio Mitte', 'description' => 'Bot protection without tracking, based on proof of work. Studio Mitte made it available for TYPO3. Thank you, and thanks to Friendly Captcha for the service.', 'link' => 'https://friendlycaptcha.com'],
                         ['icon' => 'monitor', 'title' => 'Prism and highlight.js', 'description' => 'Prism, by Lea Verou and contributors, highlights code blocks. highlight.js detects the language of snippets without a label. Thank you to both projects.', 'link' => 'https://prismjs.com'],

@@ -215,7 +215,7 @@ final class ShowcasePricingPages
                     'Free software, paid care',
                     'Desiderio and every tool in this lab are free, with every release. You pay when you want our time: answers, work by a date, or running your site.',
                     ['text' => 'See the plans', 'link' => '{{page:pricing}}'],
-                    ['text' => 'Download the demo', 'link' => '{{page:downloads}}'],
+                    ['text' => 'Request a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
                     ShowcaseHeroPhotos::for('how-we-earn'),
                 ),
                 // Benefit cards, not feature cards: they carry the icon and the

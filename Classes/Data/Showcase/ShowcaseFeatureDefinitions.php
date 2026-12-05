@@ -98,10 +98,10 @@ final class ShowcaseFeatureDefinitions
                 ]),
             ],
             'cta' => [
-                'header' => 'Try the AI tools on your own copy',
-                'description' => 'Download the demo site, add your own provider key and see every AI tool working. There is no AI fee from us.',
-                'text' => 'Download the demo',
-                'link' => '{{page:downloads}}',
+                'header' => 'See every AI tool at work',
+                'description' => 'Each AI tool runs in this lab; click through them online. A copy for your own provider key, or a guided demo, is available on request. There is no AI fee from us.',
+                'text' => 'Request a demo',
+                'link' => '{{page:desiderio-powermail/callback}}',
             ],
         ];
     }
@@ -153,7 +153,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Desiderio brings shadcn/ui to TYPO3 v14 as 244 elements in 10 groups, from heroes to pricing tables, charts and forms. Change the theme in the site settings, and every page follows without a rebuild.',
                 'primaryButton' => ['text' => 'Get Desiderio', 'link' => 'https://github.com/dirnbauer/desiderio'],
                 'secondaryButton' => ['text' => 'See every element', 'link' => '{{page:content-types}}'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-desiderio-home-hero-b85b6c67.webp', 'The home page, built from its own elements', 'Desiderio home page: the headline “Ship TYPO3 client sites in days, not weeks”, download and pricing buttons, an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-desiderio-home-hero-b85b6c67.webp', 'The home page, built from its own elements', 'Desiderio home page: the headline “Ship TYPO3 client sites in days, not weeks”, demo request and pricing buttons, an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every relaunch rebuilds the same sections', 'content' => '<p>You build heroes, pricing tables and footers again for each client, and editors wait for a developer to add a section. A new brand colour means CSS changes and another deployment. The budget goes into rework instead of content.</p>'],
             'tour' => [
@@ -207,7 +207,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install the Desiderio design system', 'code' => implode("\n", ['# Desiderio and the Visual Editor enhancements it requires are not on Packagist', 'composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git', 'composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git', 'composer require webconsulting/desiderio', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 cache:flush', '', '# Optional: a demo page tree with every element below page 1', 'vendor/bin/typo3 desiderio:styleguide:seed --parent=1', '', '# Optional: Innesto, then graft a registry component as a new element', 'composer config repositories.innesto vcs https://github.com/dirnbauer/innesto.git', 'composer require webconsulting/innesto:^2.3', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 innesto:add magicui/marquee --key partner-marquee'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>The agentic features in the Desiderio styleguide run on <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a>, the shared AI foundation for TYPO3 by Netresearch DTT GmbH. Thank you very much for building and sharing it.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>The agentic features in the Desiderio styleguide run on <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a>, the shared AI foundation for TYPO3 by Netresearch DTT GmbH (now Lufox Digital GmbH). Thank you very much for building and sharing it.</p>'],
             'cta' => ['header' => 'Start your next TYPO3 site on Desiderio', 'description' => 'Install Desiderio, enable its site sets and seed the demo page tree. Then pick a preset and start building pages.', 'text' => 'Get Desiderio', 'link' => 'https://github.com/dirnbauer/desiderio'],
         ];
     }
@@ -466,7 +466,7 @@ final class ShowcaseFeatureDefinitions
                     ['question' => 'When are changes saved?', 'answer' => 'Adding, removing and moving an entry save immediately; Reset does not undo them. Titles, visibility and field settings wait for the Visual Editor’s Save button. Removal asks for confirmation first.'],
                     ['question' => 'Can every collection be changed here?', 'answer' => 'Supported inline collections can add, move, hide and remove entries within their limits and your permissions. Required media, entries with nested lists and some workspace steps need the backend form. The inspector names the limit and links to that form.'],
                     ['question' => 'Does it need a special theme?', 'answer' => 'Field settings, link editing and the text toolbar work on Visual Editor sites. Collection controls use the site’s inline record definitions. The element library needs a catalogue provider for its previews.'],
-                    ['question' => 'Which versions does it support?', 'answer' => 'TYPO3 v14.3.7 or newer and PHP 8.4 or newer, with Visual Editor 1.10.2 or newer. Version 1.6 was checked on TYPO3 14.3.10 with Visual Editor 1.10.4.'],
+                    ['question' => 'Which versions does it support?', 'answer' => 'TYPO3 v14.3.7 or newer and PHP 8.4 or newer, with Visual Editor 1.10.2 or newer. In this lab it runs with Visual Editor {{installed:friendsoftypo3/visual-editor}}.'],
                     ['question' => 'What does it cost to run?', 'answer' => 'It is free under GPL-2.0-or-later and ships through Composer and Git. Features can be restricted per installation, user or page tree. Collection editing is opt-in for each user.'],
                 ],
             ],
@@ -768,7 +768,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Image Workbench', 'code' => implode("\n", ['# Not on Packagist: add the Git repository first', 'composer config repositories.image-workbench vcs https://github.com/dirnbauer/typo3-image-workbench.git', 'composer require webconsulting/image-workbench', 'vendor/bin/typo3 extension:setup'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Image generation in Image Workbench runs through <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH, which keeps models, budgets and costs in one place. Thank you very much for building and maintaining it.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Image generation in Image Workbench runs through <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), which keeps models, budgets and costs in one place. Thank you very much for building and maintaining it.</p>'],
             'cta' => ['header' => 'Let editors fix images where they find them', 'description' => 'Install Image Workbench and open the file list: Edit image is ready for JPEG, PNG and WebP files. Add an nr-llm image configuration to switch on generation.', 'text' => 'Get Image Workbench', 'link' => 'https://github.com/dirnbauer/typo3-image-workbench'],
         ];
     }
@@ -993,7 +993,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Jev', 'code' => implode("\n", ['composer config repositories.webcon-jev vcs https://github.com/dirnbauer/typo3-webcon-jev.git', 'composer require webconsulting/webcon-jev', 'vendor/bin/typo3 extension:setup', '# Put your TypeSafe key into TYPESAFE_API_KEY, then move it into nr-vault:', 'vendor/bin/typo3 webcon-jev:token:import', 'vendor/bin/typo3 webcon-jev:ping'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-vault', 'link' => 'https://github.com/lufox-digital/t3x-nr-vault', 'text' => '<p>Jev keeps its TypeSafe API token in <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> by Netresearch DTT GmbH, so the secret never sits in a configuration file. Thank you very much for building and maintaining it.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-vault', 'link' => 'https://github.com/lufox-digital/t3x-nr-vault', 'text' => '<p>Jev keeps its TypeSafe API token in <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), so the secret never sits in a configuration file. Thank you very much for building and maintaining it.</p>'],
             'cta' => ['header' => 'Let your forms read before they route', 'description' => 'Install Jev, store a TypeSafe key and try a decision in the playground before any form uses it.', 'text' => 'Try the demo', 'link' => '{{page:desiderio-powermail-jev/support-triage}}'],
         ];
     }
@@ -1155,7 +1155,7 @@ final class ShowcaseFeatureDefinitions
             'abstract' => 'This lab’s backend chat is nr-mcp-agent by Netresearch, on their nr-llm. It answers with TYPO3’s own tools and waits for your approval before any change.',
             'hero' => [
                 'header' => 'Ask TYPO3. Approve every change.',
-                'subheadline' => 'The AI chat in this lab is nr-mcp-agent by Netresearch DTT GmbH. Ask in plain language: it looks things up with your permissions and stops before every write.',
+                'subheadline' => 'The AI chat in this lab is nr-mcp-agent by Netresearch DTT GmbH (now Lufox Digital GmbH). Ask in plain language: it looks things up with your permissions and stops before every write.',
                 'primaryButton' => ['text' => 'Get nr-mcp-agent', 'link' => self::NR_MCP_AGENT_URL],
                 'secondaryButton' => ['text' => 'See the Netresearch stack', 'link' => '{{page:ai/netresearch-talk/modular-ai-stack|ai/nr-llm-manual}}'],
                 'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-start-3db0b926.webp', 'Ask in plain language', 'AI Chat module by Netresearch in the shadcn/ui look: the chat list, a question about the pages below Features and the answer as a table of page IDs and titles.', 'Live screenshot from the TYPO3 v14 lab.'),
@@ -1233,7 +1233,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install the AI chat', 'code' => implode("\n", ['composer require netresearch/nr-mcp-agent', 'vendor/bin/typo3 extension:setup', '# Needs nr-llm with a tool-capable model and a task for the chat:', '# set the task uid as llmTaskUid in the extension configuration.', '# Then open AI > AI Chat in the backend.'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-mcp-agent, the AI chat', 'link' => self::NR_MCP_AGENT_URL, 'text' => '<p>The chat on this page is <a href="' . self::NR_MCP_AGENT_URL . '">nr-mcp-agent</a> by Netresearch DTT GmbH, published as open source. It runs on their <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-mcp-agent, the AI chat', 'link' => self::NR_MCP_AGENT_URL, 'text' => '<p>The chat on this page is <a href="' . self::NR_MCP_AGENT_URL . '">nr-mcp-agent</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), published as open source. It runs on their <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>'],
             'cta' => ['header' => 'Put Netresearch’s AI chat into your backend', 'description' => 'Install nr-mcp-agent, set up nr-llm and start asking. Every change still waits for your approval.', 'text' => 'Get nr-mcp-agent', 'link' => self::NR_MCP_AGENT_URL],
         ];
     }
@@ -1310,7 +1310,7 @@ final class ShowcaseFeatureDefinitions
             ],
             'install' => ['header' => 'Install nr-llm', 'code' => implode("\n", ['composer require netresearch/nr-llm', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 vault:init   # first install only: creates the nr-vault master key', '# Then open AI > Setup > Setup Wizard, add your provider and store its key in nr-vault.'])],
             // vendor/netresearch/nr-llm/composer.json and ext_emconf.php name the company only
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm'],
             'cta' => ['header' => 'Give every AI feature one foundation', 'description' => 'Install nr-llm, run the Setup Wizard and name your configurations. Keys stay encrypted, and costs stay visible.', 'text' => 'Get nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm'],
         ];
     }
@@ -1368,8 +1368,8 @@ final class ShowcaseFeatureDefinitions
                 // The heading thanks Netresearch and the community by name; the text names everyone.
                 'names' => ['Netresearch', 'the TYPO3 community'],
                 'project' => 'the vendored skills',
-                'link' => 'https://github.com/netresearch',
-                'text' => '<p>20 of the 61 skills are vendored unchanged and pinned: 16 from <a href="https://github.com/netresearch">Netresearch DTT GmbH</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p>'
+                'link' => 'https://github.com/lufox-digital',
+                'text' => '<p>20 of the 61 skills are vendored unchanged and pinned. 16 come from <a href="https://github.com/lufox-digital">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p>'
                     . '<p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href="https://www.mtug.de/">MTUG</a>, which you can also follow on <a href="https://www.meetup.com/munich-typo3-user-group">Meetup</a>. Like <a href="https://www.typo3camp-muenchen.de/">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>',
             ],
             'cta' => ['header' => 'Give your coding agent our TYPO3 rules', 'description' => 'One clone and one install script give Claude Code, Codex, Cursor and Gemini the same TYPO3 knowledge. Start with the ten superfeatures.', 'text' => 'Get the skills', 'link' => $repo],
@@ -1441,7 +1441,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Skillflow', 'code' => implode("\n", ['composer config repositories.skillflow vcs https://github.com/dirnbauer/skillflow.git', 'composer require webconsulting/skillflow:^1.9', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 cache:flush', '# Catalogue: add the site set webconsulting/skillflow-solr to your site'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Skillflow builds on <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH: the skills it runs, the providers and the models all live there. Thank you very much for this solid foundation.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Skillflow builds on <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH): the skills it runs, the providers and the models all live there. Thank you very much for this solid foundation.</p>'],
             'cta' => ['header' => 'Give every draft the same review', 'description' => 'Install Skillflow, connect a skill repository in nr_llm and assign your first skill to a workspace stage. It runs on TYPO3 v14.3 with PHP 8.4.', 'text' => 'Get Skillflow', 'link' => 'https://github.com/dirnbauer/skillflow'],
         ];
     }
@@ -1505,7 +1505,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Skillspector', 'code' => implode("\n", ['composer config repositories.skillspector vcs https://github.com/dirnbauer/typo3-skillspector.git', 'composer require webconsulting/skillspector:^1.2', 'vendor/bin/typo3 extension:setup --extension=skillspector', '# Optional: the NVIDIA scanner', 'uv tool install git+https://github.com/NVIDIA/skillspector.git'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Skillspector checks the agent skills that <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH manages, and reviews them with the models configured there. Thank you very much for building and maintaining it.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>Skillspector checks the agent skills that <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH) manages, and reviews them with the models configured there. Thank you very much for building and maintaining it.</p>'],
             'cta' => ['header' => 'Check your skills before you trust them', 'description' => 'Install Skillspector next to nr_llm and click Check all skills. Nothing is hidden until an administrator decides.', 'text' => 'Get Skillspector', 'link' => 'https://github.com/dirnbauer/typo3-skillspector'],
         ];
     }
@@ -1647,7 +1647,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Abilities Registry', 'code' => implode("\n", ['composer config repositories.typo3-abilities vcs https://github.com/dirnbauer/typo3-abilities.git', 'composer require webconsulting/typo3-abilities:^1.3', 'vendor/bin/typo3 extension:setup --extension=abilities', 'vendor/bin/typo3 abilities:list'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>The ability catalogue also lists the agent skills of <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH. Thank you very much for this shared AI foundation for TYPO3.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>The ability catalogue also lists the agent skills of <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH). Thank you very much for this shared AI foundation for TYPO3.</p>'],
             'cta' => ['header' => 'Give agents rules before you give them access', 'description' => 'Register an ability once, and MCP, the CLI, REST and the backend follow the same policy. Every attempt lands in the trace log.', 'text' => 'Get the extension', 'link' => 'https://github.com/dirnbauer/typo3-abilities'],
         ];
     }
@@ -1794,7 +1794,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Agent Nexus', 'code' => implode("\n", ['composer config repositories.agent-nexus vcs https://github.com/dirnbauer/typo3-agent-nexus.git', 'composer require webconsulting/agent-nexus:^4.0', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 cache:flush', '# Optional: build the demo site', 'vendor/bin/typo3 agentnexus:seed-site --base=https://example.com/'])],
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>When <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH is installed, the Agent Nexus widgets answer with a real language model. Thank you very much for this shared AI foundation for TYPO3.</p>'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>When <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH) is installed, the Agent Nexus widgets answer with a real language model. Thank you very much for this shared AI foundation for TYPO3.</p>'],
             'cta' => ['header' => 'Show your next client a working agent', 'description' => 'Install Agent Nexus, run the seed command and open the five demos. Every checkout and payment stays simulated.', 'text' => 'Get Agent Nexus', 'link' => 'https://github.com/dirnbauer/typo3-agent-nexus'],
         ];
     }
@@ -2196,7 +2196,7 @@ final class ShowcaseFeatureDefinitions
             ],
             'install' => ['header' => 'Install nr-vault', 'code' => implode("\n", ['composer require netresearch/nr-vault:^1.1', 'vendor/bin/typo3 extension:setup', '# Generate the master key, then store the first secret', 'vendor/bin/typo3 vault:init', 'vendor/bin/typo3 vault:store <identifier>'])],
             // vendor/netresearch/nr-vault/composer.json and ext_emconf.php
-            'credits' => ['names' => ['Netresearch DTT GmbH'], 'project' => 'nr-vault', 'link' => 'https://github.com/lufox-digital/t3x-nr-vault'],
+            'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-vault', 'link' => 'https://github.com/lufox-digital/t3x-nr-vault'],
             'cta' => ['header' => 'Move your API keys into the vault', 'description' => 'Install nr-vault, generate a master key and store your first secret. The audit log starts with the first read.', 'text' => 'View on GitHub', 'link' => 'https://github.com/lufox-digital/t3x-nr-vault'],
         ];
     }

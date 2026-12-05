@@ -102,8 +102,9 @@ final class ShowcaseVisualEditorInlinePage
                 case 'legal-links':
                     $fields['link_items'] = [
                         ['label' => 'Privacy', 'link' => '{{page:privacy}}'],
-                        ['label' => 'Terms', 'link' => '{{page:terms}}'],
+                        // The demo site has no terms page; its legal pages are these three.
                         ['label' => 'Imprint', 'link' => '{{page:imprint}}'],
+                        ['label' => 'Accessibility', 'link' => '{{page:accessibility}}'],
                     ];
                     break;
                 case 'office-hours':

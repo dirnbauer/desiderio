@@ -364,7 +364,7 @@ final class ShowcaseAudiencePages
                     'items' => [
                         ['icon' => 'sparkles', 'title' => 'Design included', 'description' => 'You get shadcn/ui components, checked colour contrast, dark mode and 5 icon libraries. Clients see a finished design system.', 'link' => '{{page:themes}}'],
                         ['icon' => 'book-open', 'title' => 'Quality checks included', 'description' => 'PHPStan level 8, more than 900 automated tests and a template audit come with the package. Clients get the checks of a large agency.', 'link' => '{{page:technical-features}}'],
-                        ['icon' => 'zap', 'title' => 'Live demos for prospects', 'description' => 'Seed the demo site on a test DDEV project and send the prospect a link. A working demo shows more than a PDF offer.', 'link' => '{{page:downloads}}'],
+                        ['icon' => 'zap', 'title' => 'Live demos for prospects', 'description' => 'Send the prospect a link to this live demo site, or book a guided demonstration with us. A working demo shows more than a PDF offer.', 'link' => '{{page:desiderio-powermail/callback}}'],
                         ['icon' => 'users', 'title' => 'Support when needed', 'description' => 'Studio adds answers from the maintainers within 2 business days and the maintenance promise, from your first live client site.', 'link' => '{{page:pricing}}'],
                     ],
                 ]),

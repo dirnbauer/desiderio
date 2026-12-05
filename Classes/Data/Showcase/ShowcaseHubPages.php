@@ -8,7 +8,7 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  * The first-level hubs of the menu that have no chapter of their own: Product
  * (the elements, themes, tech facts and Innesto below it) and Lab and
  * resources (the lab overview, the other sites of the installation, news, the
- * Powermail Lab, the usability talk, the download and the documentation).
+ * Powermail Lab, the usability talk and the documentation).
  * Features and AI are built in ShowcaseFeaturePages, Solutions in
  * ShowcaseAudiencePages, Pricing in ShowcasePricingPages.
  *
@@ -89,10 +89,10 @@ final class ShowcaseHubPages
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_ctabanner', [
-                    'header' => 'Try every element on your own machine',
-                    'description' => 'Download this complete demo site and run it in DDEV, with all 244 elements and every extension.',
-                    'cta_text' => 'Download the demo',
-                    'cta_link' => '{{page:downloads}}',
+                    'header' => 'Click through every element',
+                    'description' => 'All 244 elements and every extension run in this lab online. A copy for your own DDEV, or a guided demo, is available on request.',
+                    'cta_text' => 'Request a demo',
+                    'cta_link' => '{{page:desiderio-powermail/callback}}',
                     'bg_style' => 'primary',
                 ]),
             ],
@@ -113,15 +113,15 @@ final class ShowcaseHubPages
             'navTitle' => 'Lab and resources',
             'slug' => '/resources',
             'seoTitle' => 'The webconsulting TYPO3 lab and resources',
-            'abstract' => 'What this TYPO3 v14 lab runs: Desiderio, Astryx, our software and ten template sites, plus news, demo forms, a usability talk and the download.',
-            'description' => 'One TYPO3 v14 installation, live and free: Desiderio, Astryx, our software, template sites, news, the Powermail Lab and the demo to download.',
+            'abstract' => 'What this TYPO3 v14 lab runs: Desiderio, Astryx, our software and ten template sites, plus news, demo forms and a usability talk.',
+            'description' => 'One TYPO3 v14 installation, live and free to click through: Desiderio, Astryx, our software, template sites, news and the Powermail Lab. A copy on request.',
             'parentSlug' => null,
             'content' => [
                 ShowcaseBlocks::salesHero(
                     'The lab',
                     'The webconsulting TYPO3 lab',
                     'One TYPO3 v14 installation runs Desiderio, Astryx, our software and ten template sites. Everything here is live, free and seeded by command.',
-                    ['text' => 'Download the demo', 'link' => '{{page:downloads}}'],
+                    ['text' => 'Request a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
                     ['text' => 'Read the strategy', 'link' => '{{page:typo3-v14-strategy}}'],
                     ShowcaseHeroPhotos::for('resources'),
                 ),

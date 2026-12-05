@@ -1,0 +1,153 @@
+/* Rich text while it is edited in the page (Visual Editor).
+
+   In edit mode EXT:visual_editor mounts a CKEditor 5 instance in every rich
+   text field, so the copy no longer sits directly in its wrapper:
+
+     .d-richtext > ve-editable-rich-text > .ck.ck-editor > .ck-editor__main
+       > .ck-content[contenteditable] > p, h2, ul, blockquote ...
+
+   Two things follow, and this file and the generated end of desiderio.css
+   answer them:
+
+   1. Rules written with a child combinator (".d-richtext > * + *") no
+      longer reach the copy. Build/Scripts/lib/richtext-css.mjs copies every
+      rule that is scoped to a rich-text wrapper (.d-richtext,
+      .ce-fsc__richtext, .ce-bodytext and the element classes that sit next
+      to .d-richtext in the templates) with ".ck-content.ck-editor__editable"
+      inserted after the wrapper: the copies of the partials go to the end of
+      desiderio.css, the copies of a content block's rules to a generated
+      section at the end of its own frontend.css (Content Blocks loads that
+      file only with the element, and a copy must apply exactly where its
+      original does). Each copy is two classes more specific than its
+      original, so Desiderio's own rules keep their order among themselves
+      and win over CKEditor's content defaults (".ck-content blockquote",
+      0-1-1) and its inline-editable rules (".ck.ck-editor__editable_inline
+      > :first-child", 0-3-0).
+
+   2. CKEditor's content defaults (editor.css of EXT:rte_ckeditor) paint
+      things the published page never has: a 5px quote bar with 1.5em
+      padding and italics, a grey background behind inline code, a 4px
+      bar for <hr>, Helvetica in black on the editable root. The rules below
+      take those properties back to what the page's layered styles
+      (Tailwind's preflight, the components layer) give them; where a
+      Desiderio rule sets the property, its generated copy wins over these.
+
+   Nothing here matches outside the editor: every selector needs
+   <ve-editable-rich-text> and .ck-content, which the published page does not
+   have. The editing affordances (the field outline, placeholder, selection,
+   widget and table handles) are CKEditor UI rules and Visual Editor rules
+   on other properties or elements, so they stay. */
+
+/* The editable root inherits the wrapper's type instead of CKEditor's
+   --ck-content-* defaults (Helvetica, medium, #000, line-height 1.5) and the
+   inline editable's text-align: left ("[dir=ltr]", 0-3-0); the page has
+   start. 0-4-1. */
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck.ck-content.ck-editor__editable.ck-editor__editable_inline {
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    overflow-wrap: inherit;
+    word-break: inherit;
+    text-align: inherit;
+}
+
+/* CKEditor's inline editable gives its first and last child a 12px margin
+   (0-3-0); the page has none. 0-3-1, below the copies of Desiderio's
+   first-child rules, which come later in desiderio.css. */
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck.ck-editor__editable_inline > :first-child {
+    margin-top: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck.ck-editor__editable_inline > :last-child {
+    margin-bottom: revert-layer;
+}
+
+/* 0-1-2: above CKEditor's ".ck-content blockquote" (0-1-1), below every
+   generated Desiderio copy (at least 0-3-0). revert-layer hands the property
+   back to the layered styles, which is what the published page shows when
+   no unlayered rule sets it. */
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content blockquote {
+    border-left: revert-layer;
+    border-right: revert-layer;
+    font-style: revert-layer;
+    margin-left: revert-layer;
+    margin-right: revert-layer;
+    overflow: revert-layer;
+    padding-left: revert-layer;
+    padding-right: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content code {
+    background-color: revert-layer;
+    border-radius: revert-layer;
+    padding: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content pre {
+    background: revert-layer;
+    border: revert-layer;
+    border-radius: revert-layer;
+    color: revert-layer;
+    direction: revert-layer;
+    font-style: revert-layer;
+    min-width: revert-layer;
+    padding: revert-layer;
+    tab-size: revert-layer;
+    text-align: revert-layer;
+    white-space: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content hr {
+    background: revert-layer;
+    border: revert-layer;
+    display: revert-layer;
+    height: revert-layer;
+    margin: revert-layer;
+    vertical-align: revert-layer;
+    width: revert-layer;
+}
+
+/* Tables: CKEditor wraps them in figure.table and styles that wrapper, the
+   cells and the caption with selectors up to 0-2-3. */
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content figure.table {
+    display: revert-layer;
+    margin: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content figure.table > table {
+    border: revert-layer;
+    border-collapse: revert-layer;
+    border-spacing: revert-layer;
+    height: revert-layer;
+    width: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content figure.table > table :is(td, th) {
+    background: revert-layer;
+    border: revert-layer;
+    min-width: revert-layer;
+    padding: revert-layer;
+    text-align: revert-layer;
+    font-weight: revert-layer;
+}
+
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-content figure.table > :is(figcaption, table > caption) {
+    background-color: revert-layer;
+    caption-side: revert-layer;
+    color: revert-layer;
+    display: revert-layer;
+    font-size: revert-layer;
+    padding: revert-layer;
+    text-align: revert-layer;
+}
+
+/* List items: CKEditor's editing view wraps the text of a one-paragraph item
+   in span.ck-list-bogus-paragraph and makes it a block (0-2-0), so with
+   Desiderio's inside markers the marker stood on a line of its own. The
+   published page has the text directly in the <li>. */
+:where(.d-richtext, .ce-fsc__richtext, .ce-bodytext) ve-editable-rich-text .ck-editor__editable li > .ck-list-bogus-paragraph {
+    display: inline;
+}

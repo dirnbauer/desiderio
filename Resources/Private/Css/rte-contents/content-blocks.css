@@ -1,0 +1,14 @@
+/* The content-block look only (rte-contents-desiderio.css, preset "desiderio").
+
+   Content blocks give code and kbd no colour or padding of their own (the
+   page shows them in the surrounding ink, without a box), but two
+   !important rules of TYPO3's backend.css do: ".text-code, code { color:
+   var(--typo3-text-color-code) !important }" and kbd's "padding: 0
+   var(--typo3-kbd-padding-x) !important". */
+body :where(code) {
+    --typo3-text-color-code: currentColor;
+}
+
+body :where(kbd) {
+    padding: 0 !important;
+}

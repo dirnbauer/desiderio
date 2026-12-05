@@ -1,0 +1,15 @@
+/* The classic-content look only (rte-contents-classic.css, preset "default").
+
+   Two !important rules of TYPO3's backend.css reach the editor's code and
+   kbd: ".text-code, code { color: var(--typo3-text-color-code) !important }"
+   and kbd's "padding: 0 var(--typo3-kbd-padding-x) !important". The values
+   are those of 10-classic-content.css (":where(code, kbd, samp) { color:
+   var(--foreground); padding: 0.08em 0.32em }"); the parity check
+   (Tests/E2E/rte-editing-parity.spec.js) fails when they drift apart. */
+body :where(code) {
+    --typo3-text-color-code: var(--foreground);
+}
+
+body :where(kbd) {
+    padding: 0.08em 0.32em !important;
+}

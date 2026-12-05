@@ -1,0 +1,37 @@
+/* End of the RTE content stylesheet: what only the editor needs. */
+
+/* The page caps rich text at a reading width inside its layout; the editor's
+   frame already is the layout, and a capped editable would leave an empty
+   strip next to the text. */
+body {
+    max-width: none;
+}
+
+/* Text-part language (the "Language" button) has no look on the page.
+   TYPO3's contents.css set it in italics, which read as emphasis; a quiet
+   dotted underline marks it for the editor only. */
+body span[lang] {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+}
+
+/* Links that point to a missing page or file: TYPO3's contents.css marks
+   them with !important rules, which still win; nothing here touches
+   a[data-rte-error]. */
+
+/* CKEditor wraps the text of a one-paragraph list item in
+   span.ck-list-bogus-paragraph and makes it a block; with Desiderio's inside
+   markers the marker would stand on a line of its own. */
+body li > .ck-list-bogus-paragraph {
+    display: inline;
+}
+
+/* TYPO3's backend.css: ".text-muted { color: var(--typo3-text-color-variant)
+   !important }". The Style class "Muted" has the same name; the variable it
+   reads is the way in. Both looks use the muted ink (10-classic-content.css,
+   27-richtext-style-classes.css). */
+body {
+    --typo3-text-color-variant: var(--muted-foreground);
+}

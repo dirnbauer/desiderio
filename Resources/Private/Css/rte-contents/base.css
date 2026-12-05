@@ -1,0 +1,199 @@
+/* Start of the RTE content stylesheet (Resources/Public/Css/rte-contents.css).
+
+   rte_ckeditor fetches the file, prefixes every selector with
+   "#<editor id> .ck-content" (a leading body, html or :root becomes that
+   prefix) and adopts it into the backend document. Four other sources style
+   the same elements there: the backend's own CSS (Bootstrap's reboot: pink
+   code, dark kbd, heading margins), TYPO3's contents.css (appended before
+   this file by Editor/Base.yaml: italic quotes and language parts, list
+   padding, the backend font), CKEditor's content defaults (quote bar, code
+   background, hr bar, table frames) and CKEditor's inline editable (12px
+   first and last child margin, text-align: left).
+
+   The build writes every "body" here and in the generated rules as
+   "body:not(#desiderio-rte)", which the prefix turns into
+   "#<editor id> .ck-content:not(#desiderio-rte)": one id above all of those
+   sources, while Desiderio's own rules keep their order among themselves.
+
+   This file is the page's base for rich text: the values Tailwind's
+   preflight gives on the published page, and "revert" (the browser's
+   default) for what the preflight leaves alone. Then come the components
+   layer's rules for .ce-bodytext and Desiderio's rich-text rules, generated
+   from Resources/Private/Tailwind/desiderio.css, 10-classic-content.css and
+   24-richtext-lists.css, and editor.css. */
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--d-text-base, 1rem);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: start;
+}
+
+body :where(h1, h2, h3, h4, h5, h6, p, blockquote, figure, figcaption, pre, hr, ul, ol, li, dl, dt, dd, table, caption, thead, tbody, tr, th, td, code, kbd, samp, mark, small, abbr, cite, del, ins, sub, sup, a, strong, b, em, i, s, u, q, span, br) {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    border-color: var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    min-width: revert;
+    overflow: revert;
+    opacity: revert;
+    outline-offset: revert;
+}
+
+body :where(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: revert;
+}
+
+body :where(blockquote, span[lang], cite, q, pre) {
+    font-style: revert;
+}
+
+body :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+body :where(b, strong) {
+    font-weight: bolder;
+}
+
+body :where(code, kbd, samp, pre) {
+    color: inherit;
+    font-family: var(--font-mono, monospace);
+    font-size: 1em;
+    font-weight: revert;
+}
+
+/* TYPO3's backend.css draws kbd as a key cap (inline-flex, fixed height,
+   outline, bold). */
+body :where(kbd) {
+    display: revert;
+    height: revert;
+    vertical-align: revert;
+    align-items: revert;
+    justify-content: revert;
+    gap: revert;
+    outline: revert;
+}
+
+/* Bootstrap's .lead (font-weight 300) and .small in the backend: the Style
+   classes of the RTE share their names. */
+body :where(.lead, .small) {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+body :where(pre) {
+    display: revert;
+    white-space: revert;
+    word-wrap: revert;
+    tab-size: revert;
+    text-align: revert;
+    direction: revert;
+}
+
+body :where(small) {
+    font-size: 80%;
+}
+
+body :where(mark) {
+    background-color: Mark;
+    color: MarkText;
+}
+
+body :where(sub, sup) {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+}
+
+body :where(sub) {
+    bottom: -0.25em;
+}
+
+body :where(sup) {
+    top: -0.5em;
+}
+
+body :where(ol, ul) {
+    list-style: none;
+}
+
+body :where(li) {
+    display: revert;
+}
+
+body :where(hr) {
+    display: revert;
+    width: revert;
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+    vertical-align: revert;
+}
+
+body :where(table) {
+    width: revert;
+    height: revert;
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+    border-spacing: revert;
+}
+
+body :where(caption, figcaption) {
+    caption-side: revert;
+    color: inherit;
+    display: revert;
+    font-size: revert;
+    text-align: revert;
+}
+
+body :where(th) {
+    font-weight: revert;
+    text-align: revert;
+}
+
+body :where(abbr[title]) {
+    text-decoration: underline dotted;
+}
+
+/* CKEditor's figure.table wrapper. Its class "table" is a component of the
+   backend (TYPO3's .table: font-size, margin, width; Bootstrap's
+   ".table > :not(caption) > * > *": colour, background, padding and border
+   of the table's rows). On the page the same class meets Tailwind's utility
+   ".table { display: table }", so that is what the figure shows here too. */
+body :where(figure.table) {
+    display: table;
+    float: revert;
+    width: revert;
+    font-size: inherit;
+}
+
+body :where(figure.table > table > * > *) {
+    color: inherit;
+}
+
+/* CKEditor's inline editable: 12px margin above the first and below the
+   last block. */
+body > :where(:first-child) {
+    margin-top: 0;
+}
+
+body > :where(:last-child) {
+    margin-bottom: 0;
+}

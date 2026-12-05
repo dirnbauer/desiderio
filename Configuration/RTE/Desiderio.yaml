@@ -11,6 +11,16 @@ imports:
 
 editor:
   config:
+    # The rich-text look of Desiderio's content blocks inside the backend
+    # form's editor. Build/Scripts/build-desiderio-css.mjs generates it from
+    # the content blocks' own frontend.css (the value most of them use for
+    # each property) and the theme tokens, colours as light-dark() so the
+    # editing area follows the backend's colour scheme. TYPO3 appends this to
+    # the list of Editor/Base.yaml, so its contents.css still loads first; the
+    # stylesheet takes back what that file and CKEditor's content defaults set.
+    contentsCss:
+      - 'EXT:desiderio/Resources/Public/Css/rte-contents-desiderio.css'
+
     importModules:
       - { module: '@ckeditor/ckeditor5-basic-styles', exports: ['Code'] }
       - { module: '@ckeditor/ckeditor5-language', exports: ['TextPartLanguage'] }

@@ -236,7 +236,13 @@ body {
 }
 
 .desiderio-main > :is(.desiderio-breadcrumb, .desiderio-page-title-container),
-:is(.desiderio-main > .desiderio-section, .desiderio-main > * > .desiderio-section, .desiderio-corporate-template__content > .desiderio-section):first-of-type {
+:is(.desiderio-main > .desiderio-section, .desiderio-main > * > .desiderio-section, .desiderio-corporate-template__content > .desiderio-section):first-of-type,
+/* The Visual Editor wraps every content element in <ve-content-element>
+   (inside a <ve-content-area>), so in edit mode the opening section is the
+   only child of the first wrapper. Separate selectors, not more :is()
+   arguments: :is() takes its most specific argument, and the published page
+   must keep the specificity it has. */
+:is(.desiderio-main, .desiderio-main > *, .desiderio-corporate-template__content) > ve-content-element:first-of-type > .desiderio-section {
     --muted-foreground: color-mix(in oklch, var(--d-muted-ink) 80%, var(--foreground));
     /* The theme resolves its --d-* aliases once on <body>; re-point the one
        the elements read for lead copy (the hero subheadline among them). */
@@ -254,6 +260,7 @@ body {
 
 .desiderio-main > .desiderio-section.bg-background:first-of-type,
 .desiderio-main > * > .desiderio-section.bg-background:first-of-type,
+:is(.desiderio-main, .desiderio-main > *) > ve-content-element:first-of-type > .desiderio-section.bg-background,
 .desiderio-main > .desiderio-breadcrumb + .bg-background,
 .desiderio-main > .desiderio-page-title-container + .bg-background {
     background-color: transparent;

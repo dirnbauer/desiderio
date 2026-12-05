@@ -32,12 +32,24 @@ final class RteCombinationFixtures
 
     private const int BLOCK_COUNT = 100;
 
+    /**
+     * A table after the 100 blocks: a caption and a header row, the parts
+     * the editors style on their own (CKEditor wraps tables in figure.table
+     * and puts the caption in a figcaption). Written the way CKEditor stores
+     * it, so saving the record from either editor leaves it unchanged.
+     */
+    public const string TABLE_FIXTURE = '<figure class="table"><table><thead><tr><th>Day</th><th>Hours</th><th>Channel</th></tr></thead>'
+        . '<tbody><tr><td>Monday to Thursday</td><td>8:00–17:00</td><td>Phone and chat</td></tr>'
+        . '<tr><td>Friday</td><td>8:00–13:00</td><td>Chat</td></tr></tbody></table>'
+        . '<figcaption>Support desk hours</figcaption></figure>';
+
     public static function bodytext(): string
     {
         $blocks = [];
         foreach (self::blockSequence() as $index => $tag) {
             $blocks[] = self::renderBlock($tag, $index);
         }
+        $blocks[] = self::TABLE_FIXTURE;
 
         return implode("\n", $blocks);
     }

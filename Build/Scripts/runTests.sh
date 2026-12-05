@@ -27,7 +27,7 @@ export PHP
 echo "Using $("$PHP" -r 'echo PHP_VERSION;')"
 
 SUITES=("$SUITE")
-[[ "$SUITE" != all ]] || SUITES=(phpstan unit functional validate iconfonts powermail assets)
+[[ "$SUITE" != all ]] || SUITES=(phpstan unit functional validate iconfonts powermail richtext assets)
 for suite in "${SUITES[@]}"; do
     case "$suite" in
         phpstan) "$PHP" -d memory_limit=2G vendor/bin/phpstan analyse --no-progress ;;
@@ -41,6 +41,7 @@ for suite in "${SUITES[@]}"; do
         assets|tailwind|css) Build/Scripts/check-generated-assets.sh ;;
         iconfonts) npm run test:iconfonts ;;
         powermail) npm run test:powermail ;;
+        richtext) npm run test:richtext ;;
         *) echo "Unknown suite: $suite" >&2; exit 2 ;;
     esac
 done

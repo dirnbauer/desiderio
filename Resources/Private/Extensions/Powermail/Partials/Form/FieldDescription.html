@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:argument name="field" type="object" />
@@ -7,9 +8,10 @@
 <f:comment>
     The help text of a field, below its control. Controls point at it with
     aria-describedby (di:powermail.describedBy), so a screen reader reads it
-    after the label; the id is the one Powermail's own templates use.
+    after the label. The id holds the form's uid next to the marker, so two
+    forms on one page that share a marker (email) keep their texts apart.
 </f:comment>
 <f:if condition="{field.description}">
-    <p id="powermail_field_description_{field.marker}" data-slot="field-description" class="text-xs leading-normal text-muted-foreground">{field.description}</p>
+    <p id="{di:powermail.descriptionId(field: field)}" data-slot="field-description" class="text-xs leading-normal text-muted-foreground">{field.description}</p>
 </f:if>
 </html>

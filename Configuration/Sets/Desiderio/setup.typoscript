@@ -171,7 +171,8 @@ lib.parseFunc {
       }
     }
   }
-  allowTags = a, abbr, acronym, address, article, aside, b, bdo, big, blockquote, br, caption, center, cite, code, col, colgroup, dd, del, dfn, dl, div, dt, em, figure, font, footer, header, h1, h2, h3, h4, h5, h6, hr, i, img, ins, kbd, label, li, link, mark, meta, nav, ol, p, pre, q, s, samp, sdfield, section, small, span, strike, strong, sub, sup, table, thead, tbody, tfoot, td, th, tr, title, tt, u, ul, var
+  # figcaption: CKEditor stores a table's caption as figure.table > figcaption.
+  allowTags = a, abbr, acronym, address, article, aside, b, bdo, big, blockquote, br, caption, center, cite, code, col, colgroup, dd, del, dfn, dl, div, dt, em, figcaption, figure, font, footer, header, h1, h2, h3, h4, h5, h6, hr, i, img, ins, kbd, label, li, link, mark, meta, nav, ol, p, pre, q, s, samp, sdfield, section, small, span, strike, strong, sub, sup, table, thead, tbody, tfoot, td, th, tr, title, tt, u, ul, var
   denyTags = *
   sword = <span class="ce-sword">|</span>
   constants = 1
@@ -184,7 +185,10 @@ lib.parseFunc {
 
 lib.parseFunc_RTE < lib.parseFunc
 lib.parseFunc_RTE {
-  externalBlocks = article, aside, blockquote, div, dd, dl, footer, header, nav, ol, section, table, ul, pre
+  # figure and figcaption as in TYPO3's own lib.parseFunc_RTE (EXT:frontend):
+  # CKEditor stores a table as figure.table with a figcaption; without them
+  # the page got empty <p></p> before the figure and before the caption.
+  externalBlocks = article, aside, blockquote, div, dd, dl, footer, header, nav, ol, section, table, ul, pre, figure, figcaption
   externalBlocks {
     ol {
       stripNL = 1
@@ -217,6 +221,12 @@ lib.parseFunc_RTE {
       HTMLtableCells {
         addChr10BetweenParagraphs = 1
         default.stdWrap.parseFunc =< lib.parseFunc_RTE
+        # As TYPO3's own setup: cell text is not wrapped in a <p> (the
+        # editor has none either, and a paragraph margin made rows taller).
+        default.stdWrap.parseFunc.nonTypoTagStdWrap.encapsLines {
+          nonWrappedTag =
+          innerStdWrap_all.ifBlank =
+        }
       }
     }
     div {
@@ -224,6 +234,10 @@ lib.parseFunc_RTE {
       callRecursive = 1
     }
     article < .div
+    figure < .div
+    figcaption {
+      stripNL = 1
+    }
     aside < .article
     blockquote < .article
     dd < .article

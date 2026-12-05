@@ -63,7 +63,9 @@ final class RteCombinationFixturesTest extends TestCase
             $longestTextLength = max($longestTextLength, $textLength);
         }
 
-        self::assertCount(100, $blocks);
+        // The 100 blocks of the sequence, then the table.
+        self::assertCount(101, $blocks);
+        self::assertSame('figure', array_pop($blocks));
         self::assertLessThanOrEqual(20, $shortestTextLength);
         self::assertGreaterThanOrEqual(300, $longestTextLength);
 
@@ -72,6 +74,10 @@ final class RteCombinationFixturesTest extends TestCase
         }
 
         $xpath = new \DOMXPath($document);
+        self::assertSame(1, $this->countXpath($xpath, '//figure[@class="table"]/table/thead/tr'), 'one table, a header row');
+        self::assertSame(3, $this->countXpath($xpath, '//figure[@class="table"]/table/thead/tr/th'));
+        self::assertSame(1, $this->countXpath($xpath, '//figure[@class="table"]/figcaption'), 'with a caption');
+        self::assertSame(2, $this->countXpath($xpath, '//figure[@class="table"]/table/tbody/tr'));
         self::assertGreaterThan(0, $this->countXpath($xpath, '//*[@lang]'));
         self::assertGreaterThan(0, $this->countXpath($xpath, '//*[contains(concat(" ", normalize-space(@class), " "), " lead ")]'));
         self::assertGreaterThan(0, $this->countXpath($xpath, '//*[contains(concat(" ", normalize-space(@class), " "), " text-muted ")]'));

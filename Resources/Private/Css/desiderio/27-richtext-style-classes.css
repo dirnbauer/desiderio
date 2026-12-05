@@ -1,0 +1,23 @@
+/* The Style classes of the RTE in content-block rich text.
+
+   "Muted" (span.text-muted, Configuration/RTE/Desiderio.yaml) shares its
+   name with Tailwind's utility .text-muted, which paints the *surface* colour
+   --muted: on the page the phrase all but disappeared (oklch 0.97 on white).
+   Here it is the muted ink. --muted-foreground is solved per surface by the
+   theme (the opening section, primary bands and the dark scheme set their
+   own), so the phrase keeps 4.5:1 wherever the element stands; where the
+   element's text already is muted, the phrase matches it. Classic content
+   has the same rule in 10-classic-content.css. */
+.d-richtext .text-muted {
+    color: var(--muted-foreground);
+}
+
+/* Three elements paint their own surface behind the rich text (CTA Banner
+   and CTA Gradient in the primary colour, Callout in its tone) and set their
+   own text colour on it, but not a muted ink for it: the theme's muted ink
+   measured 1.04:1 on the banner, 1.05:1 on the gradient and 3.88:1 on the
+   callout (Tests/E2E/support/rte-muted-contrast.mjs). There "Muted" keeps the
+   element's text colour: no quieter ink of theirs reaches 4.5:1. */
+.d-richtext:is(.cta-banner__description, .cta-gradient__description, .callout__content) .text-muted {
+    color: inherit;
+}

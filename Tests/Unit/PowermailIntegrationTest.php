@@ -13,7 +13,9 @@ use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
 use Webconsulting\Desiderio\Command\PowermailDemoSeeder;
 use Webconsulting\Desiderio\Data\PowermailDemoFormDefinitions;
 use Webconsulting\Desiderio\Seeding\DatabaseSchemaHelper;
+use TYPO3Fluid\Fluid\View\TemplateView;
 use Webconsulting\Desiderio\ViewHelpers\Powermail\DescribedByViewHelper;
+use Webconsulting\Desiderio\ViewHelpers\Powermail\DescriptionIdViewHelper;
 
 final class PowermailIntegrationTest extends TestCase
 {
@@ -262,7 +264,8 @@ final class PowermailIntegrationTest extends TestCase
         $partials = __DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/';
         $description = (string)file_get_contents($partials . 'FieldDescription.html');
         self::assertStringContainsString('<f:if condition="{field.description}">', $description, 'No empty paragraph for a field without help text.');
-        self::assertStringContainsString('id="' . DescribedByViewHelper::ID_PREFIX . '{field.marker}"', $description);
+        self::assertStringContainsString('<p id="{di:powermail.descriptionId(field: field)}"', $description, 'The id comes from the same code as the aria-describedby value.');
+        self::assertStringContainsString('xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"', $description);
 
         foreach (['Input', 'Textarea', 'Select', 'Country', 'Date', 'Password', 'Location', 'Check', 'Radio', 'File', 'Captcha'] as $name) {
             $partial = (string)file_get_contents($partials . 'Field/' . $name . '.html');
@@ -324,6 +327,155 @@ final class PowermailIntegrationTest extends TestCase
         self::assertSame(['data-x' => '1'], $render($field('   '), ['data-x' => '1']), 'A blank description is none.');
         self::assertSame([], $render($field(''), null));
         self::assertSame(['data-x' => '1'], $render(new \stdClass(), ['data-x' => '1']), 'Anything that is no field leaves the attributes alone.');
+    }
+
+    /**
+     * Markers are unique per form only. Two forms on one page that both ask
+     * for an e-mail address must not share the id of the help text, or the
+     * second field's aria-describedby points at the first form's text.
+     */
+    public function testTwoFormsWithTheSameMarkerOnOnePageDescribeEachFieldWithItsOwnText(): void
+    {
+        $contact = $this->powermailField(11, 'email', 'We answer within a day.');
+        $newsletter = $this->powermailField(42, 'email', 'One mail a month, no more.');
+
+        $contactId = DescribedByViewHelper::descriptionId($contact);
+        $newsletterId = DescribedByViewHelper::descriptionId($newsletter);
+        self::assertSame('powermail_field_description_11_email', $contactId);
+        self::assertSame('powermail_field_description_42_email', $newsletterId);
+
+        // The page as a screen reader meets it: both forms' controls and help
+        // texts rendered by the real partial, one after the other.
+        $page = '';
+        foreach ([$contact, $newsletter] as $field) {
+            $page .= $this->renderDescription($field);
+            $page .= '<input aria-describedby="' . $this->describedBy($field, ['aria-describedby' => 'powermail_field_error_x'])['aria-describedby'] . '">';
+        }
+        $document = new \DOMDocument();
+        $document->loadHTML('<!doctype html><meta charset="utf-8"><body>' . $page . '</body>', LIBXML_NOERROR);
+        $xpath = new \DOMXPath($document);
+        $descriptions = $xpath->query('//p[@data-slot="field-description"]');
+        self::assertNotFalse($descriptions);
+        self::assertSame(2, $descriptions->length);
+        $ids = [];
+        foreach ($descriptions as $description) {
+            self::assertInstanceOf(\DOMElement::class, $description);
+            $ids[] = $description->getAttribute('id');
+        }
+        self::assertSame([$contactId, $newsletterId], $ids, 'Two different ids on one page.');
+
+        $inputs = $xpath->query('//input');
+        self::assertNotFalse($inputs);
+        foreach ([[0, 'We answer within a day.'], [1, 'One mail a month, no more.']] as [$index, $text]) {
+            $input = $inputs->item($index);
+            self::assertInstanceOf(\DOMElement::class, $input);
+            $tokens = explode(' ', $input->getAttribute('aria-describedby'));
+            self::assertSame('powermail_field_error_x', $tokens[0], 'An id that was there before stays, and stays first.');
+            $described = $document->getElementById($tokens[1]);
+            self::assertNotNull($described, 'aria-describedby points at an element on the page.');
+            self::assertSame($text, trim($described->textContent), 'Each field is described by its own text.');
+        }
+
+        self::assertSame('', $this->renderDescription($this->powermailField(11, 'phone', '')), 'No help text, no paragraph.');
+    }
+
+    public function testADuckTypedFieldWithoutAFormKeepsTheMarkerOnlyId(): void
+    {
+        $field = new class () {
+            public function getDescription(): string
+            {
+                return 'Include the country code.';
+            }
+
+            public function getMarker(): string
+            {
+                return 'phone';
+            }
+
+            public function getPage(): object
+            {
+                return new class () {
+                    public function getForm(): object
+                    {
+                        throw new \TypeError('Powermail\'s Page::getForm() without a form');
+                    }
+                };
+            }
+        };
+
+        self::assertSame('powermail_field_description_phone', DescribedByViewHelper::descriptionId($field));
+        $viewHelper = new DescriptionIdViewHelper();
+        $viewHelper->setArguments(['field' => $field]);
+        self::assertSame('powermail_field_description_phone', $viewHelper->render());
+        self::assertNull(DescribedByViewHelper::descriptionId(new \stdClass()));
+    }
+
+    private function powermailField(int $formUid, string $marker, string $description): object
+    {
+        $form = new class ($formUid) {
+            public function __construct(private readonly int $uid) {}
+
+            public function getUid(): int
+            {
+                return $this->uid;
+            }
+        };
+        $page = new class ($form) {
+            public function __construct(private readonly object $form) {}
+
+            public function getForm(): object
+            {
+                return $this->form;
+            }
+        };
+
+        return new class ($marker, $description, $page) {
+            public function __construct(private readonly string $marker, private readonly string $description, private readonly object $page) {}
+
+            public function getMarker(): string
+            {
+                return $this->marker;
+            }
+
+            public function getDescription(): string
+            {
+                return $this->description;
+            }
+
+            public function getPage(): object
+            {
+                return $this->page;
+            }
+        };
+    }
+
+    /**
+     * @param array<string, mixed> $attributes
+     * @return array<string, mixed>
+     */
+    private function describedBy(object $field, array $attributes): array
+    {
+        $viewHelper = new DescribedByViewHelper();
+        $viewHelper->setArguments(['field' => $field]);
+        $viewHelper->setRenderChildrenClosure(static fn(): array => $attributes);
+
+        return $viewHelper->render();
+    }
+
+    /**
+     * Renders Partials/Form/FieldDescription.html with standalone Fluid. The
+     * partial's f: namespace is TYPO3's; for this render it points at Fluid's
+     * own ViewHelpers, which hold f:if.
+     */
+    private function renderDescription(object $field): string
+    {
+        $source = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/FieldDescription.html');
+        $source = str_replace('http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers', 'http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers', $source);
+        $view = new TemplateView();
+        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($source);
+        $view->assign('field', $field);
+
+        return trim((string)$view->render());
     }
 
     /**

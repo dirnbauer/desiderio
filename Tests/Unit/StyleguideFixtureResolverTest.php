@@ -352,7 +352,7 @@ final class StyleguideFixtureResolverTest extends AbstractStyleguideSeedingTestC
         self::assertStringNotContainsString('Complete demo content', $description);
         self::assertStringNotContainsString('spacing, hierarchy, and responsive behavior', $description);
         self::assertStringContainsString('Accessible demo image', $imageAlt);
-        self::assertStringContainsString('Unsplash demo image', $imageSource);
+        self::assertStringContainsString('credited on the file reference', $imageSource);
         self::assertSame('https://example.com/desiderio/cta_link_1', $fields['cta_link']);
         self::assertSame('primary', $fields['color']);
         self::assertSame('primary', $fields['gradient_from']);

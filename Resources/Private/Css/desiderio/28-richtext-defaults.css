@@ -6,8 +6,8 @@
 
    Headings. 107 of 120 content blocks style no heading in their rich text, so
    an h2 there rendered as body text. The values are the ones the 13 blocks
-   that do style headings agree on (sharedRichTextLook(); the vote is in
-   docs/reports/2026-12-overhaul/wp9-rte-parity.md, and
+   that do style headings agree on (sharedRichTextLook() in
+   Build/Scripts/lib/richtext-css.mjs counts the vote, and
    Tests/JavaScript/RichTextEditing.test.mjs fails when this file and the vote
    part ways): foreground ink, semibold, snug, text-base, 24px after a block. */
 :where(.d-richtext) :where(h2, h3, h4, h5, h6) {

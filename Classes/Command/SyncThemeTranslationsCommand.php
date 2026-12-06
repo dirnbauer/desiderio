@@ -214,7 +214,8 @@ final class SyncThemeTranslationsCommand extends Command
         if ($backendUser instanceof BackendUserAuthentication) {
             // Live records only: a workspace the user last worked in must not
             // turn the update into workspace versions.
-            $backendUser->setWorkspace(0);
+            // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+            $backendUser->setTemporaryWorkspace(0);
         }
     }
 

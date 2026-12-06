@@ -1,7 +1,8 @@
 /**
  * The film's own music: a synthesiser for the bed under the narration (no generated music of a third party in
  * anything that is published). The same code as the webconsulting TYPO3 lab's
- * packages/site_package/Build/Film/lib/music.mjs; check.mjs beside it measures a bed, make.mjs writes the film's.
+ * packages/site_package/Build/Film/lib/music.mjs; check.mjs beside it measures a bed;
+ * Build/Scripts/render-film.mjs synthesises, measures and mixes the film's.
  *
  *   import { synthesise, writeWav } from './music/synthesiser.mjs';
  *   writeWav('calm.wav', synthesise('calm', 58.2, { seed: 2026 }));

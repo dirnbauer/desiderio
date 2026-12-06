@@ -17,7 +17,7 @@
  *   - the ending: the last 0.5 s below -50 dBFS, and the last chord (the held bar before the release) is the
  *     tonic: of the loop's chords its pitch classes match the sound there best.
  *
- * checkBed() is used by make.mjs too: the film's bed is measured before it is written.
+ * checkBed() is used by Build/Scripts/render-film.mjs too: the film's bed is measured before it is mixed.
  */
 
 import { spawnSync } from 'node:child_process';

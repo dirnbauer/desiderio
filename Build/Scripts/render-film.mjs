@@ -17,11 +17,15 @@
  * Needs ffmpeg with libx264, and the assets from
  * Build/Scripts/capture-film-assets.mjs.
  *
- * With Build/Film/audio/ in place (Build/Scripts/generate-film-audio.mjs)
- * the film gets its soundtrack: each narration line at its scene, the music
- * under it 15 LU below the voice and 10 % louder in the pauses, faded in and
- * out, then one measured gain to -16 LUFS and a peak limiter. The captions
- * in film.html come from the same narration.json.
+ * With the narration in Build/Film/audio/ (Build/Scripts/generate-film-audio.mjs)
+ * the film gets its soundtrack: each narration line at its scene, and under it
+ * the film's own music bed, synthesised by Build/Film/music/synthesiser.mjs
+ * from the repository alone to exactly the length it plays (from
+ * narration.json `musicAt` to the end of the last scene), 15 LU below the
+ * voice and 10 % louder in the pauses, faded in and out, then one measured
+ * gain to -16 LUFS and a peak limiter. The bed is measured
+ * (Build/Film/music/check.mjs) before it is mixed; no music file of anyone
+ * else is read. The captions in film.html come from the same narration.json.
  *
  * The film opens on a start card and ends on the plans card held still
  * (film.html, window.CLOCK): narration.json keeps scene times, and the
@@ -36,11 +40,15 @@ import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, re
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { synthesise, writeWav } from '../Film/music/synthesiser.mjs';
+import { checkBed } from '../Film/music/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = join(ROOT, 'Build/Film/out');
 const TARGET = join(ROOT, 'Resources/Public/Styleguide/Video');
 const AUDIO = join(ROOT, 'Build/Film/audio');
+/** The music bed (Build/Film/music/synthesiser.mjs): light, design-led. */
+const BED = 'bright';
 /** How far the music sits below the voice while it speaks, in LU. */
 const MUSIC_DB = 15;
 /** How much louder the music gets in the pauses: 10 %. */
@@ -77,6 +85,24 @@ function lufs(file) {
     return Number(match[1]);
 }
 
+/**
+ * The film's own bed, exactly `ms` long, as a WAV in Build/Film/out: synthesised
+ * and measured once (a bed that fails a check stops the render), then reused
+ * while the length stays the same.
+ */
+function bed(ms) {
+    const length = Math.round(ms);
+    const file = join(OUT, `music-${BED}-${length}ms-2026.wav`);
+    if (!existsSync(file)) {
+        const pcm = synthesise(BED, length / 1000);
+        const result = checkBed(pcm, { bed: BED, again: synthesise(BED, length / 1000) });
+        if (result.problems.length) throw new Error(`The ${BED} bed of ${length} ms fails: ${result.problems.join('; ')}`);
+        writeWav(file, pcm);
+        console.log(`music: ${BED}, ${length} ms, ${result.integratedLufs} LUFS, sha256 ${result.sha256.slice(0, 12)} (PCM)`);
+    }
+    return file;
+}
+
 function ffmpeg(args, input) {
     return new Promise((resolve, reject) => {
         const process = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: [input ? 'pipe' : 'ignore', 'inherit', 'inherit'] });
@@ -87,12 +113,13 @@ function ffmpeg(args, input) {
 }
 
 /**
- * Scores the film (soundtrack from Build/Film/audio/, when it is there),
- * names it and its poster by the film's hash and points the showcase at them.
+ * Scores the film (narration from Build/Film/audio/, when it is there, and the
+ * synthesised bed), names it and its poster by the film's hash and points the
+ * showcase at them.
  */
 async function finish(mp4, poster) {
     const narrationFile = join(AUDIO, 'narration.json');
-    if (existsSync(narrationFile) && existsSync(join(AUDIO, 'music.mp3'))) {
+    if (existsSync(narrationFile)) {
         const { lines: scenes, musicAt: sceneMusicAt = 0 } = JSON.parse(readFileSync(narrationFile, 'utf8'));
         const end = duration / 1000;
         // Scene times to film times: the scenes start LEAD ms into the film
@@ -100,15 +127,18 @@ async function finish(mp4, poster) {
         const lines = scenes.map((line) => ({ ...line, at: line.at + clock.lead }));
         const musicAt = sceneMusicAt + clock.lead;
         const until = (clock.lead + clock.content) / 1000;
+        // The film's own bed, exactly as long as it plays: its last chord
+        // rings out where the scenes end.
+        const music = bed(until * 1000 - musicAt);
         // The music sits MUSIC_DB below the voice while it speaks and rises by
         // exactly BREAK_LIFT in the pauses: a volume automation, not a
         // compressor, so nothing pumps. Both levels follow from the measured
-        // loudness of the stems, whatever the generator produced.
+        // loudness of the stems.
         const voiceLufs = lines.reduce((sum, line) => sum + lufs(join(AUDIO, line.file)), 0) / lines.length;
-        const musicGain = 10 ** ((voiceLufs - MUSIC_DB - lufs(join(AUDIO, 'music.mp3'))) / 20);
+        const musicGain = 10 ** ((voiceLufs - MUSIC_DB - lufs(music)) / 20);
         const speaking = lines.map((line) => `between(t,${(line.at - 100) / 1000},${(line.at + line.duration + 150) / 1000})`).join('+');
         const musicVolume = `${(musicGain * BREAK_LIFT).toFixed(5)}-${(musicGain * (BREAK_LIFT - 1)).toFixed(5)}*(${speaking})`;
-        const inputs = ['-i', join(AUDIO, 'music.mp3'), ...lines.flatMap((line) => ['-i', join(AUDIO, line.file)])];
+        const inputs = ['-i', music, ...lines.flatMap((line) => ['-i', join(AUDIO, line.file)])];
         // A take that ends on a stray fragment (narration.json `end`) is used
         // up to the end of its speech, with a 30 ms fade.
         const cut = (line) => (line.end ? `atrim=0:${line.end / 1000},afade=t=out:st=${(line.end - 30) / 1000}:d=0.03,` : '');
@@ -116,8 +146,8 @@ async function finish(mp4, poster) {
         const graph = [
             ...voices,
             `${lines.map((_, i) => `[v${i}]`).join('')}amix=inputs=${lines.length}:normalize=0[voice]`,
-            // The score may enter late (narration.json musicAt), so that its
-            // final chord lands under the last line.
+            // The bed enters at narration.json musicAt and ends with the
+            // scenes, its final chord under the last line.
             `[0:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${musicAt}|${musicAt},volume='${musicVolume}':eval=frame,afade=t=in:st=${musicAt / 1000}:d=1.2,afade=t=out:st=${until - 2.2}:d=2.2,apad=whole_dur=${end}[music]`,
             `[music][voice]amix=inputs=2:normalize=0,atrim=0:${end}[mix]`,
         ].join(';');
@@ -130,7 +160,7 @@ async function finish(mp4, poster) {
         await ffmpeg(['-i', mp4, '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=${gain}dB,alimiter=limit=0.84:level=false`, '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-movflags', '+faststart', '-t', String(end), scored]);
         unlinkSync(raw);
         renameSync(scored, mp4);
-        console.log(`soundtrack: ${lines.length} narration lines + music from ${musicAt} ms, ${MUSIC_DB} dB below the voice, +${Math.round((BREAK_LIFT - 1) * 100)}% in the pauses, ${gain} dB to -16 LUFS`);
+        console.log(`soundtrack: ${lines.length} narration lines + the ${BED} bed from ${musicAt} ms, ${MUSIC_DB} dB below the voice, +${Math.round((BREAK_LIFT - 1) * 100)}% in the pauses, ${gain} dB to -16 LUFS`);
     }
 
     mkdirSync(TARGET, { recursive: true });

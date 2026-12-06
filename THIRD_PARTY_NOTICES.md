@@ -41,7 +41,8 @@ stay on the machine that renders the film and are listed in `.gitignore`;
 `Build/Film/audio/narration.json` (the script and timings) is committed. The film's music is not
 generator output and contains no third-party material: the film's own code synthesises it from
 the repository alone (`Build/Film/music/synthesiser.mjs`, plain JavaScript, no sample;
-`Build/Film/music/make.mjs` writes the bed, `Build/Film/music/check.mjs` measures it).
+`Build/Scripts/render-film.mjs` synthesises the bed at the film's length, `Build/Film/music/check.mjs`
+measures it before it is mixed).
 `Resources/Public/Styleguide/Audio/editorial-brief.wav` is not generator output: a two-second
 440 Hz sine tone made for the audio element's demo.
 

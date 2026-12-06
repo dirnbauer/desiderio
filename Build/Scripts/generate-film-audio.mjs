@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * Generates the product film's soundtrack through fal.ai: one narration line
- * per scene (ElevenLabs text to speech) and an instrumental underscore
- * (ElevenLabs Music). Everything lands in Build/Film/audio/, together with
- * narration.json — the lines, where they start and how long they really are —
- * which film.html reads for the captions and render-film.mjs for the mix.
+ * Generates the product film's narration through fal.ai: one line per scene
+ * (ElevenLabs text to speech). The takes land in Build/Film/audio/, together
+ * with narration.json — the lines, where they start and how long they really
+ * are, and where the music enters — which film.html reads for the captions
+ * and render-film.mjs for the mix. The music is not made here: the film's own
+ * code synthesises it from the repository alone
+ * (Build/Film/music/synthesiser.mjs), and render-film.mjs mixes it.
  *
- *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs           # voice + music
- *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs --voice   # narration only
- *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs --music   # music only
- *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs --voice --line=7   # one line again
+ *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs                    # all narration lines
+ *   FAL_KEY=… node Build/Scripts/generate-film-audio.mjs --line=7           # one line again
  *   node Build/Scripts/generate-film-audio.mjs --trim                       # check the takes' endings, no API
  *
  * The voice is one of ElevenLabs' own library voices; it does not imitate a
- * real person. The music prompt describes a style, never an artist.
+ * real person.
  *
  * A take can end on a stray fragment: given the next line as context, the
  * voice starts that line's first sound ("s", "f") after a pause and the take
@@ -64,19 +64,10 @@ const LINES = [
 /** The voice: unhurried, soft and close, like a designer talking about a product he cares about. */
 const DELIVERY = { stability: 0.62, similarity_boost: 0.78, style: 0.18, speed: 0.9 };
 /**
- * The score. `at` is where it enters the film: the generator lets its music
- * resolve a few seconds before the requested length, so the cue starts late
- * and its final chord lands under the last line.
+ * Where the music enters the scenes (ms): the bed runs from here to the end of
+ * the last scene, so its final chord rings out under the last line.
  */
-const MUSIC = {
-    prompt: 'Elegant, modern, minimal electronic score for an 89-second design-led product film. Warm felt piano and '
-        + 'soft synth pads open quietly; from 16 seconds a gentle pulsing beat, light percussion and airy strings carry '
-        + 'a steady, optimistic momentum that keeps building. A bright, hopeful swell at 76 seconds, sustained at full '
-        + 'warmth through 84 seconds, then one long, resolved final chord that rings to the very last second at 89 '
-        + 'seconds. The music never stops or fades before 86 seconds. Calm, refined, confident. Instrumental only, no vocals.',
-    length: 89000,
-    at: 4000,
-};
+const MUSIC_AT = 4000;
 
 async function fal(endpoint, input) {
     const response = await fetch(`https://fal.run/${endpoint}`, {
@@ -128,8 +119,6 @@ function speechEnd(file) {
 }
 
 mkdirSync(AUDIO, { recursive: true });
-const only = process.argv.find((arg) => arg === '--voice' || arg === '--music');
-
 const lineArg = process.argv.find((arg) => arg.startsWith('--line='));
 const onlyLine = lineArg ? Number(lineArg.split('=')[1]) : null;
 const previous = onlyLine ? JSON.parse(readFileSync(join(AUDIO, 'narration.json'), 'utf8')).lines : [];
@@ -146,48 +135,35 @@ if (trimOnly) {
     process.exit(0);
 }
 
-if (only !== '--music') {
-    const lines = [];
-    for (const [index, line] of LINES.entries()) {
-        if (onlyLine && index + 1 !== onlyLine) {
-            const kept = previous[index];
-            lines.push({ ...line, file: kept.file, duration: kept.duration, ...(kept.end ? { end: kept.end } : {}) });
-            continue;
-        }
-        const result = await fal('fal-ai/elevenlabs/tts/multilingual-v2', {
-            text: line.say,
-            voice: VOICE,
-            ...DELIVERY,
-            speed: line.speed ?? DELIVERY.speed,
-            language_code: 'en',
-            previous_text: LINES[index - 1]?.say ?? null,
-            next_text: LINES[index + 1]?.say ?? null,
-        });
-        const file = `voice-${String(index + 1).padStart(2, '0')}.mp3`;
-        await download(result.audio.url, join(AUDIO, file));
-        const duration = Math.round(seconds(join(AUDIO, file)) * 1000);
-        const end = speechEnd(join(AUDIO, file));
-        lines.push({ ...line, file, duration, ...(end ? { end } : {}) });
-        console.log(`${file}  ${duration} ms${end ? ` (speech to ${end} ms, then a fragment)` : ''}  ${line.say}`);
+const lines = [];
+for (const [index, line] of LINES.entries()) {
+    if (onlyLine && index + 1 !== onlyLine) {
+        const kept = previous[index];
+        lines.push({ ...line, file: kept.file, duration: kept.duration, ...(kept.end ? { end: kept.end } : {}) });
+        continue;
     }
-    writeFileSync(join(AUDIO, 'narration.json'), JSON.stringify({ voice: VOICE, musicAt: MUSIC.at, lines }, null, 2) + '\n');
-    for (const [index, line] of lines.entries()) {
-        const next = lines[index + 1];
-        if (next && line.at + line.duration > next.at - 150) {
-            console.warn(`line ${index + 1} runs to ${line.at + line.duration} ms, into line ${index + 2} at ${next.at} ms`);
-        }
-    }
-}
-
-if (only !== '--voice') {
-    const result = await fal('fal-ai/elevenlabs/music', {
-        prompt: MUSIC.prompt,
-        music_length_ms: MUSIC.length,
-        force_instrumental: true,
-        output_format: 'mp3_44100_192',
+    const result = await fal('fal-ai/elevenlabs/tts/multilingual-v2', {
+        text: line.say,
+        voice: VOICE,
+        ...DELIVERY,
+        speed: line.speed ?? DELIVERY.speed,
+        language_code: 'en',
+        previous_text: LINES[index - 1]?.say ?? null,
+        next_text: LINES[index + 1]?.say ?? null,
     });
-    await download(result.audio.url, join(AUDIO, 'music.mp3'));
-    console.log(`music.mp3  ${Math.round(seconds(join(AUDIO, 'music.mp3')) * 1000)} ms`);
+    const file = `voice-${String(index + 1).padStart(2, '0')}.mp3`;
+    await download(result.audio.url, join(AUDIO, file));
+    const duration = Math.round(seconds(join(AUDIO, file)) * 1000);
+    const end = speechEnd(join(AUDIO, file));
+    lines.push({ ...line, file, duration, ...(end ? { end } : {}) });
+    console.log(`${file}  ${duration} ms${end ? ` (speech to ${end} ms, then a fragment)` : ''}  ${line.say}`);
+}
+writeFileSync(join(AUDIO, 'narration.json'), JSON.stringify({ voice: VOICE, musicAt: MUSIC_AT, lines }, null, 2) + '\n');
+for (const [index, line] of lines.entries()) {
+    const next = lines[index + 1];
+    if (next && line.at + line.duration > next.at - 150) {
+        console.warn(`line ${index + 1} runs to ${line.at + line.duration} ms, into line ${index + 2} at ${next.at} ms`);
+    }
 }
 
 // Keep the generator honest about what it wrote.

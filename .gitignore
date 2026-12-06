@@ -38,7 +38,8 @@ Build/VisualQa/report/
 # lab's film footage: without them the film cannot be rendered again.
 Build/Film/out/
 
-# The film's music bed (ElevenLabs Music) and voice takes (ElevenLabs text to speech) are mixed
-# into the film but not distributed on their own: the ElevenLabs Music Terms prohibit making music
-# output available for others to reuse, and generated audio ships only inside a finished film.
+# The film's voice takes (ElevenLabs text to speech) are mixed into the film but not distributed
+# on their own: generated audio ships only inside a finished film. The music bed is not a file:
+# render-film.mjs synthesises it (Build/Film/music/synthesiser.mjs) into Build/Film/out/. An
+# older local music.mp3 here is not read by any script.
 Build/Film/audio/*.mp3

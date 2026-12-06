@@ -182,7 +182,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Page module',
                         'title' => 'Preview cards in the page module',
                         'description' => 'Each element shows a <strong>preview card</strong> with its type, headline and key fields, so editors find content without opening forms.',
-                        'image' => ShowcaseBlocks::screenshot('feature-desiderio-page-module-9d43bf8e.webp', 'Preview cards in the page module', 'TYPO3 page module in dark mode with a Desiderio feature grid, one icon per item, readable content and a subtle record footer.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-desiderio-page-module-903906e4.webp', 'Preview cards in the page module', 'TYPO3 page module in dark mode with a Desiderio feature grid, one icon per item, readable content and a subtle record footer.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                 ],
             ],
@@ -268,8 +268,8 @@ final class ShowcaseFeatureDefinitions
                 'items' => [
                     ['icon' => 'layout-sidebar-right', 'title' => '250 elements in 10 groups', 'description' => 'Heroes, pricing, data, team and footers: 25 elements per group, each with demo content in English and German and a backend preview.'],
                     ['icon' => 'sparkles', 'title' => '25 themes, switched per page', 'description' => 'Seven themes come from Meta’s release and 18 more follow the same tokens. Set one per site, or per page and its subpages.'],
-                    ['icon' => 'zap', 'title' => 'No React, no build step', 'description' => '189 Fluid components render every element on the server. Native HTML handles menus, dialogs and carousels, and one small script covers the rest.'],
-                    ['icon' => 'shield-check', 'title' => 'Contrast checked in every theme', 'description' => 'A build gate measures 1,600 colour pairs against WCAG 2.2 AA, in light and dark. A palette change that fails it breaks the build.'],
+                    ['icon' => 'zap', 'title' => 'No React, no build step', 'description' => '205 Fluid components render every element on the server. Native HTML handles menus, dialogs and carousels, and one small script covers the rest.'],
+                    ['icon' => 'shield-check', 'title' => 'Contrast checked in every theme', 'description' => 'A build gate measures 9,256 colour pairs against WCAG 2.2 AA, in light and dark. A palette change that fails it breaks the build.'],
                 ],
             ],
             'faq' => [

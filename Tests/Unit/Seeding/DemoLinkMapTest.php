@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\Desiderio\Tests\Unit\Seeding;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use Webconsulting\Desiderio\Seeding\DemoLinkMap;
+
+/**
+ * Showcase links never go to a placeholder domain (QA crawl 2026-12-05: 90
+ * example.com links on the showcase pages).
+ */
+final class DemoLinkMapTest extends TestCase
+{
+    /** @return iterable<string, array{string, ?string}> */
+    public static function urls(): iterable
+    {
+        yield 'docs' => ['https://example.com/desiderio/docs', '{{page:technical-features}}'];
+        yield 'install' => ['https://example.com/desiderio/docs/install', '{{page:downloads}}'];
+        yield 'components tab' => ['https://example.com/desiderio/components?tab=atoms', '{{page:technical-features}}'];
+        yield 'hero chapter' => ['https://example.com/desiderio/content-elements/hero', '{{page:content-types/hero-landing-intros}}'];
+        yield 'pricing chapter' => ['https://example.com/desiderio/content-elements/pricing', '{{page:content-types/plans-pricing}}'];
+        yield 'pricing' => ['https://example.com/desiderio/pricing', '{{page:pricing}}'];
+        yield 'how we earn' => ['https://example.org/desiderio/pricing/how-we-earn/', '{{page:pricing/how-we-earn}}'];
+        yield 'privacy' => ['https://example.com/privacy/cookies', '{{page:privacy}}'];
+        yield 'imprint' => ['https://example.com/imprint', '{{page:imprint}}'];
+        yield 'home' => ['https://example.com/desiderio/', '{{page:home}}'];
+        yield 'booking' => ['https://example.com/desiderio/booking', '{{page:content-types/leads-conversion}}'];
+        yield 'blog post' => ['https://example.com/blog/per-page-theme-presets', '{{page:news}}'];
+        yield 'terms: no page' => ['https://example.com/terms', ''];
+        yield 'job application: no page' => ['https://example.com/desiderio/apply_link_2', ''];
+        yield 'made-up profile' => ['https://www.linkedin.com/in/example', ''];
+        yield 'made-up mastodon' => ['https://mastodon.social/@example', ''];
+        yield 'real site' => ['https://ui.shadcn.com/docs', null];
+        yield 'a real person' => ['https://www.linkedin.com/in/someone-real', null];
+    }
+
+    #[Test]
+    #[DataProvider('urls')]
+    public function aPlaceholderUrlGoesToAFittingPageOrNowhere(string $url, ?string $expected): void
+    {
+        self::assertSame($expected, DemoLinkMap::target($url));
+    }
+
+    #[Test]
+    public function typolinksAndRichTextAreRewritten(): void
+    {
+        self::assertSame('{{page:technical-features}} - - "Docs"', DemoLinkMap::rewrite('https://example.com/desiderio/docs - - "Docs"'));
+        self::assertSame('', DemoLinkMap::rewrite('https://example.com/terms'));
+        self::assertSame(
+            '<p>Read <a href="{{page:privacy}}">privacy</a> and the terms. Mail hello@example.com.</p>',
+            DemoLinkMap::rewrite('<p>Read <a href="https://example.com/privacy">privacy</a> and the <a href="https://example.com/terms">terms</a>. Mail hello@example.com.</p>')
+        );
+        self::assertSame(
+            ['row' => ['link' => '{{page:pricing}}', 'email' => 'hello@example.com']],
+            DemoLinkMap::rewrite(['row' => ['link' => 'https://example.com/signup', 'email' => 'hello@example.com']])
+        );
+    }
+
+    #[Test]
+    public function everyTargetIsAPagePlaceholder(): void
+    {
+        self::assertNotEmpty(DemoLinkMap::placeholders());
+        foreach (DemoLinkMap::placeholders() as $placeholder) {
+            self::assertMatchesRegularExpression('/^\{\{page:[a-z0-9\/-]+\}\}$/', $placeholder);
+        }
+    }
+}

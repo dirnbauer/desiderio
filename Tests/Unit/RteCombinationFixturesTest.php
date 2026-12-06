@@ -23,7 +23,7 @@ final class RteCombinationFixturesTest extends TestCase
         'blockquote',
     ];
 
-    public function testSequenceContainsOneHundredBlocksAndEveryOrderedPrimaryPair(): void
+    public function testSequenceContainsOneHundredBlocksAndEveryOrderedPrimaryPairAPageCanHold(): void
     {
         $sequence = RteCombinationFixtures::blockSequence();
 
@@ -38,11 +38,51 @@ final class RteCombinationFixturesTest extends TestCase
             $observedPairs[$sequence[$index - 1] . '>' . $sequence[$index]] = true;
         }
 
+        $skipping = 0;
         foreach (self::PRIMARY_BLOCK_TYPES as $from) {
             foreach (self::PRIMARY_BLOCK_TYPES as $to) {
+                if (RteCombinationFixtures::skipsALevel($from, $to)) {
+                    // h2>h4, h2>h5, h2>h6, h3>h5, h3>h6, h4>h6 skip a level wherever they stand.
+                    self::assertArrayNotHasKey($from . '>' . $to, $observedPairs);
+                    $skipping++;
+                    continue;
+                }
                 self::assertArrayHasKey($from . '>' . $to, $observedPairs);
             }
         }
+        self::assertSame(6, $skipping);
+    }
+
+    /**
+     * Headings descend without a gap: after the element's own h2 header, no
+     * heading is more than one level below the heading before it (QA crawl
+     * 2026-12-05: h2 to h5 and h6 on /content-types/rte-combinations).
+     */
+    public function testNoHeadingSkipsALevel(): void
+    {
+        $level = 2;
+        foreach (RteCombinationFixtures::blockSequence() as $index => $tag) {
+            if (preg_match('/^h([2-6])$/', $tag, $match) === 1) {
+                self::assertLessThanOrEqual($level + 1, (int)$match[1], 'block ' . $index . ' (' . $tag . ') after h' . $level);
+                $level = (int)$match[1];
+            }
+        }
+        $document = new \DOMDocument();
+        @$document->loadHTML('<html><body>' . RteCombinationFixtures::bodytext() . '</body></html>');
+        $level = 2;
+        $headings = (new \DOMXPath($document))->query('//h2|//h3|//h4|//h5|//h6');
+        self::assertNotFalse($headings);
+        foreach ($headings as $heading) {
+            $current = (int)substr($heading->nodeName, 1);
+            self::assertLessThanOrEqual($level + 1, $current);
+            $level = $current;
+        }
+    }
+
+    public function testTheLongPassageLinksAPageOfTheDemoSite(): void
+    {
+        self::assertStringNotContainsString('example.com', RteCombinationFixtures::bodytext());
+        self::assertStringContainsString('<a href="{{page:features/visual-editor}}">linked phrase</a>', RteCombinationFixtures::bodytext());
     }
 
     public function testBodytextContainsVariedInlineStylesAndTextLengths(): void

@@ -162,7 +162,10 @@ final readonly class PowermailDemoSeeder
                 $sorting + 128,
                 $now,
                 $pageColumns,
-                navHide: true
+                navHide: true,
+                // A thank-you page is reached after sending a form; it is not a
+                // page for search engines (QA crawl 2026-12-05: 24 pages indexable).
+                attributes: ['no_index' => 1]
             );
             $this->upsertPage(
                 $formPageUid,
@@ -173,7 +176,8 @@ final readonly class PowermailDemoSeeder
                 $pageColumns,
                 $germanLanguageUid,
                 $thankUid,
-                true
+                true,
+                ['no_index' => 1]
             );
             $createdPages += 2;
 
@@ -591,7 +595,7 @@ final readonly class PowermailDemoSeeder
 
     /**
      * @param array<string, true> $columns
-     * @param array<string, string> $attributes Further page columns, such as nav_title and abstract
+     * @param array<string, string|int> $attributes Further page columns, such as nav_title and abstract
      */
     private function upsertPage(
         int $pid,

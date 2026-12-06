@@ -84,7 +84,7 @@ final class ShowcaseHubPages
                         ['title' => 'Powermail', 'description' => 'All field types restyled, with demo forms and Friendly Captcha.'],
                         ['title' => 'News', 'description' => 'Teaser cards, detail views, lists and pagination for the News extension.'],
                         ['title' => 'Blog', 'description' => 'Post lists, sidebars and a comment form for the Blog extension.'],
-                        ['title' => 'Form Framework', 'description' => 'Eight ready forms, with double opt-in through Brevo.'],
+                        ['title' => 'Form Framework', 'description' => 'Nine ready forms, with double opt-in through Brevo.'],
                         ['title' => 'Visual Editor', 'description' => 'Inline editing in the frontend, plus styled core content elements.'],
                     ],
                 ]),

@@ -679,7 +679,7 @@ final class StyleguideShowcasePages
                         ['icon' => 'shield-check', 'title' => 'Trust and social proof', 'description' => '25 testimonial walls, logo clouds and case studies.', 'link' => '{{page:chapter-social-proof}}'],
                         ['icon' => 'users', 'title' => 'People and team', 'description' => '24 team grids, organisation charts and founder stories.', 'link' => '{{page:chapter-team}}'],
                         ['icon' => 'chart', 'title' => 'Data and dashboards', 'description' => '29 KPI cards, charts and status boards, with nine chart types.', 'link' => '{{page:chapter-data}}'],
-                        ['icon' => 'send', 'title' => 'Leads and conversion', 'description' => '24 forms, calls to action and lead magnets. Every form is a real TYPO3 form.', 'link' => '{{page:chapter-conversion}}'],
+                        ['icon' => 'send', 'title' => 'Leads and conversion', 'description' => '24 elements: forms, calls to action and lead magnets. Every form is a real TYPO3 form.', 'link' => '{{page:chapter-conversion}}'],
                         ['icon' => 'layers', 'title' => 'Footers and utility areas', 'description' => '23 footers, cookie banners and legal sections.', 'link' => '{{page:chapter-footer}}'],
                     ],
                 ]),

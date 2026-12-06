@@ -140,7 +140,7 @@ final class NewsDemoSeeder
                 'istopnews' => false,
             ],
             [
-                'title' => '8 ready forms with Brevo double opt-in',
+                'title' => '9 ready forms with Brevo double opt-in',
                 'teaser' => 'Contact, newsletter, booking, download and more: ready form definitions in YAML. The Brevo finisher only subscribes confirmed addresses.',
                 'bodytext' => '<p>The bundled forms cover the requests every site gets. The Brevo finisher uses real double opt-in: contacts join a list only after they click the link in the confirmation email.</p><p>All 9 forms use the Friendly Captcha bypass for local development.</p>',
                 'daysAgo' => 26,

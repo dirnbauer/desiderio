@@ -7,10 +7,10 @@ namespace Webconsulting\Desiderio\Data;
 /**
  * Deterministic rich-text stress fixture for the Desiderio styleguide.
  *
- * The first 82 blocks form an Eulerian circuit over the nine primary RTE
- * block types. That guarantees every ordered adjacency (including self-pairs)
- * appears at least once. A fixed pseudo-random tail brings the fixture to the
- * requested 100 blocks without making visual regressions flaky.
+ * The blocks walk every ordered pair of the nine primary RTE block types a
+ * page can hold (self-pairs included) without a heading ever skipping a level
+ * (blockSequence()). A fixed pseudo-random tail brings the fixture to 100
+ * blocks without making visual regressions flaky.
  *
  * The headings are h2-h6, the levels the Desiderio RTE preset offers: the page
  * template already renders the page's only h1.
@@ -55,50 +55,137 @@ final class RteCombinationFixtures
     }
 
     /**
+     * The block order: every ordered pair of the nine primary types that a
+     * well-formed page can hold, and no heading more than one level below the
+     * heading before it (the element's own header is an h2).
+     *
+     * That rules out six pairs (h2 before h4, h5 or h6; h3 before h5 or h6;
+     * h4 before h6): adjacent, they skip a level whatever comes around them.
+     * Every other pair appears, h5 after a paragraph included, as long as an
+     * h4 came earlier. The walk is deterministic: it takes an uncovered pair
+     * from where it stands, otherwise the shortest way (breadth-first over
+     * block type and current heading level) to a block that still has one; a
+     * fixed pseudo-random tail of allowed blocks brings it to 100.
+     *
+     * The QA crawl of 2026-12-05 found the old Eulerian circuit jumping from
+     * h2 to h5 and h6 on all four language versions of the page.
+     *
      * @return list<string>
      */
     public static function blockSequence(): array
     {
-        /** @var array<string, list<string>> $adjacency */
-        $adjacency = [];
-        foreach (self::PRIMARY_BLOCK_TYPES as $from) {
-            $destinations = self::PRIMARY_BLOCK_TYPES;
-            usort(
-                $destinations,
-                static fn(string $left, string $right): int => strcmp(
-                    hash('sha256', 'desiderio-rte|' . $from . '|' . $left),
-                    hash('sha256', 'desiderio-rte|' . $from . '|' . $right)
-                )
-            );
-            $adjacency[$from] = $destinations;
-        }
-
-        $stack = [self::PRIMARY_BLOCK_TYPES[0]];
-        $circuit = [];
-        while ($stack !== []) {
-            $vertex = $stack[array_key_last($stack)];
-            if ($adjacency[$vertex] !== []) {
-                $next = array_pop($adjacency[$vertex]);
-                if (is_string($next)) {
-                    $stack[] = $next;
+        $types = self::PRIMARY_BLOCK_TYPES;
+        $uncovered = [];
+        foreach ($types as $from) {
+            foreach ($types as $to) {
+                if (!self::skipsALevel($from, $to)) {
+                    $uncovered[$from . '>' . $to] = true;
                 }
-                continue;
-            }
-
-            $completed = array_pop($stack);
-            if (is_string($completed)) {
-                $circuit[] = $completed;
             }
         }
 
-        $sequence = array_reverse($circuit);
+        $current = 'p';
+        $level = 2;
+        $sequence = [$current];
+        while ($uncovered !== [] && count($sequence) < 200) {
+            $next = null;
+            foreach (self::hashOrder('desiderio-rte|' . $current, $types) as $candidate) {
+                if (isset($uncovered[$current . '>' . $candidate]) && self::allowedAfter($candidate, $level)) {
+                    $next = $candidate;
+                    break;
+                }
+            }
+            if ($next === null) {
+                $next = self::firstStepTowardsUncovered($current, $level, $uncovered);
+            }
+            unset($uncovered[$current . '>' . $next]);
+            $level = self::levelAfter($next, $level);
+            $current = $next;
+            $sequence[] = $current;
+        }
+
         for ($index = count($sequence); $index < self::BLOCK_COUNT; $index++) {
-            $hash = hash('sha256', 'desiderio-rte-tail|' . $index);
-            $typeIndex = (int)hexdec(substr($hash, 0, 4)) % count(self::PRIMARY_BLOCK_TYPES);
-            $sequence[] = self::PRIMARY_BLOCK_TYPES[$typeIndex];
+            foreach (self::hashOrder('desiderio-rte-tail|' . $index, $types) as $candidate) {
+                if (self::allowedAfter($candidate, $level)) {
+                    $level = self::levelAfter($candidate, $level);
+                    $sequence[] = $candidate;
+                    break;
+                }
+            }
         }
 
-        return array_slice($sequence, 0, self::BLOCK_COUNT);
+        return array_slice($sequence, 0, max(self::BLOCK_COUNT, count($sequence)));
+    }
+
+    /** A heading may go at most one level deeper than the heading before it. */
+    public static function allowedAfter(string $tag, int $level): bool
+    {
+        $heading = self::headingLevel($tag);
+
+        return $heading === null || $heading <= $level + 1;
+    }
+
+    /** Two adjacent headings that always skip a level. */
+    public static function skipsALevel(string $from, string $to): bool
+    {
+        $a = self::headingLevel($from);
+        $b = self::headingLevel($to);
+
+        return $a !== null && $b !== null && $b > $a + 1;
+    }
+
+    private static function headingLevel(string $tag): ?int
+    {
+        return preg_match('/^h([2-6])$/', $tag, $m) === 1 ? (int)$m[1] : null;
+    }
+
+    private static function levelAfter(string $tag, int $level): int
+    {
+        return self::headingLevel($tag) ?? $level;
+    }
+
+    /**
+     * @param array<string, true> $uncovered
+     */
+    private static function firstStepTowardsUncovered(string $start, int $level, array $uncovered): string
+    {
+        $types = self::PRIMARY_BLOCK_TYPES;
+        $queue = [[$start, $level, null]];
+        $seen = [$start . '|' . $level => true];
+        while ($queue !== []) {
+            [$tag, $lvl, $first] = array_shift($queue);
+            foreach (self::hashOrder('desiderio-rte|' . $tag, $types) as $candidate) {
+                if (!self::allowedAfter($candidate, $lvl)) {
+                    continue;
+                }
+                $step = $first ?? $candidate;
+                if (isset($uncovered[$tag . '>' . $candidate])) {
+                    return $step;
+                }
+                $nextLevel = self::levelAfter($candidate, $lvl);
+                $state = $candidate . '|' . $nextLevel;
+                if (!isset($seen[$state])) {
+                    $seen[$state] = true;
+                    $queue[] = [$candidate, $nextLevel, $step];
+                }
+            }
+        }
+
+        return 'p';
+    }
+
+    /**
+     * @param list<string> $values
+     * @return list<string>
+     */
+    private static function hashOrder(string $salt, array $values): array
+    {
+        usort(
+            $values,
+            static fn(string $left, string $right): int => strcmp(hash('sha256', $salt . '|' . $left), hash('sha256', $salt . '|' . $right))
+        );
+
+        return $values;
     }
 
     private static function renderBlock(string $tag, int $index): string
@@ -168,7 +255,7 @@ final class RteCombinationFixtures
             'A soft&shy;hyphen gives an exceptionally long interoperability term a safe wrapping opportunity.',
             'The first thought ends here.<br>The second line checks an intentional soft return inside the same block.',
             'Special characters sit in the line like normal text: ©, €, →, ×, “quotes” and an en dash – all belong in editorial copy.',
-            'This deliberately longer passage combines <strong>strong importance</strong>, <em>gentle emphasis</em> and a <a href="https://example.com/rte-link">linked phrase</a> in one continuous piece of editorial text. It is long enough to wrap across several lines on narrow screens. That is where awkward spacing, overflow, underlines and line-height behaviour show up. A short placeholder would never reveal them. Read the passage at several widths and compare it with the shorter blocks around it.',
+            'This deliberately longer passage combines <strong>strong importance</strong>, <em>gentle emphasis</em> and a <a href="{{page:features/visual-editor}}">linked phrase</a> in one continuous piece of editorial text. It is long enough to wrap across several lines on narrow screens. That is where awkward spacing, overflow, underlines and line-height behaviour show up. A short placeholder would never reveal them. Read the passage at several widths and compare it with the shorter blocks around it.',
         ];
 
         return $fixtures[$index % count($fixtures)];

@@ -28,6 +28,7 @@ use Webconsulting\Desiderio\Seeding\CollectionCleanupService;
 use Webconsulting\Desiderio\Seeding\ContentBlockCollectionMap;
 use Webconsulting\Desiderio\Seeding\ContentElementSeeder;
 use Webconsulting\Desiderio\Seeding\DatabaseSchemaHelper;
+use Webconsulting\Desiderio\Seeding\DemoLinkMap;
 use Webconsulting\Desiderio\Seeding\DesiderioContentCleaner;
 use Webconsulting\Desiderio\Seeding\LiveWorkspaceQueryHelper;
 use Webconsulting\Desiderio\Seeding\SeedPageUpserter;
@@ -786,10 +787,17 @@ final class SeedStyleguidePagesCommand extends Command
                 $reseededUids[$parentPid] = true;
             }
         }
+        // Placeholder links (example.com, made-up social profiles) go to the
+        // demo page that fits them or become plain text (DemoLinkMap); its
+        // targets are resolved with the rest, because generated values that
+        // the fixture resolver fills in later are mapped too.
+        foreach ($chapterContent as $index => $content) {
+            $chapterContent[$index]['fixture'] = DemoLinkMap::rewrite($content['fixture']);
+        }
         $linkTargets = $this->addSeededPageLinkTargets(
             $linkTargets,
             $parentPid,
-            [$chapterContent, $supportPageBlocks, $showcaseBlocks]
+            [$chapterContent, $supportPageBlocks, $showcaseBlocks, DemoLinkMap::placeholders()]
         );
         $siteRoots = $this->siteRootPages();
         $linkTargets = $this->addSiteLinkTargets(
@@ -812,7 +820,7 @@ final class SeedStyleguidePagesCommand extends Command
         }
 
         foreach ($chapterContent as $content) {
-            $contentElementSeeder->insert($content['pageUid'], $now, $this->getFixtureResolver()->buildContentInsert(
+            $insert = $this->getFixtureResolver()->buildContentInsert(
                 $content['pageUid'],
                 $content['ctype'],
                 $content['name'],
@@ -820,7 +828,10 @@ final class SeedStyleguidePagesCommand extends Command
                 $content['sorting'],
                 $now,
                 $contentColumns
-            ));
+            );
+            // The resolver fills fields the fixture leaves empty with demo
+            // values; their placeholder links are mapped here.
+            $contentElementSeeder->insert($content['pageUid'], $now, $this->mapDemoLinks($insert, $linkTargets));
             $createdContentElements++;
         }
 
@@ -835,6 +846,7 @@ final class SeedStyleguidePagesCommand extends Command
                     $now,
                     $contentColumns
                 );
+                $contentData = $this->mapDemoLinks($contentData, $linkTargets);
 
                 $contentElementSeeder->insert($pageUid, $now, $contentData);
                 $createdContentElements++;
@@ -861,6 +873,7 @@ final class SeedStyleguidePagesCommand extends Command
                     $now,
                     $contentColumns
                 );
+                $contentData = $this->mapDemoLinks($contentData, $linkTargets);
 
                 $contentElementSeeder->insert($pageUid, $now, $contentData);
                 $createdContentElements++;
@@ -1818,6 +1831,27 @@ final class SeedStyleguidePagesCommand extends Command
         $block['fields'] = $this->substituteLinkPlaceholdersInFields($block['fields'], $linkTargets);
 
         return $block;
+    }
+
+    /**
+     * Placeholder links of a built content element (DemoLinkMap), resolved
+     * like every other {{page:}} placeholder.
+     *
+     * @template T of array
+     * @param T $contentData
+     * @param array<string, int> $linkTargets
+     * @return T
+     */
+    private function mapDemoLinks(array $contentData, array $linkTargets): array
+    {
+        $mapped = DemoLinkMap::rewrite($contentData);
+        if (!is_array($mapped)) {
+            return $contentData;
+        }
+        /** @var T $resolved */
+        $resolved = $this->substituteLinkPlaceholdersInValue($mapped, $linkTargets);
+
+        return $resolved;
     }
 
     /**

@@ -960,6 +960,9 @@ final class SeedStyleguidePagesCommand extends Command
                 ['uid' => $adoptedUid]
             );
         }
+        // Elements other seeders own (films and their transcripts) stayed on
+        // the pages; put them back between the same seeded elements.
+        $contentCleaner->restoreForeignElementPositions();
         $redirects = $this->ensureFormerSlugRedirects(
             array_filter($showcasePages, static fn(array $page): bool => $isSelected($page['slug'])),
             $parentPid,

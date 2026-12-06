@@ -217,7 +217,7 @@ settings:
   # --------------------------------------------------------------- SEO
   desiderio.seo.defaultDescription:
     label: 'Default meta description'
-    description: 'Fallback description used when a page record has no SEO description.'
+    description: 'Fallback description used when a page record has no SEO description. Per language: desiderioSeoDefaultDescription in that language''s entry of the site configuration wins over this one.'
     type: string
     default: ''
     category: desiderio.seo

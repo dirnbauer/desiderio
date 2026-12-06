@@ -69,26 +69,65 @@ final readonly class CollectionCleanupService
 
     /**
      * @param list<string> $collectionTableNames
+     * @param array<string, list<int>> $keep collection row uids per table that stay (the rows of elements
+     *                                        another seeder owns, see findCollectionRowUidsForParentUids())
      */
-    public function deleteCollectionRowsForPage(int $pageUid, array $collectionTableNames): void
+    public function deleteCollectionRowsForPage(int $pageUid, array $collectionTableNames, array $keep = []): void
     {
         foreach ($collectionTableNames as $table) {
             if (!$this->databaseSchema->tableHasColumn($table, 'pid')) {
                 continue;
             }
 
-            $collectionUids = $this->findCollectionRowUidsByPid($table, $pageUid);
+            $collectionUids = array_values(array_diff($this->findCollectionRowUidsByPid($table, $pageUid), $keep[$table] ?? []));
+            if ($collectionUids === []) {
+                continue;
+            }
             $this->deleteFileReferencesForRecords($table, $collectionUids);
 
             $queryBuilder = $this->connectionPool->getQueryBuilderForTable($table);
             $queryBuilder
                 ->delete($table)
                 ->where(
-                    $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid)),
-                    ...$this->liveWorkspaceQueryHelper->buildLiveWorkspaceConstraints($queryBuilder, $table)
+                    $queryBuilder->expr()->in(
+                        'uid',
+                        $queryBuilder->createNamedParameter($collectionUids, ArrayParameterType::INTEGER)
+                    )
                 )
                 ->executeStatement();
         }
+    }
+
+    /**
+     * Every collection row below the given parents, nested collections included.
+     *
+     * @param list<int> $parentUids
+     * @param array<string, list<array<string, mixed>>> $collectionsByParentTable
+     * @return array<string, list<int>> row uids per collection table
+     */
+    public function findCollectionRowUidsForParentUids(array $parentUids, string $parentTable, array $collectionsByParentTable): array
+    {
+        $found = [];
+        if ($parentUids === []) {
+            return $found;
+        }
+        foreach ($collectionsByParentTable[$parentTable] ?? [] as $collection) {
+            $table = $collection['table'] ?? null;
+            if (!is_string($table) || $table === '' || !$this->databaseSchema->tableHasColumn($table, 'foreign_table_parent_uid')) {
+                continue;
+            }
+            $fieldName = is_string($collection['column'] ?? null) ? $collection['column'] : null;
+            $uids = $this->findCollectionRowUids($table, $parentUids, $parentTable, $fieldName);
+            if ($uids === []) {
+                continue;
+            }
+            $found[$table] = array_values(array_unique([...($found[$table] ?? []), ...$uids]));
+            foreach ($this->findCollectionRowUidsForParentUids($uids, $table, $collectionsByParentTable) as $childTable => $childUids) {
+                $found[$childTable] = array_values(array_unique([...($found[$childTable] ?? []), ...$childUids]));
+            }
+        }
+
+        return $found;
     }
 
     /**

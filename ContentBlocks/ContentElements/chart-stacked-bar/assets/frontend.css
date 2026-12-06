@@ -168,8 +168,9 @@
 }
 
 @media (max-width: 640px) {
-    .chart-stacked-bar__header,
-    .chart-stacked-bar__legend-heading {
+    /* Not the legend heading: it is visually hidden, and padding made its
+       1px box 32px wide on phones, clipping the word (QA crawl, 390 px). */
+    .chart-stacked-bar__header {
         padding-inline: var(--d-spacing-md);
     }
     .chart-stacked-bar__legend {

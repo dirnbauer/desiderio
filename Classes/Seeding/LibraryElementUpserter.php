@@ -42,6 +42,13 @@ final readonly class LibraryElementUpserter
         private CollectionCleanupService $collectionCleanupService,
         private ContentBlockCollectionMap $collectionMap,
         private FlexFormTools $flexFormTools,
+        /**
+         * The uid of a page slug below the library's site, for placeholder
+         * links (DemoLinkMap); null: such a link becomes plain text.
+         *
+         * @var (\Closure(string): ?int)|null
+         */
+        private ?\Closure $pageForSlug = null,
     ) {
         $this->falSeeder = new ExtensionFalSeeder(
             $connectionPool,
@@ -64,6 +71,11 @@ final readonly class LibraryElementUpserter
     {
         $columns = $this->databaseSchema->getColumnNames('tt_content');
         $contentData = $this->buildContentData($folderPid, $element, $sorting, $now, $columns);
+        // An editor who inserts an element from the library gets links into
+        // the site or plain text, never a placeholder domain (QA4, 2026-12-06).
+        $pageForSlug = $this->pageForSlug ?? static fn(string $slug): ?int => null;
+        /** @var array{row: array<string, mixed>, collections: array<string, array{table: string, column?: string, items: list<array<string, mixed>>}>, fileReferences: array<string, list<array{file: string, title: string, alternative: string, description: string, source: string, autoplay?: bool}>>} $contentData */
+        $contentData = DemoLinkMap::resolve($contentData, $pageForSlug);
 
         $existingUid = $this->findExistingUid($folderPid, $element['cType']);
         if ($existingUid === null) {

@@ -178,6 +178,7 @@ final class SeedElementLibraryCommand extends Command
             new CollectionCleanupService($this->connectionPool, $this->databaseSchema, $this->liveWorkspaceQueryHelper),
             new ContentBlockCollectionMap(),
             $this->flexFormTools,
+            $this->pageForSlugBelow($parentPid),
         );
 
         $created = 0;
@@ -231,6 +232,46 @@ final class SeedElementLibraryCommand extends Command
         }
 
         return $errors === [] ? self::SUCCESS : self::FAILURE;
+    }
+
+    /**
+     * The uid of a default-language page by slug in the site below $rootPid
+     * ("home" is the root itself), for the library's placeholder links.
+     *
+     * @return \Closure(string): ?int
+     */
+    private function pageForSlugBelow(int $rootPid): \Closure
+    {
+        $cache = [];
+
+        return function (string $slug) use ($rootPid, &$cache): ?int {
+            if ($slug === 'home') {
+                return $rootPid;
+            }
+            if (array_key_exists($slug, $cache)) {
+                return $cache[$slug];
+            }
+            $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
+            $uids = $queryBuilder
+                ->select('uid')
+                ->from('pages')
+                ->where(
+                    $queryBuilder->expr()->eq('slug', $queryBuilder->createNamedParameter('/' . trim($slug, '/'))),
+                    $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER))
+                )
+                ->executeQuery()
+                ->fetchFirstColumn();
+            $found = null;
+            foreach ($uids as $uid) {
+                $rootline = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Utility\RootlineUtility::class, (int)$uid)->get();
+                if (in_array($rootPid, array_map(static fn(array $page): int => (int)($page['uid'] ?? 0), $rootline), true)) {
+                    $found = (int)$uid;
+                    break;
+                }
+            }
+
+            return $cache[$slug] = $found;
+        };
     }
 
     /**

@@ -6,7 +6,8 @@
 <f:variable name="siteTitle" value="{f:if(condition: site.configuration.websiteTitle, then: site.configuration.websiteTitle, else: site.identifier)}"/>
 <f:variable name="siteTitle" value="{siteTitle ?: breadcrumb.0.title}"/>
 <f:variable name="pageTitle" value="{page.pageRecord.title -> f:or(alternative: siteTitle)}"/>
-<f:variable name="metaDescription" value="{page.pageRecord.description -> f:or(alternative: page.pageRecord.abstract) -> f:or(alternative: site.configuration.settings.desiderio.seo.defaultDescription)}"/>
+<f:comment>A page without a description of its own falls back to its language's default (desiderioSeoDefaultDescription in the site configuration's language entry), then to the site-wide setting desiderio.seo.defaultDescription.</f:comment>
+<f:variable name="metaDescription" value="{page.pageRecord.description -> f:or(alternative: page.pageRecord.abstract) -> f:or(alternative: language.configuration.desiderioSeoDefaultDescription) -> f:or(alternative: site.configuration.settings.desiderio.seo.defaultDescription)}"/>
 <f:variable name="robots" value="{site.configuration.settings.desiderio.seo.defaultRobots -> f:or(alternative: 'index,follow')}"/>
 
 <f:if condition="{page.pageRecord.no_follow}">

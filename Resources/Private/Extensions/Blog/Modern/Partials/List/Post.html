@@ -27,7 +27,7 @@
     <div class="desiderio-blog-modern-card__inner">
         <f:if condition="{post.featuredImage}">
             <div class="desiderio-blog-modern-card__media">
-                <f:render partial="General/FeaturedImage" arguments="{image: post.featuredImage, settings: {maxWidth: 1200, sizes: '(min-width: 768px) 50vw, 100vw'}, priority: featured}"/>
+                <f:render partial="General/FeaturedImage" arguments="{image: post.featuredImage, settings: {maxWidth: 1200, sizes: '(min-width: 768px) calc(50vw * 1.2), 100vw'}, priority: featured}"/>
             </div>
         </f:if>
 

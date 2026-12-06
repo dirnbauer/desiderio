@@ -95,6 +95,52 @@ final class DemoLinkMap
     }
 
     /**
+     * Rewrites placeholder links (rewrite()) and resolves the page placeholders
+     * at once, for seeders that have no {{page:}} step of their own (the element
+     * library): $pageUid gives the uid of a slug below the site, or null, and a
+     * link without a page becomes plain text.
+     *
+     * @param callable(string): ?int $pageUid
+     */
+    public static function resolve(mixed $value, callable $pageUid): mixed
+    {
+        $value = self::rewrite($value);
+        if (is_array($value)) {
+            foreach ($value as $key => $item) {
+                $value[$key] = self::resolve($item, $pageUid);
+            }
+
+            return $value;
+        }
+        if (!is_string($value) || !str_contains($value, '{{page:')) {
+            return $value;
+        }
+        $link = static function (string $slug) use ($pageUid): string {
+            $uid = $pageUid($slug);
+
+            return $uid !== null ? 't3://page?uid=' . $uid : '';
+        };
+        if (str_contains($value, '<a ')) {
+            return (string)preg_replace_callback(
+                '#<a\b([^>]*)\bhref="\{\{page:([^}]+)\}\}"([^>]*)>(.*?)</a>#is',
+                static function (array $m) use ($link): string {
+                    $href = $link($m[2]);
+
+                    return $href === '' ? $m[4] : '<a' . $m[1] . 'href="' . $href . '"' . $m[3] . '>' . $m[4] . '</a>';
+                },
+                $value
+            );
+        }
+        if (preg_match('/^\{\{page:([^}]+)\}\}(.*)$/s', $value, $m) === 1) {
+            $href = $link($m[1]);
+
+            return $href === '' ? '' : $href . $m[2];
+        }
+
+        return $value;
+    }
+
+    /**
      * Rewrites every placeholder link in a value (recursively for arrays): a
      * typolink field ("https://example.com/x - - \"Title\""), a bare URL, or an
      * <a href> in rich text. A link without a fitting page becomes plain text:

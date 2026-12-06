@@ -17,7 +17,9 @@ final class FormRendererRecordTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $calls = 0;
-        foreach (glob($root . '/ContentBlocks/ContentElements/*/templates/*.html') ?: [] as $template) {
+        $templates = glob($root . '/ContentBlocks/ContentElements/*/templates/*.html');
+        self::assertIsArray($templates);
+        foreach ($templates as $template) {
             $html = (string)file_get_contents($template);
             preg_match_all('/<d:molecule\.formRenderer\b[^>]*>/', $html, $matches);
             foreach ($matches[0] as $tag) {

@@ -68,4 +68,20 @@ final class DemoLinkMapTest extends TestCase
             self::assertMatchesRegularExpression('/^\{\{page:[a-z0-9\/-]+\}\}$/', $placeholder);
         }
     }
+
+    #[Test]
+    public function theElementLibraryGetsSiteLinksOrPlainText(): void
+    {
+        // The library has no {{page:}} step: resolve() maps and resolves at once.
+        $pages = ['technical-features' => 1149, 'home' => 505];
+        $pageUid = static fn(string $slug): ?int => $pages[$slug] ?? null;
+        self::assertSame('t3://page?uid=1149 - - "Docs"', DemoLinkMap::resolve('https://example.com/desiderio/docs - - "Docs"', $pageUid));
+        self::assertSame('', DemoLinkMap::resolve('https://example.com/desiderio/pricing', $pageUid), 'no pricing page in this site: plain text');
+        self::assertSame('t3://page?uid=505', DemoLinkMap::resolve('https://example.com/desiderio/', $pageUid));
+        self::assertSame(
+            '<p>See <a href="t3://page?uid=1149">the docs</a> and the privacy policy.</p>',
+            DemoLinkMap::resolve('<p>See <a href="https://example.com/desiderio/docs">the docs</a> and the <a href="https://example.com/privacy">privacy policy</a>.</p>', $pageUid)
+        );
+        self::assertSame(['link' => '', 'email' => 'hello@example.com'], DemoLinkMap::resolve(['link' => 'https://www.linkedin.com/in/example', 'email' => 'hello@example.com'], $pageUid));
+    }
 }

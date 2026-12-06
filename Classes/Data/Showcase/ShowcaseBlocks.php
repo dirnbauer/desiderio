@@ -159,7 +159,7 @@ final class ShowcaseBlocks
             'header' => $header,
             'description' => $description,
             'video_file' => [
-                'file' => 'Resources/Public/Styleguide/Video/desiderio-film-3305dff3.mp4',
+                'file' => 'Resources/Public/Styleguide/Video/desiderio-film-fa4a3732.mp4',
                 'title' => 'Desiderio in 90 seconds',
                 'alternative' => 'A product film in six parts: elements, theme presets, editing on the page, extensions, accessibility and languages.',
                 'description' => 'Rendered from code over screens of this site, with narration and music.',
@@ -167,7 +167,7 @@ final class ShowcaseBlocks
                 'autoplay' => true,
             ],
             'poster' => [
-                'file' => 'Resources/Public/Styleguide/Video/desiderio-film-poster-3305dff3.jpg',
+                'file' => 'Resources/Public/Styleguide/Video/desiderio-film-poster-fa4a3732.jpg',
                 'title' => 'Desiderio in 90 seconds',
                 'alternative' => 'The six features of Desiderio as numbered cards.',
                 'description' => '',

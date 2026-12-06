@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  *
  * frontend-pricing-midnight-dark-87c4160e.png showed the plans before
  * 2026-09-27 (Pro €49, Agency €149); the current dark pricing screenshot is
- * frontend-feature-pricing-dark-dcf6dbfd.webp.
+ * frontend-feature-pricing-dark-e982b218.webp.
  */
 final class RetiredScreenshotTest extends TestCase
 {
@@ -60,7 +60,7 @@ final class RetiredScreenshotTest extends TestCase
             }
         }
 
-        self::assertSame([], $hits, $name . ' shows a retired offer; use frontend-feature-pricing-dark-dcf6dbfd.webp or another current screenshot.');
+        self::assertSame([], $hits, $name . ' shows a retired offer; use frontend-feature-pricing-dark-e982b218.webp or another current screenshot.');
     }
 
     private static function root(): string

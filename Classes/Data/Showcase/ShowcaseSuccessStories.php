@@ -150,7 +150,7 @@ final class ShowcaseSuccessStories
                     'media_rounded' => 1,
                     'button_text' => 'See the features',
                     'button_link' => '{{page:technical-features}}',
-                    'media' => ShowcaseBlocks::screenshot('frontend-feature-pricing-dark-dcf6dbfd.webp', 'Page in dark mode', 'A Desiderio pricing page in dark mode with four plan cards.'),
+                    'media' => ShowcaseBlocks::screenshot('frontend-feature-pricing-dark-e982b218.webp', 'Page in dark mode', 'A Desiderio pricing page in dark mode with four plan cards.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_featurestats', [
                     'header' => 'The example in figures',

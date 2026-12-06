@@ -225,6 +225,27 @@
             "settle": 1200,
             "clip": "#shot-frame",
             "padding": 0
+        },
+        {
+            "name": "frontend-feature-pricing-dark",
+            "kind": "frontend",
+            "url": "/pricing",
+            "viewport": "1440x900",
+            "steps": [
+                {
+                    "click": "details.desiderio-theme-switch > summary"
+                },
+                {
+                    "click": "[data-d-theme-option=\"dark\"]",
+                    "wait": 800
+                },
+                {
+                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); const h = [...document.querySelectorAll('h2')].find((e) => e.textContent.includes('One price per year')); const eyebrow = [...h.parentElement.querySelectorAll('*')].find((e) => e !== h && /support plans/i.test(e.textContent) && e.children.length === 0) ?? h; window.scrollTo(0, eyebrow.getBoundingClientRect().top + window.scrollY - 140); await new Promise((r) => setTimeout(r, 300)); window.scrollBy(0, -40); await new Promise((r) => setTimeout(r, 600)); const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:0px;top:0px;width:1440px;height:900px'; document.body.appendChild(m); })()",
+                    "wait": 400
+                }
+            ],
+            "clip": "#shot-frame",
+            "padding": 0
         }
     ]
 }

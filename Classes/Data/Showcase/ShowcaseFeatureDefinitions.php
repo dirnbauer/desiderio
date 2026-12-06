@@ -153,7 +153,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Desiderio brings shadcn/ui to TYPO3 v14 as 244 elements in 10 groups, from heroes to pricing tables, charts and forms. Change the theme in the site settings, and every page follows without a rebuild.',
                 'primaryButton' => ['text' => 'Get Desiderio', 'link' => 'https://github.com/dirnbauer/desiderio'],
                 'secondaryButton' => ['text' => 'See every element', 'link' => '{{page:content-types}}'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-desiderio-home-hero-b85b6c67.webp', 'The home page, built from its own elements', 'Desiderio home page: the headline “Ship TYPO3 client sites in days, not weeks”, demo request and pricing buttons, an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-desiderio-home-hero-76303610.webp', 'The home page, built from its own elements', 'Desiderio home page: the headline “Ship TYPO3 client sites in days, not weeks”, demo request and pricing buttons, an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every relaunch rebuilds the same sections', 'content' => '<p>You build heroes, pricing tables and footers again for each client, and editors wait for a developer to add a section. A new brand colour means CSS changes and another deployment. The budget goes into rework instead of content.</p>'],
             'tour' => [
@@ -307,7 +307,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Posts are TYPO3 pages built from ordinary content elements. Desiderio’s templates style lists, posts, widgets and comments in your theme, in light and dark mode.',
                 'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/TYPO3GmbH/blog'],
                 'secondaryButton' => ['text' => 'See the blog', 'link' => '{{site:14lts}}'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-list-5ee060ab.webp', 'Blog – Modern: newest post first, then cards', 'The TYPO3 v14 blog in Blog – Modern: topic tabs, the newest post as a large card and the next posts below.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-list-d69aaec1.webp', 'Blog – Modern: newest post first, then cards', 'The TYPO3 v14 blog in Blog – Modern: topic tabs, the newest post as a large card and the next posts below.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Blog add-ons pull editors out of TYPO3', 'content' => '<p>Many blog setups keep posts in their own tables, with their own editor and rules. Editors learn a second tool, and staging a post needs a workaround. The blog rarely looks like the rest of the site.</p>'],
             'tour' => [
@@ -419,7 +419,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Search',
                         'title' => 'Search that forgives typos',
                         'description' => 'A typo like <strong>testimonal</strong> still finds the testimonial elements and offers a \'Did you mean\' link.',
-                        'image' => ShowcaseBlocks::screenshot('feature-visual-editor-search-cf0a8d71.webp', 'Search that forgives typos', 'Element library search for the misspelt word testimonal, listing testimonial elements and a Did you mean suggestion.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-visual-editor-search-23103be8.webp', 'Search that forgives typos', 'Element library search for the misspelt word testimonal, listing testimonial elements and a Did you mean suggestion.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Field settings',
@@ -808,7 +808,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Dark mode',
                         'title' => 'The same results page in dark mode',
                         'description' => 'Search follows the <strong>theme preset</strong> and the colour scheme, with no CSS of its own to maintain.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-solr-dark-mode-bfe145bf.webp', 'The same results page in dark mode', 'Search results for “Desiderio” in dark mode with content-type filters, compact Frequent searches badges, result cards and numbered pagination.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-solr-dark-mode-31146e1f.webp', 'The same results page in dark mode', 'Search results for “Desiderio” in dark mode with content-type filters, compact Frequent searches badges, result cards and numbered pagination.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Suggestions',
@@ -1181,7 +1181,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Toolbar',
                         'title' => 'The chat follows you through the backend',
                         'description' => 'The toolbar panel keeps conversations open over any module and knows <strong>the page you are on</strong>.',
-                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-7addd12f.webp', 'The chat follows you through the backend', 'AI Chat panel over the Layout module of the Desiderio page, with conversation tabs, an answer and the current page as context.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-733f6769.webp', 'The chat follows you through the backend', 'AI Chat panel over the Layout module of the Desiderio page, with conversation tabs, an answer and the current page as context.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Usage',
@@ -1817,7 +1817,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Click an element on a TYPO3 page or backend screen and write a note. Your coding agent receives it with the selector, page and computed styles.',
                 'primaryButton' => ['text' => 'Get Agentation', 'link' => 'https://github.com/dirnbauer/typo3-agentation'],
                 'secondaryButton' => ['text' => 'Read the manual', 'link' => 'https://github.com/dirnbauer/typo3-agentation/tree/main/Documentation'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-agentation-frontend-note-2687acec.webp', 'Notes pinned to the exact element', 'Agentation feedback draft attached to the current Desiderio homepage headline beside an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-agentation-frontend-note-70e2f466.webp', 'Notes pinned to the exact element', 'Agentation feedback draft attached to the current Desiderio homepage headline beside an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Feedback gets lost before it reaches the agent', 'content' => '<p>Clients and editors describe problems in words, like the button on the right or the heading that looks off. Your coding agent has to guess the element and the file. Screenshots in a chat lose the selector and the styles.</p>'],
             'tour' => [
@@ -1880,7 +1880,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Every TYPO3 site and language gets an llms.txt and an agents.md, built from the page tree. Edit a page description, and the next request shows it.',
                 'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/dirnbauer/typo3-llms-txt'],
                 'secondaryButton' => ['text' => 'Open llms.txt', 'link' => '/llms.txt'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-llms-c6dcc0ac.webp', 'Your site as a map for AI agents', 'The llms.txt of the lab site: site title, summary, a pointer to agents.md and link lists with descriptions per section.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-llms-81d3438c.webp', 'Your site as a map for AI agents', 'The llms.txt of the lab site: site title, summary, a pointer to agents.md and link lists with descriptions per section.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'AI tools guess what your site is about', 'content' => '<p>AI answers and browser agents read your site without a map. They scrape menus, miss key pages and never learn about your API. A hand-written llms.txt goes stale with the next new page.</p>'],
             'tour' => [
@@ -1891,19 +1891,19 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'agents.md',
                         'title' => 'An operating guide for agents',
                         'description' => 'agents.md lists the <strong>machine interfaces your installation really has</strong>: MCP server, abilities with risk tiers, sitemap and paid content.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-agents-md-5e603f90.webp', 'An operating guide for agents', 'The agents.md of the lab site: MCP endpoint, abilities registry with REST and CLI access, and abilities with risk tiers.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-agents-md-2696d5f5.webp', 'An operating guide for agents', 'The agents.md of the lab site: MCP endpoint, abilities registry with REST and CLI access, and abilities with risk tiers.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Per language',
                         'title' => 'One file for every language',
                         'description' => 'Each language base serves its own llms.txt, with <strong>translated titles, descriptions and URLs</strong> from the site’s router.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-per-language-052280a8.webp', 'One file for every language', 'German llms.txt of the lab site with a German summary, German section titles and links to /de/ pages.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-llms-txt-per-language-7af67176.webp', 'One file for every language', 'German llms.txt of the lab site with a German summary, German section titles and links to /de/ pages.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Page fields',
                         'title' => 'Editors steer it through page properties',
                         'description' => 'The root page’s <strong>description becomes the summary</strong>, and each page’s title and description become its link. No extra fields to fill.',
-                        'image' => ShowcaseBlocks::screenshot('feature-llms-txt-source-fields-d15e6c67.webp', 'Editors steer it through page properties', 'TYPO3 page properties of the root page, SEO tab, with the description that llms.txt prints as its summary.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-llms-txt-source-fields-69a4cef4.webp', 'Editors steer it through page properties', 'TYPO3 page properties of the root page, SEO tab, with the description that llms.txt prints as its summary.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                 ],
             ],
@@ -2029,7 +2029,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Article',
                         'title' => 'Articles open with date and teaser',
                         'description' => 'The article shows a <strong>featured badge, the date, the title and the teaser</strong>, followed by its content elements.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-news-article-cbd5d351.webp', 'Articles open with date and teaser', 'News article “Desiderio 2.6 adds theme presets per page” with a Featured badge, the date, a teaser and an At a glance box.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-news-article-8d8836f7.webp', 'Articles open with date and teaser', 'News article “Desiderio 2.6 adds theme presets per page” with a Featured badge, the date, a teaser and an At a glance box.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Backend',

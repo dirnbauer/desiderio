@@ -19,9 +19,10 @@
 
   The pictures are real: Build/Scripts/capture-film-assets.mjs takes them from
   the seeded showcase (one chart in all 15 presets, dark mode, the homepage
-  in four languages, a wall of content elements) into Build/Film/assets/,
-  which git ignores. The editor and extension screens are the committed
-  styleguide screenshots. The colour pairs, fonts, corners and icon
+  in four languages, a wall of content elements, and with a backend session
+  the page module's preview of the feature grid) into Build/Film/assets/,
+  which is kept in the repository so the film can be rendered again. The
+  editor and extension screens are the committed styleguide screenshots. The colour pairs, fonts, corners and icon
   libraries in FILM are the presets' own values (shadcn-theme.css and the
   preset overview); every number is one of canon.yaml's facts.
 
@@ -298,7 +299,7 @@ const FILM = {
   elements: {
     count: 244, label: 'content elements',
     groups: [['Hero', 21], ['Navigation', 24], ['Content', 24], ['Features', 25], ['Pricing', 25], ['Social proof', 25], ['Team', 24], ['Data', 29], ['Conversion', 24], ['Footer', 23]],
-    preview: '../../Resources/Public/Styleguide/Backend/feature-desiderio-page-module-9d43bf8e.webp',
+    preview: 'assets/backend/page-module-feature-grid.png',
     note: '<b>A backend preview</b> for every element',
   },
   presets: {
@@ -360,8 +361,8 @@ const FILM = {
       b27GcrRo: [['oklch(0.205 0 0)', 'oklch(0.985 0 0)'], ['oklch(0.922 0 0)', 'oklch(0.205 0 0)']],
       midnight: [['oklch(0.547 0.2 275)', 'oklch(0.985 0 0)'], ['oklch(0.716 0.18 275)', 'oklch(0.33 0.035 275)']],
     },
-    components: 62, componentsLabel: 'typed Fluid components', componentsSub: 'Every element is built from the same parts.',
-    split: [['Atoms', 17], ['Molecules', 37], ['Layouts', 4], ['Organisms', 4]],
+    components: 63, componentsLabel: 'typed Fluid components', componentsSub: 'Every element is built from the same parts.',
+    split: [['Atoms', 17], ['Molecules', 38], ['Layouts', 4], ['Organisms', 4]],
     tech: ['Content Blocks', 'Tailwind CSS v4', 'PHPStan level 8', 'PHP 8.4 and 8.5', 'TYPO3 v14'],
   },
   languages: {
@@ -1002,7 +1003,7 @@ function buildA11y() {
   const ratio = node('div', 'ratio', layer, A.ratio);
   life(ratio, start + 3000, turn, { from: { y: 10 }, exit: { y: -30 }, blur: 4 });
 
-  // 62 typed components: the count, the split and the stack it runs on.
+  // 63 typed components: the count, the split and the stack it runs on.
   const comp = node('div', 'comp', layer, `<b>0</b><span>${A.componentsLabel}<small>${A.componentsSub}</small></span>`);
   life(comp, turn + 300, end, { from: { y: 30 }, exit: { y: -20 }, blur: 10, inDur: 800 });
   custom.push((t) => { comp.firstChild.textContent = String(Math.round(A.components * ease((t - turn - 300) / 1500))); });

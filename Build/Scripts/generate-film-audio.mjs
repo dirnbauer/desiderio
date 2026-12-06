@@ -56,7 +56,7 @@ const LINES = [
     { at: 40900, say: 'Editors work on the page itself. They see each element before they add it, and change it where it sits.', show: 'Editors work on the page itself. They see each element before they add it, and change it where it sits.' },
     { at: 49800, say: 'Forms, search, news and the blog follow the same theme, from one package.', show: 'Forms, search, news and the blog follow the same theme, from one package.' },
     { at: 57600, say: 'Every preset is checked for accessible contrast before it ships.', show: 'Every preset is checked for accessible contrast before it ships.' },
-    { at: 62700, say: 'Sixty-two typed components keep every page consistent.', show: '62 typed components keep every page consistent.' },
+    { at: 62700, say: 'Sixty-three typed components keep every page consistent.', show: '63 typed components keep every page consistent.' },
     { at: 68400, say: 'The demo site speaks four languages, in markup that AI search can read and quote.', show: 'The demo site speaks four languages, in markup that AI search can read and quote.' },
     { at: 75800, say: 'Open source, and made for TYPO3 version fourteen.', show: 'Open source, and made for TYPO3 v14.' },
     { at: 81400, say: 'Desiderio. Free to use. Paid plans add support.', show: 'Desiderio. Free to use. Paid plans add support.' },

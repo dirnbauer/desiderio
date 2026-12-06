@@ -17,7 +17,9 @@ Visual Editor, and the Vite asset collector as package dependencies.
     ..  code-block:: shell
         :caption: Install the extension
 
-        composer require webconsulting/desiderio
+        composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git
+        composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git
+        composer require webconsulting/desiderio:^4.39
         vendor/bin/typo3 extension:setup
         vendor/bin/typo3 cache:flush
 

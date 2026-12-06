@@ -24,8 +24,14 @@ Optional, activated by their own site sets when installed: `georgringer/news`,
 
 ## Install
 
+Desiderio and the Visual Editor enhancements it requires are not on Packagist. Composer installs
+both from their GitHub repositories, and it does not inherit repositories from dependencies, so
+register both:
+
 ```bash
-composer require webconsulting/desiderio
+composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git
+composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git
+composer require webconsulting/desiderio:^4.39
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```

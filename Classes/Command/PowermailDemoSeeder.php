@@ -528,7 +528,7 @@ final readonly class PowermailDemoSeeder
             'CType' => 'powermail_pi1',
             'header' => $header,
             'header_layout' => 100,
-            'pi_flexform' => $this->buildPowermailFlexform($formUid, $storagePid, $thankPid, $moresteps),
+            'pi_flexform' => $this->buildPowermailFlexform($formUid, $storagePid, $thankPid, $moresteps, $languageUid !== 0),
             'colPos' => 0,
             'sorting' => $sorting,
             'hidden' => 0,
@@ -548,8 +548,11 @@ final readonly class PowermailDemoSeeder
      * Powermail's form overview looked for the backend's layout as text and listed no page under
      * "Used on Page" for any plugin this seeder had made.
      */
-    private function buildPowermailFlexform(int $formUid, int $storagePid, int $thankPid, bool $moresteps): string
+    private function buildPowermailFlexform(int $formUid, int $storagePid, int $thankPid, bool $moresteps, bool $german = false): string
     {
+        // The German plugin mails its sender in German (as webcon_jev's examples
+        // do); the QA crawl of 2026-12-05 found the English text on German pages.
+        // Chinese and Hungarian come from the site's translation memory.
         $values = [
             'main' => [
                 'settings.flexform.main.form' => (string)$formUid,
@@ -567,11 +570,11 @@ final readonly class PowermailDemoSeeder
             'sender' => [
                 'settings.flexform.sender.name' => 'Webconsulting',
                 'settings.flexform.sender.email' => 'office@webconsulting.at',
-                'settings.flexform.sender.subject' => 'Thank you for your request',
-                'settings.flexform.sender.body' => 'Thank you. We received your request.',
+                'settings.flexform.sender.subject' => $german ? 'Vielen Dank für Ihre Anfrage' : 'Thank you for your request',
+                'settings.flexform.sender.body' => $german ? 'Danke, wir haben Ihre Anfrage erhalten.' : 'Thank you. We received your request.',
             ],
             'thx' => [
-                'settings.flexform.thx.body' => 'Thank you for your submission.',
+                'settings.flexform.thx.body' => $german ? 'Vielen Dank für Ihre Nachricht.' : 'Thank you for your submission.',
                 'settings.flexform.thx.redirect' => (string)$thankPid,
             ],
         ];

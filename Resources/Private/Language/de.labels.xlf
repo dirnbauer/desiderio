@@ -1588,13 +1588,13 @@
     <unit id="solr.pagination.previous">
       <segment state="final">
         <source>Go to previous page</source>
-        <target>Zur vorherigen Seite</target>
+        <target>Zurück zur vorherigen Seite</target>
       </segment>
     </unit>
     <unit id="solr.pagination.next">
       <segment state="final">
         <source>Go to next page</source>
-        <target>Zur nächsten Seite</target>
+        <target>Weiter zur nächsten Seite</target>
       </segment>
     </unit>
     <unit id="solr.pagination.page">

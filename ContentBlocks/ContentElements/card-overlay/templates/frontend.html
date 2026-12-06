@@ -7,7 +7,8 @@
     <d:layout.container>
         <article class="group relative flex min-h-[22rem] items-end overflow-hidden rounded-xl bg-muted shadow-[var(--d-surface-shadow)] ring-1 ring-foreground/10 md:min-h-[30rem]">
             <f:if condition="{data.image.0}">
-                <f:image image="{data.image.0}" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" maxWidth="1600" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 1600, densities: '1,0.5,1.5,2')}" sizes="(min-width: 1280px) 1216px, 100vw" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full border-0 object-cover shadow-none"/>
+                <f:comment>On a phone the card is nearly square (min-height) and crops a wide picture: it needs about 1.6 times the screen width.</f:comment>
+                <f:image image="{data.image.0}" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" maxWidth="1600" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 1600, densities: '1,0.5,1.5,2')}" sizes="(min-width: 1280px) 1216px, (max-width: 768px) 160vw, 100vw" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full border-0 object-cover shadow-none"/>
             </f:if>
             <f:switch expression="{data.overlay_intensity}">
                 <f:case value="light"><div class="absolute inset-0 z-10 bg-gradient-to-tr from-foreground/75 via-foreground/35 to-foreground/0" aria-hidden="true"></div></f:case>

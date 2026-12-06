@@ -190,7 +190,7 @@ final class ShowcaseSkillPages
     private static function skillSection(array $skill, string $frame): array
     {
         $name = $skill['name'];
-        $sidebar = '<p><strong>Say:</strong> “' . self::text($skill['say']) . '”</p>'
+        $sidebar = '<p><strong>Say:</strong> “' . self::spoken($skill['say']) . '”</p>'
             . '<p><strong>Call it by name:</strong> <code>/' . $name . '</code> in Claude Code and Cursor, <code>$' . $name . '</code> in Codex, <code>@' . $name . '</code> in Windsurf.</p>'
             . '<ul>'
             . '<li><a href="' . self::SKILL_FILE_URL . $name . '/SKILL.md">Read its SKILL.md on GitHub</a></li>'
@@ -550,6 +550,16 @@ final class ShowcaseSkillPages
     private static function text(string $value): string
     {
         return htmlspecialchars($value, ENT_NOQUOTES);
+    }
+
+    /**
+     * A request to say to the agent. An address in it is an example
+     * ("https://acme.ddev.site"), shown as code: as plain text the RTE's
+     * makelinks turned it into a link to a host that does not exist.
+     */
+    public static function spoken(string $value): string
+    {
+        return (string)preg_replace('#https?://[^\s,;“”"]+?(?=[.,;:!?]*(?:\s|$))#u', '<code>$0</code>', self::text($value));
     }
 
     /**

@@ -26,7 +26,7 @@ final class StyleguideHomeContentTest extends TestCase
         'Free software, paid care',
         'How we earn with free software',
         '244 content elements in 10 groups',
-        'Eight forms, ready to use',
+        'Nine forms, ready to use',
         'Five elements to start with',
         'Built for three kinds of teams',
         'Free to use. Paid plans add our time.',
@@ -64,7 +64,7 @@ final class StyleguideHomeContentTest extends TestCase
         foreach (['Free software, paid care', 'Five points for all our software', 'Everything in this lab'] as $header) {
             self::assertStringContainsString($header, $copy);
         }
-        foreach (['More sites on this TYPO3 installation', 'Ten usability slogans', 'Built from 62 typed components', 'Fast to run, edit and launch', 'Five reasons to build on Desiderio', 'Templates for the extensions you use', 'How teams could use Desiderio', 'desiderio_testimonialgrid'] as $header) {
+        foreach (['More sites on this TYPO3 installation', 'Ten usability slogans', 'Built from 63 typed components', 'Fast to run, edit and launch', 'Five reasons to build on Desiderio', 'Templates for the extensions you use', 'How teams could use Desiderio', 'desiderio_testimonialgrid'] as $header) {
             self::assertStringNotContainsString($header, $copy);
         }
     }

@@ -199,7 +199,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'What makes Desiderio a design system?', 'answer' => 'Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 62 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens.'],
+                    ['question' => 'What makes Desiderio a design system?', 'answer' => 'Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 63 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens.'],
                     ['question' => 'How much work is the setup?', 'answer' => 'Add the GitHub repositories to Composer, require the package and run extension:setup. Then enable the Desiderio site sets for your site. One command seeds a demo page tree with every element.'],
                     ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3.6 or newer on the 14.3 LTS branch, with PHP 8.4 or 8.5. Innesto needs TYPO3 v14.3.7 and Content Blocks 2.4. Neither installs on TYPO3 v13.'],
                     ['question' => 'What does it cost?', 'answer' => 'Nothing. Desiderio and Innesto are free under GPL-2.0-or-later, with no licence key and no locked features. The bundled icon fonts keep their own licences.'],
@@ -832,7 +832,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
                     ['question' => 'What do I need besides TYPO3?', 'answer' => 'A Solr server with the configsets of Apache Solr for TYPO3, the extension itself and Desiderio for the templates. The lab runs version 14.0.2 of Apache Solr for TYPO3 against the Solr service of DDEV.'],
-                    ['question' => 'Which TYPO3 and PHP versions?', 'answer' => 'The lab runs TYPO3 v14.3 on PHP 8.4 with version 14.0.2 of Apache Solr for TYPO3. Numbered page links come from a fork of solr_numbered_pagination with a branch for TYPO3 v14.'],
+                    ['question' => 'Which TYPO3 and PHP versions?', 'answer' => 'The lab runs TYPO3 v14.3 on PHP 8.5 with version 14.0.2 of Apache Solr for TYPO3. Numbered page links come from a fork of solr_numbered_pagination with a branch for TYPO3 v14.'],
                     ['question' => 'What does it cost?', 'answer' => 'The software is free: Apache Solr for TYPO3 under GPL-3.0-or-later, Desiderio under GPL-2.0-or-later. You run or rent the Solr server yourself.'],
                     ['question' => 'Where do search queries go?', 'answer' => 'To your own Solr server, not to a third-party search service. Suggestions come from the same index through a JSON page type of your own site.'],
                 ],

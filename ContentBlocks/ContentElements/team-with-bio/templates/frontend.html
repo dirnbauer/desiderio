@@ -23,8 +23,9 @@
                     <f:if condition="{member.profile_link.url -> f:format.trim(characters: '#', side: 'left')} != {member.profile_link.url}">
                         <f:variable name="memberAnchor" value="{member.profile_link.url -> f:format.trim(characters: '#', side: 'left')}"/>
                     </f:if>
+                    <f:comment>The target sits before the article: inside it, it would be the first cell of the member grid.</f:comment>
+                    <f:if condition="{memberAnchor}"><span id="{memberAnchor}" aria-hidden="true"></span></f:if>
                     <article class="team-with-bio__member">
-                        <f:if condition="{memberAnchor}"><span id="{memberAnchor}" aria-hidden="true"></span></f:if>
                         <div class="team-with-bio__image-wrapper">
                             <f:if condition="{member.image}">
                                 <f:then>

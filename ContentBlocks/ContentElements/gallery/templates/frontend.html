@@ -36,6 +36,12 @@
                 </f:for>
             </figure>
 
+            <f:comment>The thumbnails' widths follow the column count (two columns are 490px wide at 1280px) and the phone strip (42% of the screen).</f:comment>
+            <f:switch expression="{data.columns -> f:or(alternative: '3')}">
+                <f:case value="2"><f:variable name="thumbSizes" value="(max-width: 768px) 42vw, (min-width: 1280px) 490px, 40vw"/></f:case>
+                <f:case value="4"><f:comment>Four columns holding six thumbnails become 3 + 3 (frontend.css): as wide as three.</f:comment><f:variable name="thumbSizes" value="(max-width: 768px) 42vw, (min-width: 1280px) 330px, 27vw"/></f:case>
+                <f:defaultCase><f:variable name="thumbSizes" value="(max-width: 768px) 42vw, (min-width: 1280px) 330px, 27vw"/></f:defaultCase>
+            </f:switch>
             <div id="gallery-thumbs-{data.uid}" class="gallery__thumbs gallery__thumbs--cols-{data.columns -> f:or(alternative: '3')}" role="region" tabindex="0" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.choose\', default: \'Choose slide to display\')}')}">
                 <f:for each="{data.items}" as="item" iteration="galleryIteration">
                     <f:for each="{item.image}" as="fileReference">
@@ -51,7 +57,7 @@
                                 data-thumb-alt="{fileReference.alternative -> f:or(alternative: item.title)}"
                                 data-thumb-link="{f:uri.typolink(parameter: item.link.url)}"
                                 aria-current="{f:if(condition: galleryIteration.isFirst, then: 'true', else: 'false')}"{item -> f:mark.item(collection: 'desiderio_gallery_items')}>
-                            <f:image image="{fileReference}" maxWidth="480" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 480)}" sizes="(min-width: 1280px) 315px, 30vw" alt="{f:if(condition: item.title, then: fileReference.alternative, else: '{fileReference.alternative -> f:or(alternative: fileReference.title)}')}" loading="lazy" decoding="async" class="gallery__thumb-image"/>
+                            <f:image image="{fileReference}" maxWidth="980" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 980)}" sizes="{thumbSizes}" alt="{f:if(condition: item.title, then: fileReference.alternative, else: '{fileReference.alternative -> f:or(alternative: fileReference.title)}')}" loading="lazy" decoding="async" class="gallery__thumb-image"/>
                             <f:if condition="{item.title}">
                                 <span class="gallery__thumb-label">{item -> f:render.text(field: 'title')}</span>
                             </f:if>

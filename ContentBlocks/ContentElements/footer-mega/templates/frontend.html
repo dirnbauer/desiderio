@@ -18,7 +18,7 @@
                 <f:if condition="{data.newsletter_label}">
                     <div class="footer-mega__newsletter">
                         <p class="footer-mega__newsletter-label">{data -> f:render.text(field: 'newsletter_label')}</p>
-                        <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="footer-mega__newsletter-form"/>
+                        <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="footer-mega__newsletter-form"/>
                     </div>
                 </f:if>
             </div>

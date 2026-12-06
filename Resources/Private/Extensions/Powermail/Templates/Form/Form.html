@@ -69,7 +69,6 @@
                         <f:variable name="tabsTriggerClass"><d:atom.controlClass slot="tabsTrigger" /></f:variable>
                         <f:variable name="stepIndexClass"><d:atom.controlClass slot="stepIndex" /></f:variable>
                         <f:variable name="stepCount">{form.pages -> f:count()}</f:variable>
-                        <f:variable name="currentStepSuffix"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.multistep.currentSuffix" /></f:variable>
                         <!-- One horizontal row on every viewport: below sm the inactive
                              steps collapse to number chips (labels stay sr-only for AT)
                              and only the active step shows its label. -->
@@ -83,16 +82,17 @@
                                         data-powermail-fieldset="{page.uid}"
                                         data-powermail-morestep-current="{iterationPages.index}"
                                         data-powermail-morestep-show="{iterationPages.index}"
-                                        data-powermail-step-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.multistep.stepLabel', arguments: {0: iterationPages.cycle, 1: stepCount, 2: page.title})}"
-                                        data-powermail-step-current-suffix="{currentStepSuffix}"
                                         aria-controls="powermail_fieldset_{page.uid}"
-                                        aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.multistep.stepLabel', arguments: {0: iterationPages.cycle, 1: stepCount, 2: page.title})}{f:if(condition: iterationPages.isFirst, then: currentStepSuffix, else: '')}"
                                         aria-current="{f:if(condition: iterationPages.isFirst, then: 'step', else: 'false')}">
+                                    <f:comment>The name comes from the content, not from an aria-label: "Step 1 of 4: Contact"
+                                         contains the visible title (WCAG 2.5.3, label in name); aria-current marks the
+                                         current step. The number chip is visual only.</f:comment>
+                                    <span class="sr-only">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.multistep.stepLabel', arguments: {0: iterationPages.cycle, 1: stepCount, 2: ''}) -> f:format.trim()} </span>
                                     <!-- pointer-events-none: powermail's MoreStepForm reads its
                                          data attributes from event.target — a click landing on an
                                          inner span would resolve to no target step, hide every
                                          fieldset and skip validation. Keep the button the target. -->
-                                    <span class="{stepIndexClass -> f:format.trim()} pm-step-num pointer-events-none">{iterationPages.cycle}</span>
+                                    <span class="{stepIndexClass -> f:format.trim()} pm-step-num pointer-events-none" aria-hidden="true">{iterationPages.cycle}</span>
                                     <span class="pointer-events-none min-w-0 truncate max-sm:sr-only max-sm:group-data-[active=true]/steptab:not-sr-only">{page.title}</span>
                                 </button>
                             </f:for>

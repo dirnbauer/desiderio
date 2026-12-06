@@ -18,7 +18,7 @@
             </div>
             <div class="footer-newsletter__form-wrapper">
 
-                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="footer-newsletter__form"/>
+                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="footer-newsletter__form"/>
                 <f:if condition="{data.privacy_notice}">
                     <p class="footer-newsletter__privacy">
                         <d:atom.icon name="lock" size="xs" class="footer-newsletter__privacy-icon" />

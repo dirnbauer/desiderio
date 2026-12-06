@@ -18,7 +18,7 @@
         <div class="newsletter-signup__body">
             <d:molecule.card class="newsletter-signup__form-card">
 
-                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="newsletter-signup__form"/>
+                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="newsletter-signup__form"/>
                 <f:if condition="{data.privacy_text}">
                     <p class="newsletter-signup__privacy">{data -> f:render.text(field: 'privacy_text')}</p>
                 </f:if>

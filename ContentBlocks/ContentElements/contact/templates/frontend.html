@@ -47,7 +47,7 @@
             <d:molecule.card class="contact__form-card">
                 <f:if condition="{data.form_title}"><d:atom.typography tag="h3" variant="large" class="contact__form-title">{data -> f:render.text(field: 'form_title')}</d:atom.typography></f:if>
 
-                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioContact.form.yaml" class="contact__form"/>
+                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioContact.form.yaml" record="{data}" class="contact__form"/>
             </d:molecule.card>
         </div>
     </d:layout.container>

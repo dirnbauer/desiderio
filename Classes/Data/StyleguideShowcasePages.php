@@ -252,7 +252,7 @@ final class StyleguideShowcasePages
             // ------------------------------------------------------------ forms
             ShowcaseBlocks::block('desiderio_featurecards', [
                 'eyebrow' => 'Forms',
-                'header' => 'Eight forms, ready to use',
+                'header' => 'Nine forms, ready to use',
                 'subheadline' => 'Contact, newsletter, demo and booking elements contain real TYPO3 Form Framework forms.',
                 'items' => [
                     ['title' => 'They match your theme', 'description' => 'Every form follows the active theme preset. There is no extra styling and no third-party widget.'],
@@ -502,18 +502,18 @@ final class StyleguideShowcasePages
                     'header' => 'Components, themes and quality checks',
                     'columns' => '3',
                     'items' => [
-                        ['title' => 'Fluid 5.3 components', 'content' => '62 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
+                        ['title' => 'Fluid 5.3 components', 'content' => '63 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
                         ['title' => 'Runtime theme engine', 'content' => '15 presets of OKLCH design tokens switch per site or per page tree, without a rebuild. A contrast solver meets WCAG 2.2 in light and dark mode.', 'link' => '{{page:themes}}'],
                         ['title' => 'Measured quality', 'content' => 'PHPStan level 8, unit and functional tests on PHP 8.4 and 8.5, and a template audit. CI fails when the generated CSS no longer matches the templates.', 'link' => 'https://github.com/dirnbauer/desiderio/actions/workflows/ci.yml'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_featurecards', [
                     'eyebrow' => 'Architecture',
-                    'header' => 'Built from 62 typed components',
+                    'header' => 'Built from 63 typed components',
                     'subheadline' => 'Every element is assembled from Fluid 5 components with typed arguments. Small parts make up larger ones, and nothing is styled twice.',
                     'items' => [
                         ['title' => '17 atoms', 'description' => 'Button, badge, input, icon, avatar and text. They use only design tokens, so a new preset changes all of them.'],
-                        ['title' => '37 molecules', 'description' => 'Cards, accordions, tabs, tables, alerts and form fields, built from atoms. Your own elements can use them too.'],
+                        ['title' => '38 molecules', 'description' => 'Cards, accordions, tabs, tables, alerts and form fields, built from atoms. Your own elements can use them too.'],
                         ['title' => '4 layouts', 'description' => 'Section, container, grid and stack handle spacing and container queries. No element needs its own margins.'],
                         ['title' => '4 organisms', 'description' => 'Site header, footer, breadcrumb and page header. Page templates only arrange organisms and content areas.'],
                         ['title' => '244 content elements', 'description' => 'Heroes, pricing tables, dashboards and footers use the same components. That is why one audit can check all of them on every commit.'],
@@ -539,7 +539,7 @@ final class StyleguideShowcasePages
                     'header' => 'Fluid and Content Blocks',
                     'columns' => '2',
                     'items' => [
-                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 62 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
+                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 63 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
                         ['title' => 'Content Blocks — thank you, Nikita Hovratov', 'content' => 'All 244 Desiderio elements are Content Blocks. Nikita Hovratov made it possible to define an element in one schema file, with database columns and a backend preview created from it.', 'link' => 'https://github.com/nhovratov'],
                     ],
                 ]),
@@ -596,7 +596,7 @@ final class StyleguideShowcasePages
                         ],
                         [
                             'title' => 'Integrations: News, Powermail, Solr, Blog and forms',
-                            'content' => '<p>Styled template sets for georgringer/news, in2code/powermail, Apache Solr and t3g/blog.</p><ul><li><strong>Forms</strong>: eight Form Framework forms with a Brevo finisher and double opt-in.</li><li><strong>Friendly Captcha</strong>: active in production and skipped in Development. A switch turns it on in DDEV.</li><li><strong>Visual Editor</strong>: inline editing works across the whole package.</li></ul>',
+                            'content' => '<p>Styled template sets for georgringer/news, in2code/powermail, Apache Solr and t3g/blog.</p><ul><li><strong>Forms</strong>: nine Form Framework forms with a Brevo finisher and double opt-in.</li><li><strong>Friendly Captcha</strong>: active in production and skipped in Development. A switch turns it on in DDEV.</li><li><strong>Visual Editor</strong>: inline editing works across the whole package.</li></ul>',
                             'open_by_default' => 0,
                         ],
                         [

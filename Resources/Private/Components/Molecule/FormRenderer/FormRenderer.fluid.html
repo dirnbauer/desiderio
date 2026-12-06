@@ -5,6 +5,9 @@
 
 <f:argument name="persistenceIdentifier" type="string" />
 <f:argument name="class" type="string" optional="{true}" default="" />
+<f:comment>The content element: EXT:form appends its uid to the form identifier, so two
+     forms of one definition on a page get their own id, field ids and submission.</f:comment>
+<f:argument name="record" type="mixed" optional="{true}" />
 
 <f:variable name="formRendererObjectPath">
     <f:switch expression="{persistenceIdentifier}">
@@ -21,7 +24,7 @@
 </f:variable>
 
 <div class="desiderio-form {class}" data-slot="form">
-    <f:cObject typoscriptObjectPath="{formRendererObjectPath -> f:format.trim()}" />
+    <f:cObject typoscriptObjectPath="{formRendererObjectPath -> f:format.trim()}" data="{record}" table="tt_content" />
 </div>
 
 </html>

@@ -293,7 +293,13 @@ lib.parseFunc_RTE {
     section < .article
   }
   nonTypoTagStdWrap.encapsLines {
-    encapsTagList = div, p, pre, h1, h2, h3, h4, h5, h6, hr, dt
+    # code, kbd and samp are tags with a handler (lib.parseFunc.tags.code).
+    # When a link holds one, TYPO3 parses the link's content again with this
+    # whole configuration, and the line "<code>…</code>" was wrapped in a <p>:
+    # <a><p><code>…</code></p></a> inside a paragraph, which split into an
+    # empty link and a paragraph of its own. Listed here, a line that starts
+    # with them is left as it is. (A link inside code still splits: core.)
+    encapsTagList = div, p, pre, h1, h2, h3, h4, h5, h6, hr, dt, code, kbd, samp
     remapTag.DIV = P
     nonWrappedTag = P
     innerStdWrap_all.ifBlank = &nbsp;

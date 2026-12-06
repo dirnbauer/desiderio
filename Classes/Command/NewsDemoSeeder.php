@@ -142,7 +142,7 @@ final class NewsDemoSeeder
             [
                 'title' => '8 ready forms with Brevo double opt-in',
                 'teaser' => 'Contact, newsletter, booking, download and more: ready form definitions in YAML. The Brevo finisher only subscribes confirmed addresses.',
-                'bodytext' => '<p>The bundled forms cover the requests every site gets. The Brevo finisher uses real double opt-in: contacts join a list only after they click the link in the confirmation email.</p><p>All 8 forms use the Friendly Captcha bypass for local development.</p>',
+                'bodytext' => '<p>The bundled forms cover the requests every site gets. The Brevo finisher uses real double opt-in: contacts join a list only after they click the link in the confirmation email.</p><p>All 9 forms use the Friendly Captcha bypass for local development.</p>',
                 'daysAgo' => 26,
                 'istopnews' => false,
             ],
@@ -383,7 +383,7 @@ final class NewsDemoSeeder
             ['value' => '244', 'label' => 'Content elements', 'description_text' => 'Each one has a backend preview, demo content and audited markup.'],
             ['value' => '15', 'label' => 'Theme presets', 'description_text' => 'They switch at runtime, for a whole site or for one page tree.'],
             ['value' => '8', 'label' => 'PHPStan level', 'description_text' => 'Static analysis with strict rules. CI runs on PHP 8.4 and 8.5.'],
-            ['value' => '62', 'label' => 'Fluid components', 'description_text' => '17 atoms, 37 molecules, 4 layouts and 4 organisms, all with typed arguments.'],
+            ['value' => '63', 'label' => 'Fluid components', 'description_text' => '17 atoms, 38 molecules, 4 layouts and 4 organisms, all with typed arguments.'],
             ['value' => '0', 'label' => 'Audit findings', 'description_text' => 'The template audit checks every element on each commit.'],
             ['value' => '2', 'label' => 'Colour modes', 'description_text' => 'Light and dark mode ship together, and both pass the contrast check.'],
             ['value' => '5', 'label' => 'Icon libraries', 'description_text' => 'You switch the library for the whole site. Content keeps its icon keys.'],

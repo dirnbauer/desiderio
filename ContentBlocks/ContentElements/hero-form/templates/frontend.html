@@ -18,7 +18,7 @@
                 <d:atom.typography variant="lead" class="hero-form__subheadline">{data -> f:render.text(field: 'subheadline')}</d:atom.typography>
             </f:if>
 
-            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="hero-form__form"/>
+            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="hero-form__form"/>
             <f:if condition="{data.privacy_notice}">
                 <p class="hero-form__privacy">{data -> f:render.text(field: 'privacy_notice')}</p>
             </f:if>

@@ -343,7 +343,7 @@ final class ShowcaseAudiencePages
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'For freelancers',
                     'header' => 'A full design system for solo developers',
-                    'subheadline' => 'The package is free under GPL-2.0. It contains 244 elements, 62 components and the quality checks that run in its CI.',
+                    'subheadline' => 'The package is free under GPL-2.0. It contains 244 elements, 63 components and the quality checks that run in its CI.',
                     'variant' => 'center',
                 ]),
                 ShowcaseBlocks::block('desiderio_textmedia', [
@@ -388,7 +388,7 @@ final class ShowcaseAudiencePages
                     'description' => sprintf('<p>Building this library yourself would take more than 600 unpaid hours: 244 audited, accessible elements at 2–3 hours each. On a €10,000 fixed-price site, the template phase drops from about 80 to 20 hours. At €90 per hour, that is about €5,400 of margin. Studio costs %s, less than seven billable hours.</p>', self::yearly('studio'))
                         . self::modelLine(),
                     'features' => [
-                        ['text' => sprintf('%s forever: all 244 elements and 62 components, about €55,000 of work at freelance rates', $community['price'])],
+                        ['text' => sprintf('%s forever: all 244 elements and 63 components, about €55,000 of work at freelance rates', $community['price'])],
                         ['text' => 'Around 60 hours saved per fixed-price project, about €5,400 at €90 per hour'],
                         ['text' => sprintf('Studio, %s or %s: answers within 2 business days and the maintenance promise', self::yearly('studio'), self::monthly('studio'))],
                         ['text' => 'A live demo site from one command, for pitches against agencies'],

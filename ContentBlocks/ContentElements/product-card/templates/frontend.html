@@ -14,7 +14,8 @@
                     <f:if condition="{data.badge}">
                         <span class="product-card__badge">{data -> f:render.text(field: 'badge')}</span>
                     </f:if>
-                    <f:image image="{data.image.0}" maxWidth="480" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 480)}" sizes="352px" loading="lazy" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" class="product-card__image" decoding="async"/>
+                    <f:comment>The media box is square and crops the picture (object-fit: cover): a 16:10 picture needs 1.6 times the box width.</f:comment>
+                    <f:image image="{data.image.0}" maxWidth="1120" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 1120)}" sizes="560px" loading="lazy" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" class="product-card__image" decoding="async"/>
                 </div>
             </f:if>
             <div class="product-card__body">

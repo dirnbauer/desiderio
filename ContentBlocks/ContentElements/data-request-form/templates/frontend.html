@@ -19,7 +19,7 @@
                 </header>
             </f:if>
 
-            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioDataRequest.form.yaml" class="data-request-form__form"/>
+            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioDataRequest.form.yaml" record="{data}" class="data-request-form__form"/>
             <f:if condition="{data.privacy_text}">
                 <p class="data-request-form__privacy">
                     <d:atom.icon name="lock" size="xs" class="data-request-form__privacy-icon" />

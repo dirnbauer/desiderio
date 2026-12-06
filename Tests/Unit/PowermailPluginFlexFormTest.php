@@ -52,6 +52,20 @@ final class PowermailPluginFlexFormTest extends TestCase
         self::assertSame('794', $sheets['thx']['lDEF']['settings.flexform.thx.redirect']['vDEF'] ?? null);
     }
 
+    public function testTheGermanPluginMailsItsSenderInGerman(): void
+    {
+        $connectionPool = self::createStub(ConnectionPool::class);
+        $seeder = new PowermailDemoSeeder($connectionPool, new DatabaseSchemaHelper($connectionPool), self::flexFormTools());
+
+        $german = self::assertStoredAsTheBackendStoresIt(self::invoke($seeder, 'buildPowermailFlexform', [1250, 712, 794, false, true]));
+        self::assertSame('Vielen Dank für Ihre Anfrage', $german['sender']['lDEF']['settings.flexform.sender.subject']['vDEF'] ?? null);
+        self::assertSame('Danke, wir haben Ihre Anfrage erhalten.', $german['sender']['lDEF']['settings.flexform.sender.body']['vDEF'] ?? null);
+        self::assertSame('Vielen Dank für Ihre Nachricht.', $german['thx']['lDEF']['settings.flexform.thx.body']['vDEF'] ?? null);
+
+        $english = self::assertStoredAsTheBackendStoresIt(self::invoke($seeder, 'buildPowermailFlexform', [1250, 712, 794, false]));
+        self::assertSame('Thank you for your request', $english['sender']['lDEF']['settings.flexform.sender.subject']['vDEF'] ?? null);
+    }
+
     public function testTheLibraryPreviewPluginIsStoredAsTheBackendStoresIt(): void
     {
         $connectionPool = self::createStub(ConnectionPool::class);

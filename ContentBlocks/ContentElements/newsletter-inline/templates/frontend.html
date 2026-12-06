@@ -13,7 +13,7 @@
                 <f:if condition="{data.description_text}"><d:atom.typography variant="muted" class="newsletter-inline__description">{data -> f:render.text(field: 'description_text')}</d:atom.typography></f:if>
             </div>
 
-            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="newsletter-inline__form"/>
+            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="newsletter-inline__form"/>
         </div>
     </d:layout.container>
 </d:layout.section>

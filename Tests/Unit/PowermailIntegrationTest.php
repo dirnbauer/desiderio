@@ -96,6 +96,11 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringContainsString('data-powermail-morestep-show', $form);
         self::assertStringContainsString('data-state="{f:if(condition: iterationPages.isFirst', $form);
         self::assertStringContainsString('aria-current="{f:if(condition: iterationPages.isFirst', $form);
+        // Step tabs take their name from their content ("Step 1 of 4: Contact"), which
+        // contains the visible title; an aria-label did not (axe label-content-name-mismatch).
+        self::assertStringNotContainsString('data-powermail-step-label', $form);
+        self::assertStringContainsString("arguments: {0: iterationPages.cycle, 1: stepCount, 2: ''}", $form);
+        self::assertStringContainsString('pm-step-num pointer-events-none" aria-hidden="true"', $form);
         self::assertStringContainsString('data-powermail-message-required', $form);
         self::assertStringContainsString('data-powermail-error-summary-mode="{settings.validation.errorSummary.mode}"', $form);
         self::assertStringContainsString('data-powermail-error-focus="{settings.validation.errorSummary.focus}"', $form);

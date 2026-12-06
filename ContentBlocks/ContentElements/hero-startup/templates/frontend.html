@@ -14,7 +14,7 @@
                 <d:atom.typography variant="lead" class="hero-startup__subheadline">{data -> f:render.text(field: 'subheadline')}</d:atom.typography>
             </f:if>
 
-            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="hero-startup__form hero-startup__input-group"/>
+            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="hero-startup__form hero-startup__input-group"/>
             <f:if condition="{data.avatars} || {data.social_proof_text}">
                 <div class="hero-startup__proof">
                     <f:if condition="{data.avatars}">

@@ -17,7 +17,7 @@
 
             <d:molecule.card class="waitlist-signup__card">
 
-                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" class="waitlist-signup__form"/>
+                <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="waitlist-signup__form"/>
                 <f:if condition="{data.count_text}">
                     <p class="waitlist-signup__count">{data -> f:render.text(field: 'count_text')}</p>
                 </f:if>

@@ -18,6 +18,7 @@ licence. Each notice travels with the package.
 | [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
+| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp` |
 
 ## Generated material
 
@@ -443,3 +444,43 @@ that were shown next to invented names, roles and quotes. Their source could not
 established (the Unsplash collection #25880 they were said to come from no longer exists), so
 they could not be shown to be licensed. Portrait and avatar fields now use the generated cast
 in `Styleguide/People/`, and the other places use generated images from `Styleguide/Library/`.
+
+<a id="dev-companion-diagram"></a>
+
+## TYPO3 Dev Companion diagram (adapted)
+
+- Source: the diagram "One line leaves the machine" in Benjamin Kott's article "Meet the TYPO3
+  Dev Companion" on news.typo3.com, 5 October 2026,
+  <https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent>
+- Author and licence: the article's "Media Licenses" list names it "Benjamin Kott / TYPO3 (MIT)",
+  linking <https://opensource.org/license/mit>. The Dev Companion's repository
+  <https://github.com/TYPO3/dev-companion> carries the MIT licence text below with the
+  copyright line of the TYPO3 Project
+- Adapted: redrawn in TYPO3 colours with AI by webconsulting, wording shortened, one card for
+  typo3-skills added; the credit stands in the picture, in its caption and in the text beside it
+- Used in: `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp`, shown
+  on the skills hub by `Classes/Data/Showcase/ShowcaseSkillPages.php::devCompanion()`
+
+```text
+MIT License
+
+Copyright (c) 2026 The TYPO3 Project (http://www.typo3.org/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

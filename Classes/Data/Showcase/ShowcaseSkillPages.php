@@ -46,6 +46,7 @@ final class ShowcaseSkillPages
     private const string SKILL_FILE_URL = 'https://github.com/dirnbauer/typo3-skills/blob/main/skills/';
     private const string DEV_COMPANION_URL = 'https://github.com/TYPO3/dev-companion';
     private const string DEV_COMPANION_ARTICLE = 'https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent';
+    private const string MIT_LICENSE_URL = 'https://opensource.org/license/mit';
 
     /**
      * The twelve group pages, in the order the hub and the menu list them.
@@ -456,8 +457,9 @@ final class ShowcaseSkillPages
             'header' => 'The TYPO3 Dev Companion and our skills',
             'shadcn_layout' => 'media-above',
             'subheadline' => 'A local, read-only MCP server from the TYPO3 project, introduced by Benjamin Kott on 5 October 2026.',
-            // The diagram is Benjamin Kott's, redrawn: the credit sits in the image and opens the text below it.
-            'content' => '<p><strong>Diagram © Benjamin Kott.</strong> The original is part of his article <a href="' . self::DEV_COMPANION_ARTICLE . '">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). '
+            // The diagram is Benjamin Kott's, adapted: the article's media licences list it as "Benjamin Kott / TYPO3 (MIT)",
+            // so the redrawing is allowed; author, source, licence and "adapted" stand in the caption and open the text.
+            'content' => '<p><strong>Diagram: Benjamin Kott / TYPO3, MIT licence, adapted.</strong> The original is part of his article <a href="' . self::DEV_COMPANION_ARTICLE . '">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). The article publishes it under the <a href="' . self::MIT_LICENSE_URL . '">MIT licence</a>. '
                 . 'We redrew it in TYPO3 colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p>'
                 . '<p>As <a href="' . self::DEV_COMPANION_ARTICLE . '">Benjamin Kott’s article on news.typo3.com</a> puts it, coding agents read a TYPO3 project well but know TYPO3 badly. '
                 . 'The TYPO3 Dev Companion gives Claude Code, Cursor, GitHub Copilot, Codex and other MCP clients that knowledge. '
@@ -469,9 +471,9 @@ final class ShowcaseSkillPages
                 . 'Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>',
             'media' => [
                 'file' => 'Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp',
-                'title' => 'TYPO3 Dev Companion with typo3-skills. Original diagram © Benjamin Kott',
-                'alternative' => 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Original diagram © Benjamin Kott, redrawn by webconsulting.',
-                'description' => 'Original diagram © Benjamin Kott, from his article on news.typo3.com (5 October 2026). Redrawn in TYPO3 colours with AI by webconsulting, with the typo3-skills card added.',
+                'title' => 'TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)',
+                'alternative' => 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).',
+                'description' => 'Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in TYPO3 colours with AI by webconsulting, with the typo3-skills card added.',
                 'source' => self::DEV_COMPANION_ARTICLE,
             ],
             'media_rounded' => 1,

@@ -99,7 +99,7 @@ final class ShowcaseSkillPagesTest extends TestCase
     ];
 
     /** The coordinator's alt text, in sentences of at most 25 words (canon). */
-    private const string DIAGRAM_ALT = 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Original diagram © Benjamin Kott, redrawn by webconsulting.';
+    private const string DIAGRAM_ALT = 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).';
 
     public function testTwelveGroupPagesSitBelowTheHub(): void
     {
@@ -357,11 +357,14 @@ final class ShowcaseSkillPagesTest extends TestCase
         $media = $block['media'] ?? null;
         self::assertIsArray($media);
         self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp', $media['file'] ?? null);
-        self::assertSame('TYPO3 Dev Companion with typo3-skills. Original diagram © Benjamin Kott', $media['title'] ?? null);
+        self::assertSame('TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)', $media['title'] ?? null);
         self::assertSame(self::DIAGRAM_ALT, $media['alternative'] ?? null);
-        // The diagram is Benjamin Kott's, redrawn: the credit is in the text, the caption data and the alt text.
-        self::assertStringContainsString('<strong>Diagram © Benjamin Kott.</strong>', (string)($block['content'] ?? ''));
-        self::assertStringStartsWith('Original diagram © Benjamin Kott', (string)($media['description'] ?? ''));
+        // The diagram is Benjamin Kott's, adapted under the MIT licence his article names: author, source, licence and
+        // "adapted" are in the text, the caption data and the alt text.
+        self::assertStringContainsString('<strong>Diagram: Benjamin Kott / TYPO3, MIT licence, adapted.</strong>', (string)($block['content'] ?? ''));
+        self::assertStringContainsString('https://opensource.org/license/mit', (string)($block['content'] ?? ''));
+        self::assertStringStartsWith('Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3', (string)($media['description'] ?? ''));
+        self::assertStringContainsString('MIT licence', (string)($media['description'] ?? ''));
         self::assertSame('media-above', $block['shadcn_layout'] ?? null);
     }
 

@@ -536,7 +536,7 @@ final class StarterSiteDefinitions
                 // The Solr results plugin brings its own search form, facets and
                 // results (as on the desiderio site's /search). The search header
                 // that stood here alone sent the query to "#search" and showed no
-                // results (QA crawl 2026-12-05).
+                // results (found by a crawl of the showcase on 2026-12-05).
                 self::block('solr_pi_results', ['header' => 'Search']),
             ], 'DesiderioSearch', true),
             self::page('404', '404', 'The link may be out of date, or the page has moved. Try one of the pages below, or go back to the homepage.', [

@@ -19,7 +19,7 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
  * <command> (<key>). A reseed replaces it." (sitepackage:films:seed puts a film
  * and its transcript on 61 styleguide pages this way). Before, every styleguide
  * seed deleted them and only a films:seed run afterwards put them back: two
- * seeders undoing each other (QA4, 2026-12-06).
+ * seeders undoing each other (found on 2026-12-06).
  */
 final class DesiderioContentCleaner
 {

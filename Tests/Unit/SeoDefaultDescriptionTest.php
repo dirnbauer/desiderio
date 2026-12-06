@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * A page without a description falls back to its language's default before
- * the site-wide one (QA crawl 2026-12-05: one English default on the German,
+ * the site-wide one (found by a crawl of the showcase on 2026-12-05: one English default on the German,
  * Chinese and Hungarian pages).
  */
 final class SeoDefaultDescriptionTest extends TestCase

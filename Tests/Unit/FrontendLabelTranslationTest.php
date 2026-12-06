@@ -72,7 +72,7 @@ final class FrontendLabelTranslationTest extends TestCase
      * TYPO3 14 skips an XLIFF 2.0 segment in state "initial" or "translated"
      * while requireApprovedLocalizations is on (the default) and shows the
      * English text instead: the footer's trademark notice was English on
-     * every Chinese and Hungarian page for that reason (QA crawl 2026-12-05).
+     * every Chinese and Hungarian page for that reason (found by a crawl of the showcase on 2026-12-05).
      */
     #[DataProvider('translationFiles')]
     public function testEveryTranslatedSegmentIsApproved(string $sourceFile, string $translationFile): void

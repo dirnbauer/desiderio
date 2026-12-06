@@ -128,7 +128,7 @@ final class FixtureFieldNormalizer
      * string with its parts encoded as TYPO3 does: joined with line breaks, as
      * any other list is, the link "#lea-fischer" with the title "View Lea
      * Fischer's profile" turned into the parameter "#lea-fischer\nView" and
-     * the target "Lea" (QA crawl 2026-12-05).
+     * the target "Lea" (found by a crawl of the showcase on 2026-12-05).
      *
      * @param array<int|string, mixed> $value
      * @param array<string, mixed> $fieldConfig

@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
  * TYPO3 parses the content of a link that holds one again with the whole
  * parseFunc_RTE configuration; unless encapsLines leaves a line starting with
  * them alone, "<a><code>x</code></a>" rendered as an empty link followed by
- * a paragraph (found on /agent-nexus/poppy by the QA crawl of 2026-12-05).
+ * a paragraph (found on /agent-nexus/poppy by a crawl of the showcase on 2026-12-05).
  */
 final class RteInlineCodeTypoScriptTest extends TestCase
 {

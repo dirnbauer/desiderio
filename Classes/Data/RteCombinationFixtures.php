@@ -67,7 +67,7 @@ final class RteCombinationFixtures
      * block type and current heading level) to a block that still has one; a
      * fixed pseudo-random tail of allowed blocks brings it to 100.
      *
-     * The QA crawl of 2026-12-05 found the old Eulerian circuit jumping from
+     * A crawl of the showcase on 2026-12-05 found the old Eulerian circuit jumping from
      * h2 to h5 and h6 on all four language versions of the page.
      *
      * @return list<string>

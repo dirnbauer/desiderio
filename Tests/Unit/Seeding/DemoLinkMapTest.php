@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Webconsulting\Desiderio\Seeding\DemoLinkMap;
 
 /**
- * Showcase links never go to a placeholder domain (QA crawl 2026-12-05: 90
+ * Showcase links never go to a placeholder domain (found by a crawl of the showcase on 2026-12-05: 90
  * example.com links on the showcase pages).
  */
 final class DemoLinkMapTest extends TestCase

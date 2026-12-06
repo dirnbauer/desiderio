@@ -9,7 +9,7 @@ namespace Webconsulting\Desiderio\Seeding;
  *
  * Fixtures and generated demo values used to link to example.com ("Docs",
  * "Pricing", "Privacy", a member's LinkedIn): 90 links on the showcase pages
- * left the site for a placeholder domain (QA crawl of 2026-12-05). Demo content
+ * left the site for a placeholder domain (found by a crawl of the showcase on 2026-12-05). Demo content
  * has to be as correct as real content, so every such link now goes to the page
  * of the demo site that fits its text, as a {{page:<slug>}} placeholder the
  * styleguide seeder resolves to a t3://page link (in the reader's language), or

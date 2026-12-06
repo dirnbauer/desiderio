@@ -22,7 +22,7 @@
                 </header>
             </f:if>
 
-            <f:comment>A list, not a dl: each row also holds the progress bar, which a dl may not contain (axe definition-list, QA crawl 2026-12-05).</f:comment>
+            <f:comment>A list, not a dl: each row also holds the progress bar, which a dl may not contain (axe definition-list, found by a crawl of the showcase on 2026-12-05).</f:comment>
             <ul class="stats-bar__items" role="list">
                 <f:for each="{data.items}" as="item">
                     <li class="stats-bar__item" data-astro-reveal="slide-up"{item -> f:mark.item(collection: 'desiderio_statsbar_items')}>

@@ -76,7 +76,7 @@
     box-shadow: 0 0 0 1px var(--ring);
 }
 /* The current thumbnail keeps its keyboard ring: the rule above comes later
-   with the same weight and replaced the focus box-shadow (WP22 keyboard walk). */
+   with the same weight and replaced the focus box-shadow (found in a keyboard walk through the styleguide). */
 .product-gallery__thumb:is([aria-current="true"], .product-gallery__thumb--active):focus-visible {
     box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
 }

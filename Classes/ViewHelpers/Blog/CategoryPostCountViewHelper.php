@@ -17,7 +17,7 @@ use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
  * The category widget counted {category.posts}: Extbase follows that
  * relation from the translated category record, which has no relations of
  * its own (they belong to the default-language category), so the Chinese
- * blog listed "Blog 0" beside 23 posts (QA crawl 2026-12-05). Here the
+ * blog listed "Blog 0" beside 23 posts (found by a crawl of the showcase on 2026-12-05). Here the
  * relation of the default-language category counts, and a post counts in
  * the language of the page when it has a translation there.
  *

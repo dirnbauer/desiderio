@@ -16,7 +16,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * EXT:blog asks Gravatar for every author whose avatar provider is empty:
  * the browser then sends the MD5 of the author's e-mail address to
  * gravatar.com, and the site's own Content Security Policy blocks the
- * picture (QA crawl 2026-12-05). The Desiderio blog templates take the
+ * picture (found by a crawl of the showcase on 2026-12-05). The Desiderio blog templates take the
  * picture from the author record only (the "image" field, processed by
  * EXT:blog's ImageProvider); without one they show the author's initial.
  *

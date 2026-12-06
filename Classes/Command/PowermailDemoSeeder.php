@@ -164,7 +164,7 @@ final readonly class PowermailDemoSeeder
                 $pageColumns,
                 navHide: true,
                 // A thank-you page is reached after sending a form; it is not a
-                // page for search engines (QA crawl 2026-12-05: 24 pages indexable).
+                // page for search engines (found by a crawl of the showcase on 2026-12-05: 24 pages indexable).
                 attributes: ['no_index' => 1]
             );
             $this->upsertPage(
@@ -555,7 +555,7 @@ final readonly class PowermailDemoSeeder
     private function buildPowermailFlexform(int $formUid, int $storagePid, int $thankPid, bool $moresteps, bool $german = false): string
     {
         // The German plugin mails its sender in German (as webcon_jev's examples
-        // do); the QA crawl of 2026-12-05 found the English text on German pages.
+        // do); a crawl of the showcase on 2026-12-05 found the English text on German pages.
         // Chinese and Hungarian come from the site's translation memory.
         $values = [
             'main' => [

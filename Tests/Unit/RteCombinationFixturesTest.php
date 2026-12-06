@@ -55,8 +55,8 @@ final class RteCombinationFixturesTest extends TestCase
 
     /**
      * Headings descend without a gap: after the element's own h2 header, no
-     * heading is more than one level below the heading before it (QA crawl
-     * 2026-12-05: h2 to h5 and h6 on /content-types/rte-combinations).
+     * heading is more than one level below the heading before it (found by a crawl of
+     * the showcase on 2026-12-05: h2 to h5 and h6 on /content-types/rte-combinations).
      */
     public function testNoHeadingSkipsALevel(): void
     {

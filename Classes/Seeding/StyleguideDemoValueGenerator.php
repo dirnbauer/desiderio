@@ -145,7 +145,7 @@ class StyleguideDemoValueGenerator
 
         // An external picture URL stays empty: the element then shows its
         // uploaded file or its fallback. A made-up URL would be a broken
-        // image, a real one a request to another host (QA crawl 2026-12-05).
+        // image, a real one a request to another host (found by a crawl of the showcase on 2026-12-05).
         $normalizedField = $this->normalizeIdentifier($field);
         if (str_contains($normalizedField, 'avatarurl') || str_contains($normalizedField, 'imageurl') || str_contains($normalizedField, 'photourl')) {
             return self::FIELD_SKIP;
@@ -158,7 +158,7 @@ class StyleguideDemoValueGenerator
             'File' => self::FIELD_SKIP,
             // A form's action stays empty: the search elements then send the
             // query to the site's search page. A made-up example.com URL sent
-            // visitors of the showcase off the site (QA crawl 2026-12-05).
+            // visitors of the showcase off the site (found by a crawl of the showcase on 2026-12-05).
             'Link' => $this->normalizeIdentifier($field) === 'formaction'
                 ? self::FIELD_SKIP
                 : $this->buildDefaultLinkValue($field, $index),

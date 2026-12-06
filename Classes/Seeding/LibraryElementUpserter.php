@@ -72,7 +72,7 @@ final readonly class LibraryElementUpserter
         $columns = $this->databaseSchema->getColumnNames('tt_content');
         $contentData = $this->buildContentData($folderPid, $element, $sorting, $now, $columns);
         // An editor who inserts an element from the library gets links into
-        // the site or plain text, never a placeholder domain (QA4, 2026-12-06).
+        // the site or plain text, never a placeholder domain (found on 2026-12-06).
         $pageForSlug = $this->pageForSlug ?? static fn(string $slug): ?int => null;
         /** @var array{row: array<string, mixed>, collections: array<string, array{table: string, column?: string, items: list<array<string, mixed>>}>, fileReferences: array<string, list<array{file: string, title: string, alternative: string, description: string, source: string, autoplay?: bool}>>} $contentData */
         $contentData = DemoLinkMap::resolve($contentData, $pageForSlug);

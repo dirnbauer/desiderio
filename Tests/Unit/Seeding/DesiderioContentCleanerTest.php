@@ -10,7 +10,7 @@ use Webconsulting\Desiderio\Seeding\DesiderioContentCleaner;
 
 /**
  * The styleguide seed keeps elements another seeder owns, where they stood
- * (QA4, 2026-12-06: every styleguide seed deleted the films on 61 pages and
+ * (found on 2026-12-06: every styleguide seed deleted the films on 61 pages and
  * only a films:seed run afterwards put them back).
  */
 final class DesiderioContentCleanerTest extends TestCase

@@ -2533,7 +2533,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   // A code block wider than its column scrolls sideways, and keyboard users
   // can scroll it only when it takes focus (WCAG 2.1.1; axe
-  // scrollable-region-focusable on 16 blog posts, QA crawl 2026-12-05).
+  // scrollable-region-focusable on 16 blog posts, found by a crawl of the showcase on 2026-12-05).
   // Prism does this for highlighted blocks; a plain <pre> from the rich-text
   // editor gets it here, and only while it overflows.
   const preFocus = () => {
@@ -2560,7 +2560,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard focus that moves into an embedded frame (a map, a demo) leaves
   // this document, so the <iframe> matches neither :focus-visible nor
-  // :focus-within and showed no ring (WP22 keyboard walk). While the frame
+  // :focus-within and showed no ring (found in a keyboard walk through the styleguide). While the frame
   // holds the focus (it is then this document's activeElement) it carries
   // data-d-frame-focus, which 20-molecules.css rings like every other control.
   const frameFocus = () => {

@@ -144,7 +144,7 @@
    native video or audio player, a date or time field and an embedded frame
    (map, demo). The focused part lives in a shadow tree or another document,
    so the element itself never matches :focus-visible and showed no ring
-   (WP22 keyboard walk of the styleguide: 68 films, the audio player, the
+   (found in a keyboard walk through the styleguide: 68 films, the audio player, the
    booking form's date, the map and the Typewright frame). :focus-within
    matches the element while focus is anywhere inside it. Same ring, drawn
    inside for the reason given above.

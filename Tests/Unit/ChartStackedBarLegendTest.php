@@ -9,8 +9,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The stacked-bar chart's legend heading is visually hidden; a phone rule gave
- * it padding, so its 1px box grew to 32px and clipped the word (QA crawl,
- * 390 px, four languages).
+ * it padding, so its 1px box grew to 32px and clipped the word (seen in a
+ * crawl of the showcase at 390 px, four languages).
  */
 final class ChartStackedBarLegendTest extends TestCase
 {

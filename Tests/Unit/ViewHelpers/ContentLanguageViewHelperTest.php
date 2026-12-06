@@ -11,7 +11,7 @@ use Webconsulting\Desiderio\ViewHelpers\Blog\ContentLanguageViewHelper;
 /**
  * A blog author exists in one language. On a page in another language its
  * biography must carry the record's language (lang attribute), never pass as
- * the page's language (QA crawl 2026-12-05: German biographies on the English
+ * the page's language (found by a crawl of the showcase on 2026-12-05: German biographies on the English
  * and Chinese pages of Blog classico).
  */
 final class ContentLanguageViewHelperTest extends TestCase

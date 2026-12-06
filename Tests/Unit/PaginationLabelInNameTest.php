@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * WCAG 2.5.3 (label in name): the accessible name of the pagination links
  * contains their visible text. German showed "Weiter" and was named "Zur
- * nächsten Seite" (axe label-content-name-mismatch, QA crawl of 2026-12-05).
+ * nächsten Seite" (axe label-content-name-mismatch, found by a crawl of the showcase on 2026-12-05).
  */
 final class PaginationLabelInNameTest extends TestCase
 {

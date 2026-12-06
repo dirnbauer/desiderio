@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * WP22 (2026-12-05): keyboard focus that was invisible in the styleguide, and
+ * Found in a keyboard walk on 2026-12-05: keyboard focus that was invisible in the styleguide, and
  * news list titles that jumped from the page's h1 to h3.
  */
 final class FocusRingAndListHeadingTest extends TestCase

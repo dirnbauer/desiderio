@@ -489,20 +489,26 @@ final class ShowcaseFeatureDefinitions
             'badge' => 'Records List Types',
             'title' => 'Records List Types: records at a glance',
             'navTitle' => 'Record views with Records List Types',
-            'description' => 'Grid, compact, teaser and custom views for the TYPO3 v14 Records module. Editors find records faster, with filters, sorting and draft states.',
-            'abstract' => 'Records List Types shows TYPO3 records as photo cards, dense tables, teasers or your own layouts. Editors pick the view that suits each table.',
+            'description' => 'Grid, compact, teaser, canvas and custom views for the TYPO3 v14 Records module. Editors find records, relations and drafts faster.',
+            'abstract' => 'Records List Types shows TYPO3 records as photo cards, dense tables, teasers, a canvas or custom layouts. Editors pick the view that suits each table.',
             'hero' => [
                 'header' => 'Find any record faster with the right view',
-                'subheadline' => 'Show news as photo cards, contacts as a dense table and events on a timeline. Editors switch views in the Records module, and you add new ones in TSconfig.',
+                'subheadline' => 'Show news as photo cards, map relations on a canvas and keep dense tables compact. Editors switch views in the Records module, and you add new ones in TSconfig.',
                 'primaryButton' => ['text' => 'Get the code', 'link' => 'https://github.com/dirnbauer/typo3-records-list-types'],
                 'secondaryButton' => ['text' => 'See the examples', 'link' => 'https://github.com/dirnbauer/typo3-records-list-examples'],
                 'image' => ShowcaseBlocks::screenshot('feature-records-list-grid-a479f78b.webp', 'Grid view: news as photo cards', 'Records module grid view: news cards with Easter-egg photos, German titles, dates and language flags.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'One table does not fit every record', 'content' => '<p>The Records module shows news, contacts and products as the same rows of text. Editors scroll sideways to find the article with the right photo. Hidden records and drafts look almost like every other row.</p>'],
             'tour' => [
-                'header' => 'Five views of the same records',
+                'header' => 'Six views of the same records',
                 'subheadline' => 'Live screenshots from this TYPO3 v14 lab.',
                 'shots' => [
+                    [
+                        'tab' => 'Canvas',
+                        'title' => 'Canvas view: tables and relations together',
+                        'description' => '<strong>Canvas view</strong> puts every table on a zoomable board, links related records with lines and saves each editor’s arrangement.',
+                        'image' => ShowcaseBlocks::screenshot('feature-records-list-canvas-60f3efc5.webp', 'Canvas view: tables and relations together', 'Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    ],
                     [
                         'tab' => 'List',
                         'title' => 'The core list, with the columns you choose',
@@ -532,9 +538,9 @@ final class ShowcaseFeatureDefinitions
             'benefits' => [
                 'header' => 'What you get with Records List Types',
                 'items' => [
-                    ['icon' => 'monitor', 'title' => 'The right view for each table', 'description' => 'Photo cards for news, dense rows for long lists, teasers for articles. Each editor’s choice is remembered for the next visit.'],
+                    ['icon' => 'monitor', 'title' => 'The right view for each table', 'description' => 'Photo cards for news, dense rows for lists, teasers for articles and a canvas for relations. Each editor’s choice stays saved.'],
                     ['icon' => 'settings', 'title' => 'New views without PHP', 'description' => 'Register a view in Page TSconfig, then reuse a built-in template or add your own Fluid template. Six example views show how.'],
-                    ['icon' => 'search', 'title' => 'Filters editors can use', 'description' => 'Filter by title, date range, visibility, category or any select field. Every table gets defaults, and TSconfig adds your own.'],
+                    ['icon' => 'search', 'title' => 'Filters editors can use', 'description' => 'Filter by title, date, visibility, category or select fields. Switch between built-in filters and recordlist_filter in Extension Configuration.'],
                     ['icon' => 'history', 'title' => 'Drafts stay visible', 'description' => 'In a workspace, every view shows draft rows with state markers. Search and filters also find text that only exists in a draft.'],
                 ],
             ],
@@ -542,13 +548,13 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'How much work is the installation?', 'answer' => 'Two Composer packages and an extension:setup run. The views appear in the View menu of the Records module straight away. TSconfig only changes the defaults, the allowed views and which fields become title, text and image.'],
+                    ['question' => 'How much work is the installation?', 'answer' => 'Two Composer packages and an extension:setup run. The views appear in the View menu straight away; Canvas view is enabled in Page TSconfig.'],
                     ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3.11 or newer on the v14 line, PHP 8.4 or 8.5 and a Composer installation. Install Records List Types and Records List Examples in the same release, because they ship together.'],
                     ['question' => 'What does it cost?', 'answer' => 'Nothing. Both packages are open source under GPL-2.0-or-later. Records List Types ships English and German labels, plus French, Spanish and Italian drafts.'],
-                    ['question' => 'Does it change records or permissions?', 'answer' => 'No. Every view reads through the same record pipeline as the core list, so permissions, translations, workspaces and record actions behave as before. It only stores each editor’s view and filter settings.'],
+                    ['question' => 'Does it change records or permissions?', 'answer' => 'No. Every view reads through the same record pipeline as the core list, so permissions, translations and workspaces work as before. Canvas arrangements live in their own table.'],
                 ],
             ],
-            'install' => ['header' => 'Install Records List Types', 'code' => implode("\n", ['composer config repositories.records-list-types vcs https://github.com/dirnbauer/typo3-records-list-types.git', 'composer config repositories.records-list-examples vcs https://github.com/dirnbauer/typo3-records-list-examples.git', 'composer require webconsulting/records-list-types:^2.0 webconsulting/records-list-examples:^2.0', 'vendor/bin/typo3 extension:setup -e records_list_types', 'vendor/bin/typo3 extension:setup -e records_list_examples', 'vendor/bin/typo3 cache:flush'])],
+            'install' => ['header' => 'Install Records List Types', 'code' => implode("\n", ['composer config repositories.records-list-types vcs https://github.com/dirnbauer/typo3-records-list-types.git', 'composer config repositories.records-list-examples vcs https://github.com/dirnbauer/typo3-records-list-examples.git', 'composer require webconsulting/records-list-types:^2.1 webconsulting/records-list-examples:^2.1', 'vendor/bin/typo3 extension:setup -e records_list_types', 'vendor/bin/typo3 extension:setup -e records_list_examples', 'vendor/bin/typo3 cache:flush'])],
             'cta' => ['header' => 'Give every table the view it needs', 'description' => 'Install both packages, open the Records module and pick a view from the View menu. Add your own views in TSconfig when you need them.', 'text' => 'Get the code', 'link' => 'https://github.com/dirnbauer/typo3-records-list-types'],
         ];
     }

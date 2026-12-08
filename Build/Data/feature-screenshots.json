@@ -318,6 +318,35 @@
       "frameCss": ".gridview-card__image-hint{display:none!important}"
     },
     {
+      "name": "feature-records-list-canvas",
+      "kind": "backend",
+      "url": "/typo3/module/content/records?id=44&displayMode=canvas",
+      "viewport": "2080x1030",
+      "steps": [
+        {
+          "waitFor": ".canvasview-surface",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "[data-canvas-action=\"zoom-fit\"]",
+          "frame": true,
+          "wait": 600
+        },
+        {
+          "click": ".canvasview-zone[data-table=\"tx_news_domain_model_news\"] .canvasview-card",
+          "frame": true,
+          "wait": 800
+        }
+      ],
+      "clip": "frame:.module",
+      "padding": 0,
+      "frameCss": "#typo3-agentation-root,[data-agentation-portal],agentation-toolbar,[data-feedback-toolbar],.typo3-messages,.alert.alert-info{display:none!important}"
+    },
+    {
       "name": "feature-nr-llm-manual-overview",
       "url": "/typo3/module/nrllm/overview",
       "steps": [

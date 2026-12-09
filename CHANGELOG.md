@@ -4,9 +4,11 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.40.0] — 2026-12-09
 
 ### Fixed
+
+- Rich text while editing matches the published page in both the Visual Editor and the backend form: `Build/Scripts/lib/richtext-css.mjs` generates editing copies of rich-text rules for CKEditor's DOM (`desiderio.css` and each content block's `frontend.css`), `25-richtext-editing.css` resets CKEditor's content defaults and keeps list markers on the same line as `.ck-list-bogus-paragraph`, `28-richtext-defaults.css` supplies zero-specificity shared heading and table defaults, `rte-contents-desiderio.css` and `rte-contents-classic.css` style the backend RTE presets in light and dark mode, and `stored-markup-plugin.js` keeps `<em>` and omits `data-list-item-id` on save.
 
 - Demo photos: 77 stock photographs whose photographer and photo page were never recorded are removed, among them 43 portraits of real people that the starter sites, testimonials, profile headers and avatars showed next to invented names, roles and quotes. Portrait and avatar fields now take the generated cast in `Resources/Public/Styleguide/People/` (`StyleguidePortraitAssets`), and the fixtures that used the other photos take generated images from `Styleguide/Library/`. The profile header and testimonial examples are now Isabel Martin, a member of the cast. The 14 remaining Unsplash photos carry their photographer and photo page in every fixture and file reference (`ShowcaseBlocks::UNSPLASH_CREDITS`) instead of the wrong "collection #25880" credit. `Build/Scripts/fetch-unsplash-portraits.php` is gone. The AI notice above the footer says, in English, German, Hungarian and Chinese, that names and quotes in the demo content are invented, that the people in the stock photographs have no connection to them, and that the films are narrated by a synthetic voice.
 

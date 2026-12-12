@@ -14,9 +14,7 @@ namespace Webconsulting\Desiderio\Data;
  */
 final class StyleguidePortraitAssets
 {
-
     private const string RELATIVE_DIRECTORY = 'Resources/Public/Styleguide/People';
-
 
     /**
      * @return list<string> Relative extension paths (without EXT:desiderio/ prefix).

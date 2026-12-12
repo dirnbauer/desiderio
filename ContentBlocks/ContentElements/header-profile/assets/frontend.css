@@ -42,6 +42,9 @@
     max-width: 36rem;
     margin-bottom: var(--d-spacing-4);
 }
+.header-profile__info > :last-child {
+    margin-bottom: 0;
+}
 .header-profile__actions {
     display: flex;
     gap: var(--d-spacing-2);

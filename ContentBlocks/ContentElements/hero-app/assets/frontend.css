@@ -31,6 +31,9 @@
     color: var(--d-muted-foreground);
     margin-bottom: var(--d-spacing-6);
 }
+.hero-app__content > :last-child {
+    margin-bottom: 0;
+}
 .hero-app__actions {
     display: flex;
     flex-wrap: wrap;

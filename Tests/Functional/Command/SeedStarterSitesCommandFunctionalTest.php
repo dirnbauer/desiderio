@@ -42,9 +42,16 @@ final class SeedStarterSitesCommandFunctionalTest extends FunctionalTestCase
     public function testSeedCreatesCorporateStarterTreeWithContent(): void
     {
         $corporate = StarterSiteDefinitions::all()['corporate'];
-        $expectedElements = count($corporate['home']['content']);
-        foreach ($corporate['subpages'] as $subpage) {
-            $expectedElements += count($subpage['content']);
+        $expectedDesiderioElements = 0;
+        $expectedOtherElements = 0;
+        foreach ([$corporate['home'], ...$corporate['subpages']] as $page) {
+            foreach ($page['content'] as $element) {
+                if (str_starts_with($element['ctype'], 'desiderio_')) {
+                    ++$expectedDesiderioElements;
+                } else {
+                    ++$expectedOtherElements;
+                }
+            }
         }
 
         $tester = $this->createCommandTester();
@@ -59,8 +66,12 @@ final class SeedStarterSitesCommandFunctionalTest extends FunctionalTestCase
             $this->countRows('pages', 'pid = ' . $rootUid . ' AND deleted = 0')
         );
         self::assertSame(
-            $expectedElements,
+            $expectedDesiderioElements,
             $this->countRows('tt_content', "deleted = 0 AND CType LIKE 'desiderio_%'")
+        );
+        self::assertSame(
+            $expectedOtherElements,
+            $this->countRows('tt_content', "deleted = 0 AND CType NOT LIKE 'desiderio_%'")
         );
     }
 

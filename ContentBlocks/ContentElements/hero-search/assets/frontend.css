@@ -23,6 +23,9 @@
     margin-inline: auto;
     margin-bottom: var(--d-spacing-6);
 }
+.hero-search__content > :last-child {
+    margin-bottom: 0;
+}
 .hero-search__input {
     flex: 1 1 12rem;
     min-width: 0;

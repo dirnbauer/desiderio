@@ -78,6 +78,9 @@
     color: var(--d-muted-foreground);
     margin-bottom: var(--d-spacing-8);
 }
+.hero-announcement__content > :last-child {
+    margin-bottom: 0;
+}
 .hero-announcement__actions {
     display: flex;
     flex-wrap: wrap;

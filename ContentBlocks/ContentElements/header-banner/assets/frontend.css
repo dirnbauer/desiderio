@@ -63,3 +63,6 @@
     margin-bottom: var(--d-spacing-6);
     text-wrap: pretty;
 }
+.header-banner__inner > :last-child {
+    margin-bottom: 0;
+}

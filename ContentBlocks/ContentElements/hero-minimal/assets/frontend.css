@@ -21,6 +21,9 @@
     text-wrap: pretty;
     margin-bottom: var(--d-spacing-8);
 }
+.hero-minimal__content > :last-child {
+    margin-bottom: 0;
+}
 .hero-minimal__actions {
     display: flex;
     justify-content: center;

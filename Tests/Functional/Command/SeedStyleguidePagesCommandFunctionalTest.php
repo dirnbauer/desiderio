@@ -126,7 +126,11 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
             ->fetchAssociative();
         self::assertIsArray($rteContent);
         self::assertSame('text', $rteContent['CType']);
-        self::assertSame(RteCombinationFixtures::bodytext(), $rteContent['bodytext']);
+        $visualEditorUid = $this->intValue($this->fetchPageBySlug('/features/visual-editor'), 'uid');
+        self::assertSame(
+            str_replace('{{page:features/visual-editor}}', 't3://page?uid=' . $visualEditorUid, RteCombinationFixtures::bodytext()),
+            $rteContent['bodytext']
+        );
         self::assertSame(
             $expectedDesiderioElements,
             $this->countRows('tt_content', "deleted = 0 AND CType LIKE 'desiderio_%'")

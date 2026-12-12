@@ -10,10 +10,10 @@ use TYPO3\CMS\Core\Configuration\Tca\TcaMigration;
 use TYPO3\CMS\Core\Configuration\Tca\TcaPreparation;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
+use TYPO3Fluid\Fluid\View\TemplateView;
 use Webconsulting\Desiderio\Command\PowermailDemoSeeder;
 use Webconsulting\Desiderio\Data\PowermailDemoFormDefinitions;
 use Webconsulting\Desiderio\Seeding\DatabaseSchemaHelper;
-use TYPO3Fluid\Fluid\View\TemplateView;
 use Webconsulting\Desiderio\ViewHelpers\Powermail\DescribedByViewHelper;
 use Webconsulting\Desiderio\ViewHelpers\Powermail\DescriptionIdViewHelper;
 
@@ -386,7 +386,7 @@ final class PowermailIntegrationTest extends TestCase
 
     public function testADuckTypedFieldWithoutAFormKeepsTheMarkerOnlyId(): void
     {
-        $field = new class () {
+        $field = new class {
             public function getDescription(): string
             {
                 return 'Include the country code.';
@@ -399,7 +399,7 @@ final class PowermailIntegrationTest extends TestCase
 
             public function getPage(): object
             {
-                return new class () {
+                return new class {
                     public function getForm(): object
                     {
                         throw new \TypeError('Powermail\'s Page::getForm() without a form');

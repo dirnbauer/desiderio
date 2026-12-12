@@ -19,7 +19,7 @@ use Webconsulting\Desiderio\Data\ContentBlockDefinitionRegistry;
 
 final class BackendPreviewRenderingTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['fluid_styled_content', 'form', 'workspaces'];
+    protected array $coreExtensionsToLoad = ['fluid_styled_content', 'form', 'workspaces', 'rte_ckeditor'];
 
     protected array $testExtensionsToLoad = [
         'friendsoftypo3/content-blocks',

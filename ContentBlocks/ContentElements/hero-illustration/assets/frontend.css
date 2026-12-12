@@ -23,6 +23,9 @@
     text-wrap: pretty;
     margin-bottom: var(--d-spacing-6);
 }
+.hero-illustration__content > :last-child {
+    margin-bottom: 0;
+}
 .hero-illustration__actions {
     display: flex;
     flex-wrap: wrap;

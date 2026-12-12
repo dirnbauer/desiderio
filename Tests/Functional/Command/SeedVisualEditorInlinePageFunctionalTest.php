@@ -38,14 +38,14 @@ final class SeedVisualEditorInlinePageFunctionalTest extends FunctionalTestCase
         $parentUid = (int)$connection->lastInsertId();
         $connection->insert('tt_content', ['pid' => $parentUid, 'CType' => 'text', 'header' => 'Keep me']);
         $foreignUid = (int)$connection->lastInsertId();
-        foreach (['/content-types/rte-combinations', '/pricing/order', '/privacy', '/imprint'] as $slug) {
+        foreach (['/content-types/rte-combinations', '/pricing/order', '/privacy', '/imprint', '/accessibility'] as $slug) {
             $connection->insert('pages', ['pid' => 1, 'title' => $slug, 'slug' => $slug, 'doktype' => 1]);
         }
         $command = $this->get(SeedStyleguidePagesCommand::class);
         $tester = new CommandTester($command);
         $options = ['--parent' => '1', '--pages' => ShowcaseVisualEditorInlinePage::SLUG];
         self::assertSame(Command::SUCCESS, $tester->execute([...$options, '--dry-run' => true]), $tester->getDisplay());
-        self::assertSame(6, $connection->count('*', 'pages', []));
+        self::assertSame(7, $connection->count('*', 'pages', []));
         $old = [];
         for ($run = 0; $run < 2; ++$run) {
             self::assertSame(Command::SUCCESS, $tester->execute($options), $tester->getDisplay());
@@ -95,7 +95,7 @@ final class SeedVisualEditorInlinePageFunctionalTest extends FunctionalTestCase
             self::assertCount(3, $old['pricing_three_tier_plans']);
         }
         self::assertSame(1, $connection->count('*', 'tt_content', ['uid' => $foreignUid, 'header' => 'Keep me', 'deleted' => 0]));
-        self::assertSame(7, $connection->count('*', 'pages', ['deleted' => 0]));
+        self::assertSame(8, $connection->count('*', 'pages', ['deleted' => 0]));
     }
     /**
      * The Visual Editor finds collection entries on the page through the

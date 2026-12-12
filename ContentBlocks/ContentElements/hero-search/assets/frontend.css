@@ -21,7 +21,6 @@
     gap: var(--d-spacing-2) var(--d-spacing-1);
     max-width: 32rem;
     margin-inline: auto;
-    margin-bottom: var(--d-spacing-6);
 }
 .hero-search__content > :last-child {
     margin-bottom: 0;
@@ -56,6 +55,10 @@
     gap: var(--d-spacing-2);
     justify-content: center;
     flex-wrap: wrap;
+    margin-top: var(--d-spacing-6);
+}
+.hero-search__categories:not(:has(*)) {
+    display: none;
 }
 .hero-search__category {
     position: relative;

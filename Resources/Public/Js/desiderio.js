@@ -2607,20 +2607,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const overflowX = getComputedStyle(frame).overflowX;
       const scrolls = (overflowX === 'auto' || overflowX === 'scroll') && frame.scrollWidth > frame.clientWidth + 1;
-      if (authored) {
+      if (authored || frame.dataset.dScrollRegion === 'auto') {
         if (scrolls) {
           frame.setAttribute('tabindex', '0');
-        } else if (document.activeElement !== frame) {
+        } else if (document.activeElement === frame) {
+          // Removing tabindex here would blur the focused chart or table.
+          // Keep the current position without an extra stop on the next pass.
+          frame.setAttribute('tabindex', '-1');
+        } else {
           frame.removeAttribute('tabindex');
+          if (!authored) delete frame.dataset.dScrollRegion;
         }
         return;
       }
       if (scrolls && !frame.hasAttribute('tabindex')) {
         frame.setAttribute('tabindex', '0');
         frame.dataset.dScrollRegion = 'auto';
-      } else if (!scrolls && frame.dataset.dScrollRegion === 'auto') {
-        frame.removeAttribute('tabindex');
-        delete frame.dataset.dScrollRegion;
       }
     };
     if ('ResizeObserver' in window) {

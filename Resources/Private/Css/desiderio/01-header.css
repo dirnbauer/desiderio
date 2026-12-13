@@ -232,6 +232,13 @@
 }
 
 @media (min-width: 1025px) {
+    /* The priority menu moves overflow into More when the bundle starts.
+       Keep the first row in place without clipping keyboard navigation. */
+    html[data-d-booting] .desiderio-header__nav-list:not(:focus-within) {
+        max-height: 2.25rem;
+        overflow: clip;
+    }
+
     .desiderio-header__nav-list {
         column-gap: 0.375rem;
     }

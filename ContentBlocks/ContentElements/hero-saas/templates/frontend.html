@@ -25,7 +25,7 @@
         <f:if condition="{data.dashboard_image}">
             <div class="hero-saas__preview">
                 <f:for each="{data.dashboard_image}" as="image">
-                    <d:atom.image image="{image}" class="hero-saas__dashboard" alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}" maxWidth="2400" loading="eager" fetchpriority="high"/>
+                    <d:atom.image image="{image}" class="hero-saas__dashboard" alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}" maxWidth="2400" densities="1,0.2,0.32,0.4,0.5,0.667,0.8" sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 4rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)" loading="eager" fetchpriority="high"/>
                 </f:for>
             </div>
         </f:if>

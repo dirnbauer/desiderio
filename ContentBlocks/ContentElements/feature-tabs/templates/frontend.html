@@ -14,45 +14,47 @@
             </d:molecule.sectionIntro>
         </f:if>
 
-        <d:molecule.tabs defaultValue="tab-{data.uid}-0" class="feature-tabs__tabs">
-            <d:molecule.tabsList class="feature-tabs__list">
+        <f:if condition="{data.items} || {f:editMode(then: 1)}">
+            <d:molecule.tabs defaultValue="tab-{data.uid}-0" class="feature-tabs__tabs">
+                <d:molecule.tabsList class="feature-tabs__list">
+                    <f:for each="{data.items}" as="item" iteration="iter">
+                        <f:variable name="triggerId" value="feature-tab-{data.uid}-{iter.index}" />
+                        <f:variable name="panelId" value="feature-tabpanel-{data.uid}-{iter.index}" />
+                        <d:molecule.tabsTrigger
+                            value="tab-{data.uid}-{iter.index}"
+                            id="{triggerId}"
+                            controls="{panelId}"
+                            active="{iter.isFirst}"
+                            class="feature-tabs__trigger before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
+                        >{item -> f:render.text(field: 'tab_label')}</d:molecule.tabsTrigger>
+                    </f:for>
+                </d:molecule.tabsList>
+
                 <f:for each="{data.items}" as="item" iteration="iter">
                     <f:variable name="triggerId" value="feature-tab-{data.uid}-{iter.index}" />
                     <f:variable name="panelId" value="feature-tabpanel-{data.uid}-{iter.index}" />
-                    <d:molecule.tabsTrigger
+                    <d:molecule.tabsContent
                         value="tab-{data.uid}-{iter.index}"
-                        id="{triggerId}"
-                        controls="{panelId}"
+                        id="{panelId}"
+                        labelledBy="{triggerId}"
                         active="{iter.isFirst}"
-                        class="feature-tabs__trigger before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
-                    >{item -> f:render.text(field: 'tab_label')}</d:molecule.tabsTrigger>
-                </f:for>
-            </d:molecule.tabsList>
-
-            <f:for each="{data.items}" as="item" iteration="iter">
-                <f:variable name="triggerId" value="feature-tab-{data.uid}-{iter.index}" />
-                <f:variable name="panelId" value="feature-tabpanel-{data.uid}-{iter.index}" />
-                <d:molecule.tabsContent
-                    value="tab-{data.uid}-{iter.index}"
-                    id="{panelId}"
-                    labelledBy="{triggerId}"
-                    active="{iter.isFirst}"
-                    class="feature-tabs__panel" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
-                >
-                    <div class="feature-tabs__content">
-                        <div class="feature-tabs__copy">
-                            <f:if condition="{item.title}"><d:atom.typography tag="h3" variant="h3" class="feature-tabs__title">{item -> f:render.text(field: 'title')}</d:atom.typography></f:if>
-                            <f:if condition="{item.description}"><div class="feature-tabs__description d-richtext">{item -> f:render.text(field: 'description')}</div></f:if>
-                        </div>
-                        <f:if condition="{item.image.0}">
-                            <div class="feature-tabs__media">
-                                <d:atom.image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280" class="feature-tabs__image"/>
+                        class="feature-tabs__panel" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
+                    >
+                        <div class="feature-tabs__content">
+                            <div class="feature-tabs__copy">
+                                <f:if condition="{item.title}"><d:atom.typography tag="h3" variant="h3" class="feature-tabs__title">{item -> f:render.text(field: 'title')}</d:atom.typography></f:if>
+                                <f:if condition="{item.description}"><div class="feature-tabs__description d-richtext">{item -> f:render.text(field: 'description')}</div></f:if>
                             </div>
-                        </f:if>
-                    </div>
-                </d:molecule.tabsContent>
-            </f:for>
-        </d:molecule.tabs>
+                            <f:if condition="{item.image.0}">
+                                <div class="feature-tabs__media">
+                                    <d:atom.image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280" class="feature-tabs__image"/>
+                                </div>
+                            </f:if>
+                        </div>
+                    </d:molecule.tabsContent>
+                </f:for>
+            </d:molecule.tabs>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

@@ -5,18 +5,20 @@
 
 <f:asset.css identifier="d-cta-inline" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="cta-inline">
-    <d:layout.container>
-        <aside class="cta-inline__bar">
-            <div class="cta-inline__text">
-                <f:if condition="{data.header}"><d:atom.typography tag="h2" variant="h2" class="cta-inline__headline">{data -> f:render.text(field: 'header')}</d:atom.typography></f:if>
-                <f:if condition="{data.description_text}"><p class="cta-inline__description">{data -> f:render.text(field: 'description_text')}</p></f:if>
-            </div>
-            <f:if condition="{data.cta_text} && {data.cta_link.url}">
-                <d:atom.button typolink="{data.cta_link}" class="cta-inline__action shrink-0">{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
-            </f:if>
-        </aside>
-    </d:layout.container>
-</d:layout.section>
+<f:if condition="{data.header} || {data.description_text} || ({data.cta_text} && {data.cta_link.url}) || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="cta-inline">
+        <d:layout.container>
+            <aside class="cta-inline__bar">
+                <div class="cta-inline__text">
+                    <f:if condition="{data.header}"><d:atom.typography tag="h2" variant="h2" class="cta-inline__headline">{data -> f:render.text(field: 'header')}</d:atom.typography></f:if>
+                    <f:if condition="{data.description_text}"><p class="cta-inline__description">{data -> f:render.text(field: 'description_text')}</p></f:if>
+                </div>
+                <f:if condition="{data.cta_text} && {data.cta_link.url}">
+                    <d:atom.button typolink="{data.cta_link}" class="cta-inline__action shrink-0">{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
+                </f:if>
+            </aside>
+        </d:layout.container>
+    </d:layout.section>
 
+</f:if>
 </html>

@@ -6,33 +6,37 @@
 
 <f:asset.css identifier="d-nav-toc" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-toc">
-    <f:variable name="tocTitleId" value="nav-toc-title-{data.uid}"/>
-    <f:comment>The container gives the panel the same side gutter as every other element when it runs full width; in a sidebar column it only adds the gutter.</f:comment>
-    <d:layout.container>
-        <aside class="nav-toc__panel">
-            <f:if condition="{data.header}">
-                <d:atom.typography tag="p" variant="p" class="nav-toc__title" attributes="{id: tocTitleId}">{data -> f:render.text(field: 'header')}</d:atom.typography>
-            </f:if>
-            <f:variable name="tocLabel"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_toc.aria" default="Table of contents"/></f:variable>
-            <nav class="nav-toc__nav" aria-labelledby="{f:if(condition: data.header, then: tocTitleId)}" aria-label="{f:if(condition: data.header, else: tocLabel)}">
-                <ul class="nav-toc__list" role="list">
-                    <f:for each="{data.items}" as="item">
-                        <li class="nav-toc__item nav-toc__item--{item.level -> dv:fallback(alternative: 'h2')}"{item -> f:mark.item(collection: 'desiderio_navtoc_items')}>
-                            <f:if condition="{item.anchor}">
-                                <f:then>
-                                    <d:atom.link variant="unstyled" href="#{item.anchor}" class="nav-toc__link">{item -> f:render.text(field: 'label')}</d:atom.link>
-                                </f:then>
-                                <f:else>
-                                    <span class="nav-toc__link nav-toc__link--static">{item -> f:render.text(field: 'label')}</span>
-                                </f:else>
-                            </f:if>
-                        </li>
-                    </f:for>
-                </ul>
-            </nav>
-        </aside>
-    </d:layout.container>
-</d:layout.section>
+<f:if condition="{data.items} || {data.header} || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-toc">
+        <f:variable name="tocTitleId" value="nav-toc-title-{data.uid}"/>
+        <f:comment>The container gives the panel the same side gutter as every other element when it runs full width; in a sidebar column it only adds the gutter.</f:comment>
+        <d:layout.container>
+            <aside class="nav-toc__panel">
+                <f:if condition="{data.header}">
+                    <d:atom.typography tag="p" variant="p" class="nav-toc__title" attributes="{id: tocTitleId}">{data -> f:render.text(field: 'header')}</d:atom.typography>
+                </f:if>
+                <f:variable name="tocLabel"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_toc.aria" default="Table of contents"/></f:variable>
+                <f:if condition="{data.items} || {f:editMode(then: 1)}">
+                    <nav class="nav-toc__nav" aria-labelledby="{f:if(condition: data.header, then: tocTitleId)}" aria-label="{f:if(condition: data.header, else: tocLabel)}">
+                        <ul class="nav-toc__list" role="list">
+                            <f:for each="{data.items}" as="item">
+                                <li class="nav-toc__item nav-toc__item--{item.level -> dv:fallback(alternative: 'h2')}"{item -> f:mark.item(collection: 'desiderio_navtoc_items')}>
+                                    <f:if condition="{item.anchor}">
+                                        <f:then>
+                                            <d:atom.link variant="unstyled" href="#{item.anchor}" class="nav-toc__link">{item -> f:render.text(field: 'label')}</d:atom.link>
+                                        </f:then>
+                                        <f:else>
+                                            <span class="nav-toc__link nav-toc__link--static">{item -> f:render.text(field: 'label')}</span>
+                                        </f:else>
+                                    </f:if>
+                                </li>
+                            </f:for>
+                        </ul>
+                    </nav>
+                </f:if>
+            </aside>
+        </d:layout.container>
+    </d:layout.section>
 
+</f:if>
 </html>

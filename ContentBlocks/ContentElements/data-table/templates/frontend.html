@@ -11,54 +11,56 @@
             <d:atom.typography tag="h2" variant="h2" class="data-table__header">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <div class="data-table__region tabular-nums" role="region" tabindex="0" aria-label="{f:if(condition: data.header, then: '{data.header}', else: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.region\', default: \'Data table\')}')}">
-        <d:molecule.table>
-            <f:if condition="{data.show_caption} && {data.caption_text}">
-                <f:then>
-                    <caption class="data-table__caption">{data -> f:render.text(field: 'caption_text')}</caption>
-                </f:then>
-                <f:else if="{data.header}">
-                    <caption class="sr-only">{data.header}</caption>
-                </f:else>
-            </f:if>
-            <f:if condition="{data.show_header_row} && {data.column_definitions}">
-                <d:molecule.tableHeader>
-                    <d:molecule.tableRow>
-                        <f:for each="{data.column_definitions}" as="col">
-                            <f:variable name="alignClass">
-                                <f:switch expression="{col.column_align}">
-                                    <f:case value="center">text-center</f:case>
-                                    <f:case value="right">text-right</f:case>
-                                    <f:defaultCase>text-left</f:defaultCase>
-                                </f:switch>
-                            </f:variable>
-                            <d:molecule.tableCell header="{true}" class="{alignClass -> f:format.trim()}" attributes="{col -> f:mark.item(collection: 'desiderio_datatable_column_definitions', format: 'array')}">{col -> f:render.text(field: 'column_label')}</d:molecule.tableCell>
-                        </f:for>
-                    </d:molecule.tableRow>
-                </d:molecule.tableHeader>
-            </f:if>
-            <tbody>
-                <f:for each="{data.rows}" as="row">
-                    <d:molecule.tableRow attributes="{row -> f:mark.item(collection: 'desiderio_datatable_rows', format: 'array')}">
-                        <f:if condition="{row.row_label}">
-                            <th scope="row" data-slot="table-cell" class="data-table__row-head">{row -> f:render.text(field: 'row_label')}</th>
-                        </f:if>
-                        <f:for each="{row.cells}" as="cell" iteration="cellIter">
-                            <f:variable name="columnIndex" value="{cellIter.index + 1}" />
-                            <f:variable name="cellAlignClass">
-                                <f:switch expression="{data.column_definitions.{columnIndex}.column_align}">
-                                    <f:case value="center">text-center</f:case>
-                                    <f:case value="right">text-right tabular-nums</f:case>
-                                    <f:defaultCase>text-left</f:defaultCase>
-                                </f:switch>
-                            </f:variable>
-                            <d:molecule.tableCell class="{cellAlignClass -> f:format.trim()}" attributes="{cell -> f:mark.item(collection: 'cells', format: 'array')}">{cell -> f:render.text(field: 'value')}</d:molecule.tableCell>
-                        </f:for>
-                    </d:molecule.tableRow>
-                </f:for>
-            </tbody>
-        </d:molecule.table>
-        </div>
+        <f:if condition="{data.rows} || ({data.column_definitions} && {data.show_header_row}) || ({data.caption_text} && {data.show_caption}) || {f:editMode(then: 1)}">
+            <div class="data-table__region tabular-nums" role="region" tabindex="0" aria-label="{f:if(condition: data.header, then: '{data.header}', else: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.region\', default: \'Data table\')}')}">
+            <d:molecule.table>
+                <f:if condition="{data.show_caption} && {data.caption_text}">
+                    <f:then>
+                        <caption class="data-table__caption">{data -> f:render.text(field: 'caption_text')}</caption>
+                    </f:then>
+                    <f:else if="{data.header}">
+                        <caption class="sr-only">{data.header}</caption>
+                    </f:else>
+                </f:if>
+                <f:if condition="{data.show_header_row} && {data.column_definitions}">
+                    <d:molecule.tableHeader>
+                        <d:molecule.tableRow>
+                            <f:for each="{data.column_definitions}" as="col">
+                                <f:variable name="alignClass">
+                                    <f:switch expression="{col.column_align}">
+                                        <f:case value="center">text-center</f:case>
+                                        <f:case value="right">text-right</f:case>
+                                        <f:defaultCase>text-left</f:defaultCase>
+                                    </f:switch>
+                                </f:variable>
+                                <d:molecule.tableCell header="{true}" class="{alignClass -> f:format.trim()}" attributes="{col -> f:mark.item(collection: 'desiderio_datatable_column_definitions', format: 'array')}">{col -> f:render.text(field: 'column_label')}</d:molecule.tableCell>
+                            </f:for>
+                        </d:molecule.tableRow>
+                    </d:molecule.tableHeader>
+                </f:if>
+                <tbody>
+                    <f:for each="{data.rows}" as="row">
+                        <d:molecule.tableRow attributes="{row -> f:mark.item(collection: 'desiderio_datatable_rows', format: 'array')}">
+                            <f:if condition="{row.row_label}">
+                                <th scope="row" data-slot="table-cell" class="data-table__row-head">{row -> f:render.text(field: 'row_label')}</th>
+                            </f:if>
+                            <f:for each="{row.cells}" as="cell" iteration="cellIter">
+                                <f:variable name="columnIndex" value="{cellIter.index + 1}" />
+                                <f:variable name="cellAlignClass">
+                                    <f:switch expression="{data.column_definitions.{columnIndex}.column_align}">
+                                        <f:case value="center">text-center</f:case>
+                                        <f:case value="right">text-right tabular-nums</f:case>
+                                        <f:defaultCase>text-left</f:defaultCase>
+                                    </f:switch>
+                                </f:variable>
+                                <d:molecule.tableCell class="{cellAlignClass -> f:format.trim()}" attributes="{cell -> f:mark.item(collection: 'cells', format: 'array')}">{cell -> f:render.text(field: 'value')}</d:molecule.tableCell>
+                            </f:for>
+                        </d:molecule.tableRow>
+                    </f:for>
+                </tbody>
+            </d:molecule.table>
+            </div>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

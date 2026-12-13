@@ -6,20 +6,22 @@
 
 <f:asset.css identifier="d-legal-links" href="{cb:assetPath()}/frontend.css"/>
 
-<nav class="legal-links legal-links--{data.separator -> dv:fallback(alternative: 'dot')}"
-     aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:legal_links.aria\')}')}">
-    <d:layout.container>
-        <ul class="legal-links__list" role="list">
-            <f:for each="{data.link_items}" as="item">
-                <li class="legal-links__item"{item -> f:mark.item(collection: 'desiderio_legallinks_link_items')}>
-                    <f:if condition="{item.link}">
-                        <f:then><d:atom.link typolink="{item.link}" variant="muted" class="legal-links__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
-                        <f:else><span class="legal-links__label">{item -> f:render.text(field: 'label')}</span></f:else>
-                    </f:if>
-                </li>
-            </f:for>
-        </ul>
-    </d:layout.container>
-</nav>
+<f:if condition="{data.link_items} || {f:editMode(then: 1)}">
+    <nav class="legal-links legal-links--{data.separator -> dv:fallback(alternative: 'dot')}"
+         aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:legal_links.aria\')}')}">
+        <d:layout.container>
+            <ul class="legal-links__list" role="list">
+                <f:for each="{data.link_items}" as="item">
+                    <li class="legal-links__item"{item -> f:mark.item(collection: 'desiderio_legallinks_link_items')}>
+                        <f:if condition="{item.link}">
+                            <f:then><d:atom.link typolink="{item.link}" variant="muted" class="legal-links__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                            <f:else><span class="legal-links__label">{item -> f:render.text(field: 'label')}</span></f:else>
+                        </f:if>
+                    </li>
+                </f:for>
+            </ul>
+        </d:layout.container>
+    </nav>
 
+</f:if>
 </html>

@@ -27,13 +27,18 @@
                 </d:atom.button>
             </form>
             <f:if condition="{data.category_filters}">
-                <nav class="hero-search__categories" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:search.categories.aria', default: 'Popular categories')}">
+                <ul class="hero-search__categories" role="list" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:search.categories.aria', default: 'Popular categories')}">
                     <f:for each="{data.category_filters}" as="cat">
-                        <f:if condition="{cat.link.url}">
-                            <d:atom.link typolink="{cat.link}" variant="muted" class="hero-search__category" attributes="{cat -> f:mark.item(collection: 'desiderio_herosearch_category_filters', format: 'array')}">{cat -> f:render.text(field: 'label')}</d:atom.link>
+                        <f:if condition="{cat.label} || {f:editMode(then: 1)}">
+                            <li{cat -> f:mark.item(collection: 'desiderio_herosearch_category_filters')}>
+                                <f:if condition="{cat.link.url}">
+                                    <f:then><d:atom.link typolink="{cat.link}" variant="muted" class="hero-search__category">{cat -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                                    <f:else><d:atom.typography tag="span" variant="muted">{cat -> f:render.text(field: 'label')}</d:atom.typography></f:else>
+                                </f:if>
+                            </li>
                         </f:if>
                     </f:for>
-                </nav>
+                </ul>
             </f:if>
         </div>
     </d:layout.container>

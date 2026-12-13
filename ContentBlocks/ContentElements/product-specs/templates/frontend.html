@@ -25,19 +25,21 @@
         </f:if>
 
         <div class="product-specs__layout">
-            <div class="product-specs__table-wrap">
-                <table class="product-specs__table" aria-labelledby="{f:if(condition: data.header, then: specsTitleId)}">
-                    <tbody>
-                        <f:for each="{data.specs}" as="spec">
-                            <tr{spec -> f:mark.item(collection: 'desiderio_productspecs_specs')}>
-                                <th scope="row" class="product-specs__label">{spec -> f:render.text(field: 'label')}</th>
-                                <td class="product-specs__value">{spec -> f:render.text(field: 'value')}</td>
-                            </tr>
-                        </f:for>
-                    </tbody>
-                </table>
-            </div>
+            <f:if condition="{data.specs} || {f:editMode(then: 1)}">
+                <div class="product-specs__table-wrap">
+                    <table class="product-specs__table" aria-labelledby="{f:if(condition: data.header, then: specsTitleId)}">
+                        <tbody>
+                            <f:for each="{data.specs}" as="spec">
+                                <tr{spec -> f:mark.item(collection: 'desiderio_productspecs_specs')}>
+                                    <th scope="row" class="product-specs__label">{spec -> f:render.text(field: 'label')}</th>
+                                    <td class="product-specs__value">{spec -> f:render.text(field: 'value')}</td>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
 
+            </f:if>
             <f:if condition="{data.image}">
                 <div class="product-specs__media">
                     <f:for each="{data.image}" as="fileReference">

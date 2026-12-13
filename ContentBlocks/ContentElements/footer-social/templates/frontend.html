@@ -6,45 +6,47 @@
 
 <f:asset.css identifier="d-footer-social" href="{cb:assetPath()}/frontend.css"/>
 
-<footer class="footer-social" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
-    <d:layout.container>
-        <div class="footer-social__inner">
-            <f:if condition="{data.brand}">
-                <d:atom.typography tag="h2" variant="h2" class="footer-social__brand">{data -> f:render.text(field: 'brand')}</d:atom.typography>
-            </f:if>
-            <f:if condition="{data.items}">
-                <nav class="footer-social__icons" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.aria', default: 'Social media')}">
-                    <f:for each="{data.items}" as="item">
-                        <d:atom.link typolink="{item.link}" variant="muted" class="footer-social__icon" target="_blank" attributes="{item -> f:mark.item(collection: 'desiderio_footersocial_items', format: 'array')}">
-                            <f:switch expression="{item.platform_name}">
-                                <f:case value="facebook"><d:atom.icon name="brand-facebook" size="default" /></f:case>
-                                <f:case value="twitter"><d:atom.icon name="brand-x" size="default" /></f:case>
-                                <f:case value="instagram"><d:atom.icon name="brand-instagram" size="default" /></f:case>
-                                <f:case value="linkedin"><d:atom.icon name="brand-linkedin" size="default" /></f:case>
-                                <f:case value="youtube"><d:atom.icon name="brand-youtube" size="default" /></f:case>
-                                <f:case value="github"><d:atom.icon name="brand-github" size="default" /></f:case>
-                            </f:switch>
-                            <span class="sr-only">
+<f:if condition="{data.brand} || {data.copyright} || {data.items} || {f:editMode(then: 1)}">
+    <footer class="footer-social" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
+        <d:layout.container>
+            <div class="footer-social__inner">
+                <f:if condition="{data.brand}">
+                    <d:atom.typography tag="h2" variant="h2" class="footer-social__brand">{data -> f:render.text(field: 'brand')}</d:atom.typography>
+                </f:if>
+                <f:if condition="{data.items}">
+                    <nav class="footer-social__icons" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.aria', default: 'Social media')}">
+                        <f:for each="{data.items}" as="item">
+                            <d:atom.link typolink="{item.link}" variant="muted" class="footer-social__icon" target="_blank" attributes="{item -> f:mark.item(collection: 'desiderio_footersocial_items', format: 'array')}">
                                 <f:switch expression="{item.platform_name}">
-                                    <f:case value="facebook">Facebook</f:case>
-                                    <f:case value="twitter">X (formerly Twitter)</f:case>
-                                    <f:case value="instagram">Instagram</f:case>
-                                    <f:case value="linkedin">LinkedIn</f:case>
-                                    <f:case value="youtube">YouTube</f:case>
-                                    <f:case value="github">GitHub</f:case>
-                                    <f:defaultCase><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.profile" default="Social profile"/></f:defaultCase>
+                                    <f:case value="facebook"><d:atom.icon name="brand-facebook" size="default" /></f:case>
+                                    <f:case value="twitter"><d:atom.icon name="brand-x" size="default" /></f:case>
+                                    <f:case value="instagram"><d:atom.icon name="brand-instagram" size="default" /></f:case>
+                                    <f:case value="linkedin"><d:atom.icon name="brand-linkedin" size="default" /></f:case>
+                                    <f:case value="youtube"><d:atom.icon name="brand-youtube" size="default" /></f:case>
+                                    <f:case value="github"><d:atom.icon name="brand-github" size="default" /></f:case>
                                 </f:switch>
-                                <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.newTab" default="(opens in a new tab)"/>
-                            </span>
-                        </d:atom.link>
-                    </f:for>
-                </nav>
-            </f:if>
-            <f:if condition="{data.copyright}">
-                <p class="footer-social__copyright">{data -> f:render.text(field: 'copyright')}</p>
-            </f:if>
-        </div>
-    </d:layout.container>
-</footer>
+                                <span class="sr-only">
+                                    <f:switch expression="{item.platform_name}">
+                                        <f:case value="facebook">Facebook</f:case>
+                                        <f:case value="twitter">X (formerly Twitter)</f:case>
+                                        <f:case value="instagram">Instagram</f:case>
+                                        <f:case value="linkedin">LinkedIn</f:case>
+                                        <f:case value="youtube">YouTube</f:case>
+                                        <f:case value="github">GitHub</f:case>
+                                        <f:defaultCase><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.profile" default="Social profile"/></f:defaultCase>
+                                    </f:switch>
+                                    <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.newTab" default="(opens in a new tab)"/>
+                                </span>
+                            </d:atom.link>
+                        </f:for>
+                    </nav>
+                </f:if>
+                <f:if condition="{data.copyright}">
+                    <p class="footer-social__copyright">{data -> f:render.text(field: 'copyright')}</p>
+                </f:if>
+            </div>
+        </d:layout.container>
+    </footer>
 
+</f:if>
 </html>

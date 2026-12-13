@@ -22,45 +22,47 @@
             </d:molecule.sectionIntro>
         </f:if>
 
-        <div class="testimonial-carousel__track hero-carousel"
-             role="group"
-             aria-roledescription="carousel"
-             aria-label="{carouselLabel}"
-             data-astro-carousel
-             data-astro-carousel-autoplay="{f:if(condition: data.autoplay, then: 'true', else: 'false')}"
-             data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}|{pauseLabel}|{playLabel}">
-            <f:for each="{data.testimonials}" as="item" iteration="iter">
-                <div class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
-                         data-astro-carousel-slide
-                         role="group"
-                         aria-roledescription="{slideLabel}"
-                         aria-label="{iter.cycle} / {iter.total}"
-                         aria-hidden="{f:if(condition: iter.isFirst, then: 'false', else: 'true')}"{item -> f:mark.item(collection: 'desiderio_testimonialcarousel_testimonials')}>
-                    <f:if condition="{item.rating} > 0">
-                        <div class="testimonial-carousel__rating" role="img" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:rating.sr.rated', arguments: {0: item.rating}, default: 'Rated {item.rating} out of 5')}">
-                            <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5}" as="star">
-                                <d:atom.icon name="star" size="default" class="testimonial-carousel__star {f:if(condition: '{star} <= {item.rating}', then: 'testimonial-carousel__star--filled')}" />
-                            </f:for>
-                        </div>
-                    </f:if>
-                    <blockquote class="testimonial-carousel__quote">{item -> f:render.text(field: 'quote')}</blockquote>
-                    <div class="testimonial-carousel__author">
-                        <f:if condition="{item.author_image}">
-                            <f:for each="{item.author_image}" as="fileReference">
-                                <d:atom.image image="{fileReference}" width="96c" height="96c" alt="{fileReference.alternative}" class="testimonial-carousel__avatar" densities="1,2"/>
-                            </f:for>
+        <f:if condition="{data.testimonials} || {f:editMode(then: 1)}">
+            <div class="testimonial-carousel__track hero-carousel"
+                 role="group"
+                 aria-roledescription="carousel"
+                 aria-label="{carouselLabel}"
+                 data-astro-carousel
+                 data-astro-carousel-autoplay="{f:if(condition: data.autoplay, then: 'true', else: 'false')}"
+                 data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}|{pauseLabel}|{playLabel}">
+                <f:for each="{data.testimonials}" as="item" iteration="iter">
+                    <div class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
+                             data-astro-carousel-slide
+                             role="group"
+                             aria-roledescription="{slideLabel}"
+                             aria-label="{iter.cycle} / {iter.total}"
+                             aria-hidden="{f:if(condition: iter.isFirst, then: 'false', else: 'true')}"{item -> f:mark.item(collection: 'desiderio_testimonialcarousel_testimonials')}>
+                        <f:if condition="{item.rating} > 0">
+                            <div class="testimonial-carousel__rating" role="img" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:rating.sr.rated', arguments: {0: item.rating}, default: 'Rated {item.rating} out of 5')}">
+                                <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5}" as="star">
+                                    <d:atom.icon name="star" size="default" class="testimonial-carousel__star {f:if(condition: '{star} <= {item.rating}', then: 'testimonial-carousel__star--filled')}" />
+                                </f:for>
+                            </div>
                         </f:if>
-                        <div class="testimonial-carousel__meta">
-                            <span class="testimonial-carousel__name">{item -> f:render.text(field: 'author_name')}</span>
-                            <f:if condition="{item.author_title}">
-                                <span class="testimonial-carousel__role">{item -> f:render.text(field: 'author_title')}</span>
+                        <blockquote class="testimonial-carousel__quote">{item -> f:render.text(field: 'quote')}</blockquote>
+                        <div class="testimonial-carousel__author">
+                            <f:if condition="{item.author_image}">
+                                <f:for each="{item.author_image}" as="fileReference">
+                                    <d:atom.image image="{fileReference}" width="96c" height="96c" alt="{fileReference.alternative}" class="testimonial-carousel__avatar" densities="1,2"/>
+                                </f:for>
                             </f:if>
+                            <div class="testimonial-carousel__meta">
+                                <span class="testimonial-carousel__name">{item -> f:render.text(field: 'author_name')}</span>
+                                <f:if condition="{item.author_title}">
+                                    <span class="testimonial-carousel__role">{item -> f:render.text(field: 'author_title')}</span>
+                                </f:if>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </f:for>
-            <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
-        </div>
+                </f:for>
+                <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
+            </div>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 </html>

@@ -6,45 +6,47 @@
 
 <f:asset.css identifier="d-footer-contact" href="{cb:assetPath()}/frontend.css"/>
 
-<footer class="footer-contact" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
-    <d:layout.container>
-        <div class="footer-contact__inner">
-            <f:if condition="{data.header}">
-                <d:atom.typography tag="h2" variant="h2" class="footer-contact__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
-            </f:if>
-            <address class="footer-contact__grid">
-                <f:if condition="{data.address}">
-                    <div class="footer-contact__item">
-                        <d:atom.icon name="map-pin" size="default" />
-                        <span class="footer-contact__text">{data -> f:render.text(field: 'address')}</span>
-                    </div>
+<f:if condition="{data.header} || {data.address} || {data.copyright} || {data.email} || {data.hours} || {data.phone} || {f:editMode(then: 1)}">
+    <footer class="footer-contact" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
+        <d:layout.container>
+            <div class="footer-contact__inner">
+                <f:if condition="{data.header}">
+                    <d:atom.typography tag="h2" variant="h2" class="footer-contact__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
                 </f:if>
-                <f:if condition="{data.email}">
-                    <div class="footer-contact__item">
-                        <d:atom.icon name="mail" size="default" />
-                        <d:atom.link variant="email" href="{data.email}" class="footer-contact__link">{data -> f:render.text(field: 'email')}</d:atom.link>
-                    </div>
-                </f:if>
-                <f:if condition="{data.phone}">
-                    <div class="footer-contact__item">
-                        <d:atom.icon name="phone" size="default" />
-                        <d:atom.link variant="phone" href="{data.phone}" class="footer-contact__link">{data -> f:render.text(field: 'phone')}</d:atom.link>
-                    </div>
-                </f:if>
-                <f:if condition="{data.hours}">
-                    <div class="footer-contact__item">
-                        <d:atom.icon name="clock" size="default" />
-                        <span class="footer-contact__text">{data -> f:render.text(field: 'hours')}</span>
-                    </div>
-                </f:if>
-            </address>
-        </div>
-        <f:if condition="{data.copyright}">
-            <div class="footer-contact__bottom">
-                <p class="footer-contact__copyright">{data -> f:render.text(field: 'copyright')}</p>
+                <address class="footer-contact__grid">
+                    <f:if condition="{data.address}">
+                        <div class="footer-contact__item">
+                            <d:atom.icon name="map-pin" size="default" />
+                            <span class="footer-contact__text">{data -> f:render.text(field: 'address')}</span>
+                        </div>
+                    </f:if>
+                    <f:if condition="{data.email}">
+                        <div class="footer-contact__item">
+                            <d:atom.icon name="mail" size="default" />
+                            <d:atom.link variant="email" href="{data.email}" class="footer-contact__link">{data -> f:render.text(field: 'email')}</d:atom.link>
+                        </div>
+                    </f:if>
+                    <f:if condition="{data.phone}">
+                        <div class="footer-contact__item">
+                            <d:atom.icon name="phone" size="default" />
+                            <d:atom.link variant="phone" href="{data.phone}" class="footer-contact__link">{data -> f:render.text(field: 'phone')}</d:atom.link>
+                        </div>
+                    </f:if>
+                    <f:if condition="{data.hours}">
+                        <div class="footer-contact__item">
+                            <d:atom.icon name="clock" size="default" />
+                            <span class="footer-contact__text">{data -> f:render.text(field: 'hours')}</span>
+                        </div>
+                    </f:if>
+                </address>
             </div>
-        </f:if>
-    </d:layout.container>
-</footer>
+            <f:if condition="{data.copyright}">
+                <div class="footer-contact__bottom">
+                    <p class="footer-contact__copyright">{data -> f:render.text(field: 'copyright')}</p>
+                </div>
+            </f:if>
+        </d:layout.container>
+    </footer>
 
+</f:if>
 </html>

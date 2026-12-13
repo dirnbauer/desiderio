@@ -6,40 +6,42 @@
 
 <f:asset.css identifier="d-navbar-icon" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="navbar-icon">
-    <d:layout.container>
-        <nav class="navbar-icon__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.icon.aria\', default: \'Icon navigation\')}')}">
-            <div class="navbar-icon__brand">
-                <f:if condition="{data.brand_link.url}">
-                    <f:then><d:atom.link typolink="{data.brand_link}" variant="default" class="navbar-icon__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
-                    <f:else><span class="navbar-icon__brand-link">{data -> f:render.text(field: 'brand')}</span></f:else>
+<f:if condition="{data.brand} || {data.nav_items} || ({data.button_text} && {data.button_link.url}) || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="navbar-icon">
+        <d:layout.container>
+            <nav class="navbar-icon__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.icon.aria\', default: \'Icon navigation\')}')}">
+                <div class="navbar-icon__brand">
+                    <f:if condition="{data.brand_link.url}">
+                        <f:then><d:atom.link typolink="{data.brand_link}" variant="default" class="navbar-icon__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
+                        <f:else><span class="navbar-icon__brand-link">{data -> f:render.text(field: 'brand')}</span></f:else>
+                    </f:if>
+                </div>
+                <ul class="navbar-icon__nav" role="list">
+                    <f:for each="{data.nav_items}" as="item">
+                        <li{item -> f:mark.item(collection: 'desiderio_navbaricon_nav_items')}>
+                            <f:if condition="{item.link.url}">
+                                <f:then>
+                                    <d:atom.link typolink="{item.link}" variant="muted" class="navbar-icon__link">
+                                        <span class="navbar-icon__icon" aria-hidden="true"><d:atom.icon name="{item.icon}" size="sm"/></span>
+                                        <span class="navbar-icon__label">{item -> f:render.text(field: 'label')}</span>
+                                    </d:atom.link>
+                                </f:then>
+                                <f:else>
+                                    <span class="navbar-icon__link navbar-icon__link--static">
+                                        <span class="navbar-icon__icon" aria-hidden="true"><d:atom.icon name="{item.icon}" size="sm"/></span>
+                                        <span class="navbar-icon__label">{item -> f:render.text(field: 'label')}</span>
+                                    </span>
+                                </f:else>
+                            </f:if>
+                        </li>
+                    </f:for>
+                </ul>
+                <f:if condition="{data.button_text} && {data.button_link.url}">
+                    <d:atom.button typolink="{data.button_link}" size="sm">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
                 </f:if>
-            </div>
-            <ul class="navbar-icon__nav" role="list">
-                <f:for each="{data.nav_items}" as="item">
-                    <li{item -> f:mark.item(collection: 'desiderio_navbaricon_nav_items')}>
-                        <f:if condition="{item.link.url}">
-                            <f:then>
-                                <d:atom.link typolink="{item.link}" variant="muted" class="navbar-icon__link">
-                                    <span class="navbar-icon__icon" aria-hidden="true"><d:atom.icon name="{item.icon}" size="sm"/></span>
-                                    <span class="navbar-icon__label">{item -> f:render.text(field: 'label')}</span>
-                                </d:atom.link>
-                            </f:then>
-                            <f:else>
-                                <span class="navbar-icon__link navbar-icon__link--static">
-                                    <span class="navbar-icon__icon" aria-hidden="true"><d:atom.icon name="{item.icon}" size="sm"/></span>
-                                    <span class="navbar-icon__label">{item -> f:render.text(field: 'label')}</span>
-                                </span>
-                            </f:else>
-                        </f:if>
-                    </li>
-                </f:for>
-            </ul>
-            <f:if condition="{data.button_text} && {data.button_link.url}">
-                <d:atom.button typolink="{data.button_link}" size="sm">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
-            </f:if>
-        </nav>
-    </d:layout.container>
-</d:layout.section>
+            </nav>
+        </d:layout.container>
+    </d:layout.section>
 
+</f:if>
 </html>

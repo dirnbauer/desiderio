@@ -21,30 +21,32 @@
             </header>
         </f:if>
 
-        <div class="testimonial-wall__masonry" role="list">
-            <f:for each="{data.testimonials}" as="item">
-                <div class="testimonial-wall__card" role="listitem"{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials')}>
-                <figure class="testimonial-wall__figure">
-                    <blockquote class="testimonial-wall__quote">
-                        <p>{item -> f:render.text(field: 'quote')}</p>
-                    </blockquote>
-                    <figcaption class="testimonial-wall__author">
-                        <f:if condition="{item.author_image}">
-                            <f:for each="{item.author_image}" as="fileReference">
-                                <d:atom.image image="{fileReference}" width="80c" height="80c" alt="{fileReference.alternative}" class="testimonial-wall__avatar" densities="1,2"/>
-                            </f:for>
-                        </f:if>
-                        <span class="testimonial-wall__author-meta">
-                            <span class="testimonial-wall__name">{item -> f:render.text(field: 'author_name')}</span>
-                            <f:if condition="{item.author_title}">
-                                <span class="testimonial-wall__role">{item -> f:render.text(field: 'author_title')}</span>
+        <f:if condition="{data.testimonials} || {f:editMode(then: 1)}">
+            <div class="testimonial-wall__masonry" role="list">
+                <f:for each="{data.testimonials}" as="item">
+                    <div class="testimonial-wall__card" role="listitem"{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials')}>
+                    <figure class="testimonial-wall__figure">
+                        <blockquote class="testimonial-wall__quote">
+                            <p>{item -> f:render.text(field: 'quote')}</p>
+                        </blockquote>
+                        <figcaption class="testimonial-wall__author">
+                            <f:if condition="{item.author_image}">
+                                <f:for each="{item.author_image}" as="fileReference">
+                                    <d:atom.image image="{fileReference}" width="80c" height="80c" alt="{fileReference.alternative}" class="testimonial-wall__avatar" densities="1,2"/>
+                                </f:for>
                             </f:if>
-                        </span>
-                    </figcaption>
-                </figure>
-                </div>
-            </f:for>
-        </div>
+                            <span class="testimonial-wall__author-meta">
+                                <span class="testimonial-wall__name">{item -> f:render.text(field: 'author_name')}</span>
+                                <f:if condition="{item.author_title}">
+                                    <span class="testimonial-wall__role">{item -> f:render.text(field: 'author_title')}</span>
+                                </f:if>
+                            </span>
+                        </figcaption>
+                    </figure>
+                    </div>
+                </f:for>
+            </div>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 </html>

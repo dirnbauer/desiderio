@@ -30,12 +30,9 @@ use Webconsulting\Desiderio\Data\ContentBlockDefinitionRegistry;
  * source, class modifiers cut off by an empty value ("grid--cols-"), list
  * items without content.
  *
- * Where the record has content (filled, stripped), a labelled landmark or a
- * focusable container must hold something as well: entries that lose their
- * link or file must not leave an empty navigation or an empty tab stop. A
- * list or navigation without any element inside is fine, the stylesheet
- * removes it (components-01-base.css). The skeleton of a record without any
- * content (bare) is not held to this yet.
+ * Empty records and entries without a file or link must not leave an empty
+ * landmark, table or keyboard stop. The stylesheet removes lists and
+ * navigation elements without children (components-01-base.css).
  *
  * Set DESIDERIO_DUMP_RENDERS=/some/dir to also write every render to
  * <dir>/<state>/<CType>.html for manual review.
@@ -168,13 +165,13 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             return [$prefix . 'no element preview landmark'];
         }
 
-        return array_map(static fn(string $problem): string => $prefix . $problem, self::problemsIn($match[1], $state !== 'bare'));
+        return array_map(static fn(string $problem): string => $prefix . $problem, self::problemsIn($match[1]));
     }
 
     /**
      * @return list<string>
      */
-    private static function problemsIn(string $fragment, bool $hasContent): array
+    private static function problemsIn(string $fragment): array
     {
         $problems = [];
         if (preg_match('/\{(?:data|item|settings)\.[a-z_]|<(?:f|d|dv):[a-z]/', $fragment, $leak) === 1) {
@@ -259,15 +256,13 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             }
         }
 
-        if ($hasContent) {
-            $containers = '//nav|//aside|//footer|//*[@role="region" or @role="group" or @role="navigation" or @role="list" or @role="tablist"]|//*[@tabindex="0"]';
-            foreach ($xpath->query($containers) ?: [] as $node) {
-                \assert($node instanceof \DOMElement);
-                // Without any element inside, the stylesheet removes a list or navigation.
-                $removedByStylesheet = in_array($node->tagName, ['ul', 'ol', 'dl', 'menu', 'nav'], true) && self::countNodes($xpath, '*', $node) === 0;
-                if (!$removedByStylesheet && !self::isHidden($node) && !self::holdsContent($node, $xpath)) {
-                    $problems[] = self::describe($node) . ' is an empty container';
-                }
+        $containers = '//nav|//aside|//footer|//table|//*[@role="region" or @role="group" or @role="navigation" or @role="list" or @role="tablist"]|//*[@tabindex="0"]';
+        foreach ($xpath->query($containers) ?: [] as $node) {
+            \assert($node instanceof \DOMElement);
+            // Without any element inside, the stylesheet removes a list or navigation.
+            $removedByStylesheet = in_array($node->tagName, ['ul', 'ol', 'dl', 'menu', 'nav'], true) && self::countNodes($xpath, '*', $node) === 0;
+            if (!$removedByStylesheet && !self::isHidden($node) && !self::holdsContent($node, $xpath)) {
+                $problems[] = self::describe($node) . ' is an empty container';
             }
         }
 

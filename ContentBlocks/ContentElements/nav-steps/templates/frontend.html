@@ -6,32 +6,34 @@
 
 <f:asset.css identifier="d-nav-steps" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-steps nav-steps--{data.variant -> dv:fallback(alternative: 'numbered')}">
-    <d:layout.container>
-        <nav class="nav-steps__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.aria\', default: \'Progress steps\')}')}">
-            <ol class="nav-steps__list" role="list">
-                <f:for each="{data.step_items}" as="step" iteration="iterator">
-                    <f:variable name="stepStatus">{step.status -> f:or(alternative: 'pending')}</f:variable>
-                    <li class="nav-steps__item nav-steps__item--{stepStatus}"<f:if condition="{stepStatus} == 'current'"> aria-current="step"</f:if>{step -> f:mark.item(collection: 'desiderio_navsteps_step_items')}>
-                        <span class="nav-steps__indicator" aria-hidden="true">
-                            <f:if condition="{stepStatus} == 'completed'">
-                                <f:then><d:atom.icon name="check" size="sm"/></f:then>
-                                <f:else>{iterator.cycle}</f:else>
+<f:if condition="{data.step_items} || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-steps nav-steps--{data.variant -> dv:fallback(alternative: 'numbered')}">
+        <d:layout.container>
+            <nav class="nav-steps__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.aria\', default: \'Progress steps\')}')}">
+                <ol class="nav-steps__list" role="list">
+                    <f:for each="{data.step_items}" as="step" iteration="iterator">
+                        <f:variable name="stepStatus">{step.status -> f:or(alternative: 'pending')}</f:variable>
+                        <li class="nav-steps__item nav-steps__item--{stepStatus}"<f:if condition="{stepStatus} == 'current'"> aria-current="step"</f:if>{step -> f:mark.item(collection: 'desiderio_navsteps_step_items')}>
+                            <span class="nav-steps__indicator" aria-hidden="true">
+                                <f:if condition="{stepStatus} == 'completed'">
+                                    <f:then><d:atom.icon name="check" size="sm"/></f:then>
+                                    <f:else>{iterator.cycle}</f:else>
+                                </f:if>
+                            </span>
+                            <f:if condition="{step.link.url}">
+                                <f:then>
+                                    <d:atom.link typolink="{step.link}" variant="muted" class="nav-steps__label nav-steps__link">{step -> f:render.text(field: 'label')}<f:if condition="{stepStatus} == 'completed'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.completed" default="(completed)"/></span></f:if><f:if condition="{stepStatus} == 'current'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.current" default="(current step)"/></span></f:if></d:atom.link>
+                                </f:then>
+                                <f:else>
+                                    <span class="nav-steps__label">{step -> f:render.text(field: 'label')}<f:if condition="{stepStatus} == 'current'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.current" default="(current step)"/></span></f:if></span>
+                                </f:else>
                             </f:if>
-                        </span>
-                        <f:if condition="{step.link.url}">
-                            <f:then>
-                                <d:atom.link typolink="{step.link}" variant="muted" class="nav-steps__label nav-steps__link">{step -> f:render.text(field: 'label')}<f:if condition="{stepStatus} == 'completed'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.completed" default="(completed)"/></span></f:if><f:if condition="{stepStatus} == 'current'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.current" default="(current step)"/></span></f:if></d:atom.link>
-                            </f:then>
-                            <f:else>
-                                <span class="nav-steps__label">{step -> f:render.text(field: 'label')}<f:if condition="{stepStatus} == 'current'"><span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_steps.current" default="(current step)"/></span></f:if></span>
-                            </f:else>
-                        </f:if>
-                    </li>
-                </f:for>
-            </ol>
-        </nav>
-    </d:layout.container>
-</d:layout.section>
+                        </li>
+                    </f:for>
+                </ol>
+            </nav>
+        </d:layout.container>
+    </d:layout.section>
 
+</f:if>
 </html>

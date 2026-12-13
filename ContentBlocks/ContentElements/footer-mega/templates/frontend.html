@@ -6,44 +6,46 @@
 
 <f:asset.css identifier="d-footer-mega" href="{cb:assetPath()}/frontend.css"/>
 
-<footer class="footer-mega" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
-    <d:layout.container>
-        <div class="footer-mega__top">
-            <div class="footer-mega__brand">
-                <f:if condition="{data.brand}">
-                    <d:atom.typography tag="h2" variant="h2" class="footer-mega__title">{data -> f:render.text(field: 'brand')}</d:atom.typography>
-                </f:if>
-                <f:if condition="{data.description}">
-                    <div class="footer-mega__description d-richtext">{data -> f:render.text(field: 'description')}</div>
-                </f:if>
-                <f:if condition="{data.newsletter_label}">
-                    <div class="footer-mega__newsletter">
-                        <p class="footer-mega__newsletter-label">{data -> f:render.text(field: 'newsletter_label')}</p>
-                        <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="footer-mega__newsletter-form"/>
-                    </div>
-                </f:if>
+<f:if condition="{data.brand} || {data.column_items} || {data.copyright} || {data.description} || {data.newsletter_label} || {f:editMode(then: 1)}">
+    <footer class="footer-mega" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
+        <d:layout.container>
+            <div class="footer-mega__top">
+                <div class="footer-mega__brand">
+                    <f:if condition="{data.brand}">
+                        <d:atom.typography tag="h2" variant="h2" class="footer-mega__title">{data -> f:render.text(field: 'brand')}</d:atom.typography>
+                    </f:if>
+                    <f:if condition="{data.description}">
+                        <div class="footer-mega__description d-richtext">{data -> f:render.text(field: 'description')}</div>
+                    </f:if>
+                    <f:if condition="{data.newsletter_label}">
+                        <div class="footer-mega__newsletter">
+                            <p class="footer-mega__newsletter-label">{data -> f:render.text(field: 'newsletter_label')}</p>
+                            <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioNewsletter.form.yaml" record="{data}" class="footer-mega__newsletter-form"/>
+                        </div>
+                    </f:if>
+                </div>
+                <div class="footer-mega__columns">
+                    <f:for each="{data.column_items}" as="col">
+                        <nav class="footer-mega__col" aria-label="{col.title}"{col -> f:mark.item(collection: 'desiderio_footermega_column_items')}>
+                            <d:atom.typography tag="h3" variant="h3" class="footer-mega__col-title">{col -> f:render.text(field: 'title')}</d:atom.typography>
+                            <ul class="footer-mega__links" role="list">
+                                <f:if condition="{col.link_1_label}"><li><f:if condition="{col.link_1.url}"><f:then><d:atom.link typolink="{col.link_1}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_1_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_1_label')}</span></f:else></f:if></li></f:if>
+                                <f:if condition="{col.link_2_label}"><li><f:if condition="{col.link_2.url}"><f:then><d:atom.link typolink="{col.link_2}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_2_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_2_label')}</span></f:else></f:if></li></f:if>
+                                <f:if condition="{col.link_3_label}"><li><f:if condition="{col.link_3.url}"><f:then><d:atom.link typolink="{col.link_3}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_3_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_3_label')}</span></f:else></f:if></li></f:if>
+                                <f:if condition="{col.link_4_label}"><li><f:if condition="{col.link_4.url}"><f:then><d:atom.link typolink="{col.link_4}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_4_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_4_label')}</span></f:else></f:if></li></f:if>
+                                <f:if condition="{col.link_5_label}"><li><f:if condition="{col.link_5.url}"><f:then><d:atom.link typolink="{col.link_5}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_5_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_5_label')}</span></f:else></f:if></li></f:if>
+                            </ul>
+                        </nav>
+                    </f:for>
+                </div>
             </div>
-            <div class="footer-mega__columns">
-                <f:for each="{data.column_items}" as="col">
-                    <nav class="footer-mega__col" aria-label="{col.title}"{col -> f:mark.item(collection: 'desiderio_footermega_column_items')}>
-                        <d:atom.typography tag="h3" variant="h3" class="footer-mega__col-title">{col -> f:render.text(field: 'title')}</d:atom.typography>
-                        <ul class="footer-mega__links" role="list">
-                            <f:if condition="{col.link_1_label}"><li><f:if condition="{col.link_1.url}"><f:then><d:atom.link typolink="{col.link_1}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_1_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_1_label')}</span></f:else></f:if></li></f:if>
-                            <f:if condition="{col.link_2_label}"><li><f:if condition="{col.link_2.url}"><f:then><d:atom.link typolink="{col.link_2}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_2_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_2_label')}</span></f:else></f:if></li></f:if>
-                            <f:if condition="{col.link_3_label}"><li><f:if condition="{col.link_3.url}"><f:then><d:atom.link typolink="{col.link_3}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_3_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_3_label')}</span></f:else></f:if></li></f:if>
-                            <f:if condition="{col.link_4_label}"><li><f:if condition="{col.link_4.url}"><f:then><d:atom.link typolink="{col.link_4}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_4_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_4_label')}</span></f:else></f:if></li></f:if>
-                            <f:if condition="{col.link_5_label}"><li><f:if condition="{col.link_5.url}"><f:then><d:atom.link typolink="{col.link_5}" variant="muted" class="footer-mega__link">{col -> f:render.text(field: 'link_5_label')}</d:atom.link></f:then><f:else><span class="footer-mega__link">{col -> f:render.text(field: 'link_5_label')}</span></f:else></f:if></li></f:if>
-                        </ul>
-                    </nav>
-                </f:for>
-            </div>
-        </div>
-        <f:if condition="{data.copyright}">
-            <div class="footer-mega__bottom">
-                <p class="footer-mega__copyright">{data -> f:render.text(field: 'copyright')}</p>
-            </div>
-        </f:if>
-    </d:layout.container>
-</footer>
+            <f:if condition="{data.copyright}">
+                <div class="footer-mega__bottom">
+                    <p class="footer-mega__copyright">{data -> f:render.text(field: 'copyright')}</p>
+                </div>
+            </f:if>
+        </d:layout.container>
+    </footer>
 
+</f:if>
 </html>

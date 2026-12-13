@@ -8,34 +8,36 @@
 
 <f:variable name="navLabel">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:breadcrumb.aria\')}')}</f:variable>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="breadcrumb" spacing="sm">
-    <d:layout.container>
-        <nav class="breadcrumb__nav" aria-label="{navLabel -> f:format.stripTags() -> f:format.trim()}" data-slot="breadcrumb">
-            <ol class="breadcrumb__list" role="list" data-slot="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-                <f:for each="{data.items}" as="item" iteration="iterator">
-                    <li class="breadcrumb__item" data-slot="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{item -> f:mark.item(collection: 'desiderio_breadcrumb_items')}>
-                        <f:if condition="{iterator.isLast}">
-                            <f:then>
-                                <span class="breadcrumb__current" data-slot="breadcrumb-page" aria-current="page" itemprop="name">{item -> f:render.text(field: 'label')}</span>
-                            </f:then>
-                            <f:else>
-                                <f:if condition="{item.link.url}">
-                                    <f:then>
-                                        <d:atom.link typolink="{item.link}" variant="muted" class="breadcrumb__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><span itemprop="name">{item -> f:render.text(field: 'label')}</span></d:atom.link>
-                                    </f:then>
-                                    <f:else>
-                                        <span class="breadcrumb__current" data-slot="breadcrumb-page" itemprop="name">{item -> f:render.text(field: 'label')}</span>
-                                    </f:else>
-                                </f:if>
-                                <span class="breadcrumb__separator" data-slot="breadcrumb-separator" aria-hidden="true">/</span>
-                            </f:else>
-                        </f:if>
-                        <meta itemprop="position" content="{iterator.cycle}" />
-                    </li>
-                </f:for>
-            </ol>
-        </nav>
-    </d:layout.container>
-</d:layout.section>
+<f:if condition="{data.items} || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="breadcrumb" spacing="sm">
+        <d:layout.container>
+            <nav class="breadcrumb__nav" aria-label="{navLabel -> f:format.stripTags() -> f:format.trim()}" data-slot="breadcrumb">
+                <ol class="breadcrumb__list" role="list" data-slot="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <f:for each="{data.items}" as="item" iteration="iterator">
+                        <li class="breadcrumb__item" data-slot="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{item -> f:mark.item(collection: 'desiderio_breadcrumb_items')}>
+                            <f:if condition="{iterator.isLast}">
+                                <f:then>
+                                    <span class="breadcrumb__current" data-slot="breadcrumb-page" aria-current="page" itemprop="name">{item -> f:render.text(field: 'label')}</span>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{item.link.url}">
+                                        <f:then>
+                                            <d:atom.link typolink="{item.link}" variant="muted" class="breadcrumb__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><span itemprop="name">{item -> f:render.text(field: 'label')}</span></d:atom.link>
+                                        </f:then>
+                                        <f:else>
+                                            <span class="breadcrumb__current" data-slot="breadcrumb-page" itemprop="name">{item -> f:render.text(field: 'label')}</span>
+                                        </f:else>
+                                    </f:if>
+                                    <span class="breadcrumb__separator" data-slot="breadcrumb-separator" aria-hidden="true">/</span>
+                                </f:else>
+                            </f:if>
+                            <meta itemprop="position" content="{iterator.cycle}" />
+                        </li>
+                    </f:for>
+                </ol>
+            </nav>
+        </d:layout.container>
+    </d:layout.section>
 
+</f:if>
 </html>

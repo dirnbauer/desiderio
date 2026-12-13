@@ -19,59 +19,61 @@
                 <f:fragment name="lead"><f:if condition="{data.subheadline}">{data -> f:render.text(field: 'subheadline')}</f:if></f:fragment>
             </d:molecule.sectionIntro>
         </f:if>
-        <div class="hero-carousel__track"
-             role="group"
-             aria-roledescription="carousel"
-             aria-label="{carouselLabel}"
-             data-astro-carousel
-             data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}">
-            <f:for each="{data.slides}" as="slide" iteration="iter">
-                <div class="hero-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
-                     data-astro-carousel-slide
-                     role="group"
-                     aria-roledescription="{slideLabel}"
-                     aria-label="{iter.cycle} / {iter.total}"{slide -> f:mark.item(collection: 'desiderio_herocarousel_slides')}>
-                    <div class="hero-carousel__content">
-                        <f:if condition="{slide.title}">
-                            <d:atom.typography tag="h3" variant="h2" class="hero-carousel__title">{slide -> f:render.text(field: 'title')}</d:atom.typography>
-                        </f:if>
-                        <f:if condition="{slide.lead}">
-                            <d:atom.typography variant="lead" class="hero-carousel__lead">{slide -> f:render.text(field: 'lead')}</d:atom.typography>
-                        </f:if>
-                        <f:if condition="{slide.description}">
-                            <d:atom.typography tag="div" class="hero-carousel__description d-richtext">{slide -> f:render.text(field: 'description')}</d:atom.typography>
-                        </f:if>
-                        <f:if condition="{slide.button_text}">
-                            <d:atom.button typolink="{slide.button_link}" variant="default" size="lg">{slide -> f:render.text(field: 'button_text')}</d:atom.button>{slide -> f:render.link(field: 'button_link')}
+        <f:if condition="{data.slides} || {f:editMode(then: 1)}">
+            <div class="hero-carousel__track"
+                 role="group"
+                 aria-roledescription="carousel"
+                 aria-label="{carouselLabel}"
+                 data-astro-carousel
+                 data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}">
+                <f:for each="{data.slides}" as="slide" iteration="iter">
+                    <div class="hero-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
+                         data-astro-carousel-slide
+                         role="group"
+                         aria-roledescription="{slideLabel}"
+                         aria-label="{iter.cycle} / {iter.total}"{slide -> f:mark.item(collection: 'desiderio_herocarousel_slides')}>
+                        <div class="hero-carousel__content">
+                            <f:if condition="{slide.title}">
+                                <d:atom.typography tag="h3" variant="h2" class="hero-carousel__title">{slide -> f:render.text(field: 'title')}</d:atom.typography>
+                            </f:if>
+                            <f:if condition="{slide.lead}">
+                                <d:atom.typography variant="lead" class="hero-carousel__lead">{slide -> f:render.text(field: 'lead')}</d:atom.typography>
+                            </f:if>
+                            <f:if condition="{slide.description}">
+                                <d:atom.typography tag="div" class="hero-carousel__description d-richtext">{slide -> f:render.text(field: 'description')}</d:atom.typography>
+                            </f:if>
+                            <f:if condition="{slide.button_text}">
+                                <d:atom.button typolink="{slide.button_link}" variant="default" size="lg">{slide -> f:render.text(field: 'button_text')}</d:atom.button>{slide -> f:render.link(field: 'button_link')}
+                            </f:if>
+                        </div>
+                        <f:if condition="{slide.image}">
+                            <div class="hero-carousel__media">
+                                <f:for each="{slide.image}" as="image">
+                                    <f:if condition="{iter.isFirst}">
+                                        <f:then>
+                                            <d:atom.image image="{image}"
+                                                     class="hero-carousel__image"
+                                                     alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
+                                                     maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"
+                                                     loading="eager"
+                                                     fetchpriority="high"
+                                                    />
+                                        </f:then>
+                                        <f:else>
+                                            <d:atom.image image="{image}"
+                                                     class="hero-carousel__image"
+                                                     alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
+                                                     maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"/>
+                                        </f:else>
+                                    </f:if>
+                                </f:for>
+                            </div>
                         </f:if>
                     </div>
-                    <f:if condition="{slide.image}">
-                        <div class="hero-carousel__media">
-                            <f:for each="{slide.image}" as="image">
-                                <f:if condition="{iter.isFirst}">
-                                    <f:then>
-                                        <d:atom.image image="{image}"
-                                                 class="hero-carousel__image"
-                                                 alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
-                                                 maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"
-                                                 loading="eager"
-                                                 fetchpriority="high"
-                                                />
-                                    </f:then>
-                                    <f:else>
-                                        <d:atom.image image="{image}"
-                                                 class="hero-carousel__image"
-                                                 alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
-                                                 maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"/>
-                                    </f:else>
-                                </f:if>
-                            </f:for>
-                        </div>
-                    </f:if>
-                </div>
-            </f:for>
-            <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
-        </div>
+                </f:for>
+                <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
+            </div>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

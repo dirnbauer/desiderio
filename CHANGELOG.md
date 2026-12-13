@@ -6,7 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.42.0] — 2026-12-13
+
 ### Fixed
+
+- Keep focus on a table or plot when the viewport widens. Once the content fits, it leaves the tab order until it overflows again.
+- Omit empty regions, tables and controls from 38 content elements when the editor has not yet entered any content. The Visual Editor retains the editable fields.
+- Show search categories without links as text and link the style guide examples to the corresponding content chapters.
 
 - Hyphenate long compounds in page and section headings on phones instead of cutting them off at the edge of the page ("Datenschutzerklärung", "Barrierefreiheitsprüfungen"). Applies to `h1` and `h2` up to 640px and to words of 16 letters or more; a browser that cannot limit hyphenation that way breaks the word without a hyphen.
 - Keep sections at full contrast while they rise into view. The rise follows the scroll position, and its fade left the first lines of a section almost invisible for as long as a reader stopped scrolling there (1.02:1 measured). Sections now only move.

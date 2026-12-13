@@ -6,23 +6,23 @@
     "category_filters": [
         {
             "label": "Heroes",
-            "link": "https://example.com/desiderio/link_1"
+            "link": "{{page:chapter-hero}}"
         },
         {
             "label": "Features",
-            "link": "https://example.com/desiderio/link_2"
+            "link": "{{page:chapter-features}}"
         },
         {
             "label": "Pricing",
-            "link": "https://example.com/desiderio/link_3"
+            "link": "{{page:chapter-pricing}}"
         },
         {
             "label": "Data & dashboards",
-            "link": "https://example.com/desiderio/link_4"
+            "link": "{{page:chapter-data}}"
         },
         {
             "label": "Footers",
-            "link": "https://example.com/desiderio/link_5"
+            "link": "{{page:chapter-footer}}"
         }
     ],
     "form_action": ""

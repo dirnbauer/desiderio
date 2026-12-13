@@ -12,13 +12,13 @@
     <d:layout.container>
         <div class="desiderio-article">
             <div class="desiderio-article__content">
-                <f:if condition="{content.main}">
+                <f:if condition="{content.main.identifier}">
                     <f:render.contentArea contentArea="{content.main}"/>
                 </f:if>
             </div>
 
             <aside class="desiderio-article__sidebar">
-                <f:if condition="{content.sidebar}">
+                <f:if condition="{content.sidebar.identifier}">
                     <f:render.contentArea contentArea="{content.sidebar}"/>
                 </f:if>
             </aside>

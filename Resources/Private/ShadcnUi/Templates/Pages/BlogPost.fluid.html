@@ -42,7 +42,7 @@
     <article itemscope="itemscope" itemtype="https://schema.org/BlogPosting">
         <d:layout.stack gap="xl">
             <div itemprop="articleBody">
-                <f:if condition="{content.main}">
+                <f:if condition="{content.main.identifier}">
                     <f:render.contentArea contentArea="{content.main}"/>
                 </f:if>
             </div>

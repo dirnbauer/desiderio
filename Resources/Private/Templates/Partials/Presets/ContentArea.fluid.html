@@ -5,8 +5,9 @@
 
 <f:argument name="content" type="mixed" optional="{true}"/>
 
+<f:comment>An empty ContentArea counts as false. It still needs to emit the visual editor insertion point.</f:comment>
 <!--TYPO3SEARCH_begin-->
-<f:if condition="{content}">
+<f:if condition="{content.identifier}">
     <f:render.contentArea contentArea="{content}"/>
 </f:if>
 <!--TYPO3SEARCH_end-->

@@ -14,7 +14,7 @@
 <f:section name="Main">
     <h1 class="sr-only">{page.pageRecord.title}</h1>
     <!--TYPO3SEARCH_begin-->
-    <f:if condition="{content.main}">
+    <f:if condition="{content.main.identifier}">
         <f:render.contentArea contentArea="{content.main}"/>
     </f:if>
     <!--TYPO3SEARCH_end-->

@@ -34,7 +34,7 @@
     <d:layout.grid cols="3" gap="lg">
         <d:layout.stack gap="xl" class="md:col-span-2 desiderio-blog-list__content">
             <f:render section="BlogListHeading" arguments="{_all}"/>
-            <f:if condition="{content.main}">
+            <f:if condition="{content.main.identifier}">
                 <f:render.contentArea contentArea="{content.main}"/>
             </f:if>
         </d:layout.stack>
@@ -67,7 +67,7 @@
         >
             <d:layout.stack gap="xl">
                 <div class="prose max-w-none" itemprop="articleBody">
-                    <f:if condition="{content.main}">
+                    <f:if condition="{content.main.identifier}">
                         <f:render.contentArea contentArea="{content.main}"/>
                     </f:if>
                 </div>

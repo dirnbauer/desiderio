@@ -79,7 +79,7 @@
         <f:render section="BlogPlugin" arguments="{typoScriptPath: 'tt_content.blog_categorywidget.20'}"/>
 
         <div class="desiderio-blog-list__content min-w-0">
-            <f:if condition="{content.main}">
+            <f:if condition="{content.main.identifier}">
                 <f:render.contentArea contentArea="{content.main}"/>
             </f:if>
         </div>
@@ -110,7 +110,7 @@
 
             <div class="desiderio-blog-modern-post__columns">
                 <div class="desiderio-blog-modern-post__body min-w-0" itemprop="articleBody">
-                    <f:if condition="{content.main}">
+                    <f:if condition="{content.main.identifier}">
                         <f:render.contentArea contentArea="{content.main}"/>
                     </f:if>
                 </div>

@@ -12,7 +12,7 @@
         <d:layout.container size="xl">
             <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
                 <d:layout.stack gap="xl" class="min-w-0">
-                    <f:if condition="{content.main}">
+                    <f:if condition="{content.main.identifier}">
                         <f:render.contentArea contentArea="{content.main}"/>
                     </f:if>
                 </d:layout.stack>

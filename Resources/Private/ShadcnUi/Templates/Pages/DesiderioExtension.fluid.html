@@ -22,7 +22,7 @@
                 </f:if>
 
                 <d:layout.stack gap="xl" class="min-w-0">
-                    <f:if condition="{content.main}">
+                    <f:if condition="{content.main.identifier}">
                         <f:render.contentArea contentArea="{content.main}"/>
                     </f:if>
                 </d:layout.stack>

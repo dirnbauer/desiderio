@@ -25,7 +25,7 @@
                             id="{triggerId}"
                             controls="{panelId}"
                             active="{iter.isFirst}"
-                            class="feature-tabs__trigger before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
+                            class="feature-tabs__trigger" attributes="{item -> f:mark.item(collection: 'desiderio_featuretabs_items', format: 'array')}"
                         >{item -> f:render.text(field: 'tab_label')}</d:molecule.tabsTrigger>
                     </f:for>
                 </d:molecule.tabsList>

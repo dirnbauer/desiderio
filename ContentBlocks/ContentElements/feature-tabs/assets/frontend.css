@@ -13,6 +13,13 @@
     flex-wrap: wrap;
     height: auto;
 }
+/* Keep the whole target inside its row, even when translated tabs wrap. */
+.feature-tabs__trigger {
+    min-block-size: 2.25rem;
+    min-inline-size: 2.25rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
 .feature-tabs__content {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

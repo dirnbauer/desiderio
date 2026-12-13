@@ -24,8 +24,8 @@ final class ContentBlockCollectionMarkerTest extends AbstractContentBlockTestCas
 
     /** Collection loops, marked loops and listed exceptions in the shipped templates. */
     private const int EXPECTED_LOOPS = 189;
-    private const int EXPECTED_MARKED_LOOPS = 185;
-    private const int EXPECTED_EXCEPTIONS = 4;
+    private const int EXPECTED_MARKED_LOOPS = 186;
+    private const int EXPECTED_EXCEPTIONS = 3;
     private const int EXPECTED_COLLECTIONS = 175;
 
     /** @var array<string, BlockAnalysis>|null */
@@ -102,7 +102,7 @@ final class ContentBlockCollectionMarkerTest extends AbstractContentBlockTestCas
         }
         ksort($components);
         self::assertSame(
-            ['d:atom.link', 'd:atom.typolink', 'd:molecule.card', 'd:molecule.checkedListItem', 'd:molecule.featureItem', 'd:molecule.tableCell', 'd:molecule.tableRow', 'd:molecule.tabsContent', 'd:molecule.tabsTrigger'],
+            ['d:atom.button', 'd:atom.link', 'd:atom.typolink', 'd:molecule.card', 'd:molecule.checkedListItem', 'd:molecule.featureItem', 'd:molecule.tableCell', 'd:molecule.tableRow', 'd:molecule.tabsContent', 'd:molecule.tabsTrigger'],
             array_keys($components),
         );
         foreach (array_keys($components) as $tag) {

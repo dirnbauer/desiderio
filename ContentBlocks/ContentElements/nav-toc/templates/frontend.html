@@ -20,7 +20,7 @@
                         <li class="nav-toc__item nav-toc__item--{item.level -> f:or(alternative: 'h2')}"{item -> f:mark.item(collection: 'desiderio_navtoc_items')}>
                             <f:if condition="{item.anchor}">
                                 <f:then>
-                                    <a href="#{item.anchor -> f:format.htmlspecialchars()}" class="nav-toc__link">{item -> f:render.text(field: 'label')}</a>
+                                    <d:atom.link variant="unstyled" href="#{item.anchor}" class="nav-toc__link">{item -> f:render.text(field: 'label')}</d:atom.link>
                                 </f:then>
                                 <f:else>
                                     <span class="nav-toc__link nav-toc__link--static">{item -> f:render.text(field: 'label')}</span>

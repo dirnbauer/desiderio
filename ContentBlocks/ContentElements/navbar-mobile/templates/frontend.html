@@ -17,11 +17,13 @@
                     <f:else><span class="navbar-mobile__brand-link">{data -> f:render.text(field: 'brand')}</span></f:else>
                 </f:if>
             </div>
-            <button class="navbar-mobile__toggle" type="button" aria-expanded="false" aria-controls="{menuId}" aria-label="{toggleLabel}" data-d-menu-toggle data-d-menu-target="#{menuId}">
+            <f:variable name="controlDataDMenuTarget" value="#{menuId}" />
+            <d:atom.button variant="unstyled" class="navbar-mobile__toggle"
+                           attributes="{aria-expanded: 'false', aria-controls: menuId, aria-label: toggleLabel, data-d-menu-toggle: '1', data-d-menu-target: controlDataDMenuTarget}">
                 <span class="navbar-mobile__toggle-bar" aria-hidden="true"></span>
                 <span class="navbar-mobile__toggle-bar" aria-hidden="true"></span>
                 <span class="navbar-mobile__toggle-bar" aria-hidden="true"></span>
-            </button>
+            </d:atom.button>
             <div class="navbar-mobile__menu is-hidden" id="{menuId}">
                 <ul class="navbar-mobile__nav" role="list">
                     <f:for each="{data.nav_items}" as="item">

@@ -29,7 +29,7 @@
                     <span class="a11y-statement__contact-icon" aria-hidden="true"><d:atom.icon name="accessibility" size="sm" /></span>
                     <div class="a11y-statement__contact-body">
                         <d:atom.typography variant="small" class="a11y-statement__contact-label"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:a11y.reportBarrier" default="Report an accessibility barrier"/></d:atom.typography>
-                        <p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:a11y.contactIntro" default="Email"/> <a class="a11y-statement__email" href="mailto:{data.contact_email}">{data -> f:render.text(field: 'contact_email')}</a>.</p>
+                        <p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:a11y.contactIntro" default="Email"/> <d:atom.link variant="email" class="a11y-statement__email" href="{data.contact_email}">{data -> f:render.text(field: 'contact_email')}</d:atom.link>.</p>
                     </div>
                 </div>
             </f:if>

@@ -90,23 +90,26 @@
 
                     <f:if condition="{data.show_navigation}">
                         <div class="content-carousel__navigation">
-                            <button class="content-carousel__nav content-carousel__prev" type="button" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.previous', default: 'Previous slide')}" data-astro-content-carousel-prev>
+                            <f:variable name="controlAriaLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.previous', default: 'Previous slide')}" />
+                            <d:atom.button variant="unstyled" class="content-carousel__nav content-carousel__prev"
+                                           attributes="{aria-label: controlAriaLabel, data-astro-content-carousel-prev: '1'}">
                                 <d:atom.icon name="chevron-left" size="default" />
-                            </button>
-                            <button class="content-carousel__nav content-carousel__next" type="button" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.next', default: 'Next slide')}" data-astro-content-carousel-next>
+                            </d:atom.button>
+                            <f:variable name="controlAriaLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.next', default: 'Next slide')}" />
+                            <d:atom.button variant="unstyled" class="content-carousel__nav content-carousel__next"
+                                           attributes="{aria-label: controlAriaLabel, data-astro-content-carousel-next: '1'}">
                                 <d:atom.icon name="chevron-right" size="default" />
-                            </button>
+                            </d:atom.button>
                         </div>
                     </f:if>
 
                     <f:if condition="{data.show_pagination}">
                         <div class="content-carousel__pagination" role="group" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.choose', default: 'Choose slide to display')}">
                             <f:for each="{data.items}" as="item" iteration="iter">
-                                <button class="content-carousel__dot{f:if(condition: iter.isFirst, then: ' content-carousel__dot--active')}"
-                                        type="button"
-                                        aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.goto.numbered', arguments: {0: iter.cycle, 1: slideCount}, default: 'Go to slide {iter.cycle} of {slideCount}')}"
-                                        aria-current="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}"
-                                        data-astro-content-carousel-dot="{iter.index}"{item -> f:mark.item(collection: 'desiderio_contentcarousel_items')}></button>
+                                <f:variable name="controlAriaLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.goto.numbered', arguments: {0: iter.cycle, 1: slideCount}, default: 'Go to slide {iter.cycle} of {slideCount}')}" />
+                                <f:variable name="controlAriaCurrent" value="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}" />
+                                <d:atom.button variant="unstyled" class="content-carousel__dot{f:if(condition: iter.isFirst, then: ' content-carousel__dot--active')}"
+                                               attributes="{item -> f:mark.item(collection: 'desiderio_contentcarousel_items', format: 'array') -> f:merge(with: {aria-label: controlAriaLabel, aria-current: controlAriaCurrent, data-astro-content-carousel-dot: iter.index})}"></d:atom.button>
                             </f:for>
                         </div>
                     </f:if>
@@ -114,17 +117,16 @@
                     <f:if condition="{data.variant} == 'thumbnails'">
                         <div class="content-carousel__thumbnails" role="group" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.choose', default: 'Choose slide to display')}">
                             <f:for each="{data.items}" as="item" iteration="iter">
-                                <button class="content-carousel__thumb{f:if(condition: iter.isFirst, then: ' content-carousel__thumb--active')}"
-                                        type="button"
-                                        aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.goto.numbered', arguments: {0: iter.cycle, 1: slideCount}, default: 'Go to slide {iter.cycle} of {slideCount}')}"
-                                        aria-current="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}"
-                                        data-astro-content-carousel-thumb="{iter.index}"{item -> f:mark.item(collection: 'desiderio_contentcarousel_items')}>
+                                <f:variable name="controlAriaLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.goto.numbered', arguments: {0: iter.cycle, 1: slideCount}, default: 'Go to slide {iter.cycle} of {slideCount}')}" />
+                                <f:variable name="controlAriaCurrent" value="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}" />
+                                <d:atom.button variant="unstyled" class="content-carousel__thumb{f:if(condition: iter.isFirst, then: ' content-carousel__thumb--active')}"
+                                               attributes="{item -> f:mark.item(collection: 'desiderio_contentcarousel_items', format: 'array') -> f:merge(with: {aria-label: controlAriaLabel, aria-current: controlAriaCurrent, data-astro-content-carousel-thumb: iter.index})}">
                                     <f:if condition="{item.slide_image}">
                                         <f:for each="{item.slide_image}" as="image">
                                             <d:atom.image image="{image}" alt="{image.alternative}" maxWidth="120" class="content-carousel__thumb-image"/>
                                         </f:for>
                                     </f:if>
-                                </button>
+                                </d:atom.button>
                             </f:for>
                         </div>
                     </f:if>

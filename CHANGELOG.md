@@ -4,6 +4,14 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.41.1] — 2026-12-13
+
+### Fixed
+
+- Route all content element links and buttons through the shared atoms. Preserve native keyboard controls, custom styling and Visual Editor row markers. Keep the complete TYPO3 link for each gallery image.
+- Improve focus rings, chart series and sidebar contrast across light and dark presets.
+- Remove an unused Blog namespace and update the functional test configuration for PHPUnit 13.
+
 ## [4.41.0] — 2026-12-13
 
 ### Added

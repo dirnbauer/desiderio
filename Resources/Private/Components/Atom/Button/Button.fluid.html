@@ -48,6 +48,9 @@
 </f:variable>
 
 <f:variable name="btnClass" value="{base} {variantClass -> f:format.trim()} {sizeClass -> f:format.trim()} {class}" />
+<f:if condition="{variant} == 'unstyled'">
+    <f:variable name="btnClass" value="{class}" />
+</f:if>
 
 <f:if condition="{typolink}">
     <f:then>

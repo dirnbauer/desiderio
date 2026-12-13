@@ -16,7 +16,9 @@
             <div class="code-block__header">
                 <f:if condition="{data.filename}"><span class="code-block__filename">{data -> f:render.text(field: 'filename')}</span></f:if>
                 <f:if condition="{data.language}"><span class="code-block__language">{data -> f:render.text(field: 'language')}</span></f:if>
-                <button type="button" class="d-copy-button code-block__copy" data-astro-copy data-copied-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copied', default: 'Copied')}">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copy', default: 'Copy')}</button>
+                <f:variable name="controlDataCopiedLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copied', default: 'Copied')}" />
+                <d:atom.button variant="unstyled" class="d-copy-button code-block__copy"
+                               attributes="{data-astro-copy: '1', data-copied-label: controlDataCopiedLabel}">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.copy', default: 'Copy')}</d:atom.button>
             </div>
             <f:comment><!--
                 Visual editor: the code field is a plain Textarea (no RTE). In edit

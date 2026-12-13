@@ -119,6 +119,35 @@ final class ComponentRenderingTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function elementControlsPreserveContactTextAndInteractiveAttributes(): void
+    {
+        $context = $this->get(RenderingContextFactory::class)->create([], $this->frontendRequest());
+        $view = new TemplateView($context);
+        $source = $this->callSite('atom.button', ['variant' => '', 'class' => '', 'attributes' => []], ['default' => 'Copy']);
+        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($source);
+        $view->assignMultiple([
+            'variant' => 'unstyled',
+            'class' => 'copy',
+            'attributes' => ['aria-label' => 'Copy "code"', 'data-slide' => 0, 'aria-current' => 'false'],
+        ]);
+        $html = $view->render();
+        self::assertStringContainsString('<button type="button" class="copy"', $html);
+        self::assertStringContainsString('aria-label="Copy &quot;code&quot;"', $html);
+        self::assertStringContainsString('data-slide="0"', $html);
+        self::assertStringContainsString('aria-current="false"', $html);
+
+        foreach (['phone' => ['+43 1 234', 'tel:+431234'], 'email' => ['team@example.org', 'mailto:team@example.org']] as $variant => [$value, $href]) {
+            $view = new TemplateView($this->get(RenderingContextFactory::class)->create([], $this->frontendRequest()));
+            $args = ['variant' => $variant, 'href' => $value];
+            $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($this->callSite('atom.link', $args, ['default' => $value]));
+            $view->assignMultiple($args);
+            $html = $view->render();
+            self::assertStringContainsString('href="' . $href . '"', $html);
+            self::assertStringContainsString($value, $html);
+        }
+    }
+
+    #[Test]
     public function fixtureOnlyDescribesExistingComponents(): void
     {
         $fixtures = require __DIR__ . '/../Fixtures/component-arguments.php';

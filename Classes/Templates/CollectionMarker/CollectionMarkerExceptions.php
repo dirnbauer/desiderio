@@ -19,7 +19,6 @@ final class CollectionMarkerExceptions
         'chart.data_points#1' => 'Computes the summary values only (f:variable, no output); the bars are drawn by charts.js. The data table loop (#2) carries the markers.',
         'chart-contribution.points#1' => 'Writes the JSON array charts.js draws from (f:format.json inside an f:variable); no element per entry. The data table loop (#2) carries the markers.',
         'chart-donut.segments#1' => 'Writes the JSON array charts.js draws the ring from (f:format.json inside an f:variable); no element per entry. The legend (#2) and the data table (#3) carry the markers.',
-        'gallery.items#1' => 'The featured view renders only the first entry, as two siblings (lightbox image and caption) the gallery script swaps; no single root. The thumbnail loop (#2) carries the markers.',
     ];
 
     /**

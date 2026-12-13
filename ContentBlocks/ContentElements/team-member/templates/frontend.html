@@ -24,18 +24,18 @@
                         <ul class="team-member__actions" role="list">
                             <f:if condition="{data.email}">
                                 <li>
-                                    <a href="mailto:{data.email}" class="team-member__action">
+                                    <d:atom.link variant="email" href="{data.email}" class="team-member__action">
                                         <d:atom.icon name="mail" size="sm"/>
                                         <span class="sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:team.email">Email</f:translate>: </span>{data -> f:render.text(field: 'email')}
-                                    </a>
+                                    </d:atom.link>
                                 </li>
                             </f:if>
                             <f:if condition="{data.phone}">
                                 <li>
-                                    <a href="tel:{data.phone -> f:replace(search: ' ', replace: '')}" class="team-member__action">
+                                    <d:atom.link variant="phone" href="{data.phone}" class="team-member__action">
                                         <d:atom.icon name="phone" size="sm"/>
                                         <span class="sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:team.call">Call</f:translate>: </span>{data -> f:render.text(field: 'phone')}
-                                    </a>
+                                    </d:atom.link>
                                 </li>
                             </f:if>
                         </ul>

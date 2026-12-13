@@ -25,6 +25,17 @@
     <f:variable name="variantClass" value="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" />
 </f:if>
 
+<f:comment>Element-specific styles own the appearance of these links. Keep the displayed contact value intact.</f:comment>
+<f:if condition="{variant} == 'unstyled' || {variant} == 'phone' || {variant} == 'email'">
+    <f:variable name="variantClass" value="" />
+</f:if>
+<f:if condition="{variant} == 'phone'">
+    <f:variable name="href" value="tel:{href -> f:format.trim() -> f:replace(search: ' ', replace: '')}" />
+</f:if>
+<f:if condition="{variant} == 'email'">
+    <f:variable name="href" value="mailto:{href -> f:format.trim()}" />
+</f:if>
+
 <f:variable name="resolvedTarget" value="{f:if(condition: external, then: '_blank', else: target)}" />
 <f:variable name="rel" value="{f:if(condition: '{resolvedTarget} == \'_blank\'', then: 'noopener noreferrer', else: '')}" />
 

@@ -7,18 +7,13 @@
 
 <f:variable name="btnLabel">{data.label -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:backToTop.label\', default: \'Back to top\')}')}</f:variable>
 <f:variable name="btnTitle">{data.header -> f:or(alternative: '{btnLabel}')}</f:variable>
-<f:variable name="btnClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
 
-<button type="button"
-        class="{btnClass -> f:format.trim()} back-to-top back-to-top--{data.position -> f:or(alternative: 'bottom-right')} is-hidden"
-        aria-label="{btnLabel}"
-        title="{btnTitle}"
-        data-d-back-to-top
-        data-threshold="300">
+<d:atom.button variant="outline" class="back-to-top back-to-top--{data.position -> f:or(alternative: 'bottom-right')} is-hidden"
+               attributes="{aria-label: btnLabel, title: btnTitle, data-d-back-to-top: '1', data-threshold: '300'}">
     <d:atom.icon name="chevron-up" size="sm" class="back-to-top__icon" />
     <f:if condition="{data.show_label}">
         <span class="back-to-top__label">{btnLabel}</span>
     </f:if>
-</button>
+</d:atom.button>
 
 </html>

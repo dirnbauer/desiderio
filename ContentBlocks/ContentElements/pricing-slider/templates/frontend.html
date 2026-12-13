@@ -35,7 +35,8 @@
                 <input id="pricing-slider-range-{data.uid}" type="range" class="pricing-slider__range" min="0" max="{tierCount - 1}" step="1" value="0" data-d-pricing-slider-range/>
                 <div class="pricing-slider__ticks" aria-hidden="true">
                     <f:for each="{data.tiers}" as="tier" iteration="iter">
-                        <button type="button" tabindex="-1" class="pricing-slider__tick {f:if(condition: iter.isFirst, then: 'pricing-slider__tick--active')}" data-d-pricing-slider-tick="{iter.index}"{tier -> f:mark.item(collection: 'desiderio_pricingslider_tiers')}>{tier -> f:render.text(field: 'volume')}</button>
+                        <d:atom.button variant="unstyled" class="pricing-slider__tick {f:if(condition: iter.isFirst, then: 'pricing-slider__tick--active')}"
+                                       attributes="{tier -> f:mark.item(collection: 'desiderio_pricingslider_tiers', format: 'array') -> f:merge(with: {tabindex: '-1', data-d-pricing-slider-tick: iter.index})}">{tier -> f:render.text(field: 'volume')}</d:atom.button>
                     </f:for>
                 </div>
             </div>
@@ -67,10 +68,11 @@
                         <d:atom.typography tag="h3" variant="h4" class="pricing-slider__dialog-title" attributes="{id: 'pricing-slider-dialog-{data.uid}'}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pricingSlider.dialogTitle" default="Request your estimate"/></d:atom.typography>
                         <p class="pricing-slider__dialog-intro"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pricingSlider.dialogIntro" default="We check your selection and reply by email."/></p>
                     </div>
-                    <button type="button" class="pricing-slider__dialog-close" data-d-pricing-slider-close>
+                    <d:atom.button variant="unstyled" class="pricing-slider__dialog-close"
+                                   attributes="{data-d-pricing-slider-close: '1'}">
                         <d:atom.icon name="x" size="sm"/>
                         <span class="sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pricingSlider.close" default="Close"/></span>
-                    </button>
+                    </d:atom.button>
                 </div>
                 <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioEstimate.form.yaml" record="{data}" class="pricing-slider__form"/>
             </dialog>

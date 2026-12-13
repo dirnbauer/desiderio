@@ -21,13 +21,13 @@
                 <f:if condition="{data.email}">
                     <div class="footer-contact__item">
                         <d:atom.icon name="mail" size="default" />
-                        <a href="mailto:{data.email}" class="footer-contact__link">{data -> f:render.text(field: 'email')}</a>
+                        <d:atom.link variant="email" href="{data.email}" class="footer-contact__link">{data -> f:render.text(field: 'email')}</d:atom.link>
                     </div>
                 </f:if>
                 <f:if condition="{data.phone}">
                     <div class="footer-contact__item">
                         <d:atom.icon name="phone" size="default" />
-                        <a href="tel:{data.phone -> f:replace(search: ' ', replace: '')}" class="footer-contact__link">{data -> f:render.text(field: 'phone')}</a>
+                        <d:atom.link variant="phone" href="{data.phone}" class="footer-contact__link">{data -> f:render.text(field: 'phone')}</d:atom.link>
                     </div>
                 </f:if>
                 <f:if condition="{data.hours}">

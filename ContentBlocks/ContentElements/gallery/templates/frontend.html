@@ -17,23 +17,30 @@
 
         <div class="gallery__browser" data-d-gallery>
             <figure class="gallery__featured">
-                <f:for each="{data.items}" as="item" iteration="galleryIteration">
-                    <f:if condition="{galleryIteration.isFirst}">
-                        <f:for each="{item.image}" as="fileReference">
-                            <d:molecule.lightbox src="{f:uri.image(image: fileReference, maxWidth: 2880)}">
-                                <d:atom.image image="{fileReference}" maxWidth="1440" densities="1,0.5,1.5,2" sizes="(min-width: 1280px) 1022px, 100vw" alt="{fileReference.alternative -> f:or(alternative: item.title)}" class="gallery__featured-image" data="{d-gallery-main: 'true'}"/>
-                            </d:molecule.lightbox>
-                            <f:variable name="featuredCredit" value="{fileReference.description}"/>
-                        </f:for>
-                        <figcaption class="gallery__featured-caption">
-                            <span class="gallery__title" data-d-gallery-title<f:if condition="{item.title}"><f:else> hidden</f:else></f:if>>{item -> f:render.text(field: 'title')}</span>
-                            <span class="gallery__description" data-d-gallery-description<f:if condition="{item.description}"><f:else> hidden</f:else></f:if>>{item -> f:render.text(field: 'description')}</span>
-                            <span class="gallery__credit" data-d-gallery-credit<f:if condition="{featuredCredit}"><f:else> hidden</f:else></f:if>>{featuredCredit}</span>
-                            <f:variable name="viewLabel">{f:translate(key: 'LLL:EXT:desiderio/ContentBlocks/ContentElements/gallery/language/labels.xlf:view_image', default: 'Open page')}</f:variable>
-                            <a class="gallery__featured-link" data-d-gallery-link href="{f:uri.typolink(parameter: item.link)}"<f:if condition="{item.link.url}"><f:else> hidden</f:else></f:if>>{viewLabel}</a>
-                        </figcaption>
-                    </f:if>
-                </f:for>
+                <f:if condition="{data.items}">
+                    <f:variable name="featured" value="{f:first(value: data.items)}" />
+                    <f:for each="{featured.image}" as="fileReference">
+                        <d:molecule.lightbox src="{f:uri.image(image: fileReference, maxWidth: 2880)}">
+                            <d:atom.image image="{fileReference}" maxWidth="1440" densities="1,0.5,1.5,2" sizes="(min-width: 1280px) 1022px, 100vw" alt="{fileReference.alternative -> f:or(alternative: featured.title)}" class="gallery__featured-image" data="{d-gallery-main: 'true'}"/>
+                        </d:molecule.lightbox>
+                        <f:variable name="featuredCredit" value="{fileReference.description}"/>
+                    </f:for>
+                </f:if>
+                <figcaption class="gallery__featured-caption">
+                    <span class="gallery__title" data-d-gallery-title<f:if condition="{featured.title}"><f:else> hidden</f:else></f:if>>{featured -> f:render.text(field: 'title')}</span>
+                    <span class="gallery__description" data-d-gallery-description<f:if condition="{featured.description}"><f:else> hidden</f:else></f:if>>{featured -> f:render.text(field: 'description')}</span>
+                    <span class="gallery__credit" data-d-gallery-credit<f:if condition="{featuredCredit}"><f:else> hidden</f:else></f:if>>{featuredCredit}</span>
+                    <f:variable name="viewLabel">{f:translate(key: 'LLL:EXT:desiderio/ContentBlocks/ContentElements/gallery/language/labels.xlf:view_image', default: 'Open page')}</f:variable>
+                    <f:for each="{data.items}" as="item" iteration="linkIteration">
+                        <f:if condition="{item.link.url}">
+                            <f:variable name="linkAttributes" value="{data-d-gallery-link: linkIteration.cycle}" />
+                            <f:if condition="!{linkIteration.isFirst}">
+                                <f:variable name="linkAttributes" value="{linkAttributes -> f:merge(with: {hidden: 'hidden'})}" />
+                            </f:if>
+                            <d:atom.typolink parameter="{item.link}" class="gallery__featured-link" attributes="{item -> f:mark.item(collection: 'desiderio_gallery_items', format: 'array') -> f:merge(with: linkAttributes)}">{viewLabel}</d:atom.typolink>
+                        </f:if>
+                    </f:for>
+                </figcaption>
             </figure>
 
             <f:comment>The thumbnails' widths follow the column count (two columns are 490px wide at 1280px) and the phone strip (42% of the screen).</f:comment>
@@ -45,23 +52,30 @@
             <div id="gallery-thumbs-{data.uid}" class="gallery__thumbs gallery__thumbs--cols-{data.columns -> f:or(alternative: '3')}" role="region" tabindex="0" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.aria.choose\', default: \'Choose slide to display\')}')}">
                 <f:for each="{data.items}" as="item" iteration="galleryIteration">
                     <f:for each="{item.image}" as="fileReference">
-                        <button type="button"
-                                class="gallery__thumb"
-                                data-d-gallery-thumb
-                                data-large-src="{f:uri.image(image: fileReference, maxWidth: 1440)}"
-                                data-large-srcset="{dv:imageSrcset(image: fileReference, maxWidth: 1440, densities: '1,0.5,1.5,2')}"
-                                data-large-src-2x="{f:uri.image(image: fileReference, maxWidth: 2880)}"
-                                data-thumb-title="{item.title}"
-                                data-thumb-description="{item.description}"
-                                data-thumb-credit="{fileReference.description}"
-                                data-thumb-alt="{fileReference.alternative -> f:or(alternative: item.title)}"
-                                data-thumb-link="{f:uri.typolink(parameter: item.link)}"
-                                aria-current="{f:if(condition: galleryIteration.isFirst, then: 'true', else: 'false')}"{item -> f:mark.item(collection: 'desiderio_gallery_items')}>
+                        <f:variable name="controlDataLargeSrc" value="{f:uri.image(image: fileReference, maxWidth: 1440)}" />
+                        <f:variable name="controlDataLargeSrcset" value="{dv:imageSrcset(image: fileReference, maxWidth: 1440, densities: '1,0.5,1.5,2')}" />
+                        <f:variable name="controlDataLargeSrc2X" value="{f:uri.image(image: fileReference, maxWidth: 2880)}" />
+                        <f:variable name="controlDataThumbAlt" value="{fileReference.alternative -> f:or(alternative: item.title)}" />
+                        <f:variable name="controlAriaCurrent" value="{f:if(condition: galleryIteration.isFirst, then: 'true', else: 'false')}" />
+                        <f:variable name="thumbAttributes" value="{
+                            data-d-gallery-thumb: '1',
+                            data-large-src: controlDataLargeSrc,
+                            data-large-srcset: controlDataLargeSrcset,
+                            data-large-src-2x: controlDataLargeSrc2X,
+                            data-thumb-title: item.title,
+                            data-thumb-description: item.description,
+                            data-thumb-credit: fileReference.description,
+                            data-thumb-alt: controlDataThumbAlt,
+                            data-thumb-index: galleryIteration.cycle,
+                            aria-current: controlAriaCurrent
+                        }" />
+                        <d:atom.button variant="unstyled" class="gallery__thumb"
+                                       attributes="{item -> f:mark.item(collection: 'desiderio_gallery_items', format: 'array') -> f:merge(with: thumbAttributes)}">
                             <d:atom.image image="{fileReference}" maxWidth="980" sizes="{thumbSizes}" alt="{f:if(condition: item.title, then: fileReference.alternative, else: '{fileReference.alternative -> f:or(alternative: fileReference.title)}')}" class="gallery__thumb-image"/>
                             <f:if condition="{item.title}">
                                 <span class="gallery__thumb-label">{item -> f:render.text(field: 'title')}</span>
                             </f:if>
-                        </button>
+                        </d:atom.button>
                     </f:for>
                 </f:for>
             </div>

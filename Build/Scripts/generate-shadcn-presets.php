@@ -466,7 +466,8 @@ function accentTokens(int $hue, bool $lightAccent): array
         '--primary-foreground' => $lpFg,
         '--accent' => "oklch(0.97 0.02 {$h})",
         '--accent-foreground' => "oklch(0.32 0.07 {$h})",
-        '--ring' => $lp,
+        // A focused field must stand apart from the neutral input edge.
+        '--ring' => "oklch(0.49 0.13 {$h})",
         '--sidebar-primary' => $lp,
         '--sidebar-primary-foreground' => $lpFg,
         '--sidebar-ring' => $lp,
@@ -482,7 +483,7 @@ function accentTokens(int $hue, bool $lightAccent): array
         '--primary-foreground' => $dpFg,
         '--accent' => "oklch(0.33 0.045 {$h})",
         '--accent-foreground' => "oklch(0.96 0.02 {$h})",
-        '--ring' => $dp,
+        '--ring' => "oklch(0.77 0.13 {$h})",
         '--sidebar-primary' => $dp,
         '--sidebar-primary-foreground' => $dpFg,
         '--sidebar-ring' => $dp,

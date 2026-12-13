@@ -321,7 +321,7 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('data-astro-language="{data.language}"', $template);
         // The copy control is back as a text button in the header row (June's
         // icon button rendered as sparkles: no copy icon is registered).
-        self::assertStringContainsString('class="d-copy-button code-block__copy" data-astro-copy', $template);
+        self::assertStringContainsString('<d:atom.button variant="unstyled" class="d-copy-button code-block__copy"', $template);
         self::assertStringNotContainsString('name="copy"', $template);
         self::assertStringContainsString('../../Public/Js/prism-lite.js', $viteEntry);
         self::assertStringContainsString('window.Prism.manual = true', $prism);

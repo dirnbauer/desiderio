@@ -28,17 +28,25 @@
                         <ul class="product-gallery__thumbnails product-gallery__thumbnails--cols-{data.columns -> f:or(alternative: '4')}" role="list" aria-label="{f:translate(key: 'LLL:EXT:desiderio/ContentBlocks/ContentElements/product-gallery/language/labels.xlf:thumbnails.label', default: 'More views')}">
                             <f:for each="{data.images}" as="fileReference" iteration="iter">
                                 <li class="product-gallery__thumb-item">
-                                    <button type="button"
-                                            class="product-gallery__thumb"
-                                            data-d-gallery-thumb
-                                            data-large-src="{f:uri.image(image: fileReference, maxWidth: 720)}"
-                                            data-large-srcset="{dv:imageSrcset(image: fileReference, maxWidth: 720)}"
-                                            data-large-src-2x="{f:uri.image(image: fileReference, maxWidth: 1440)}"
-                                            data-thumb-alt="{fileReference.alternative -> f:or(alternative: '{galleryTitle} {iter.cycle}')}"
-                                            aria-current="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}"
-                                            aria-label="{galleryTitle} {iter.cycle}">
+                                    <f:variable name="controlDataLargeSrc" value="{f:uri.image(image: fileReference, maxWidth: 720)}" />
+                                    <f:variable name="controlDataLargeSrcset" value="{dv:imageSrcset(image: fileReference, maxWidth: 720)}" />
+                                    <f:variable name="controlDataLargeSrc2X" value="{f:uri.image(image: fileReference, maxWidth: 1440)}" />
+                                    <f:variable name="controlDataThumbAlt" value="{fileReference.alternative -> f:or(alternative: '{galleryTitle} {iter.cycle}')}" />
+                                    <f:variable name="controlAriaCurrent" value="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}" />
+                                    <f:variable name="controlAriaLabel" value="{galleryTitle} {iter.cycle}" />
+                                    <f:variable name="thumbAttributes" value="{
+                                        data-d-gallery-thumb: '1',
+                                        data-large-src: controlDataLargeSrc,
+                                        data-large-srcset: controlDataLargeSrcset,
+                                        data-large-src-2x: controlDataLargeSrc2X,
+                                        data-thumb-alt: controlDataThumbAlt,
+                                        aria-current: controlAriaCurrent,
+                                        aria-label: controlAriaLabel
+                                    }" />
+                                    <d:atom.button variant="unstyled" class="product-gallery__thumb"
+                                                   attributes="{thumbAttributes}">
                                         <d:atom.image image="{fileReference}" width="160c" height="100c" alt="{fileReference.alternative}" class="product-gallery__thumb-img" densities="1,2"/>
-                                    </button>
+                                    </d:atom.button>
                                 </li>
                             </f:for>
                         </ul>

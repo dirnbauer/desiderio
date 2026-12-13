@@ -627,7 +627,10 @@ function renderButton(array $recipe, string $header): string
         . "\n"
         . renderSwitch('size', $recipe['sizes'])
         . "\n"
-        . '<f:variable name="btnClass" value="{base} {variantClass -> f:format.trim()} {sizeClass -> f:format.trim()} {class}" />' . "\n\n"
+        . '<f:variable name="btnClass" value="{base} {variantClass -> f:format.trim()} {sizeClass -> f:format.trim()} {class}" />' . "\n"
+        . '<f:if condition="{variant} == \'unstyled\'">' . "\n"
+        . '    <f:variable name="btnClass" value="{class}" />' . "\n"
+        . '</f:if>' . "\n\n"
         . '<f:if condition="{typolink}">' . "\n"
         . '    <f:then>' . "\n"
         . '        <d:atom.typolink parameter="{typolink}" class="{btnClass -> f:format.trim()}" target="{target}"' . "\n"

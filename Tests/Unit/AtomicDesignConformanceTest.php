@@ -152,8 +152,8 @@ final class AtomicDesignConformanceTest extends TestCase
             if (preg_match('/<d:(?:atom|molecule)\.[a-zA-Z]+/', $source) !== 1) {
                 $violations[] = $this->finding($path, 'A3', 'uses no atom or molecule');
             }
-            if (preg_match('/<f:image\b|<f:link\.(?:file|typolink)\b|<a\b[^>]*href="\{[^"]*\.publicUrl\}/i', $source) === 1) {
-                $violations[] = $this->finding($path, 'A3', 'use Image, File or Typolink for rendered media and links');
+            if (preg_match('/<f:image\b|<f:link\.(?:file|typolink)\b|<(?:a|button)(?=\s|>)/i', $source) === 1) {
+                $violations[] = $this->finding($path, 'A3', 'use the Image, File, Typolink, Link or Button atom');
             }
             if (preg_match('/f:uri\.typolink\(parameter:\s*[\w.]+\.url\)/', $source) === 1) {
                 $violations[] = $this->finding($path, 'A3', 'pass the complete TYPO3 link parameter');

@@ -30,13 +30,13 @@
                                 <f:if condition="{loc.phone}">
                                     <p class="office-locations__line">
                                         <span class="office-locations__icon" aria-hidden="true"><d:atom.icon name="phone" size="sm"/></span>
-                                        <a class="office-locations__link" href="tel:{loc.phone -> f:replace(search: ' ', replace: '')}">{loc -> f:render.text(field: 'phone')}</a>
+                                        <d:atom.link variant="phone" class="office-locations__link" href="{loc.phone}">{loc -> f:render.text(field: 'phone')}</d:atom.link>
                                     </p>
                                 </f:if>
                                 <f:if condition="{loc.email}">
                                     <p class="office-locations__line">
                                         <span class="office-locations__icon" aria-hidden="true"><d:atom.icon name="mail" size="sm"/></span>
-                                        <a class="office-locations__link" href="mailto:{loc.email}">{loc -> f:render.text(field: 'email')}</a>
+                                        <d:atom.link variant="email" class="office-locations__link" href="{loc.email}">{loc -> f:render.text(field: 'email')}</d:atom.link>
                                     </p>
                                 </f:if>
                             </address>

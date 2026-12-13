@@ -72,7 +72,7 @@ final class ReadingLayoutAndCodeTest extends TestCase
         $css = self::file('Resources/Private/Css/desiderio/04-astro.css');
         self::assertStringContainsString('.d-copy-button:focus-visible', $css);
         self::assertMatchesRegularExpression('/box\.appendChild\(bar\);\s*box\.appendChild\(pre\);/', $js, 'the button bar comes before the code, never over it');
-        self::assertStringContainsString('data-astro-copy data-copied-label=', self::file('ContentBlocks/ContentElements/code-block/templates/frontend.html'));
+        self::assertStringContainsString("data-astro-copy: '1', data-copied-label: controlDataCopiedLabel", self::file('ContentBlocks/ContentElements/code-block/templates/frontend.html'));
         self::assertStringContainsString('body[data-page-layout="1"] .desiderio-section.how-to-steps::before', self::file('Resources/Private/Css/desiderio/03-article-layout.css'));
         foreach (['labels.xlf', 'de.labels.xlf', 'zh.labels.xlf', 'hu.labels.xlf', 'es.labels.xlf', 'fr.labels.xlf', 'it.labels.xlf'] as $file) {
             $labels = self::file('Resources/Private/Language/' . $file);

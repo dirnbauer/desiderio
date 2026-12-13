@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const title = root.querySelector('[data-d-gallery-title]');
     const description = root.querySelector('[data-d-gallery-description]');
     const credit = root.querySelector('[data-d-gallery-credit]');
-    const link = root.querySelector('[data-d-gallery-link]');
+    const links = root.querySelectorAll('[data-d-gallery-link]');
     const thumbs = Array.from(root.querySelectorAll('[data-d-gallery-thumb]'));
 
     if (!main || thumbs.length === 0) return;
@@ -204,12 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
         credit.textContent = thumb.dataset.thumbCredit || '';
         credit.hidden = credit.textContent.trim() === '';
       }
-      if (link) {
-        const href = thumb.dataset.thumbLink || '';
-        link.hidden = href === '';
-        if (href) link.setAttribute('href', href);
-        else link.removeAttribute('href');
-      }
+      // Toggle complete TYPO3 links so the title, target and rel follow the image.
+      links.forEach(link => {
+        link.hidden = link.dataset.dGalleryLink !== thumb.dataset.thumbIndex;
+      });
 
       thumbs.forEach(item => item.setAttribute('aria-current', String(item === thumb)));
     };

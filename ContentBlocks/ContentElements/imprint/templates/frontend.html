@@ -27,10 +27,10 @@
                     <div class="imprint__block">
                         <d:atom.typography tag="h3" variant="small" class="imprint__label"><d:atom.icon name="mail" size="sm" class="imprint__label-icon" /><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:imprint.contact" default="Contact"/></d:atom.typography>
                         <f:if condition="{data.contact_email}">
-                            <p class="imprint__value"><a class="imprint__link" href="mailto:{data.contact_email}">{data -> f:render.text(field: 'contact_email')}</a></p>
+                            <p class="imprint__value"><d:atom.link variant="email" class="imprint__link" href="{data.contact_email}">{data -> f:render.text(field: 'contact_email')}</d:atom.link></p>
                         </f:if>
                         <f:if condition="{data.contact_phone}">
-                            <p class="imprint__value"><a class="imprint__link" href="tel:{data.contact_phone -> f:replace(search: ' ', replace: '')}">{data -> f:render.text(field: 'contact_phone')}</a></p>
+                            <p class="imprint__value"><d:atom.link variant="phone" class="imprint__link" href="{data.contact_phone}">{data -> f:render.text(field: 'contact_phone')}</d:atom.link></p>
                         </f:if>
                     </div>
                 </f:if>

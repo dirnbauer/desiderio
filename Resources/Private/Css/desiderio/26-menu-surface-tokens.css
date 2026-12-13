@@ -126,7 +126,7 @@
     --d-menu-inv-primary-foreground: oklch(0.329 0.035 293);
     --d-menu-inv-accent: oklch(0.33 0.045 293);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 293);
-    --d-menu-inv-ring: oklch(0.715 0.18 293);
+    --d-menu-inv-ring: oklch(0.77 0.13 293);
     --d-menu-inv-d-primary-text: oklch(0.793 0.115 293);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -137,7 +137,7 @@
     --d-menu-inv-primary-foreground: oklch(0.33 0.035 259);
     --d-menu-inv-accent: oklch(0.33 0.045 259);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 259);
-    --d-menu-inv-ring: oklch(0.71 0.18 259);
+    --d-menu-inv-ring: oklch(0.77 0.13 259);
     --d-menu-inv-d-primary-text: oklch(0.788 0.107 259);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -148,7 +148,7 @@
     --d-menu-inv-primary-foreground: oklch(0.331 0.035 158);
     --d-menu-inv-accent: oklch(0.33 0.045 158);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 158);
-    --d-menu-inv-ring: oklch(0.677 0.18 158);
+    --d-menu-inv-ring: oklch(0.77 0.13 158);
     --d-menu-inv-d-primary-text: oklch(0.77 0.18 158);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -159,7 +159,7 @@
     --d-menu-inv-primary-foreground: oklch(0.329 0.035 55);
     --d-menu-inv-accent: oklch(0.33 0.045 55);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 55);
-    --d-menu-inv-ring: oklch(0.71 0.18 55);
+    --d-menu-inv-ring: oklch(0.77 0.13 55);
     --d-menu-inv-d-primary-text: oklch(0.793 0.138 55);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -170,7 +170,7 @@
     --d-menu-inv-primary-foreground: oklch(0.329 0.035 12);
     --d-menu-inv-accent: oklch(0.33 0.045 12);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 12);
-    --d-menu-inv-ring: oklch(0.716 0.18 12);
+    --d-menu-inv-ring: oklch(0.77 0.13 12);
     --d-menu-inv-d-primary-text: oklch(0.795 0.12 12);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -181,7 +181,7 @@
     --d-menu-inv-primary-foreground: oklch(0.331 0.035 185);
     --d-menu-inv-accent: oklch(0.33 0.045 185);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 185);
-    --d-menu-inv-ring: oklch(0.661 0.18 185);
+    --d-menu-inv-ring: oklch(0.77 0.13 185);
     --d-menu-inv-d-primary-text: oklch(0.777 0.136 185);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -192,7 +192,7 @@
     --d-menu-inv-primary-foreground: oklch(0.33 0.05 85);
     --d-menu-inv-accent: oklch(0.33 0.045 85);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 85);
-    --d-menu-inv-ring: oklch(0.7 0.17 85);
+    --d-menu-inv-ring: oklch(0.77 0.13 85);
     --d-menu-inv-d-primary-text: oklch(0.79 0.161 85);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -203,7 +203,7 @@
     --d-menu-inv-primary-foreground: oklch(0.33 0.035 275);
     --d-menu-inv-accent: oklch(0.33 0.045 275);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 275);
-    --d-menu-inv-ring: oklch(0.716 0.18 275);
+    --d-menu-inv-ring: oklch(0.77 0.13 275);
     --d-menu-inv-d-primary-text: oklch(0.791 0.105 275);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -214,7 +214,7 @@
     --d-menu-inv-primary-foreground: oklch(0.328 0.035 350);
     --d-menu-inv-accent: oklch(0.33 0.045 350);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 350);
-    --d-menu-inv-ring: oklch(0.716 0.18 350);
+    --d-menu-inv-ring: oklch(0.77 0.13 350);
     --d-menu-inv-d-primary-text: oklch(0.798 0.138 350);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }
@@ -225,7 +225,7 @@
     --d-menu-inv-primary-foreground: oklch(0.33 0.05 130);
     --d-menu-inv-accent: oklch(0.33 0.045 130);
     --d-menu-inv-accent-foreground: oklch(0.96 0.02 130);
-    --d-menu-inv-ring: oklch(0.69 0.17 130);
+    --d-menu-inv-ring: oklch(0.77 0.13 130);
     --d-menu-inv-d-primary-text: oklch(0.779 0.17 130);
     --d-menu-inv-d-primary-hover: color-mix(in oklch, var(--d-menu-inv-primary), oklch(1 0 none) 14%);
 }

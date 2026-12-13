@@ -4,6 +4,14 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.41.2] — 2026-12-13
+
+### Fixed
+
+- Adapt the Dev Companion and T3 Ops diagrams to the selected light or dark theme.
+- Keep video frames visible under native playback controls.
+- Show Visual Editor insertion points in empty page regions.
+
 ## [4.41.1] — 2026-12-13
 
 ### Fixed

@@ -356,7 +356,7 @@ final class ShowcaseSkillPagesTest extends TestCase
         self::assertStringContainsString('https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent', (string)($block['content'] ?? ''));
         $media = $block['media'] ?? null;
         self::assertIsArray($media);
-        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-2c55ba8d.svg', $media['file'] ?? null);
+        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg', $media['file'] ?? null);
         self::assertSame('TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)', $media['title'] ?? null);
         self::assertSame(self::DIAGRAM_ALT, $media['alternative'] ?? null);
         // The diagram is Benjamin Kott's, adapted under the MIT licence his article names: author, source, licence and

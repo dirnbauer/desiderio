@@ -94,7 +94,7 @@ final class T3Ops
                         'tab' => 'Release flow',
                         'title' => 'From staging to production',
                         'description' => 'Check readiness, capture production, update and verify staging. Production is released as a separate step.',
-                        'image' => self::illustration('frontend-feature-t3ops-illustration-release-flow-f0d9cdd8.svg', 'From staging to production', 'Diagram of five steps: check readiness, capture production, update staging, verify staging, then release the verified commit.'),
+                        'image' => self::illustration('frontend-feature-t3ops-illustration-release-flow-895c1f61.svg', 'From staging to production', 'Diagram of five steps: check readiness, capture production, update staging, verify staging, then release the verified commit.'),
                     ],
                 ],
             ],
@@ -122,7 +122,7 @@ final class T3Ops
                 ShowcaseBlocks::block('desiderio_featuresplit', [
                     'header' => 'Mini-Mi: one Coolify per customer',
                     'description' => '<p>Mini-Mi, said like mini me, is our hosting offer: your own Coolify on your own VPS, like a very small Mittwald.</p>',
-                    'image' => self::illustration('frontend-feature-t3ops-illustration-workspace-0b32a439.svg', 'T3 Ops at a glance', 'Diagram: a project with one GitLab repository feeds staging and production, with monitoring and runs with evidence below.'),
+                    'image' => self::illustration('frontend-feature-t3ops-illustration-workspace-c2b92d21.svg', 'T3 Ops at a glance', 'Diagram: a project with one GitLab repository feeds staging and production, with monitoring and runs with evidence below.'),
                     'items' => [
                         ['title' => 'T3 Ops as the control plane', 'description_text' => 'T3 Ops runs the updates, checks and backups. Nothing on the VPS is shared with another customer.'],
                         ['title' => 'Built from a Dockerfile', 'description_text' => 'Each app has a persistent volume and a health check. Coolify manages its HTTPS certificate.'],

@@ -108,7 +108,7 @@
     border-radius: calc(var(--radius) - 2px);
     background: var(--muted);
     color: var(--muted-foreground);
-    padding: 0.125rem var(--d-spacing-xs);
+    padding: var(--d-spacing-0-5) var(--d-spacing-xs);
     font-size: var(--d-text-xs);
     font-weight: var(--d-weight-semibold);
 }

@@ -69,7 +69,7 @@ ve-content-element .card-section .card__title a::after {
 .card--horizontal .card__image img { height: 100%; }
 .card--horizontal .card__body { display: flex; flex-direction: column; gap: var(--d-spacing-sm); }
 @media (min-width: 640px) {
-    .card--horizontal .card__grid { flex-direction: row; gap: var(--d-spacing-lg); }
+    .card--horizontal .card__grid { flex-direction: row; gap: var(--d-flow-grid); }
     .card--image-right .card__grid { flex-direction: row-reverse; }
     /* Short text centres against the image instead of hugging its top edge. */
     .card--horizontal .card__body { justify-content: center; min-width: 0; }

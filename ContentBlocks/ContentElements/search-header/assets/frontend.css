@@ -45,7 +45,7 @@
     width: 100%;
     height: var(--search-header-control-height);
     padding-block: 0;
-    padding-inline: 2.75rem var(--d-spacing-4, 1rem);
+    padding-inline: var(--d-flow-touch) var(--d-spacing-4, 1rem);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     font-size: var(--d-text-base, 1rem);

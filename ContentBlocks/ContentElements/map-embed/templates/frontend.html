@@ -24,7 +24,7 @@
             fields; an editor's own button link wins over the derived one.
         </f:comment>
         <f:variable name="location" value="{dv:mapLocation(url: data.embed_url)}"/>
-        <f:variable name="mapLink">{f:if(condition: data.primary_button_link.url, then: '{f:uri.typolink(parameter: data.primary_button_link.url)}', else: location.openUrl)}</f:variable>
+        <f:variable name="mapLink">{f:if(condition: data.primary_button_link.url, then: '{f:uri.typolink(parameter: data.primary_button_link)}', else: location.openUrl)}</f:variable>
         <f:variable name="mapLinkTarget">{f:if(condition: data.primary_button_link.url, then: data.primary_button_link.target, else: '_blank')}</f:variable>
         <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="map-embed map-embed--split">
             <d:layout.container>

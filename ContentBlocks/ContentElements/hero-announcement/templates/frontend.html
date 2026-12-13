@@ -10,7 +10,7 @@
                 <div class="hero-announcement__banner">
                     <f:if condition="{data.announcement_link.url}">
                         <f:then>
-                            <d:atom.link href="{f:uri.typolink(parameter: data.announcement_link.url)}" target="{data.announcement_link.target}" variant="muted" class="hero-announcement__banner-link"><span class="hero-announcement__banner-text">{data -> f:render.text(field: 'announcement_text')}</span><d:atom.icon name="arrow-right" size="sm" class="hero-announcement__banner-icon" /></d:atom.link>{data -> f:render.link(field: 'announcement_link')}
+                            <d:atom.link typolink="{data.announcement_link}" variant="muted" class="hero-announcement__banner-link"><span class="hero-announcement__banner-text">{data -> f:render.text(field: 'announcement_text')}</span><d:atom.icon name="arrow-right" size="sm" class="hero-announcement__banner-icon" /></d:atom.link>{data -> f:render.link(field: 'announcement_link')}
                         </f:then>
                         <f:else><span>{data -> f:render.text(field: 'announcement_text')}</span></f:else>
                     </f:if>
@@ -24,10 +24,10 @@
             <f:if condition="{hasActions}">
                 <d:molecule.actionGroup class="hero-announcement__actions" align="center">
                     <f:if condition="{data.primary_button_text} && {data.primary_button_link.url}">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.primary_button_link.url)}" target="{data.primary_button_link.target}" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
+                        <d:atom.button typolink="{data.primary_button_link}" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
                     </f:if>
                     <f:if condition="{data.secondary_button_text} && {data.secondary_button_link.url}">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.secondary_button_link.url)}" target="{data.secondary_button_link.target}" variant="outline" size="lg">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
+                        <d:atom.button typolink="{data.secondary_button_link}" variant="outline" size="lg">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
                     </f:if>
                 </d:molecule.actionGroup>
             </f:if>

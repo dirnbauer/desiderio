@@ -1,7 +1,7 @@
 .awards__intro {
     max-width: 48rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     text-align: center;
 }
 
@@ -27,7 +27,7 @@
 .awards__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 
 /* The card wears the surface of d:molecule.card (22-modern-base.css): the

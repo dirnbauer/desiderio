@@ -1,6 +1,6 @@
 .feature-video__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
     margin-inline: auto;
 }
@@ -63,7 +63,7 @@
 }
 .feature-video__note-icon {
     flex: 0 0 auto;
-    margin-block-start: 0.25em;
+    margin-block-start: var(--d-inline-icon-gap);
 }
 
 /* Heading-to-teaser rhythm: consistent gap inside the intro block. */

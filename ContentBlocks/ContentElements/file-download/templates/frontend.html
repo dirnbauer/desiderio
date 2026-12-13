@@ -23,13 +23,17 @@
                             <p class="file-download__description">{item -> f:render.text(field: 'description_text')}</p>
                         </f:if>
                         <div class="file-download__meta">
-                            <f:if condition="{item.file_size}"><span class="file-download__size">{item -> f:render.text(field: 'file_size')}</span></f:if>
+                            <f:if condition="{item.file_size}">
+                                <f:then><span class="file-download__size">{item -> f:render.text(field: 'file_size')}</span></f:then>
+                                <f:else if="{item.file.0.size}"><span class="file-download__size">{item.file.0.size -> f:format.bytes()}</span></f:else>
+                            </f:if>
                         </div>
                     </div>
                     <f:if condition="{item.file.0}">
-                        <a href="{item.file.0.publicUrl}" class="file-download__link" download aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:download_file', default: 'Download')} {item.title}">
+                        <f:variable name="downloadLabel" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:download_file', default: 'Download')} {item.title}"/>
+                        <d:atom.file file="{item.file.0}" class="file-download__link" attributes="{aria-label: downloadLabel}">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:download_file" default="Download"/>
-                        </a>
+                        </d:atom.file>
                     </f:if>
                 </d:molecule.card>
             </f:for>

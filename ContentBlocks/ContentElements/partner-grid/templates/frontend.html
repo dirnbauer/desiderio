@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -22,7 +21,7 @@
                         <f:if condition="{item.logo}">
                             <f:then>
                                 <f:for each="{item.logo}" as="fileReference">
-                                    <f:image image="{fileReference}" maxHeight="64" srcset="{dv:imageSrcset(image: fileReference, maxHeight: 64, descriptor: 'x')}" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="partner-grid__logo"/>
+                                    <d:atom.image image="{fileReference}" maxHeight="64" alt="{fileReference.alternative}" class="partner-grid__logo"/>
                                 </f:for>
                             </f:then>
                             <f:else>
@@ -36,7 +35,7 @@
                         <d:atom.badge variant="secondary" class="partner-grid__kind" attributes="{title: item.kind}"><span class="partner-grid__kind-text">{item -> f:render.text(field: 'kind')}</span></d:atom.badge>
                     </f:if>
                     <f:if condition="{item.link.url}">
-                        <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="partner-grid__link">
+                        <d:atom.link typolink="{item.link}" variant="muted" class="partner-grid__link">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:investor.visit"/>
                             <span class="sr-only">: {item -> f:render.text(field: 'name')}</span>
                             <span class="partner-grid__link-arrow" aria-hidden="true">&rarr;</span>

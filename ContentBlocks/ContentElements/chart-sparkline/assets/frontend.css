@@ -42,7 +42,7 @@
     flex-shrink: 0;
     font-size: var(--d-text-xs);
     font-weight: var(--d-weight-semibold);
-    padding: var(--d-spacing-2xs) 0.65rem;
+    padding: var(--d-spacing-2xs) var(--d-flow-control);
     border-radius: 9999px;
     border: 1px solid var(--border);
     background: var(--secondary);

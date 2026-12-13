@@ -26,7 +26,7 @@
                         <figcaption class="testimonial-grid__author">
                             <f:if condition="{item.author_image}">
                                 <f:for each="{item.author_image}" as="fileReference">
-                                    <f:image image="{fileReference}" width="48c" height="48c" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="testimonial-grid__avatar" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'48c\', height: \'48c\')} 1x, {f:uri.image(image: fileReference, width: \'96c\', height: \'96c\')} 2x'}"/>
+                                    <d:atom.image image="{fileReference}" width="48c" height="48c" alt="{fileReference.alternative}" class="testimonial-grid__avatar" densities="1,2"/>
                                 </f:for>
                             </f:if>
                             <div class="testimonial-grid__meta">

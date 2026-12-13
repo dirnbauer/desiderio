@@ -1,5 +1,5 @@
 .resource-library__intro {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
 }
 .resource-library__eyebrow {
@@ -17,7 +17,7 @@
     padding: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 @media (min-width: 640px) {
     .resource-library__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

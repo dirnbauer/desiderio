@@ -1,13 +1,13 @@
 .office-locations__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
     margin-inline: auto;
 }
 .office-locations__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     margin: 0;
     padding: 0;
     list-style: none;

@@ -13,7 +13,7 @@
                 the words stay for screen readers only, so the pager keeps one row.
             </f:comment>
             <f:if condition="{data.previous_link.url}">
-                <d:atom.link href="{f:uri.typolink(parameter: data.previous_link.url)}" target="{data.previous_link.target}" variant="muted" class="nav-pagination__prev nav-pagination__edge">
+                <d:atom.link typolink="{data.previous_link}" variant="muted" class="nav-pagination__prev nav-pagination__edge">
                     <span class="nav-pagination__edge-icon" aria-hidden="true"><d:atom.icon name="chevron-left" size="sm"/></span>
                     <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" default="Previous"/></span>
                 </d:atom.link>
@@ -27,7 +27,7 @@
                             </f:then>
                             <f:else>
                                 <f:if condition="{item.link.url}">
-                                    <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="nav-pagination__page">{item -> f:render.text(field: 'label')}</d:atom.link>
+                                    <d:atom.link typolink="{item.link}" variant="muted" class="nav-pagination__page">{item -> f:render.text(field: 'label')}</d:atom.link>
                                 </f:if>
                             </f:else>
                         </f:if>
@@ -35,7 +35,7 @@
                 </f:for>
             </ul>
             <f:if condition="{data.next_link.url}">
-                <d:atom.link href="{f:uri.typolink(parameter: data.next_link.url)}" target="{data.next_link.target}" variant="muted" class="nav-pagination__next nav-pagination__edge">
+                <d:atom.link typolink="{data.next_link}" variant="muted" class="nav-pagination__next nav-pagination__edge">
                     <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" default="Next"/></span>
                     <span class="nav-pagination__edge-icon" aria-hidden="true"><d:atom.icon name="chevron-right" size="sm"/></span>
                 </d:atom.link>

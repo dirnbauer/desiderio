@@ -1,6 +1,6 @@
 .feature-comparison__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .feature-comparison__table {
     max-width: 48rem;

@@ -102,7 +102,7 @@ final class ContentBlockCollectionMarkerTest extends AbstractContentBlockTestCas
         }
         ksort($components);
         self::assertSame(
-            ['d:atom.link', 'd:molecule.card', 'd:molecule.checkedListItem', 'd:molecule.featureItem', 'd:molecule.tableCell', 'd:molecule.tableRow', 'd:molecule.tabsContent', 'd:molecule.tabsTrigger'],
+            ['d:atom.link', 'd:atom.typolink', 'd:molecule.card', 'd:molecule.checkedListItem', 'd:molecule.featureItem', 'd:molecule.tableCell', 'd:molecule.tableRow', 'd:molecule.tabsContent', 'd:molecule.tabsTrigger'],
             array_keys($components),
         );
         foreach (array_keys($components) as $tag) {
@@ -113,6 +113,10 @@ final class ContentBlockCollectionMarkerTest extends AbstractContentBlockTestCas
             self::assertFileExists($file);
             $source = (string)file_get_contents($file);
             self::assertStringContainsString('<f:argument name="attributes" type="array" optional="{true}" default="{}" />', $source, $tag);
+            if ($tag === 'd:atom.typolink') {
+                self::assertStringContainsString('additionalAttributes="{attributes}"', $source);
+                continue;
+            }
             self::assertStringContainsString('<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>', $source, $tag . ' spreads attributes onto its root tag');
         }
     }

@@ -13,7 +13,7 @@
         <nav class="navbar-mobile__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.mobile.aria\', default: \'Mobile navigation\')}')}">
             <div class="navbar-mobile__brand">
                 <f:if condition="{data.brand_link.url}">
-                    <f:then><d:atom.link href="{f:uri.typolink(parameter: data.brand_link.url)}" target="{data.brand_link.target}" variant="default" class="navbar-mobile__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
+                    <f:then><d:atom.link typolink="{data.brand_link}" variant="default" class="navbar-mobile__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
                     <f:else><span class="navbar-mobile__brand-link">{data -> f:render.text(field: 'brand')}</span></f:else>
                 </f:if>
             </div>
@@ -28,7 +28,7 @@
                         <li{item -> f:mark.item(collection: 'desiderio_navbarmobile_nav_items')}>
                             <f:if condition="{item.link.url}">
                                 <f:then>
-                                    <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="navbar-mobile__link">{item -> f:render.text(field: 'label')}</d:atom.link>
+                                    <d:atom.link typolink="{item.link}" variant="muted" class="navbar-mobile__link">{item -> f:render.text(field: 'label')}</d:atom.link>
                                 </f:then>
                                 <f:else>
                                     <span class="navbar-mobile__link navbar-mobile__link--static">{item -> f:render.text(field: 'label')}</span>
@@ -38,7 +38,7 @@
                     </f:for>
                 </ul>
                 <f:if condition="{data.button_text} && {data.button_link.url}">
-                    <d:atom.button href="{f:uri.typolink(parameter: data.button_link.url)}" target="{data.button_link.target}" class="navbar-mobile__cta">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
+                    <d:atom.button typolink="{data.button_link}" class="navbar-mobile__cta">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
                 </f:if>
             </div>
         </nav>

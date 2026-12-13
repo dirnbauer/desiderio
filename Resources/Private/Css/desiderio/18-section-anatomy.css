@@ -50,3 +50,26 @@
 :where(.ce-bodytext) :where(p, ul, ol, dl) {
     max-width: 75ch;
 }
+
+/* Shared interior rhythm. Section already owns section padding and TYPO3
+   frame margins. The density preset supplies --d-content-gap on body.
+   Keep the default scale intact and cap changes to a single spacing step. */
+:where(body) {
+    --d-flow-group: calc(var(--d-content-gap, var(--d-spacing-lg)) + var(--d-spacing-xs));
+    --d-flow-related: clamp(var(--d-spacing-xs), calc(var(--d-content-gap, var(--d-spacing-lg)) / 2), var(--d-spacing-md));
+    --d-flow-grid: var(--d-content-gap, var(--d-spacing-lg));
+    --d-flow-inset: calc(var(--d-spacing-md) + var(--d-spacing-1));
+    --d-flow-control: calc(var(--d-spacing-xs) + var(--d-spacing-0-5));
+    --d-flow-touch: calc(var(--d-spacing-10) + var(--d-spacing-1));
+    /* Keep relative to the local glyph size, including at text zoom. */
+    --d-inline-icon-gap: 0.25em;
+    --d-icon-offset: 0.125em;
+    --d-inline-inset: 0.3em;
+    --d-list-inset: 1.25em;
+}
+
+.d-link-arrow {
+    display: inline-block;
+    margin-inline-start: var(--d-inline-icon-gap);
+    transition: transform var(--d-motion) var(--d-ease);
+}

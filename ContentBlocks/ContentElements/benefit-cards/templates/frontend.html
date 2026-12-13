@@ -25,7 +25,7 @@
                         <div class="benefit-cards__body flex min-w-0 flex-col gap-1.5">
                             <d:atom.typography tag="h3" variant="large" class="benefit-cards__title">
                                 <f:if condition="{item.link.url}">
-                                    <f:then><d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="benefit-cards__title-link focus-visible:outline-none after:absolute after:inset-0 after:content-['']">{item -> f:render.text(field: 'title')}</d:atom.link></f:then>
+                                    <f:then><d:atom.link typolink="{item.link}" variant="muted" class="benefit-cards__title-link focus-visible:outline-none after:absolute after:inset-0 after:content-['']">{item -> f:render.text(field: 'title')}</d:atom.link></f:then>
                                     <f:else>{item -> f:render.text(field: 'title')}</f:else>
                                 </f:if>
                             </d:atom.typography>

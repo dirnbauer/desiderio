@@ -1,6 +1,6 @@
 .pricing-annual-monthly__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 
 .pricing-annual-monthly__eyebrow {
@@ -29,7 +29,7 @@
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     align-items: stretch;
 }
 

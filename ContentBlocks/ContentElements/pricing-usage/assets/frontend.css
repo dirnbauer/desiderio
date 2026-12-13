@@ -1,8 +1,8 @@
-.pricing-usage__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.pricing-usage__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .pricing-usage__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); margin: 0; }
 .pricing-usage__headline { margin-block-start: var(--d-spacing-xs); text-wrap: balance; }
 .pricing-usage__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; margin-block-start: var(--d-spacing-sm); text-wrap: pretty; }
-.pricing-usage__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--d-spacing-lg); align-items: stretch; }
+.pricing-usage__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--d-flow-grid); align-items: stretch; }
 
 /* Cards in a row share four rows (title, rate, description, link) through
    subgrid: every rate and every link sits on the same line as its

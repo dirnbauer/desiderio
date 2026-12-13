@@ -25,6 +25,9 @@ $site = static fn(): Site => new Site('main', 1, [
 ]);
 
 return [
+    'atom.file' => ['arguments' => ['download' => true], 'slots' => ['default' => 'Download']],
+    'atom.searchInput' => ['arguments' => ['id' => 'search-docs']],
+    'atom.typolink' => ['arguments' => ['parameter' => 'https://example.org/ _blank docs "Read more"'], 'slots' => ['default' => 'Docs']],
     'atom.icon' => ['arguments' => ['name' => 'check']],
     'atom.image' => ['arguments' => ['src' => '/typo3conf/ext/desiderio/Resources/Public/Icons/Extension.svg', 'alt' => 'Desiderio']],
     'atom.button' => ['slots' => ['default' => 'Save']],

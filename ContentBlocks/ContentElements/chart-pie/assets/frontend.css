@@ -36,7 +36,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     padding: var(--d-spacing-lg);
 }
 .chart-pie__figure {

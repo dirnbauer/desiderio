@@ -14,12 +14,12 @@
             </f:if>
             <f:comment>Without a form action of its own, the query goes to the site's search page (lib.desiderioSearchUrl).</f:comment>
             <f:if condition="{data.form_action.url}">
-                <f:then><f:variable name="searchFormAction" value="{f:uri.typolink(parameter: data.form_action.url)}"/></f:then>
+                <f:then><f:variable name="searchFormAction" value="{f:uri.typolink(parameter: data.form_action)}"/></f:then>
                 <f:else><f:variable name="searchFormAction" value="{f:cObject(typoscriptObjectPath: 'lib.desiderioSearchUrl')}"/></f:else>
             </f:if>
             <form class="hero-search__form" action="{searchFormAction}" method="get" role="search">
                 <label class="sr-only" for="hero-search-input-{data.uid}">{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}</label>
-                <input type="search" id="hero-search-input-{data.uid}" name="q" placeholder="{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}" class="hero-search__input"/>
+                <d:atom.searchInput id="hero-search-input-{data.uid}" placeholder="{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}" class="hero-search__input"/>
                 <d:atom.button type="submit" size="lg">
                     <d:atom.icon name="search" />
                     <span>{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.submit', default: 'Search')}</span>
@@ -29,7 +29,7 @@
                 <nav class="hero-search__categories" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:search.categories.aria', default: 'Popular categories')}">
                     <f:for each="{data.category_filters}" as="cat">
                         <f:if condition="{cat.link.url}">
-                            <d:atom.link href="{f:uri.typolink(parameter: cat.link.url)}" target="{cat.link.target}" variant="muted" class="hero-search__category" attributes="{cat -> f:mark.item(collection: 'desiderio_herosearch_category_filters', format: 'array')}">{cat -> f:render.text(field: 'label')}</d:atom.link>
+                            <d:atom.link typolink="{cat.link}" variant="muted" class="hero-search__category" attributes="{cat -> f:mark.item(collection: 'desiderio_herosearch_category_filters', format: 'array')}">{cat -> f:render.text(field: 'label')}</d:atom.link>
                         </f:if>
                     </f:for>
                 </nav>

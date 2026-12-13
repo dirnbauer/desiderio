@@ -1,8 +1,8 @@
-.certifications__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.certifications__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .certifications__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); margin: 0; }
 .certifications__headline { margin-block-start: var(--d-spacing-xs); }
 .certifications__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; margin-block-start: var(--d-spacing-sm); }
-.certifications__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--d-spacing-lg); }
+.certifications__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--d-flow-grid); }
 /* The card wears the surface of d:molecule.card (22-modern-base.css): the
    shared radius, a hairline ring and the preset's surface shadow. */
 .certifications__item {

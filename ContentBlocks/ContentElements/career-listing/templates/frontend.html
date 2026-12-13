@@ -21,7 +21,7 @@
                     <div class="career-listing__info">
                         <d:atom.typography tag="h3" variant="h3" class="career-listing__title">
                             <f:if condition="{job.apply_link.url}">
-                                <f:then><a href="{f:uri.typolink(parameter: job.apply_link.url)}" target="{job.apply_link.target}" rel="{f:if(condition: '{job.apply_link.target} == \'_blank\'', then: 'noopener noreferrer')}" class="career-listing__link">{job -> f:render.text(field: 'title')}</a></f:then>
+                                <f:then><d:atom.typolink parameter="{job.apply_link}" class="career-listing__link">{job -> f:render.text(field: 'title')}</d:atom.typolink></f:then>
                                 <f:else>{job -> f:render.text(field: 'title')}</f:else>
                             </f:if>
                         </d:atom.typography>
@@ -32,7 +32,7 @@
                         </div>
                     </div>
                     <f:if condition="{job.apply_link.url}">
-                        <d:atom.button href="{f:uri.typolink(parameter: job.apply_link.url)}" target="{job.apply_link.target}" variant="outline" size="sm" class="career-listing__apply">
+                        <d:atom.button typolink="{job.apply_link}" variant="outline" size="sm" class="career-listing__apply">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:apply" default="Apply"/><span class="sr-only"> {job -> f:render.text(field: 'title')}</span>
                         </d:atom.button>{job -> f:render.link(field: 'apply_link')}
                     </f:if>

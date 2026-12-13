@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -20,13 +19,13 @@
                 </f:if>
                 <div class="footer-app-links__buttons">
                     <f:if condition="{data.appstore_link}">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.appstore_link.url)}" class="footer-app-links__button" target="{data.appstore_link.target}">
+                        <d:atom.button typolink="{data.appstore_link}" class="footer-app-links__button">
                             <d:atom.icon name="brand-apple"/>
                             App Store
                         </d:atom.button>{data -> f:render.link(field: 'appstore_link')}
                     </f:if>
                     <f:if condition="{data.playstore_link}">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.playstore_link.url)}" class="footer-app-links__button" target="{data.playstore_link.target}">
+                        <d:atom.button typolink="{data.playstore_link}" class="footer-app-links__button">
                             <d:atom.icon name="brand-google-play"/>
                             Google Play
                         </d:atom.button>{data -> f:render.link(field: 'playstore_link')}
@@ -36,7 +35,7 @@
             <f:if condition="{data.qr_image}">
                 <div class="footer-app-links__qr">
                     <f:for each="{data.qr_image}" as="file">
-                        <f:image image="{file}" alt="{f:if(condition: file.alternative, then: file.alternative, else: qrAltFallback)}" maxWidth="192" srcset="{dv:imageSrcset(image: file, maxWidth: 192)}" sizes="(min-width: 1600px) 192px, (min-width: 1067px) 12vw, 128px" loading="lazy" decoding="async"/>
+                        <d:atom.image image="{file}" alt="{f:if(condition: file.alternative, then: file.alternative, else: qrAltFallback)}" maxWidth="192" sizes="(min-width: 1600px) 192px, (min-width: 1067px) 12vw, 128px"/>
                     </f:for>
                 </div>
             </f:if>

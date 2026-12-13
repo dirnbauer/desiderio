@@ -30,7 +30,7 @@
                     <figcaption class="testimonial-wall__author">
                         <f:if condition="{item.author_image}">
                             <f:for each="{item.author_image}" as="fileReference">
-                                <f:image image="{fileReference}" width="80c" height="80c" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="testimonial-wall__avatar" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'80c\', height: \'80c\')} 1x, {f:uri.image(image: fileReference, width: \'160c\', height: \'160c\')} 2x'}"/>
+                                <d:atom.image image="{fileReference}" width="80c" height="80c" alt="{fileReference.alternative}" class="testimonial-wall__avatar" densities="1,2"/>
                             </f:for>
                         </f:if>
                         <span class="testimonial-wall__author-meta">

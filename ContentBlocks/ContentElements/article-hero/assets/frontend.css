@@ -2,7 +2,7 @@
     max-width: 42rem;
     margin-inline: auto;
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .article-hero__eyebrow {
     font-size: var(--d-text-sm);

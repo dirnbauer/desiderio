@@ -2,13 +2,13 @@
     text-align: center;
     max-width: 42rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .team-department__subheadline {
     margin-block-start: var(--d-spacing-sm);
 }
 .team-department__group {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .team-department__group:last-child {
     margin-block-end: 0;

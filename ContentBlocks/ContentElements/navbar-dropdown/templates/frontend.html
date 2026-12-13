@@ -19,7 +19,7 @@
         <nav class="navbar-dropdown__inner" aria-label="{navLabel}" data-d-primary-nav="">
             <div class="navbar-dropdown__brand">
                 <f:if condition="{data.brand_link.url}">
-                    <f:then><d:atom.link href="{f:uri.typolink(parameter: data.brand_link.url)}" target="{data.brand_link.target}" variant="default" class="navbar-dropdown__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
+                    <f:then><d:atom.link typolink="{data.brand_link}" variant="default" class="navbar-dropdown__brand-link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
                     <f:else><span class="navbar-dropdown__brand-link">{data -> f:render.text(field: 'brand')}</span></f:else>
                 </f:if>
             </div>
@@ -32,23 +32,23 @@
                             <li class="navbar-dropdown__item navbar-dropdown__item--parent" data-d-nav-sub=""{item -> f:mark.item(collection: 'desiderio_navbardropdown_nav_items')}>
                                 <span class="navbar-dropdown__trigger">
                                     <f:if condition="{item.link.url}">
-                                        <f:then><d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                                        <f:then><d:atom.link typolink="{item.link}" variant="muted" class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
                                         <f:else><span class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</span></f:else>
                                     </f:if>
                                     <d:atom.button variant="ghost" size="icon-xs" class="navbar-dropdown__toggle" attributes="{data-d-subnav-toggle: '', aria-expanded: 'false', aria-controls: submenuId, aria-label: toggleLabel}"><d:atom.icon name="chevron-down" class="navbar-dropdown__chevron"/></d:atom.button>
                                 </span>
                                 <ul id="{submenuId}" class="navbar-dropdown__submenu d-menu-surface d-menu-popover" role="list">
-                                    <f:if condition="{item.child_1_label}"><li><f:if condition="{item.child_1_link.url}"><f:then><d:atom.link href="{f:uri.typolink(parameter: item.child_1_link.url)}" target="{item.child_1_link.target}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_1_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_1_label')}</span></f:else></f:if></li></f:if>
-                                    <f:if condition="{item.child_2_label}"><li><f:if condition="{item.child_2_link.url}"><f:then><d:atom.link href="{f:uri.typolink(parameter: item.child_2_link.url)}" target="{item.child_2_link.target}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_2_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_2_label')}</span></f:else></f:if></li></f:if>
-                                    <f:if condition="{item.child_3_label}"><li><f:if condition="{item.child_3_link.url}"><f:then><d:atom.link href="{f:uri.typolink(parameter: item.child_3_link.url)}" target="{item.child_3_link.target}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_3_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_3_label')}</span></f:else></f:if></li></f:if>
-                                    <f:if condition="{item.child_4_label}"><li><f:if condition="{item.child_4_link.url}"><f:then><d:atom.link href="{f:uri.typolink(parameter: item.child_4_link.url)}" target="{item.child_4_link.target}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_4_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_4_label')}</span></f:else></f:if></li></f:if>
+                                    <f:if condition="{item.child_1_label}"><li><f:if condition="{item.child_1_link.url}"><f:then><d:atom.link typolink="{item.child_1_link}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_1_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_1_label')}</span></f:else></f:if></li></f:if>
+                                    <f:if condition="{item.child_2_label}"><li><f:if condition="{item.child_2_link.url}"><f:then><d:atom.link typolink="{item.child_2_link}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_2_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_2_label')}</span></f:else></f:if></li></f:if>
+                                    <f:if condition="{item.child_3_label}"><li><f:if condition="{item.child_3_link.url}"><f:then><d:atom.link typolink="{item.child_3_link}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_3_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_3_label')}</span></f:else></f:if></li></f:if>
+                                    <f:if condition="{item.child_4_label}"><li><f:if condition="{item.child_4_link.url}"><f:then><d:atom.link typolink="{item.child_4_link}" variant="muted" class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_4_label')}</d:atom.link></f:then><f:else><span class="navbar-dropdown__sublink">{item -> f:render.text(field: 'child_4_label')}</span></f:else></f:if></li></f:if>
                                 </ul>
                             </li>
                         </f:then>
                         <f:else>
                             <li class="navbar-dropdown__item"{item -> f:mark.item(collection: 'desiderio_navbardropdown_nav_items')}>
                                 <f:if condition="{item.link.url}">
-                                    <f:then><d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                                    <f:then><d:atom.link typolink="{item.link}" variant="muted" class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
                                     <f:else><span class="navbar-dropdown__link">{item -> f:render.text(field: 'label')}</span></f:else>
                                 </f:if>
                             </li>
@@ -57,7 +57,7 @@
                 </f:for>
             </ul>
             <f:if condition="{data.button_text} && {data.button_link.url}">
-                <d:atom.button href="{f:uri.typolink(parameter: data.button_link.url)}" target="{data.button_link.target}" size="sm">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
+                <d:atom.button typolink="{data.button_link}" size="sm">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
             </f:if>
         </nav>
     </d:layout.container>

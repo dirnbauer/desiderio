@@ -11,7 +11,7 @@ Desiderio composes typed Fluid components into Content Blocks and page shells:
     :caption: Component composition
 
     Layouts        Section, Container, Grid, Stack
-    Atoms          Button, Typography, Badge, Icon, Input, …
+    Atoms          Button, Typography, Image, Typolink, File, SearchInput, …
     Molecules      Card, Field, Alert, Tabs, Table, SectionIntro, ActionGroup,
                    Figure, FeatureItem, Stat, Pagination, CaptchaPlaceholder, …
     Organisms      SiteHeader, SiteFooter, PageHeader, Breadcrumb
@@ -126,3 +126,41 @@ Verification
     for deciding whether something deserves its own molecule.
 *   Inspect changed elements in the styleguide at multiple viewport widths
     and in light and dark mode.
+
+
+TYPO3 media and links
+---------------------
+
+..  code-block:: html
+
+    <d:atom.image image="{file}" alt="{file.alternative}" maxWidth="960"
+        sizes="(min-width: 64rem) 48rem, 100vw" cropVariant="default" />
+    <d:atom.file file="{file}" download="{true}">Download</d:atom.file>
+    <d:atom.link typolink="{data.link}">Read more</d:atom.link>
+    <d:atom.button typolink="{data.button_link}">Register</d:atom.button>
+
+Pass the FAL reference to Image so TYPO3 applies its crop, focus area and
+metadata. Supply the actual display width as ``sizes`` for a fluid image.
+A fixed-size avatar can use ``width="96c" height="96c"`` without sizes.
+Image derives density candidates in that case. Its ``src`` argument remains
+available for external images. Pass an empty alternative for decoration.
+
+File delegates download handling and access to TYPO3. Set ``download`` to
+false for a media fallback. Pass the whole link field to preserve the
+editor's title, target, classes and parameters. Typolink also works directly
+as ``<d:atom.typolink parameter="{data.link}">…</d:atom.typolink>``.
+Use ``href`` on Link and Button for already resolved URLs. Use
+``f:uri.typolink`` where a form or script needs only the destination.
+
+Spacing
+-------
+
+*   TYPO3 frame settings own the outside space before and after a section.
+*   Section uses ``--d-section-y`` for its inner padding. Leave navigation and
+    overlays flush when they are designed to sit against the viewport edge.
+*   The site's density controls ``--d-content-gap``. Shared defaults derive
+    ``--d-flow-related`` for a heading and lead, ``--d-flow-group`` between
+    groups and ``--d-flow-grid`` between cards. Prefer a parent gap for
+    repeated items so an optional item never leaves a stray margin.
+*   Inline icons and list indents follow the local text size. Keep chart
+    geometry, control hit areas and safe-area insets independent of density.

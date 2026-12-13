@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -28,14 +27,14 @@
                     <f:if condition="{client.logo}">
                         <div class="client-list__media">
                             <f:for each="{client.logo}" as="fileReference">
-                                <f:image image="{fileReference}" maxWidth="240" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 240)}" sizes="240px" alt="{fileReference.alternative}" class="client-list__image" loading="lazy" decoding="async"/>
+                                <d:atom.image image="{fileReference}" maxWidth="240" sizes="240px" alt="{fileReference.alternative}" class="client-list__image"/>
                             </f:for>
                         </div>
                     </f:if>
                     <div class="client-list__info">
                         <f:if condition="{client.link.url}">
                             <f:then>
-                                <d:atom.link href="{f:uri.typolink(parameter: client.link.url)}" target="{client.link.target}" variant="muted" class="client-list__name">{client -> f:render.text(field: 'name')}</d:atom.link>
+                                <d:atom.link typolink="{client.link}" variant="muted" class="client-list__name">{client -> f:render.text(field: 'name')}</d:atom.link>
                             </f:then>
                             <f:else>
                                 <span class="client-list__name">{client -> f:render.text(field: 'name')}</span>

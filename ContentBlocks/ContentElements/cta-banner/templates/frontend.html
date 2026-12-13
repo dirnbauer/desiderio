@@ -15,7 +15,7 @@
             <f:if condition="{data.cta_text} && {data.cta_link.url}">
                 <f:comment>The GitHub mark only says something true when the button goes to GitHub; "Book a demo" or a download keep a plain label.</f:comment>
                 <div class="cta-banner__action">
-                    <d:atom.button href="{f:uri.typolink(parameter: data.cta_link.url)}" target="{data.cta_link.target}" variant="{f:if(condition: '{data.bg_style} == \'muted\'', then: 'default', else: 'secondary')}" size="lg"><f:if condition="{f:contains(value: 'github.com', subject: data.cta_link.url)}"><span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="brand-github" /></span></f:if>{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
+                    <d:atom.button typolink="{data.cta_link}" variant="{f:if(condition: '{data.bg_style} == \'muted\'', then: 'default', else: 'secondary')}" size="lg"><f:if condition="{f:contains(value: 'github.com', subject: data.cta_link.url)}"><span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="brand-github" /></span></f:if>{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
                 </div>
             </f:if>
         </div>

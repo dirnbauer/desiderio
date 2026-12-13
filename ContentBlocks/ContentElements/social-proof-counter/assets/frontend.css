@@ -5,7 +5,7 @@
 .social-proof-counter__row--stacked { flex-direction: column; align-items: center; }
 .social-proof-counter__row--inline .social-proof-counter__item + .social-proof-counter__item { border-inline-start: 1px solid var(--border); padding-inline-start: var(--d-spacing-xl); }
 @media (max-width: 640px) {
-    .social-proof-counter__row { gap: var(--d-spacing-lg); }
+    .social-proof-counter__row { gap: var(--d-flow-grid); }
     .social-proof-counter__row--inline .social-proof-counter__item + .social-proof-counter__item { border-inline-start: none; padding-inline-start: 0; }
 }
 /* Side by side the counters take equal columns, so the separators fall at

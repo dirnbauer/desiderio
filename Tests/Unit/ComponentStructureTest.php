@@ -8,16 +8,16 @@ use PHPUnit\Framework\TestCase;
 
 final class ComponentStructureTest extends TestCase
 {
-    private const int EXPECTED_TOTAL = 63;
+    private const int EXPECTED_TOTAL = 67;
     private const string COMPONENTS_DIR = __DIR__ . '/../../Resources/Private/Components';
     private const array EXPECTED_ATOMS = [
-        'AspectRatio', 'Avatar', 'Badge', 'Button', 'ControlClass', 'Icon', 'Image', 'Input',
-        'Label', 'Link', 'Progress', 'ScrollArea', 'Select', 'Separator',
-        'Skeleton', 'Textarea', 'Typography',
+        'AspectRatio', 'Avatar', 'Badge', 'Button', 'ControlClass', 'File', 'Icon', 'Image', 'Input',
+        'Label', 'Link', 'Progress', 'ScrollArea', 'SearchInput', 'Select', 'Separator',
+        'Skeleton', 'Textarea', 'Typography', 'Typolink',
     ];
     private const array EXPECTED_MOLECULES = [
         'Accordion', 'AccordionItem', 'Alert', 'AlertDescription', 'AlertTitle',
-        'Card', 'CardContent', 'CardFooter', 'CardHeader', 'CheckboxControl', 'CheckedListItem', 'Field',
+        'Card', 'CardContent', 'CardFooter', 'CardHeader', 'CheckboxControl', 'CheckedListItem', 'DismissButton', 'Field',
         'FieldGroup', 'FieldLabel', 'FieldLegend', 'FieldSet', 'FormRenderer', 'Lightbox', 'OptionLabel',
         'RadioControl', 'SelectNative', 'Table', 'TableCell', 'TableHeader', 'TableRow',
         'Tabs', 'TabsContent', 'TabsList', 'TabsTrigger',
@@ -35,8 +35,8 @@ final class ComponentStructureTest extends TestCase
         $organismDirectories = glob(self::COMPONENTS_DIR . '/Organism/*', GLOB_ONLYDIR);
         $organisms = is_array($organismDirectories) ? $organismDirectories : [];
 
-        self::assertCount(17, $atoms, 'Expected 17 atoms');
-        self::assertCount(38, $molecules, 'Expected 38 molecules');
+        self::assertCount(20, $atoms, 'Expected 20 atoms');
+        self::assertCount(39, $molecules, 'Expected 39 molecules');
         self::assertCount(4, $layouts, 'Expected 4 layouts');
         self::assertCount(4, $organisms, 'Expected 4 organisms');
         self::assertSame(self::EXPECTED_TOTAL, count($atoms) + count($molecules) + count($layouts) + count($organisms));

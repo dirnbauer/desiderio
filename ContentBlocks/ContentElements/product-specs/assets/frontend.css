@@ -1,4 +1,4 @@
-.product-specs__intro { margin-block-end: var(--d-spacing-xl); }
+.product-specs__intro { margin-block-end: var(--d-flow-group); }
 .product-specs__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); }
 .product-specs__headline { margin-block-start: var(--d-spacing-xs); }
 .product-specs__description { color: var(--muted-foreground); max-width: 65ch; }

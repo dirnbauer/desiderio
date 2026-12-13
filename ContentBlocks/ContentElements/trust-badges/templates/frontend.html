@@ -29,7 +29,7 @@
                             <f:if condition="{badge.image}">
                                 <span class="trust-badges__icon">
                                     <f:for each="{badge.image}" as="fileReference">
-                                        <f:image image="{fileReference}" width="240m" height="160m" alt="{fileReference.alternative}" class="trust-badges__icon-img" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'240m\', height: \'160m\')} 1x, {f:uri.image(image: fileReference, width: \'480m\', height: \'320m\')} 2x'}" loading="lazy" decoding="async"/>
+                                        <d:atom.image image="{fileReference}" width="240m" height="160m" alt="{fileReference.alternative}" class="trust-badges__icon-img" densities="1,2"/>
                                     </f:for>
                                 </span>
                             </f:if>

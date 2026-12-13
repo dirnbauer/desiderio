@@ -56,8 +56,8 @@ final class TrendAndImagePriorityTest extends TestCase
         self::assertStringContainsString('xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"', $template);
         self::assertStringContainsString('<f:variable name="imageLoading" value="lazy"/>', $template);
         self::assertStringContainsString('<f:if condition="{dv:opensPage(record: data)}">', $template);
-        self::assertStringContainsString("{decoding: 'async', fetchpriority: 'high'}", $template);
-        self::assertStringContainsString('loading="{imageLoading}" additionalAttributes="{imageAttributes}"', $template);
+        self::assertStringContainsString('<f:variable name="imagePriority" value="high"/>', $template);
+        self::assertStringContainsString('loading="{imageLoading}" fetchpriority="{imagePriority}"', $template);
         self::assertStringNotContainsString('loading="lazy"', $template);
     }
 

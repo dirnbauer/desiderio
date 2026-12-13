@@ -1,6 +1,6 @@
 .accordion-section__headline {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .accordion {
     width: min(100%, 42rem);

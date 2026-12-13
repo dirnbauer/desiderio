@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: center;
     min-height: 3.5rem;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     padding-inline: var(--d-spacing-md);
 }
 /* The company logo rests in greyscale and shows its colours while the quote
@@ -36,7 +36,7 @@
    quotation marks in the page language (open-quote follows the lang
    attribute). While the Visual Editor edits the quote the marks step aside,
    so the editable text is not framed by stray lines. */
-.testimonial-featured__quote { font-size: var(--d-text-2xl); line-height: var(--d-leading-normal); font-style: italic; margin-block-end: var(--d-spacing-xl); text-wrap: balance; }
+.testimonial-featured__quote { font-size: var(--d-text-2xl); line-height: var(--d-leading-normal); font-style: italic; margin-block-end: var(--d-flow-group); text-wrap: balance; }
 .testimonial-featured__quote::before { content: open-quote; }
 .testimonial-featured__quote::after { content: close-quote; }
 .testimonial-featured__quote:has(> ve-editable-text)::before,

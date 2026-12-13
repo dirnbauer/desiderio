@@ -17,7 +17,7 @@
                 </f:if>
                 <f:if condition="{data.primary_button_text} && {data.primary_button_link}">
                     <d:molecule.actionGroup class="hero-testimonial__actions">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.primary_button_link.url)}" target="{data.primary_button_link.target}" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
+                        <d:atom.button typolink="{data.primary_button_link}" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
                     </d:molecule.actionGroup>
                 </f:if>
             </div>
@@ -31,7 +31,7 @@
                         <f:if condition="{data.author_image}">
                             <span class="hero-testimonial__avatar">
                                 <f:for each="{data.author_image}" as="image">
-                                    <f:image image="{image}" width="48c" height="48c" class="hero-testimonial__avatar-image" alt="{image.alternative}" additionalAttributes="{srcset: '{f:uri.image(image: image, width: \'48c\', height: \'48c\')} 1x, {f:uri.image(image: image, width: \'96c\', height: \'96c\')} 2x'}" loading="lazy" decoding="async"/>
+                                    <d:atom.image image="{image}" width="48c" height="48c" class="hero-testimonial__avatar-image" alt="{image.alternative}" densities="1,2"/>
                                 </f:for>
                             </span>
                         </f:if>

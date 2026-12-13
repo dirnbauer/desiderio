@@ -1,14 +1,16 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+<html xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
+<f:asset.css identifier="d-card-overlay" href="{cb:assetPath()}/frontend.css"/>
+
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="card-overlay-section">
     <d:layout.container>
-        <article class="group relative flex min-h-[22rem] items-end overflow-hidden rounded-xl bg-muted shadow-[var(--d-surface-shadow)] ring-1 ring-foreground/10 md:min-h-[30rem]">
+        <article class="group relative flex card-overlay__surface items-end overflow-hidden rounded-xl bg-muted shadow-[var(--d-surface-shadow)] ring-1 ring-foreground/10">
             <f:if condition="{data.image.0}">
                 <f:comment>On a phone the card is nearly square (min-height) and crops a wide picture: it needs about 1.6 times the screen width.</f:comment>
-                <f:image image="{data.image.0}" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" maxWidth="1600" srcset="{dv:imageSrcset(image: data.image.0, maxWidth: 1600, densities: '1,0.5,1.5,2')}" sizes="(min-width: 1280px) 1216px, (max-width: 768px) 160vw, 100vw" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full border-0 object-cover shadow-none"/>
+                <d:atom.image image="{data.image.0}" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" maxWidth="1600" densities="1,0.5,1.5,2" sizes="(min-width: 1280px) 1216px, (max-width: 768px) 160vw, 100vw" class="absolute inset-0 h-full w-full border-0 object-cover shadow-none"/>
             </f:if>
             <f:switch expression="{data.overlay_intensity}">
                 <f:case value="light"><div class="absolute inset-0 z-10 bg-gradient-to-tr from-foreground/75 via-foreground/35 to-foreground/0" aria-hidden="true"></div></f:case>
@@ -26,7 +28,7 @@
                     <d:atom.typography tag="div" variant="p" class="max-w-xl text-base/7 text-background/90 [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_p]:m-0 [&_strong]:font-semibold [&_p+p]:mt-3 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5">{data -> f:render.text(field: 'description')}</d:atom.typography>
                 </f:if>
                 <f:if condition="{data.link.url}">
-                    <d:atom.button href="{f:uri.typolink(parameter: data.link.url)}" target="{data.link.target}" size="lg" class="mt-2 w-fit">
+                    <d:atom.button typolink="{data.link}" size="lg" class="mt-2 w-fit">
                         <span>{data -> f:render.text(field: 'link_text')}</span>
                         <span class="transition-transform duration-(--d-motion-fast) ease-(--d-ease) group-hover/button:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true">&rarr;</span>
                     </d:atom.button>{data -> f:render.link(field: 'link')}

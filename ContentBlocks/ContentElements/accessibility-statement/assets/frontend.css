@@ -17,7 +17,7 @@
    refinements win whichever stylesheet the page loads last. */
 .a11y-statement .a11y-statement__content > *:first-child { margin-top: 0; }
 .a11y-statement .a11y-statement__content h3 { font-size: var(--d-text-base); font-weight: var(--d-weight-semibold); color: var(--foreground); margin-block: var(--d-spacing-lg) var(--d-spacing-xs); }
-.a11y-statement .a11y-statement__content :is(ul, ol) { padding-inline-start: 1.25em; }
+.a11y-statement .a11y-statement__content :is(ul, ol) { padding-inline-start: var(--d-list-inset); }
 .a11y-statement .a11y-statement__content li { margin-block-end: var(--d-spacing-xs); }
 .a11y-statement .a11y-statement__content a { color: var(--d-link, var(--primary)); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 
@@ -102,7 +102,7 @@
 }
 
 .a11y-statement .a11y-statement__content .ck.ck-content.ck-editor__editable.ck-editor__editable_inline :is(ul, ol) {
-    padding-inline-start: 1.25em;
+    padding-inline-start: var(--d-list-inset);
 }
 
 .a11y-statement .a11y-statement__content .ck.ck-content.ck-editor__editable.ck-editor__editable_inline li {

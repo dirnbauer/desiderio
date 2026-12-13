@@ -21,7 +21,7 @@
                         <div class="pricing-usage__card-desc d-richtext">{item -> f:render.text(field: 'description')}</div>
                     </f:if>
                     <f:if condition="{item.link.url}">
-                        <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="pricing-usage__link">
+                        <d:atom.link typolink="{item.link}" variant="muted" class="pricing-usage__link">
                             <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:view_details" default="View details"/><span class="sr-only"> – {item.title}</span></span>
                             <d:atom.icon name="arrow-right" size="sm" class="pricing-usage__arrow" />
                         </d:atom.link>

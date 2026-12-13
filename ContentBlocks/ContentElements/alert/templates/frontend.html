@@ -22,9 +22,7 @@
         </div>
     </div>
     <f:if condition="{data.show_close_button}">
-        <button type="button" class="alert__close" data-d-dismiss aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:aria.dismiss', default: 'Dismiss this notice')}">
-            <d:atom.icon name="x" size="sm" />
-        </button>
+        <d:molecule.dismissButton class="alert__close" />
     </f:if>
 </f:variable>
 

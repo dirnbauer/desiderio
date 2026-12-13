@@ -30,8 +30,8 @@ What is included
     *   - Layer
         - Contents
     *   - Components
-        - 17 atoms, 35 molecules, 4 layout primitives and 4 organisms —
-          60 typed Fluid components (:ref:`developer-atomic-design`).
+        - 20 atoms, 39 molecules, 4 layout primitives and 4 organisms —
+          67 typed Fluid components (:ref:`developer-atomic-design`).
     *   - Content Blocks
         - 244 editor-facing elements grouped for heroes, features, data,
           conversion, editorial, media, social proof, navigation, forms and

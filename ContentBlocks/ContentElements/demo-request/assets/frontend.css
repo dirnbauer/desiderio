@@ -37,7 +37,7 @@
     display: inline-flex;
     flex-shrink: 0;
     /* Optically center the icon on the first text line. */
-    margin-block-start: 0.125em;
+    margin-block-start: var(--d-icon-offset);
     color: var(--d-success);
 }
 .demo-request__image {

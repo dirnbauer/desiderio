@@ -2,7 +2,7 @@
     margin-block-end: var(--d-spacing-sm);
 }
 .how-to-steps__intro {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
 }
 .how-to-steps__list {
@@ -162,7 +162,7 @@
     font-size: inherit;
 }
 .how-to-steps__text.d-richtext :not(pre) > code {
-    padding: 0.1em 0.3em;
+    padding: calc(var(--d-inline-inset) / 3) var(--d-inline-inset);
     border-radius: var(--d-radius-sm);
     background: var(--muted);
     color: var(--foreground);
@@ -278,7 +278,7 @@
 }
 
 .how-to-steps__text.d-richtext .ck.ck-content.ck-editor__editable.ck-editor__editable_inline :not(pre) > code {
-    padding: 0.1em 0.3em;
+    padding: calc(var(--d-inline-inset) / 3) var(--d-inline-inset);
     border-radius: var(--d-radius-sm);
     background: var(--muted);
     color: var(--foreground);

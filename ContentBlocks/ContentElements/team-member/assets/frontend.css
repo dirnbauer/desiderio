@@ -1,7 +1,7 @@
 .team-member__layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     align-items: start;
 }
 @media (min-width: 768px) {

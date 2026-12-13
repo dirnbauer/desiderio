@@ -4,6 +4,19 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.41.0] — 2026-12-13
+
+### Added
+
+- The Image atom supports TYPO3 file references, responsive image candidates and crop variants alongside existing URL calls.
+- File and Typolink atoms use TYPO3's link generation. Button and Link accept a complete TypolinkParameter as an alternative to href.
+- Shared SearchInput and DismissButton components bring the library to 67 components.
+
+### Changed
+
+- The content elements share density-aware spacing for related content, grids and groups. TYPO3 frame settings still control the outer margins.
+- File downloads use FAL metadata for the size when the editor leaves it empty.
+
 ## [4.40.0] — 2026-12-09
 
 ### Fixed

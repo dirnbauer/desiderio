@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -13,7 +12,7 @@
                 <f:if condition="{product.image}">
                     <div class="product-grid__media">
                         <f:for each="{product.image}" as="fileReference">
-                            <f:image image="{fileReference}" maxWidth="400" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 400)}" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative -> f:or(alternative: product.name)}" class="product-grid__image" loading="lazy" decoding="async"/>
+                            <d:atom.image image="{fileReference}" maxWidth="400" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative -> f:or(alternative: product.name)}" class="product-grid__image"/>
                         </f:for>
                     </div>
                 </f:if>
@@ -24,7 +23,7 @@
                         <p class="product-grid__desc">{product -> f:render.text(field: 'description_text')}</p>
                     </f:if>
                     <f:if condition="{product.link.url}">
-                        <d:atom.link href="{f:uri.typolink(parameter: product.link.url)}" target="{product.link.target}" variant="muted" class="product-grid__link">
+                        <d:atom.link typolink="{product.link}" variant="muted" class="product-grid__link">
                             <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:view_product" default="View product"/><span class="sr-only"> – {product.name}</span></span>
                             <span class="product-grid__arrow" aria-hidden="true">&rarr;</span>
                         </d:atom.link>

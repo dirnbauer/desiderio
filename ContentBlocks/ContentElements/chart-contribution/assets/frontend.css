@@ -9,7 +9,7 @@
     padding: var(--d-spacing-lg);
     display: flex;
     flex-direction: column;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     max-width: 100%;
     overflow: hidden;
     /* Same lift as the other chart cards on the page. */
@@ -40,7 +40,7 @@
     flex-shrink: 0;
     font-size: var(--d-text-xs);
     font-weight: var(--d-weight-semibold);
-    padding: 0.35rem var(--d-spacing-sm);
+    padding: calc(var(--d-spacing-sm) / 2) var(--d-spacing-sm);
     border-radius: var(--d-radius-full);
     border: 1px solid var(--border);
     background: var(--secondary);

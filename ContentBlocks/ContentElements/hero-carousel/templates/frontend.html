@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -43,7 +42,7 @@
                             <d:atom.typography tag="div" class="hero-carousel__description d-richtext">{slide -> f:render.text(field: 'description')}</d:atom.typography>
                         </f:if>
                         <f:if condition="{slide.button_text}">
-                            <d:atom.button href="{f:uri.typolink(parameter: slide.button_link.url)}" target="{slide.button_link.target}" variant="default" size="lg">{slide -> f:render.text(field: 'button_text')}</d:atom.button>{slide -> f:render.link(field: 'button_link')}
+                            <d:atom.button typolink="{slide.button_link}" variant="default" size="lg">{slide -> f:render.text(field: 'button_text')}</d:atom.button>{slide -> f:render.link(field: 'button_link')}
                         </f:if>
                     </div>
                     <f:if condition="{slide.image}">
@@ -51,21 +50,19 @@
                             <f:for each="{slide.image}" as="image">
                                 <f:if condition="{iter.isFirst}">
                                     <f:then>
-                                        <f:image image="{image}"
+                                        <d:atom.image image="{image}"
                                                  class="hero-carousel__image"
                                                  alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
-                                                 maxWidth="800" srcset="{dv:imageSrcset(image: image, maxWidth: 800)}" sizes="(min-width: 1280px) 582px, 100vw"
+                                                 maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"
                                                  loading="eager"
                                                  fetchpriority="high"
-                                                 decoding="async"/>
+                                                />
                                     </f:then>
                                     <f:else>
-                                        <f:image image="{image}"
+                                        <d:atom.image image="{image}"
                                                  class="hero-carousel__image"
                                                  alt="{f:if(condition: image.alternative, then: image.alternative, else: slide.title)}"
-                                                 maxWidth="800" srcset="{dv:imageSrcset(image: image, maxWidth: 800)}" sizes="(min-width: 1280px) 582px, 100vw"
-                                                 loading="lazy"
-                                                 decoding="async"/>
+                                                 maxWidth="800" sizes="(min-width: 1280px) 582px, 100vw"/>
                                     </f:else>
                                 </f:if>
                             </f:for>

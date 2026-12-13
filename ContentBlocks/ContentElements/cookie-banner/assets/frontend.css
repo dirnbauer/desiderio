@@ -45,7 +45,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     flex-wrap: wrap;
 }
 

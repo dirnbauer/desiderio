@@ -1,0 +1,8 @@
+<f:argument name="file" type="object" />
+<f:argument name="download" type="bool" optional="{true}" default="{true}" />
+<f:argument name="filename" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+
+<f:comment>Leave public and signed dumpFile links, filename validation and fallback labels to TYPO3.</f:comment>
+<f:link.file file="{file}" download="{download}" filename="{filename}" class="{class}" additionalAttributes="{attributes}"><f:slot /></f:link.file>

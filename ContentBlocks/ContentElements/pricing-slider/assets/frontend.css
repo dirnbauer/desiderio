@@ -1,4 +1,4 @@
-.pricing-slider__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.pricing-slider__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .pricing-slider__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); }
 .pricing-slider__headline { margin-block-start: var(--d-spacing-xs); }
 .pricing-slider__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; }
@@ -72,7 +72,7 @@
 /* Result: the chosen tier and the request action. */
 .pricing-slider__result {
     display: grid;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     margin-block-start: var(--d-spacing-lg);
     padding-block-start: var(--d-spacing-lg);
     border-block-start: 1px solid var(--border);

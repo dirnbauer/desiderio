@@ -1,5 +1,5 @@
 .footer-brand { padding-block: var(--d-spacing-2xl); border-top: 1px solid var(--border); }
-.footer-brand__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--d-spacing-lg); }
+.footer-brand__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--d-flow-grid); }
 .footer-brand__identity { display: flex; flex-direction: column; align-items: center; gap: var(--d-spacing-xs); }
 .footer-brand__lockup { display: inline-flex; align-items: center; justify-content: center; gap: var(--d-spacing-sm); }
 .footer-brand__logo {

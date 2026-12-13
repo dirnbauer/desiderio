@@ -35,7 +35,7 @@
                             <f:variable name="track" value="{di:captionTrack(filename: captionTrack.properties.name)}"/>
                             <track kind="captions" src="{captionTrack.publicUrl}" srclang="{track.language}" label="{track.label}" {f:if(condition: track.selected, then: 'default')}/>
                         </f:for>
-                        <a href="{data.video_file.0.publicUrl}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video_download"/></a>
+                        <d:atom.file file="{data.video_file.0}" download="{false}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video_download"/></d:atom.file>
                     </video>
                     <f:comment>
                         Browsers start a video by itself only without sound, until the

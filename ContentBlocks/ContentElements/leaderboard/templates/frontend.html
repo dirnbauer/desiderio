@@ -33,7 +33,7 @@
                                     <f:if condition="{item.image}">
                                         <f:then>
                                             <f:for each="{item.image}" as="file">
-                                                <f:image image="{file}" alt="{file.alternative}" width="96c" height="96c" loading="lazy" decoding="async" additionalAttributes="{srcset: '{f:uri.image(image: file, width: \'96c\', height: \'96c\')} 1x, {f:uri.image(image: file, width: \'192c\', height: \'192c\')} 2x'}"/>
+                                                <d:atom.image image="{file}" alt="{file.alternative}" width="96c" height="96c" densities="1,2"/>
                                             </f:for>
                                         </f:then>
                                         <f:else>

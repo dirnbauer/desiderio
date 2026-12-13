@@ -1,7 +1,7 @@
 # Desiderio
 
 A TYPO3 v14.3 theme extension: a shadcn/ui-inspired **Fluid 5 component
-library** (17 atoms, 38 molecules, 4 layouts, 4 organisms), 244 Desiderio Content Blocks,
+library** (20 atoms, 39 molecules, 4 layouts, 4 organisms), 244 Desiderio Content Blocks,
 page templates, optional Blog/News/Solr/Powermail overrides, and a runtime
 theme system driven by TYPO3 site settings.
 
@@ -63,9 +63,8 @@ fonts and the Visual Editor behaviour are documented in
 ## Use
 
 Editors pick elements in the "Add content" panel, which shows a rendered
-preview per element and a typo-tolerant search. Content elements compose the
-Fluid components instead of one-off markup, so they follow the active preset
-and dark mode automatically.
+preview per element and a typo-tolerant search. Each element uses shared Fluid components.
+Templates can add semantic HTML and local styles for their own layout.
 
 Seed demo content and the element library with the console commands:
 

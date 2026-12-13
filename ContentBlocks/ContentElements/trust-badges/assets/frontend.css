@@ -4,7 +4,7 @@
 .trust-badges__description { font-size: var(--d-text-sm); color: var(--muted-foreground); }
 /* Equal columns, so five checks sit in one row on a desktop instead of
    four plus an orphan. */
-.trust-badges__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--d-spacing-lg); }
+.trust-badges__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--d-flow-grid); }
 .trust-badges__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--d-spacing-xs); min-width: 0; }
 /* A check or standard as a round seal in the theme's primary colour. */
 .trust-badges__seal {

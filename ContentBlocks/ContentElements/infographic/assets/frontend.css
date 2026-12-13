@@ -1,7 +1,7 @@
 .infographic__intro {
     max-width: 48rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     text-align: center;
 }
 
@@ -18,12 +18,12 @@
 .infographic__steps--horizontal {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 
 .infographic__steps--vertical {
     display: grid;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     max-width: 52rem;
     margin-inline: auto;
 }

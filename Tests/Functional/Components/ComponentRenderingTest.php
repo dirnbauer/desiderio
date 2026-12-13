@@ -7,7 +7,9 @@ namespace Webconsulting\Desiderio\Tests\Functional\Components;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContextFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -91,6 +93,11 @@ final class ComponentRenderingTest extends FunctionalTestCase
             self::markTestSkipped($component . ': ' . $skip);
         }
         $arguments = array_map(static fn(mixed $value): mixed => $value instanceof \Closure ? $value() : $value, $arguments);
+        if ($component === 'atom.file') {
+            $file = self::createStub(FileInterface::class);
+            $file->method('getPublicUrl')->willReturn('/files/guide.pdf');
+            $arguments['file'] = $file;
+        }
         $source = $this->callSite($component, $arguments, $slots);
         $renderingContext = $this->get(RenderingContextFactory::class)->create([], $this->frontendRequest());
         $view = new TemplateView($renderingContext);
@@ -100,6 +107,15 @@ final class ComponentRenderingTest extends FunctionalTestCase
         $rendered = $view->render();
 
         self::assertIsString($rendered);
+        if ($component === 'atom.file') {
+            self::assertStringContainsString('href="/files/guide.pdf"', $rendered);
+            self::assertStringContainsString('download=', $rendered);
+        }
+        if ($component === 'atom.typolink') {
+            self::assertStringContainsString('target="_blank"', $rendered);
+            self::assertStringContainsString('title="Read more"', $rendered);
+            self::assertStringContainsString('class="docs"', $rendered);
+        }
     }
 
     #[Test]
@@ -125,10 +141,11 @@ final class ComponentRenderingTest extends FunctionalTestCase
             'websiteTitle' => 'Desiderio',
             'languages' => [['languageId' => 0, 'title' => 'English', 'locale' => 'en_US.UTF-8', 'base' => '/']],
         ]);
-        return new ServerRequest('https://example.com/', 'GET')
+        $request = new ServerRequest('https://example.com/', 'GET')
             ->withAttribute('applicationType', SystemEnvironmentBuilder::REQUESTTYPE_FE)
             ->withAttribute('site', $site)
             ->withAttribute('language', $site->getDefaultLanguage());
+        return $request->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
     }
 
     /**

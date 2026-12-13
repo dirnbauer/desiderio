@@ -609,7 +609,10 @@ function renderBadge(array $recipe, string $header): string
 
 function renderButton(array $recipe, string $header): string
 {
-    return $header
+    return '<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"' . "\n"
+        . '      data-namespace-typo3-fluid="true">' . "\n"
+        . '<f:argument name="typolink" type="mixed" optional="{true}" />' . "\n"
+        . $header
         . '<f:argument name="variant" type="string" optional="{true}" default="default" />' . "\n"
         . '<f:argument name="size" type="string" optional="{true}" default="default" />' . "\n"
         . '<f:argument name="href" type="string" optional="{true}" default="" />' . "\n"
@@ -625,13 +628,17 @@ function renderButton(array $recipe, string $header): string
         . renderSwitch('size', $recipe['sizes'])
         . "\n"
         . '<f:variable name="btnClass" value="{base} {variantClass -> f:format.trim()} {sizeClass -> f:format.trim()} {class}" />' . "\n\n"
-        . '<f:if condition="{href}">' . "\n"
+        . '<f:if condition="{typolink}">' . "\n"
         . '    <f:then>' . "\n"
+        . '        <d:atom.typolink parameter="{typolink}" class="{btnClass -> f:format.trim()}" target="{target}"' . "\n"
+        . '                         attributes="{f:merge(array: {data-slot: \'button\', data-variant: variant, data-size: size}, with: attributes)}"><f:slot /></d:atom.typolink>' . "\n"
+        . '    </f:then>' . "\n"
+        . '    <f:else if="{href}">' . "\n"
         . '        <f:variable name="rel" value="{f:if(condition: \'{target} == \\\'_blank\\\'\', then: \'noopener noreferrer\', else: \'\')}" />' . "\n"
         . sprintf('        <a href="{href}" class="{btnClass -> f:format.trim()}" target="{target}" rel="{rel}" data-slot="button" data-variant="{variant}" data-size="{size}"%s>', extraAttributes()) . "\n"
         . '            <f:slot />' . "\n"
         . '        </a>' . "\n"
-        . '    </f:then>' . "\n"
+        . '    </f:else>' . "\n"
         . '    <f:else>' . "\n"
         . '        <f:if condition="{disabled}">' . "\n"
         . '            <f:then>' . "\n"
@@ -646,7 +653,8 @@ function renderButton(array $recipe, string $header): string
         . '            </f:else>' . "\n"
         . '        </f:if>' . "\n"
         . '    </f:else>' . "\n"
-        . '</f:if>' . "\n";
+        . '</f:if>' . "\n"
+        . '</html>' . "\n";
 }
 
 function renderInput(string $class, string $header): string

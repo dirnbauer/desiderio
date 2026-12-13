@@ -32,7 +32,7 @@
                         </div>
                         <f:if condition="{item.link.url} && {item.link_text}">
                             <d:molecule.actionGroup class="timeline__actions">
-                                <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="timeline__link">{item -> f:render.text(field: 'link_text')}</d:atom.link>
+                                <d:atom.link typolink="{item.link}" variant="muted" class="timeline__link">{item -> f:render.text(field: 'link_text')}</d:atom.link>
                             </d:molecule.actionGroup>
                         </f:if>
                     </d:molecule.card>

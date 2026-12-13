@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
  *  A1 layer graph: atoms use no molecules/organisms, molecules no organisms,
  *     layouts neither
  *  A2 organisms are composed only by page templates, presets and organisms
- *  A3 every content element renders through >= 1 d: component inside a
+ *  A3 every content element uses at least one atom or molecule inside a
  *     d:layout.section root and renders no partials
  *  A4 no raw atomic markup (button/card/badge/heading signatures, inline SVG
  *     icons) outside the component library
@@ -149,8 +149,14 @@ final class AtomicDesignConformanceTest extends TestCase
             $path = $this->relative($absolute);
             $element = basename(dirname($absolute, 2));
             $source = $this->stripComments((string)file_get_contents($absolute));
-            if (preg_match('/<d:[a-z]+\.[a-zA-Z]+/', $source) !== 1) {
-                $violations[] = $this->finding($path, 'A3', 'uses no d: component');
+            if (preg_match('/<d:(?:atom|molecule)\.[a-zA-Z]+/', $source) !== 1) {
+                $violations[] = $this->finding($path, 'A3', 'uses no atom or molecule');
+            }
+            if (preg_match('/<f:image\b|<f:link\.(?:file|typolink)\b|<a\b[^>]*href="\{[^"]*\.publicUrl\}/i', $source) === 1) {
+                $violations[] = $this->finding($path, 'A3', 'use Image, File or Typolink for rendered media and links');
+            }
+            if (preg_match('/f:uri\.typolink\(parameter:\s*[\w.]+\.url\)/', $source) === 1) {
+                $violations[] = $this->finding($path, 'A3', 'pass the complete TYPO3 link parameter');
             }
             if (!in_array($element, self::NON_SECTION_ELEMENTS, true) && !str_contains($source, '<d:layout.section')) {
                 $violations[] = $this->finding($path, 'A3', 'has no d:layout.section root');

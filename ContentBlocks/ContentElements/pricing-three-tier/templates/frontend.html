@@ -65,8 +65,7 @@
                         <f:if condition="{tier.button_text} && {tier.button_link.url}">
                             <d:molecule.cardFooter class="pricing-three-tier__footer">
                                 <d:atom.button
-                                    href="{f:uri.typolink(parameter: tier.button_link.url)}"
-                                    target="{tier.button_link.target}"
+                                    typolink="{tier.button_link}"
                                     variant="{f:if(condition: tier.is_recommended, then: 'default', else: 'outline')}"
                                     class="pricing-three-tier__button"
                                     attributes="{aria-describedby: 'pricing-three-tier-{data.uid}-name-{iter.cycle}'}"

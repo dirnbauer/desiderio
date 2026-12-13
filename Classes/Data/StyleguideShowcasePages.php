@@ -502,19 +502,19 @@ final class StyleguideShowcasePages
                     'header' => 'Components, themes and quality checks',
                     'columns' => '3',
                     'items' => [
-                        ['title' => 'Fluid 5.3 components', 'content' => '63 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
+                        ['title' => 'Fluid 5.3 components', 'content' => '67 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
                         ['title' => 'Runtime theme engine', 'content' => '15 presets of OKLCH design tokens switch per site or per page tree, without a rebuild. A contrast solver meets WCAG 2.2 in light and dark mode.', 'link' => '{{page:themes}}'],
                         ['title' => 'Measured quality', 'content' => 'PHPStan level 8, unit and functional tests on PHP 8.4 and 8.5, and a template audit. CI fails when the generated CSS no longer matches the templates.', 'link' => 'https://github.com/dirnbauer/desiderio/actions/workflows/ci.yml'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_featurecards', [
                     'eyebrow' => 'Architecture',
-                    'header' => 'Built from 63 typed components',
-                    'subheadline' => 'Every element is assembled from Fluid 5 components with typed arguments. Small parts make up larger ones, and nothing is styled twice.',
+                    'header' => 'Built from 67 typed components',
+                    'subheadline' => 'All 244 content elements use shared Fluid components. Each can add the HTML and CSS its layout needs.',
                     'items' => [
-                        ['title' => '17 atoms', 'description' => 'Button, badge, input, icon, avatar and text. They use only design tokens, so a new preset changes all of them.'],
-                        ['title' => '38 molecules', 'description' => 'Cards, accordions, tabs, tables, alerts and form fields, built from atoms. Your own elements can use them too.'],
-                        ['title' => '4 layouts', 'description' => 'Section, container, grid and stack handle spacing and container queries. No element needs its own margins.'],
+                        ['title' => '20 atoms', 'description' => 'Images use the crop you set in TYPO3. File links respect storage settings. Typolinks keep the title, target and parameters you enter.'],
+                        ['title' => '39 molecules', 'description' => 'Cards, accordions, tabs, tables, alerts and form fields, built from atoms. Your own elements can use them too.'],
+                        ['title' => '4 layouts', 'description' => 'Editors set the space before and after each section. The layout sets the padding. Shared spacing tokens keep text, cards and buttons in step.'],
                         ['title' => '4 organisms', 'description' => 'Site header, footer, breadcrumb and page header. Page templates only arrange organisms and content areas.'],
                         ['title' => '244 content elements', 'description' => 'Heroes, pricing tables, dashboards and footers use the same components. That is why one audit can check all of them on every commit.'],
                     ],
@@ -539,7 +539,7 @@ final class StyleguideShowcasePages
                     'header' => 'Fluid and Content Blocks',
                     'columns' => '2',
                     'items' => [
-                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 63 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
+                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 67 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
                         ['title' => 'Content Blocks — thank you, Nikita Hovratov', 'content' => 'All 244 Desiderio elements are Content Blocks. Nikita Hovratov made it possible to define an element in one schema file, with database columns and a backend preview created from it.', 'link' => 'https://github.com/nhovratov'],
                     ],
                 ]),
@@ -623,7 +623,7 @@ final class StyleguideShowcasePages
                     'items' => [
                         ['term' => 'Preset', 'definition' => 'A complete set of design decisions (colours, radius, fonts and density), stored as OKLCH tokens and switched at runtime. Design one on the shadcn/ui create page or pick a house preset.'],
                         ['term' => 'Token', 'definition' => 'A named CSS custom property, such as --primary or --radius, that every component uses. Change the token and every component follows.'],
-                        ['term' => 'Atom, molecule, layout, organism', 'definition' => 'The four layers of Fluid 5 components (17 + 37 + 4 + 4). All 244 content elements are built from them, and they use only design tokens.'],
+                        ['term' => 'Atom, molecule, layout, organism', 'definition' => '20 atoms, 39 molecules, 4 layouts and 4 organisms. Content elements combine the first three. Page templates add the header, footer and other organisms.'],
                         ['term' => 'Content Block', 'definition' => 'A TYPO3 content element defined in one schema file, with database columns and a backend preview created from it. Desiderio ships 244 of them.'],
                         ['term' => 'ICU MessageFormat', 'definition' => 'The translation syntax for plurals and dates. It makes "1 result" and "12 results" correct in every included language.'],
                     ],

@@ -31,7 +31,7 @@ final class FeatureVideoAccessibilityTest extends TestCase
         self::assertStringContainsString('<track kind="captions"', $template);
         self::assertStringContainsString('src="{captionTrack.publicUrl}"', $template);
         self::assertStringContainsString('srclang="{track.language}" label="{track.label}"', $template);
-        self::assertStringContainsString('<a href="{data.video_file.0.publicUrl}">', $template);
+        self::assertStringContainsString('<d:atom.file file="{data.video_file.0}" download="{false}">', $template);
         // The opening tag runs to the first <source>: a Fluid "->" inside it ends a [^>]* match early.
         self::assertSame(1, preg_match('/<video\b.*?(?=<source)/s', $template, $videoTag));
         // No native autoplay attribute: it would ignore reduced motion. A

@@ -1,6 +1,6 @@
 .feature-numbered__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
     margin-inline: auto;
 }
@@ -13,7 +13,7 @@
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 /* Four or ten items (count % 3 == 1, even): two columns instead of a lone
    last item. Above 64rem the modern base (22-modern-base.css, section 7)

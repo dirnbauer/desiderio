@@ -1,6 +1,7 @@
-<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+<html xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
-<f:argument name="src" type="string" />
+<f:argument name="src" type="string" optional="{true}" default="" />
 <f:argument name="alt" type="string" optional="{true}" default="" />
 <f:argument name="width" type="string" optional="{true}" />
 <f:argument name="height" type="string" optional="{true}" />
@@ -8,30 +9,59 @@
 <f:argument name="class" type="string" optional="{true}" default="" />
 <f:argument name="aspectRatio" type="string" optional="{true}" />
 
-<f:if condition="{aspectRatio}">
+<f:argument name="image" type="mixed" optional="{true}" />
+<f:argument name="maxWidth" type="int" optional="{true}" />
+<f:argument name="maxHeight" type="int" optional="{true}" />
+<f:argument name="cropVariant" type="string" optional="{true}" default="default" />
+<f:argument name="crop" type="mixed" optional="{true}" />
+<f:argument name="fileExtension" type="string" optional="{true}" default="" />
+<f:argument name="sizes" type="string" optional="{true}" default="" />
+<f:argument name="densities" type="string" optional="{true}" default="1,1.5,2" />
+<f:argument name="fetchpriority" type="string" optional="{true}" default="" />
+<f:argument name="data" type="array" optional="{true}" default="{}" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+
+<f:comment>
+    FAL references keep their crop and focus area. Width candidates require a
+    sizes hint. Fixed slots use density candidates, including cropped avatars.
+    The src branch remains available for external assets and existing callers.
+</f:comment>
+<f:if condition="{image}">
     <f:then>
-        <d:atom.aspectRatio ratio="{aspectRatio}" class="w-full">
-            <img
-                src="{src}"
-                alt="{alt}"
-                width="{width}"
-                height="{height}"
-                loading="{loading}"
-                class="absolute inset-0 h-full w-full object-cover {class}"
-                data-slot="image"
-            />
-        </d:atom.aspectRatio>
+        <f:variable name="descriptor" value="{f:if(condition: sizes, then: 'w', else: 'x')}" />
+        <f:variable name="candidates" value="{dv:imageSrcset(image: image, width: width, height: height, maxWidth: maxWidth, maxHeight: maxHeight, crop: crop, cropVariant: cropVariant, fileExtension: fileExtension, densities: densities, descriptor: descriptor)}" />
+        <f:image image="{image}" width="{width}" height="{height}" maxWidth="{maxWidth}" maxHeight="{maxHeight}"
+                 crop="{crop}" cropVariant="{cropVariant}" fileExtension="{fileExtension}"
+                 alt="{alt}" loading="{loading}" decoding="async" fetchpriority="{fetchpriority}"
+                 srcset="{candidates}" sizes="{sizes}" class="{class}" data="{data}" additionalAttributes="{attributes}" />
     </f:then>
-    <f:else>
-        <img
-            src="{src}"
-            alt="{alt}"
-            width="{width}"
-            height="{height}"
-            loading="{loading}"
-            class="max-w-full h-auto {class}"
-            data-slot="image"
-        />
+    <f:else if="{src}">
+        <f:if condition="{aspectRatio}">
+            <f:then>
+                <d:atom.aspectRatio ratio="{aspectRatio}" class="w-full">
+                    <img
+                        src="{src}"
+                        alt="{alt}"
+                        width="{width}"
+                        height="{height}"
+                        loading="{loading}"
+                        class="absolute inset-0 h-full w-full object-cover {class}"
+                        data-slot="image"
+                    />
+                </d:atom.aspectRatio>
+            </f:then>
+            <f:else>
+                <img
+                    src="{src}"
+                    alt="{alt}"
+                    width="{width}"
+                    height="{height}"
+                    loading="{loading}"
+                    class="max-w-full h-auto {class}"
+                    data-slot="image"
+                />
+            </f:else>
+        </f:if>
     </f:else>
 </f:if>
 </html>

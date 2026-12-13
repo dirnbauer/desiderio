@@ -1,7 +1,7 @@
-.testimonial-grid__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.testimonial-grid__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .testimonial-grid__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); }
 .testimonial-grid__headline { margin-block-start: var(--d-spacing-xs); }
-.testimonial-grid__items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--d-spacing-lg); }
+.testimonial-grid__items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--d-flow-grid); }
 .testimonial-grid__items--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .testimonial-grid__items--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1024px) { .testimonial-grid__items--cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

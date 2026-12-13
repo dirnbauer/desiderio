@@ -15,7 +15,7 @@
                             <f:for each="{data.logo}" as="file">
                                 <f:comment>The brand name is printed right beside the mark, so the mark only speaks when the editor gave it its own alternative text; without a visible name it falls back to the reference or the element title.</f:comment>
                                 <f:variable name="logoAltFallback" value="{f:if(condition: file.alternative, then: file.alternative, else: data.header)}" />
-                                <f:image image="{file}" alt="{f:if(condition: data.brand, then: file.alternative, else: logoAltFallback)}" width="72" additionalAttributes="{srcset: '{f:uri.image(image: file, width: \'72\')} 1x, {f:uri.image(image: file, width: \'144\')} 2x'}" loading="lazy" decoding="async"/>
+                                <d:atom.image image="{file}" alt="{f:if(condition: data.brand, then: file.alternative, else: logoAltFallback)}" width="72" densities="1,2"/>
                             </f:for>
                         </div>
                     </f:if>
@@ -33,7 +33,7 @@
                         <f:for each="{data.link_items}" as="item">
                             <li{item -> f:mark.item(collection: 'desiderio_footerbrand_link_items')}>
                                 <f:if condition="{item.link}">
-                                    <f:then><d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="footer-brand__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                                    <f:then><d:atom.link typolink="{item.link}" variant="muted" class="footer-brand__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
                                     <f:else><span class="footer-brand__link">{item -> f:render.text(field: 'label')}</span></f:else>
                                 </f:if>
                             </li>

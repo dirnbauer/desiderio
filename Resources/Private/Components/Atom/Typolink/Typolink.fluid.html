@@ -1,0 +1,17 @@
+<f:argument name="parameter" type="mixed" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="target" type="string" optional="{true}" default="" />
+<f:argument name="current" type="string" optional="{true}" default="" />
+<f:argument name="title" type="string" optional="{true}" default="" />
+<f:argument name="additionalParams" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+
+<f:comment>Pass the complete TYPO3 TypolinkParameter or an encoded typolink string to core.</f:comment>
+<f:if condition="{target} == '_blank' || (!{target} && {parameter.target} == '_blank')">
+    <f:variable name="attributes" value="{f:merge(array: {rel: 'noopener noreferrer'}, with: attributes)}" />
+</f:if>
+<f:if condition="{current}">
+    <f:variable name="attributes" value="{f:merge(array: {aria-current: current, data-slot: 'link'}, with: attributes)}" />
+</f:if>
+<f:link.typolink parameter="{parameter}" class="{class}" target="{target}" title="{title}"
+                 additionalParams="{additionalParams}" additionalAttributes="{attributes}"><f:slot /></f:link.typolink>

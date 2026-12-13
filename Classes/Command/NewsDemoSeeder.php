@@ -383,7 +383,7 @@ final class NewsDemoSeeder
             ['value' => '244', 'label' => 'Content elements', 'description_text' => 'Each one has a backend preview, demo content and audited markup.'],
             ['value' => '15', 'label' => 'Theme presets', 'description_text' => 'They switch at runtime, for a whole site or for one page tree.'],
             ['value' => '8', 'label' => 'PHPStan level', 'description_text' => 'Static analysis with strict rules. CI runs on PHP 8.4 and 8.5.'],
-            ['value' => '63', 'label' => 'Fluid components', 'description_text' => '17 atoms, 38 molecules, 4 layouts and 4 organisms, all with typed arguments.'],
+            ['value' => '67', 'label' => 'Fluid components', 'description_text' => '20 atoms, 39 molecules, 4 layouts and 4 organisms, all with typed arguments.'],
             ['value' => '0', 'label' => 'Audit findings', 'description_text' => 'The template audit checks every element on each commit.'],
             ['value' => '2', 'label' => 'Colour modes', 'description_text' => 'Light and dark mode ship together, and both pass the contrast check.'],
             ['value' => '5', 'label' => 'Icon libraries', 'description_text' => 'You switch the library for the whole site. Content keeps its icon keys.'],

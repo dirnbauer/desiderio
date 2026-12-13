@@ -21,7 +21,7 @@
 .feature-stats__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     margin: 0;
 }
 .feature-stats__layout--full .feature-stats__grid {

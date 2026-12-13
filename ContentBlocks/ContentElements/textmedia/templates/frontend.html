@@ -20,16 +20,15 @@
                 <f:else>
                     <f:comment>The element that opens the page loads its picture at once: it is usually the largest paint. Every other picture stays lazy.</f:comment>
                     <f:variable name="imageLoading" value="lazy"/>
-                    <f:variable name="imageAttributes" value="{decoding: 'async'}"/>
+                    <f:variable name="imagePriority" value=""/>
                     <f:if condition="{dv:opensPage(record: data)}">
                         <f:variable name="imageLoading" value="eager"/>
-                        <f:variable name="imageAttributes" value="{decoding: 'async', fetchpriority: 'high'}"/>
+                        <f:variable name="imagePriority" value="high"/>
                     </f:if>
                     <f:comment>maxWidth is the 1x file (the box on a wide screen); srcset adds 1.5x and 2x so screens with a higher pixel ratio get sharp text, and sizes follows the grid in frontend.css and the container's gutters.</f:comment>
                     <d:molecule.lightbox src="{f:uri.image(image: data.media.0, maxWidth: 1920)}">
-                        <f:image image="{data.media.0}" alt="{f:if(condition: data.media.0.alternative, then: data.media.0.alternative, else: data.header)}" maxWidth="{maxWidth}"
-                                 srcset="{dv:imageSrcset(image: data.media.0, maxWidth: maxWidth)}" sizes="{sizes}"
-                                 class="textmedia__media {f:if(condition: data.media_rounded, then: 'textmedia__media--rounded')}" loading="{imageLoading}" additionalAttributes="{imageAttributes}"/>
+                        <d:atom.image image="{data.media.0}" alt="{f:if(condition: data.media.0.alternative, then: data.media.0.alternative, else: data.header)}" maxWidth="{maxWidth}" sizes="{sizes}"
+                                 class="textmedia__media {f:if(condition: data.media_rounded, then: 'textmedia__media--rounded')}" loading="{imageLoading}" fetchpriority="{imagePriority}"/>
                     </d:molecule.lightbox>
                 </f:else>
             </f:if>
@@ -46,7 +45,7 @@
         </f:if>
         <f:if condition="{data.button_text} && {data.button_link.url}">
             <d:molecule.actionGroup class="textmedia__actions">
-                <d:atom.button href="{f:uri.typolink(parameter: data.button_link.url)}" target="{data.button_link.target}">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
+                <d:atom.button typolink="{data.button_link}">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
             </d:molecule.actionGroup>
         </f:if>
     </div>

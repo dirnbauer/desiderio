@@ -84,8 +84,7 @@
                         <f:if condition="{tier.button_text} && {tier.button_link.url}">
                             <d:molecule.cardFooter class="pricing-annual-monthly__footer">
                                 <d:atom.button
-                                    href="{f:uri.typolink(parameter: tier.button_link.url)}"
-                                    target="{tier.button_link.target}"
+                                    typolink="{tier.button_link}"
                                     variant="{f:if(condition: tier.is_featured, then: 'default', else: 'outline')}"
                                     class="pricing-annual-monthly__button"
                                     attributes="{aria-describedby: 'pricing-annual-monthly-{data.uid}-name-{iter.cycle}'}"

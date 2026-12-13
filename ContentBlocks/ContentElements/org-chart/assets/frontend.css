@@ -2,7 +2,7 @@
     display: grid;
     gap: var(--d-spacing-sm);
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     max-width: 42rem;
     margin-inline: auto;
 }

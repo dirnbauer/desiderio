@@ -26,7 +26,7 @@
                                 <f:then>
                                     <f:for each="{member.image}" as="fileReference">
                                         <d:atom.avatar size="xl" class="team__list-avatar">
-                                            <f:image image="{fileReference}" width="96c" height="96c" cropVariant="default" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="team__avatar-image" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'96c\', height: \'96c\')} 1x, {f:uri.image(image: fileReference, width: \'192c\', height: \'192c\')} 2x'}"/>
+                                            <d:atom.image image="{fileReference}" width="96c" height="96c" alt="{fileReference.alternative}" class="team__avatar-image" densities="1,2"/>
                                         </d:atom.avatar>
                                     </f:for>
                                 </f:then>
@@ -44,7 +44,7 @@
                                 </f:if>
                             </div>
                             <f:if condition="{member.profile_link.url}">
-                                <d:atom.button href="{f:uri.typolink(parameter: member.profile_link.url)}" target="{member.profile_link.target}" variant="outline" size="sm" class="team__list-action">
+                                <d:atom.button typolink="{member.profile_link}" variant="outline" size="sm" class="team__list-action">
                                     <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:team.view_profile">View profile</f:translate>
                                     <span class="sr-only"> — {member -> f:render.text(field: 'name')}</span>
                                 </d:atom.button>{member -> f:render.link(field: 'profile_link')}
@@ -62,7 +62,7 @@
                                 <f:then>
                                     <f:for each="{member.image}" as="fileReference">
                                         <d:atom.avatar size="xl" class="team__minimal-avatar">
-                                            <f:image image="{fileReference}" width="96c" height="96c" cropVariant="default" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="team__avatar-image" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'96c\', height: \'96c\')} 1x, {f:uri.image(image: fileReference, width: \'192c\', height: \'192c\')} 2x'}"/>
+                                            <d:atom.image image="{fileReference}" width="96c" height="96c" alt="{fileReference.alternative}" class="team__avatar-image" densities="1,2"/>
                                         </d:atom.avatar>
                                     </f:for>
                                 </f:then>
@@ -101,7 +101,7 @@
                             </f:if>
                             <f:if condition="{member.profile_link.url}">
                                 <d:molecule.cardFooter class="team__footer mt-auto shrink-0 grow-0">
-                                    <d:atom.button href="{f:uri.typolink(parameter: member.profile_link.url)}" target="{member.profile_link.target}" variant="secondary" size="sm" class="team__footer-action">
+                                    <d:atom.button typolink="{member.profile_link}" variant="secondary" size="sm" class="team__footer-action">
                                         <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:team.view_profile">View profile</f:translate>
                                         <span class="sr-only"> — {member -> f:render.text(field: 'name')}</span>
                                     </d:atom.button>{member -> f:render.link(field: 'profile_link')}

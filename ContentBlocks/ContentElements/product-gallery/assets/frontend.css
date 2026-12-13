@@ -161,7 +161,7 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 0.625rem var(--d-spacing-lg);
+    padding: var(--d-flow-control) var(--d-spacing-lg);
     border-radius: var(--d-radius-md);
     font-weight: var(--d-weight-semibold);
     text-decoration: none;

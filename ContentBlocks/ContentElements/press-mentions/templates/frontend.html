@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -25,7 +24,7 @@
                     <f:if condition="{mention.logo}">
                         <div class="press-mentions__logo">
                             <f:for each="{mention.logo}" as="fileReference">
-                                <f:image image="{fileReference}" maxWidth="240" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 240)}" sizes="160px" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="press-mentions__logo-img"/>
+                                <d:atom.image image="{fileReference}" maxWidth="240" sizes="160px" alt="{fileReference.alternative}" class="press-mentions__logo-img"/>
                             </f:for>
                         </div>
                     </f:if>
@@ -39,7 +38,7 @@
                         </f:if>
                     </div>
                     <f:if condition="{mention.link.url}">
-                        <d:atom.link href="{f:uri.typolink(parameter: mention.link.url)}" target="{mention.link.target}" variant="muted" class="press-mentions__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                        <d:atom.link typolink="{mention.link}" variant="muted" class="press-mentions__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:read_article"/>
                             <span aria-hidden="true">&rarr;</span>
                             <span class="sr-only">{mention -> f:render.text(field: 'publication')}</span>

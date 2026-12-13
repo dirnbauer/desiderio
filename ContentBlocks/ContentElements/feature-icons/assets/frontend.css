@@ -1,10 +1,10 @@
 .feature-icons__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .feature-icons__grid {
     display: grid;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     text-align: center;
 }
 .feature-icons__grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

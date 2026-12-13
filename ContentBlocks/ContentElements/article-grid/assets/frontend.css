@@ -1,5 +1,5 @@
 .article-grid__intro {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .article-grid__eyebrow {
     font-size: var(--d-text-sm);
@@ -13,7 +13,7 @@
 .article-grid__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 @media (min-width: 640px) {
     .article-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -27,8 +27,8 @@
                 <f:if condition="{data.author_image}">
                     <div class="testimonial__avatar">
                         <f:for each="{data.author_image}" as="fileReference">
-                            <f:image image="{fileReference}" width="96c" height="96c"
-                                 alt="{fileReference.alternative}" loading="lazy" decoding="async" class="testimonial__avatar-image" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'96c\', height: \'96c\')} 1x, {f:uri.image(image: fileReference, width: \'192c\', height: \'192c\')} 2x'}"/>
+                            <d:atom.image image="{fileReference}" width="96c" height="96c"
+                                 alt="{fileReference.alternative}" class="testimonial__avatar-image" densities="1,2"/>
                         </f:for>
                     </div>
                 </f:if>

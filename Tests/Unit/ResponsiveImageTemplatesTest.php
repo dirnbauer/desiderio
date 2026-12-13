@@ -36,6 +36,7 @@ final class ResponsiveImageTemplatesTest extends TestCase
             yield $element => ["ContentBlocks/ContentElements/{$element}/templates/frontend.html"];
         }
         yield 'classic media' => ['Resources/Private/ClassicContent/Partials/Media.fluid.html'];
+        yield 'image atom' => ['Resources/Private/Components/Atom/Image/Image.fluid.html'];
         yield 'figure molecule' => ['Resources/Private/Components/Molecule/Figure/Figure.fluid.html'];
         yield 'blog featured image' => ['Resources/Private/Extensions/Blog/Partials/General/FeaturedImage.html'];
     }
@@ -45,15 +46,21 @@ final class ResponsiveImageTemplatesTest extends TestCase
     public function picturesOfferASrcset(string $path): void
     {
         $markup = (string)file_get_contents(self::ROOT . '/' . $path);
+        if (str_starts_with($path, 'ContentBlocks/') || str_contains($path, '/Molecule/Figure/')) {
+            self::assertStringContainsString('<d:atom.image ', $markup);
+            self::assertStringNotContainsString('<f:image ', $markup);
+            preg_match_all('/<d:atom\.image\b.*?\/>/s', $markup, $matches);
+            foreach ($matches[0] as $tag) {
+                self::assertMatchesRegularExpression('/ (?:width|maxWidth|height|maxHeight)=/', $tag, $path);
+                self::assertStringContainsString(' alt=', $tag);
+            }
+            return;
+        }
+
         self::assertStringContainsString('xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"', $markup);
         self::assertStringContainsString('dv:imageSrcset(', $markup);
-
         preg_match_all('/<f:image\b.*?\/>/s', $markup, $matches);
         foreach ($matches[0] as $tag) {
-            // The figure's last branch has no size at all: the original file, nothing to choose from.
-            if (str_contains($path, 'Figure') && !str_contains($tag, 'srcset=') && str_contains($tag, 'maxWidth="{maxImageWidth}"')) {
-                continue;
-            }
             // Hand-written 1x/2x lists in additionalAttributes count as well.
             self::assertMatchesRegularExpression('/\bsrcset=|\{srcset:/', $tag, "{$path}: {$tag}");
             if (str_contains($tag, "descriptor: 'x'") || preg_match('/\{srcset:[^}]*\bx\b/', $tag) === 1 || str_contains($tag, ' 1x, ')) {

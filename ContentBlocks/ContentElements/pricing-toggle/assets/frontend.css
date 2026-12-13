@@ -1,8 +1,8 @@
-.pricing-toggle__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.pricing-toggle__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .pricing-toggle__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); margin: 0; }
 .pricing-toggle__headline { margin-block-start: var(--d-spacing-xs); text-wrap: balance; }
 .pricing-toggle__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; margin-block-start: var(--d-spacing-sm); text-wrap: pretty; }
-.pricing-toggle__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--d-spacing-lg); align-items: stretch; }
+.pricing-toggle__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--d-flow-grid); align-items: stretch; }
 /* Plans in a row share five rows (title, prices, description, features,
    action) through subgrid, so every feature list and every button starts
    on the same line however long a description runs. The plan surface takes

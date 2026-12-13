@@ -20,7 +20,7 @@
                     <f:if condition="{advisor.image}">
                         <f:then>
                             <f:for each="{advisor.image}" as="fileReference">
-                                <f:image image="{fileReference}" width="160c" height="160c" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="advisor-grid__avatar" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'160c\', height: \'160c\')} 1x, {f:uri.image(image: fileReference, width: \'320c\', height: \'320c\')} 2x'}"/>
+                                <d:atom.image image="{fileReference}" width="160c" height="160c" alt="{fileReference.alternative}" class="advisor-grid__avatar" densities="1,2"/>
                             </f:for>
                         </f:then>
                         <f:else>

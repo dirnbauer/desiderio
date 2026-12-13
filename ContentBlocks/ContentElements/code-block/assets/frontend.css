@@ -43,7 +43,7 @@
     align-items: center;
     gap: var(--d-spacing-sm);
     min-height: 3rem;
-    padding: 0.625rem var(--d-spacing-sm) 0.625rem var(--d-spacing-md);
+    padding: var(--d-flow-control) var(--d-spacing-sm) var(--d-flow-control) var(--d-spacing-md);
     border-bottom: 1px solid var(--border);
     background: color-mix(in oklch, var(--muted) 62%, var(--card));
 }

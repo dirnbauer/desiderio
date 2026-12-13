@@ -1,6 +1,6 @@
 .feature-matrix__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .feature-matrix__eyebrow {
     margin-block-end: var(--d-spacing-md);

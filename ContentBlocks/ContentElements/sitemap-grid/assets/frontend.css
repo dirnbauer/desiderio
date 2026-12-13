@@ -1,4 +1,4 @@
-.sitemap-grid__title { margin-block-end: var(--d-spacing-xl); }
+.sitemap-grid__title { margin-block-end: var(--d-flow-group); }
 .sitemap-grid__grid { display: grid; gap: var(--d-spacing-xl); }
 .sitemap-grid__grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sitemap-grid__grid--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -28,6 +28,6 @@ a.sitemap-grid__link {
     /* The last row's air below its text made the section's bottom look 14px
        deeper than its top (54px against 40px on a phone); the grid gives it
        back. The row keeps its full 44px. */
-    .sitemap-grid__grid { margin-block-end: calc((var(--d-text-sm) - 2.75rem) / 2); }
+    .sitemap-grid__grid { margin-block-end: calc((var(--d-text-sm) - var(--d-flow-touch)) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { .sitemap-grid__link { transition: none; } }

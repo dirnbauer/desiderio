@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -28,7 +27,7 @@
                     <f:if condition="{award.image}">
                         <div class="awards__media">
                             <f:for each="{award.image}" as="fileReference">
-                                <f:image image="{fileReference}" maxWidth="640" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 640)}" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative}" class="awards__media-image" loading="lazy" decoding="async"/>
+                                <d:atom.image image="{fileReference}" maxWidth="640" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative}" class="awards__media-image"/>
                             </f:for>
                         </div>
                     </f:if>
@@ -36,7 +35,7 @@
                         <d:atom.typography tag="h3" variant="h3" class="awards__title">
                             <f:if condition="{award.link.url}">
                                 <f:then>
-                                    <d:atom.link href="{f:uri.typolink(parameter: award.link.url)}" target="{award.link.target}" variant="muted" class="awards__title-link">{award -> f:render.text(field: 'title')}</d:atom.link>
+                                    <d:atom.link typolink="{award.link}" variant="muted" class="awards__title-link">{award -> f:render.text(field: 'title')}</d:atom.link>
                                 </f:then>
                                 <f:else>{award -> f:render.text(field: 'title')}</f:else>
                             </f:if>

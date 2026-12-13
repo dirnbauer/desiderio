@@ -23,10 +23,10 @@
                 </audio>
             </f:if>
             <f:if condition="{data.show_download} && {data.audio_file.0}">
-                <a class="audio-player__download" href="{data.audio_file.0.publicUrl}" download>
+                <d:atom.file file="{data.audio_file.0}" class="audio-player__download">
                     <d:atom.icon name="download" size="sm" class="audio-player__download-icon"/>
                     <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:download_episode" default="Download episode"/></span>
-                </a>
+                </d:atom.file>
             </f:if>
         </d:molecule.card>
     </d:layout.container>

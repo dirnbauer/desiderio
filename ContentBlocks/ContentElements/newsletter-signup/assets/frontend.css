@@ -1,6 +1,6 @@
 .newsletter-signup__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .newsletter-signup__eyebrow {
     font-size: var(--d-text-sm);

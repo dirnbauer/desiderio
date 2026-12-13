@@ -1,6 +1,6 @@
 .company-history__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 /* The timeline is one reading column under a centred intro: it takes a
    measure of its own and sits on the same axis, instead of running down
@@ -12,7 +12,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 .company-history__event {
     position: relative;

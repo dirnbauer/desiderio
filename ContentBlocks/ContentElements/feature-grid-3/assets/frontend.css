@@ -1,11 +1,11 @@
 .feature-grid-3__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .feature-grid-3__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
 }
 @media (max-width: 768px) {
     .feature-grid-3__grid { grid-template-columns: minmax(0, 1fr); }

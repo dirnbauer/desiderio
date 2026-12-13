@@ -1,6 +1,6 @@
 .career-listing__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .career-listing__eyebrow {
     display: block;

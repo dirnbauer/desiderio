@@ -678,21 +678,18 @@ foreach (scandir($elementsDir) as $entry) {
 
         // Spacing comes from the ramp. Allowed literals: 0 (reset), auto
         // (centering), percentages (fluid), negative values (border-overlap
-        // tricks) and em-based values (typographic indents scale with their
-        // font). Positive px/rem literals are what the ramp exists for.
+        // tricks) and font-relative tokens (typographic indents scale with their
+        // font). Positive px/rem/em literals are what the ramp exists for.
         $spacingProps = '(?:margin(?:-block|-inline)?(?:-start|-end|-top|-bottom|-left|-right)?|padding(?:-block|-inline)?(?:-start|-end|-top|-bottom|-left|-right)?|gap|row-gap|column-gap)';
         if (preg_match_all('/(?<![a-zA-Z-])' . $spacingProps . '\s*:\s*([^;{}]+);/', $declarationsOnly, $sm, PREG_SET_ORDER)) {
             foreach ($sm as $match) {
                 $value = trim($match[1]);
-                if (str_contains($value, 'var(--') || str_contains($value, 'calc(')) {
-                    continue;
-                }
-                foreach (preg_split('/\s+/', $value) as $part) {
-                    if (preg_match('/^([0-9.]+)(rem|px)$/', $part, $unit) === 1 && (float)$unit[1] > 0) {
-                        $problems[$entry][] = ['type' => 'css_untokenised_spacing', 'value' => $value];
-                        $summary['css_untokenised_spacing']++;
-                        break;
-                    }
+                // Ignore fallback lengths, not the rest of a mixed declaration.
+                // For example, "var(--d-spacing-md) 1.25rem" still bypasses the scale.
+                $explicit = (string)preg_replace('/(?:var|env)\([^()]*\)/', '', $value);
+                if (preg_match('/(?<![\w.-])(?:\d*\.)?\d+(?:rem|em|px)\b/i', $explicit) === 1) {
+                    $problems[$entry][] = ['type' => 'css_untokenised_spacing', 'value' => $value];
+                    $summary['css_untokenised_spacing']++;
                 }
             }
         }

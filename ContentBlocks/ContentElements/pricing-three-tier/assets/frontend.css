@@ -1,6 +1,6 @@
 .pricing-three-tier__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 
 .pricing-three-tier__eyebrow {
@@ -29,7 +29,7 @@
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     align-items: stretch;
 }
 

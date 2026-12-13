@@ -25,7 +25,7 @@ final class ImageAlternativeTextTest extends TestCase
         $offenders = [];
         foreach ($this->frontendTemplates() as $path) {
             $markup = (string)file_get_contents($path);
-            preg_match_all('/<f:image\b[^>]*>/s', $markup, $matches);
+            preg_match_all('/<(?:f:image|d:atom\.image)\b.*?\/>/s', $markup, $matches);
             foreach ($matches[0] as $tag) {
                 if (str_contains($tag, 'alt=""')) {
                     $offenders[] = substr($path, (int)strpos($path, 'ContentElements'));
@@ -54,7 +54,7 @@ final class ImageAlternativeTextTest extends TestCase
         $offenders = [];
         foreach ($this->frontendTemplates() as $path) {
             $markup = (string)file_get_contents($path);
-            preg_match_all('/<f:image\b[^>]*>/s', $markup, $matches);
+            preg_match_all('/<(?:f:image|d:atom\.image)\b.*?\/>/s', $markup, $matches);
             foreach ($matches[0] as $tag) {
                 if (str_contains($tag, 'alt="{data.header}"')) {
                     $offenders[] = substr($path, (int)strpos($path, 'ContentElements'));

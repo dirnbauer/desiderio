@@ -2,7 +2,7 @@
     text-align: center;
     max-width: 42rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .feature-bento__subheadline {
     margin-block-start: var(--d-spacing-sm);

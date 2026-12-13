@@ -23,14 +23,14 @@
                             <div class="feature-alternating__description d-richtext">{item -> f:render.text(field: 'description')}</div>
                         </f:if>
                         <f:if condition="{item.link.url}">
-                            <d:atom.link href="{f:uri.typolink(parameter: item.link.url)}" target="{item.link.target}" variant="muted" class="feature-alternating__link min-h-11">
+                            <d:atom.link typolink="{item.link}" variant="muted" class="feature-alternating__link min-h-11">
                                 <span>{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:learn_more', default: 'Learn more')}</span><span class="sr-only">: {item -> f:render.text(field: 'title')}</span><span class="feature-alternating__arrow" aria-hidden="true">&rarr;</span>
                             </d:atom.link>
                         </f:if>
                     </div>
                     <f:if condition="{item.image.0}">
                         <div class="feature-alternating__media">
-                            <f:image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280" class="feature-alternating__image" loading="lazy" decoding="async"/>
+                            <d:atom.image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280" class="feature-alternating__image"/>
                         </div>
                     </f:if>
                 </div>

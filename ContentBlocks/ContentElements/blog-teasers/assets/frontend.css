@@ -1,7 +1,7 @@
 .blog-teasers__intro {
     max-width: 42rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     text-align: center;
 }
 .blog-teasers__subheadline { margin-block-start: var(--d-spacing-sm); }
@@ -10,7 +10,7 @@
 
 .blog-teasers__grid {
     display: grid;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     margin: 0;
     padding: 0;
     list-style: none;

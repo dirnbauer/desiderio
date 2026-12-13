@@ -4,7 +4,7 @@
 }
 .waitlist-signup__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .waitlist-signup__description {
     margin-block-start: var(--d-spacing-sm);

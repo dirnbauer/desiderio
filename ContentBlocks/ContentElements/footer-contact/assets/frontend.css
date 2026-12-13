@@ -1,7 +1,7 @@
 .footer-contact { padding-block: var(--d-spacing-xl); border-top: 1px solid var(--border); }
 .footer-contact__title { font-size: var(--d-text-lg); font-weight: var(--d-weight-bold); margin-block-end: var(--d-spacing-lg); }
 /* <address> for the owner's contact details; not set in italics. */
-.footer-contact__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--d-spacing-lg); font-style: normal; }
+.footer-contact__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--d-flow-grid); font-style: normal; }
 .footer-contact__item { display: flex; align-items: flex-start; gap: var(--d-spacing-sm); min-width: 0; }
 .footer-contact__item svg { flex-shrink: 0; color: var(--muted-foreground); margin-top: var(--d-spacing-0-5); }
 /* Phone numbers and opening hours line up digit for digit. */

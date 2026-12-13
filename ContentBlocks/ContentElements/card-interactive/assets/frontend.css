@@ -1,7 +1,7 @@
 .card-interactive {
     position: relative;
     display: grid;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     /* One card, not a banner: past ~48rem the copy (capped at 66ch) left
        the right half of a full-width card empty. */
     max-width: 48rem;
@@ -111,7 +111,7 @@ ve-content-element .card-interactive__link::after {
     align-items: center;
     gap: var(--d-spacing-xs);
     min-height: 2.5rem;
-    padding: var(--d-spacing-xs) 0.875rem;
+    padding: var(--d-spacing-xs) calc(var(--d-spacing-sm) + var(--d-spacing-0-5));
     border-radius: var(--d-radius-md);
     background: var(--primary);
     color: var(--primary-foreground);

@@ -119,7 +119,7 @@
 .chart-heatmap__cell--4 .chart-heatmap__value,
 .chart-heatmap__cell--5 .chart-heatmap__value {
     display: inline-block;
-    padding: 0 0.3em;
+    padding: 0 var(--d-inline-inset);
     border-radius: calc(var(--radius) * 0.5);
     background: color-mix(in oklch, var(--card) 85%, transparent);
     color: var(--foreground);

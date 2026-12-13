@@ -2,7 +2,7 @@
     text-align: center;
     max-width: 42rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
     display: flex;
     flex-direction: column;
     gap: var(--d-spacing-sm);
@@ -29,7 +29,7 @@
 .team-with-bio__member {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     align-items: start;
 }
 @media (max-width: 768px) {

@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -17,14 +16,14 @@
                 <f:if condition="{data.description}"><d:atom.typography tag="div" variant="lead" class="about-us__lead d-richtext">{data -> f:render.text(field: 'description')}</d:atom.typography></f:if>
                 <f:if condition="{data.cta_text} && {data.cta_link.url}">
                     <d:molecule.actionGroup class="about-us__actions">
-                        <d:atom.button href="{f:uri.typolink(parameter: data.cta_link.url)}" target="{data.cta_link.target}" size="lg">{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
+                        <d:atom.button typolink="{data.cta_link}" size="lg">{data -> f:render.text(field: 'cta_text')}</d:atom.button>{data -> f:render.link(field: 'cta_link')}
                     </d:molecule.actionGroup>
                 </f:if>
             </div>
             <f:if condition="{data.image}">
                 <div class="about-us__image-wrapper">
                     <f:for each="{data.image}" as="fileReference">
-                        <f:image image="{fileReference}" maxWidth="720" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 720)}" sizes="(min-width: 1280px) 584px, 100vw" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="about-us__image"/>
+                        <d:atom.image image="{fileReference}" maxWidth="720" sizes="(min-width: 1280px) 584px, 100vw" alt="{fileReference.alternative}" class="about-us__image"/>
                     </f:for>
                 </div>
             </f:if>

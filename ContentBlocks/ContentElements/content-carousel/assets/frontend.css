@@ -1,5 +1,5 @@
 .content-carousel__intro {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .content-carousel__viewport {
     position: relative;

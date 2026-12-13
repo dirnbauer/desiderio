@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -22,10 +21,10 @@
                 <f:if condition="{data.primary_button_text} || {data.secondary_button_text}">
                     <d:molecule.actionGroup class="hero-asymmetric__actions">
                         <f:if condition="{data.primary_button_text}">
-                            <d:atom.button href="{f:uri.typolink(parameter: data.primary_button_link.url)}" target="{data.primary_button_link.target}" variant="default" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
+                            <d:atom.button typolink="{data.primary_button_link}" variant="default" size="lg">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
                         </f:if>
                         <f:if condition="{data.secondary_button_text}">
-                            <d:atom.button href="{f:uri.typolink(parameter: data.secondary_button_link.url)}" target="{data.secondary_button_link.target}" variant="outline" size="lg">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
+                            <d:atom.button typolink="{data.secondary_button_link}" variant="outline" size="lg">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
                         </f:if>
                     </d:molecule.actionGroup>
                 </f:if>
@@ -36,13 +35,13 @@
             <div class="hero-asymmetric__media" data-astro-reveal="slide-up">
                 <f:if condition="{data.hero_image}">
                     <f:for each="{data.hero_image}" as="image">
-                        <f:image image="{image}"
+                        <d:atom.image image="{image}"
                                  class="hero-asymmetric__image"
                                  alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}"
-                                 maxWidth="960" srcset="{dv:imageSrcset(image: image, maxWidth: 960)}" sizes="(min-width: 1280px) 701px, 100vw"
+                                 maxWidth="960" sizes="(min-width: 1280px) 701px, 100vw"
                                  loading="eager"
                                  fetchpriority="high"
-                                 decoding="async"/>
+                                />
                     </f:for>
                 </f:if>
             </div>

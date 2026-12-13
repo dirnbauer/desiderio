@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -22,7 +21,7 @@
                         <f:if condition="{inv.logo}">
                             <f:then>
                                 <f:for each="{inv.logo}" as="fileReference">
-                                    <f:image image="{fileReference}" maxWidth="168" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 168)}" sizes="168px" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="investor-grid__logo"/>
+                                    <d:atom.image image="{fileReference}" maxWidth="168" sizes="168px" alt="{fileReference.alternative}" class="investor-grid__logo"/>
                                 </f:for>
                             </f:then>
                             <f:else>
@@ -33,7 +32,7 @@
                     <d:atom.typography tag="h3" variant="h3" class="investor-grid__name">{inv -> f:render.text(field: 'name')}</d:atom.typography>
                     <f:if condition="{inv.type}"><p class="investor-grid__type">{inv -> f:render.text(field: 'type')}</p></f:if>
                     <f:if condition="{inv.link.url}">
-                        <d:atom.link href="{f:uri.typolink(parameter: inv.link.url)}" target="{inv.link.target}" variant="muted" class="investor-grid__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                        <d:atom.link typolink="{inv.link}" variant="muted" class="investor-grid__link focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:investor.visit"/>
                             <span class="sr-only">{inv -> f:render.text(field: 'name')}</span>
                         </d:atom.link>

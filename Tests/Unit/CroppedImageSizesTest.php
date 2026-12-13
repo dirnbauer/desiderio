@@ -22,7 +22,7 @@ final class CroppedImageSizesTest extends TestCase
     public static function templates(): array
     {
         return [
-            'product card, square crop' => ['product-card', 'maxWidth: 1120)}" sizes="560px"'],
+            'product card, square crop' => ['product-card', 'maxWidth="1120" sizes="560px"'],
             'company culture, 4:3 crop' => ['company-culture', 'sizes="(min-width: 1280px) 520px, 100vw"'],
             'card overlay, square on a phone' => ['card-overlay', '(max-width: 768px) 160vw'],
             'gallery, two columns' => ['gallery', '(min-width: 1280px) 490px, 40vw'],

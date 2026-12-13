@@ -1,4 +1,4 @@
-.testimonial-video__heading { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.testimonial-video__heading { text-align: center; margin-block-end: var(--d-flow-group); }
 .testimonial-video__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--d-spacing-xl); align-items: center; margin: 0; }
 @media (max-width: 768px) { .testimonial-video__layout { grid-template-columns: minmax(0, 1fr); } }
 .testimonial-video__player,

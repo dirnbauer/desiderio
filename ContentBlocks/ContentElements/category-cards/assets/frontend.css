@@ -1,8 +1,8 @@
-.category-cards__intro { text-align: center; margin-block-end: var(--d-spacing-xl); }
+.category-cards__intro { text-align: center; margin-block-end: var(--d-flow-group); }
 .category-cards__eyebrow { font-size: var(--d-text-sm); text-transform: uppercase; letter-spacing: var(--d-tracking-wide); color: var(--d-link, var(--primary)); font-weight: var(--d-weight-semibold); margin: 0; }
 .category-cards__headline { margin-block-start: var(--d-spacing-xs); }
 .category-cards__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; margin-block-start: var(--d-spacing-sm); }
-.category-cards__grid { display: grid; gap: var(--d-spacing-lg); grid-template-columns: minmax(0, 1fr); }
+.category-cards__grid { display: grid; gap: var(--d-flow-grid); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) {
     .category-cards__grid--cols-2,
     .category-cards__grid--cols-3,

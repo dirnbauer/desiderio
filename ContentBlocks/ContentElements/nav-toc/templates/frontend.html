@@ -11,7 +11,7 @@
     <d:layout.container>
         <aside class="nav-toc__panel">
             <f:if condition="{data.header}">
-                <p class="nav-toc__title" id="{tocTitleId}">{data -> f:render.text(field: 'header')}</p>
+                <d:atom.typography tag="p" variant="p" class="nav-toc__title" attributes="{id: tocTitleId}">{data -> f:render.text(field: 'header')}</d:atom.typography>
             </f:if>
             <f:variable name="tocLabel"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_toc.aria" default="Table of contents"/></f:variable>
             <nav class="nav-toc__nav" aria-labelledby="{f:if(condition: data.header, then: tocTitleId)}" aria-label="{f:if(condition: data.header, else: tocLabel)}">

@@ -27,7 +27,7 @@
                     <f:if condition="{cert.badge_image}">
                         <div class="certifications__media">
                             <f:for each="{cert.badge_image}" as="fileReference">
-                                <f:image image="{fileReference}" maxWidth="640" alt="{fileReference.alternative}" loading="lazy" decoding="async" class="certifications__image"/>
+                                <d:atom.image image="{fileReference}" maxWidth="640" alt="{fileReference.alternative}" class="certifications__image"/>
                             </f:for>
                         </div>
                     </f:if>
@@ -40,7 +40,7 @@
                     </f:if>
                     <f:if condition="{cert.link.url}">
                         <f:variable name="verifyLabel"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:cta.verify" default="Verify"/></f:variable>
-                        <d:atom.link href="{f:uri.typolink(parameter: cert.link.url)}" target="{cert.link.target}" variant="muted" class="certifications__link">
+                        <d:atom.link typolink="{cert.link}" variant="muted" class="certifications__link">
                             <span>{verifyLabel}</span>
                             <span class="sr-only">: {cert -> f:render.text(field: 'name')}</span>
                             <span class="certifications__link-arrow" aria-hidden="true">&rarr;</span>

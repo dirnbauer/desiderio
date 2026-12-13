@@ -1,5 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -40,8 +39,7 @@
                     <f:if condition="{data.contact_text} && {data.contact_link.url}">
                         <d:molecule.cardFooter class="pricing-enterprise__footer">
                             <d:atom.button
-                                href="{f:uri.typolink(parameter: data.contact_link.url)}"
-                                target="{data.contact_link.target}"
+                                typolink="{data.contact_link}"
                                 class="pricing-enterprise__button"
                             >
                                 {data -> f:render.text(field: 'contact_text')}
@@ -53,7 +51,7 @@
                 <f:if condition="{data.image}">
                     <div class="pricing-enterprise__media">
                         <f:for each="{data.image}" as="fileReference">
-                            <f:image image="{fileReference}" maxWidth="576" srcset="{dv:imageSrcset(image: fileReference, maxWidth: 576)}" sizes="(min-width: 1280px) 568px, 100vw" alt="{fileReference.alternative}" class="pricing-enterprise__image" loading="lazy" decoding="async"/>
+                            <d:atom.image image="{fileReference}" maxWidth="576" sizes="(min-width: 1280px) 568px, 100vw" alt="{fileReference.alternative}" class="pricing-enterprise__image"/>
                         </f:for>
                     </div>
                 </f:if>

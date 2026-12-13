@@ -1,6 +1,6 @@
 .gallery__intro {
     text-align: center;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 /* Capped and centred: at full container width the 16:10 featured image grew
    to 760px tall and pushed the thumbnails below the fold. */

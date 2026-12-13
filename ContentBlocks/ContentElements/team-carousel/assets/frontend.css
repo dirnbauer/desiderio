@@ -2,7 +2,7 @@
     text-align: center;
     max-width: 42rem;
     margin-inline: auto;
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 .team-carousel__subheadline {
     margin-block-start: var(--d-spacing-sm);
@@ -12,7 +12,7 @@
    from being clipped by the scroller on its outer sides. */
 .team-carousel__track {
     display: flex;
-    gap: var(--d-spacing-lg);
+    gap: var(--d-flow-grid);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--d-spacing-2xs);

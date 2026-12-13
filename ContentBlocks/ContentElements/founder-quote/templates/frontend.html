@@ -17,7 +17,7 @@
             <f:if condition="{data.image}">
                 <div class="founder-quote__image-wrapper">
                     <f:for each="{data.image}" as="fileReference">
-                        <f:image image="{fileReference}" width="120c" height="120c" alt="{fileReference.alternative -> f:or(alternative: data.name)}" loading="lazy" decoding="async" class="founder-quote__image" additionalAttributes="{srcset: '{f:uri.image(image: fileReference, width: \'120c\', height: \'120c\')} 1x, {f:uri.image(image: fileReference, width: \'240c\', height: \'240c\')} 2x'}"/>
+                        <d:atom.image image="{fileReference}" width="120c" height="120c" alt="{fileReference.alternative -> f:or(alternative: data.name)}" class="founder-quote__image" densities="1,2"/>
                     </f:for>
                 </div>
             </f:if>

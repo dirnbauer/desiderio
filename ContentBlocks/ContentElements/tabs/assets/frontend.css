@@ -1,5 +1,5 @@
 .tabs-section__headline {
-    margin-block-end: var(--d-spacing-xl);
+    margin-block-end: var(--d-flow-group);
 }
 
 .tabs-section [data-slot="tabs-content"] {

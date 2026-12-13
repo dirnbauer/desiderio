@@ -1,5 +1,5 @@
 .imprint { max-width: 50rem; margin-inline: auto; }
-.imprint__title { margin-block-end: var(--d-spacing-xl); }
+.imprint__title { margin-block-end: var(--d-flow-group); }
 .imprint__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--d-spacing-xl); }
 .imprint__block { display: flex; flex-direction: column; gap: var(--d-spacing-xs); min-width: 0; }
 /* Each block label carries a quiet mark (company, contact, legal) in the

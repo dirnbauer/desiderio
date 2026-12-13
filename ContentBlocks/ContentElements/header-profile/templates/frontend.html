@@ -11,7 +11,7 @@
             <f:if condition="{data.avatar}">
                 <div class="header-profile__avatar">
                     <f:for each="{data.avatar}" as="image">
-                        <f:image image="{image}" width="96c" height="96c" class="header-profile__avatar-img" alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}" additionalAttributes="{srcset: '{f:uri.image(image: image, width: \'96c\', height: \'96c\')} 1x, {f:uri.image(image: image, width: \'192c\', height: \'192c\')} 2x'}" loading="eager" decoding="async"/>
+                        <d:atom.image image="{image}" width="96c" height="96c" class="header-profile__avatar-img" alt="{f:if(condition: image.alternative, then: image.alternative, else: data.header)}" densities="1,2" loading="eager"/>
                     </f:for>
                 </div>
             </f:if>
@@ -31,10 +31,10 @@
                 <f:if condition="{hasActions}">
                     <d:molecule.actionGroup class="header-profile__actions">
                         <f:if condition="{data.primary_button_text} && {data.primary_button_link.url}">
-                            <d:atom.button href="{f:uri.typolink(parameter: data.primary_button_link.url)}" target="{data.primary_button_link.target}" size="sm">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
+                            <d:atom.button typolink="{data.primary_button_link}" size="sm">{data -> f:render.text(field: 'primary_button_text')}</d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
                         </f:if>
                         <f:if condition="{data.secondary_button_text} && {data.secondary_button_link.url}">
-                            <d:atom.button href="{f:uri.typolink(parameter: data.secondary_button_link.url)}" target="{data.secondary_button_link.target}" variant="outline" size="sm">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
+                            <d:atom.button typolink="{data.secondary_button_link}" variant="outline" size="sm">{data -> f:render.text(field: 'secondary_button_text')}</d:atom.button>{data -> f:render.link(field: 'secondary_button_link')}
                         </f:if>
                     </d:molecule.actionGroup>
                 </f:if>

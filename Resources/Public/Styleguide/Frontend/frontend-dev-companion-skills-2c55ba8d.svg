@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">One line leaves the machine</title>
+  <desc id="desc">The agent uses skills and asks the local Dev Companion. It reads the installation and bundled knowledge locally and can query TYPO3 documentation and services.</desc>
+  <style>
+    :root {
+      --canvas: #f2f8fa;
+      --panel: #ffffff;
+      --tint: #e2f1f6;
+      --line: #9bcada;
+      --ink: #123340;
+      --body: #244f5e;
+      --muted: #456e7d;
+      --accent: #145e74;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #111618;
+        --panel: #192429;
+        --tint: #21323a;
+        --line: #356171;
+        --ink: #eef6f9;
+        --body: #c4dce5;
+        --muted: #8cb0be;
+        --accent: #74d4ef;
+      }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" fill="var(--accent)"></path>
+    </marker>
+  </defs>
+  <rect width="1440" height="900" fill="var(--canvas)"></rect>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="56" y="83" text-anchor="start" font-size="48" font-weight="700" fill="var(--ink)">One line leaves the machine</text>
+    <text x="56" y="146" text-anchor="start" font-size="23" font-weight="700" fill="var(--accent)">YOUR MACHINE</text>
+    <text x="966" y="146" text-anchor="start" font-size="23" font-weight="700" fill="var(--accent)">OUTSIDE</text>
+    <rect x="56" y="177" width="720" height="128" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="416" y="236" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Your coding agent</text>
+    <text x="416" y="275" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Claude Code, Cursor, GitHub Copilot or Codex</text>
+    <rect x="966" y="177" width="418" height="128" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="1175" y="236" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">typo3-skills</text>
+    <text x="1175" y="275" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">61 open skills for TYPO3 14</text>
+    <path d="M966 241H780" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <text x="871" y="222" text-anchor="middle" font-size="23" font-weight="400" fill="var(--accent)">skills</text>
+    <path d="M416 309V402" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <text x="438" y="363" text-anchor="start" font-size="23" font-weight="400" fill="var(--body)">question and answer</text>
+    <rect x="56" y="407" width="720" height="142" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="416" y="473" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">TYPO3 Dev Companion</text>
+    <text x="416" y="512" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Local, read-only and version-aware</text>
+    <rect x="966" y="407" width="418" height="142" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="1175" y="473" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">docs.typo3.org</text>
+    <text x="1175" y="512" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">TYPO3 services and the TER</text>
+    <path d="M966 478H780" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <text x="871" y="459" text-anchor="middle" font-size="23" font-weight="400" fill="var(--accent)">read-only</text>
+    <rect x="56" y="636" width="348" height="130" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="230" y="696" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Bundled knowledge</text>
+    <text x="230" y="735" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Curated and versioned</text>
+    <rect x="428" y="636" width="348" height="130" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="602" y="696" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Your installation</text>
+    <text x="602" y="735" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Files, console, container</text>
+    <path d="M230 636V553" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M602 636V553" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <text x="56" y="813" text-anchor="start" font-size="26" font-weight="500" fill="var(--body)">The Dev Companion reads your project without writing to it.</text>
+    <text x="1384" y="859" text-anchor="end" font-size="22" font-weight="400" fill="var(--muted)">Adapted by webconsulting from Benjamin Kott / TYPO3 (MIT) · 5 October 2026</text>
+  </g>
+</svg>

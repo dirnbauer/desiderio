@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">T3 Ops at a glance</title>
+  <desc id="desc">One GitLab project feeds staging and production. Monitoring, pipeline runs and reports cover both sites.</desc>
+  <style>
+    :root {
+      --canvas: #f2f8fa;
+      --panel: #ffffff;
+      --tint: #e2f1f6;
+      --line: #9bcada;
+      --ink: #123340;
+      --body: #244f5e;
+      --muted: #456e7d;
+      --accent: #145e74;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #111618;
+        --panel: #192429;
+        --tint: #21323a;
+        --line: #356171;
+        --ink: #eef6f9;
+        --body: #c4dce5;
+        --muted: #8cb0be;
+        --accent: #74d4ef;
+      }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" fill="var(--accent)"></path>
+    </marker>
+  </defs>
+  <rect width="1440" height="900" fill="var(--canvas)"></rect>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="56" y="83" text-anchor="start" font-size="48" font-weight="700" fill="var(--ink)">T3 Ops at a glance</text>
+    <rect x="350" y="137" width="740" height="120" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="720" y="192" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">Project</text>
+    <text x="720" y="231" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">One GitLab repository</text>
+    <path d="M720 257V292H377V342" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M720 257V292H1063V342" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <rect x="82" y="346" width="590" height="132" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="377" y="407" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Staging</text>
+    <text x="377" y="446" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Verify changes</text>
+    <rect x="768" y="346" width="590" height="132" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="1063" y="407" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Production</text>
+    <text x="1063" y="446" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Serve visitors</text>
+    <path d="M377 554V482" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M1063 554V482" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <rect x="82" y="554" width="1276" height="115" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="720" y="606" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">Monitoring</text>
+    <text x="720" y="645" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Versions, health and security</text>
+    <rect x="82" y="691" width="1276" height="115" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="720" y="743" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">Runs and evidence</text>
+    <text x="720" y="782" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Pipelines, screenshots and reports</text>
+    <text x="1384" y="859" text-anchor="end" font-size="22" font-weight="400" fill="var(--muted)">webconsulting · T3 Ops</text>
+  </g>
+</svg>

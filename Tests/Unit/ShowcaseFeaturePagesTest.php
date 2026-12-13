@@ -194,6 +194,14 @@ final class ShowcaseFeaturePagesTest extends TestCase
         self::assertFileExists(dirname(__DIR__, 2) . '/' . $file);
         // frontend-dev-companion-* is a diagram, not a capture; its hash is
         // the start of its SHA-256 like the captures'.
+        if (str_ends_with($name, '.svg')) {
+            self::assertMatchesRegularExpression('/^frontend-(dev-companion-skills|feature-t3ops-illustration-(release-flow|workspace))-[0-9a-f]{8}\.svg$/', $name);
+            $svg = (string)file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+            self::assertStringEndsWith(substr(hash('sha256', $svg), 0, 8) . '.svg', $name);
+            self::assertStringContainsString('prefers-color-scheme: dark', $svg);
+
+            return;
+        }
         self::assertMatchesRegularExpression('/^((frontend-)?feature-[a-z0-9-]+|frontend-dev-companion-[a-z0-9-]+|hero-[a-z]+)-[0-9a-f]{8}\.webp$/', $name);
     }
 

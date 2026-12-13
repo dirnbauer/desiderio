@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">From staging to production</title>
+  <desc id="desc">Check readiness, capture production, update and verify staging, promote the verified commit, then check production and keep the report.</desc>
+  <style>
+    :root {
+      --canvas: #f2f8fa;
+      --panel: #ffffff;
+      --tint: #e2f1f6;
+      --line: #9bcada;
+      --ink: #123340;
+      --body: #244f5e;
+      --muted: #456e7d;
+      --accent: #145e74;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #111618;
+        --panel: #192429;
+        --tint: #21323a;
+        --line: #356171;
+        --ink: #eef6f9;
+        --body: #c4dce5;
+        --muted: #8cb0be;
+        --accent: #74d4ef;
+      }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" fill="var(--accent)"></path>
+    </marker>
+  </defs>
+  <rect width="1440" height="900" fill="var(--canvas)"></rect>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="56" y="83" text-anchor="start" font-size="48" font-weight="700" fill="var(--ink)">From staging to production</text>
+    <text x="56" y="144" text-anchor="start" font-size="23" font-weight="700" fill="var(--accent)">PREPARE AND TEST</text>
+    <rect x="56" y="176" width="399" height="157" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="255" y="249" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">1   Check readiness</text>
+    <text x="255" y="288" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Composer, dependencies, plan</text>
+    <rect x="520" y="176" width="400" height="157" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="720" y="249" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">2   Capture production</text>
+    <text x="720" y="288" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Screenshots and web checks</text>
+    <rect x="985" y="176" width="399" height="157" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="1184" y="249" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">3   Update staging</text>
+    <text x="1184" y="288" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Run the dry deploy</text>
+    <path d="M455 254H516" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M920 254H981" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M1184 333V382H256V436" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <rect x="56" y="440" width="399" height="157" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="255" y="513" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">4   Verify staging</text>
+    <text x="255" y="552" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Compare visuals and run checks</text>
+    <rect x="520" y="440" width="400" height="157" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="720" y="513" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">Verified commit</text>
+    <text x="720" y="552" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Ready for release</text>
+    <rect x="985" y="440" width="399" height="157" rx="16" stroke-width="2" stroke="var(--line)" fill="var(--panel)"></rect>
+    <text x="1184" y="513" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)">5   Release production</text>
+    <text x="1184" y="552" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Promote the verified commit</text>
+    <path d="M455 518H516" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M920 518H981" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <path d="M1184 597V677" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"></path>
+    <rect x="56" y="681" width="1328" height="116" rx="16" stroke-width="3" stroke="var(--accent)" fill="var(--tint)"></rect>
+    <text x="720" y="734" text-anchor="middle" font-size="31" font-weight="700" fill="var(--accent)">Verify and report</text>
+    <text x="720" y="773" text-anchor="middle" font-size="24" font-weight="400" fill="var(--body)">Check the live site and save the release evidence.</text>
+    <text x="1384" y="859" text-anchor="end" font-size="22" font-weight="400" fill="var(--muted)">webconsulting · T3 Ops</text>
+  </g>
+</svg>

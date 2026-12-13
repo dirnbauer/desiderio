@@ -18,7 +18,7 @@ licence. Each notice travels with the package.
 | [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
-| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp` |
+| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-2c55ba8d.svg` |
 
 ## Generated material
 
@@ -453,9 +453,9 @@ in `Styleguide/People/`, and the other places use generated images from `Stylegu
   linking <https://opensource.org/license/mit>. The Dev Companion's repository
   <https://github.com/TYPO3/dev-companion> carries the MIT licence text below with the
   copyright line of the TYPO3 Project
-- Adapted: redrawn in TYPO3 colours with AI by webconsulting, wording shortened, one card for
+- Adapted: redrawn in webconsulting colours with AI by webconsulting, wording shortened, one card for
   typo3-skills added; the credit stands in the picture, in its caption and in the text beside it
-- Used in: `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp`, shown
+- Used in: `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-2c55ba8d.svg`, shown
   on the skills hub by `Classes/Data/Showcase/ShowcaseSkillPages.php::devCompanion()`
 
 ```text

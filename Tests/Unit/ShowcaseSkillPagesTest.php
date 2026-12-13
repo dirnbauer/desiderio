@@ -356,7 +356,7 @@ final class ShowcaseSkillPagesTest extends TestCase
         self::assertStringContainsString('https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent', (string)($block['content'] ?? ''));
         $media = $block['media'] ?? null;
         self::assertIsArray($media);
-        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp', $media['file'] ?? null);
+        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-2c55ba8d.svg', $media['file'] ?? null);
         self::assertSame('TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)', $media['title'] ?? null);
         self::assertSame(self::DIAGRAM_ALT, $media['alternative'] ?? null);
         // The diagram is Benjamin Kott's, adapted under the MIT licence his article names: author, source, licence and
@@ -493,6 +493,14 @@ final class ShowcaseSkillPagesTest extends TestCase
     public function testEveryScreenshotExists(string $file, string $name): void
     {
         self::assertFileExists(dirname(__DIR__, 2) . '/' . $file);
+        if (str_ends_with($name, '.svg')) {
+            self::assertMatchesRegularExpression('/^frontend-(dev-companion-skills|feature-t3ops-illustration-(release-flow|workspace))-[0-9a-f]{8}\.svg$/', $name);
+            $svg = (string)file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+            self::assertStringEndsWith(substr(hash('sha256', $svg), 0, 8) . '.svg', $name);
+            self::assertStringContainsString('prefers-color-scheme: dark', $svg);
+
+            return;
+        }
         self::assertMatchesRegularExpression('/^frontend-(feature-skills-[a-z0-9-]+|dev-companion-skills)-[0-9a-f]{8}\.webp$/', $name);
         // The name carries the start of the file's SHA-256, so a new picture
         // gets a new name (the FAL seeders never re-import a known name).

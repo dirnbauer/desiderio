@@ -460,7 +460,7 @@ final class ShowcaseSkillPages
             // The diagram is Benjamin Kott's, adapted: the article's media licences list it as "Benjamin Kott / TYPO3 (MIT)",
             // so the redrawing is allowed; author, source, licence and "adapted" stand in the caption and open the text.
             'content' => '<p><strong>Diagram: Benjamin Kott / TYPO3, MIT licence, adapted.</strong> The original is part of his article <a href="' . self::DEV_COMPANION_ARTICLE . '">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). The article publishes it under the <a href="' . self::MIT_LICENSE_URL . '">MIT licence</a>. '
-                . 'We redrew it in TYPO3 colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p>'
+                . 'We redrew it in webconsulting colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p>'
                 . '<p>As <a href="' . self::DEV_COMPANION_ARTICLE . '">Benjamin Kott’s article on news.typo3.com</a> puts it, coding agents read a TYPO3 project well but know TYPO3 badly. '
                 . 'The TYPO3 Dev Companion gives Claude Code, Cursor, GitHub Copilot, Codex and other MCP clients that knowledge. '
                 . 'It covers TYPO3 12.4, 13.4, 14.3 and main, answers from your own installation and guides tasks step by step. Every answer names its source.</p>'
@@ -470,10 +470,10 @@ final class ShowcaseSkillPages
                 . 'A skill knows the procedure for a whole job, such as a proven upgrade or an accessibility scan with a CI gate. '
                 . 'Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>',
             'media' => [
-                'file' => 'Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp',
+                'file' => 'Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-2c55ba8d.svg',
                 'title' => 'TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)',
                 'alternative' => 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).',
-                'description' => 'Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in TYPO3 colours with AI by webconsulting, with the typo3-skills card added.',
+                'description' => 'Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in webconsulting colours with AI by webconsulting, with the typo3-skills card added.',
                 'source' => self::DEV_COMPANION_ARTICLE,
             ],
             'media_rounded' => 1,

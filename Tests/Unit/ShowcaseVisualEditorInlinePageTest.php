@@ -21,6 +21,8 @@ final class ShowcaseVisualEditorInlinePageTest extends TestCase
         self::assertTrue($page['hideInNav'] ?? false);
         self::assertTrue($page['noSearch'] ?? false);
         self::assertCount(23, $page['content']);
+        self::assertSame($page['title'], $page['content'][0]['fields']['header']);
+        self::assertSame(100, $page['content'][0]['fields']['header_layout']);
     }
 
     public function testDeclaredFieldsLimitsNestedCollectionsAndMedia(): void

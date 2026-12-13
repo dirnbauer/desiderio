@@ -215,7 +215,8 @@ final readonly class PowermailDemoSeeder
                 $form['thankBodyEn'],
                 256,
                 $now,
-                $contentColumns
+                $contentColumns,
+                hideHeader: true,
             );
             $this->insertTextContent(
                 $thankUid,
@@ -225,7 +226,8 @@ final readonly class PowermailDemoSeeder
                 $now,
                 $contentColumns,
                 $germanLanguageUid,
-                $thankContentUid
+                $thankContentUid,
+                hideHeader: true,
             );
 
             $overviewEntries[] = [
@@ -493,11 +495,14 @@ final readonly class PowermailDemoSeeder
         array $columns,
         int $languageUid = 0,
         int $translationParentUid = 0,
+        bool $hideHeader = false,
     ): int {
         return $this->insertRow('tt_content', [
             'pid' => $pid,
             'CType' => 'text',
             'header' => $header,
+            // Confirmation pages already show this heading as their page title.
+            'header_layout' => $hideHeader ? 100 : 0,
             'bodytext' => $body,
             'colPos' => 0,
             'sorting' => $sorting,

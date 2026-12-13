@@ -10,6 +10,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Show a single confirmation heading on newly seeded Powermail thank-you pages.
 - Give wrapped feature tabs their own touch targets so adjacent rows no longer overlap.
 - Emit absolute URLs for the fallback Open Graph and Twitter card images so link previews can fetch them.
 - Increase contrast for text on dark-mode primary buttons in the ten generated presets.

@@ -30,7 +30,10 @@
                     </div>
                     <f:if condition="{item.image.0}">
                         <div class="feature-alternating__media">
-                            <d:atom.image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280" class="feature-alternating__image"/>
+                            <d:atom.image image="{item.image.0}" alt="{item.image.0.alternative}" maxWidth="1280"
+                                densities="0.25,0.375,0.5,0.75,1,1.5,2"
+                                sizes="auto, (max-width: 768px) 100vw, (min-width: 1280px) 640px, 50vw"
+                                class="feature-alternating__image"/>
                         </div>
                     </f:if>
                 </div>

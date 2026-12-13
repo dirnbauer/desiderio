@@ -375,6 +375,10 @@ function accentTokens(int $hue, bool $lightAccent): array
     // Solver targets carry a small margin above the WCAG 2.2 minima
     // (4.5:1 text, 3:1 non-text) to absorb browser gamut-mapping drift.
     $textTarget = 4.55;
+    // At 4.55 the painted Lagoon and Blossom buttons dipped below 4.5:1
+    // after gamut mapping and 8-bit dithering. Leave extra headroom for
+    // their dark ink without changing the preset hues or button fills.
+    $buttonInkTarget = 4.75;
 
     // Neutral base surfaces the presets inherit, plus the preset's own tinted
     // accent surface. Primary is intentionally solved as text-safe on these
@@ -400,12 +404,12 @@ function accentTokens(int $hue, bool $lightAccent): array
     if ($lightAccent) {
         // Amber/lime keep a slightly lower chroma cap to avoid clipping while
         // still using the same text-safe primary contract as every preset.
-        $dpFgL = solveMaxLightness(0.1, 0.45, 0.05, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $textTarget);
+        $dpFgL = solveMaxLightness(0.1, 0.45, 0.05, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $buttonInkTarget);
         $dpFg = "oklch({$dpFgL} 0.05 {$h})";
     } else {
         // Saturated accents: white text in light mode, a brighter accent with
         // dark text in dark mode (shadcn convention).
-        $dpFgL = solveMaxLightness(0.1, 0.4, 0.035, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $textTarget);
+        $dpFgL = solveMaxLightness(0.1, 0.4, 0.035, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $buttonInkTarget);
         $dpFg = "oklch({$dpFgL} 0.035 {$h})";
     }
 

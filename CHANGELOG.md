@@ -10,6 +10,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Increase contrast for text on dark-mode primary buttons in the ten generated presets.
+- Choose screenshots in alternating feature rows by rendered width and device pixel ratio. Small screens can load a 320, 480 or 640 pixel image while larger displays retain the high-resolution versions.
 - Keep focus on a table or plot when the viewport widens. Once the content fits, it leaves the tab order until it overflows again.
 - Omit empty regions, tables and controls from 38 content elements when the editor has not yet entered any content. The Visual Editor retains the editable fields.
 - Show search categories without links as text and link the style guide examples to the corresponding content chapters.

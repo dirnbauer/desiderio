@@ -39,7 +39,8 @@
     object-fit: contain;
     border-radius: var(--d-radius-lg);
     border: 1px solid var(--border);
-    background: var(--muted);
+    /* Keep the native video surface clear when Chromium composites the controls. */
+    background: transparent;
 }
 /* Focus-visible ring: iframes and the native player are keyboard-focusable. */
 .feature-video__embed:has(:focus-visible),

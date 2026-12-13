@@ -10,6 +10,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Emit absolute URLs for the fallback Open Graph and Twitter card images so link previews can fetch them.
 - Increase contrast for text on dark-mode primary buttons in the ten generated presets.
 - Choose screenshots in alternating feature rows by rendered width and device pixel ratio. Small screens can load a 320, 480 or 640 pixel image while larger displays retain the high-resolution versions.
 - Keep focus on a table or plot when the viewport widens. Once the content fits, it leaves the tab order until it overflows again.

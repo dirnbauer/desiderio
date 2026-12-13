@@ -91,6 +91,7 @@ page {
     og:image.cObject = IMG_RESOURCE
     og:image.cObject {
       file = EXT:desiderio/Resources/Public/Styleguide/Frontend/frontend-hero-lagoon-3c95b392.png
+      stdWrap.setContentToCurrent = 1
       stdWrap.typolink {
         parameter.data = current
         forceAbsoluteUrl = 1
@@ -102,6 +103,7 @@ page {
     twitter:image.cObject = IMG_RESOURCE
     twitter:image.cObject {
       file = EXT:desiderio/Resources/Public/Styleguide/Frontend/frontend-hero-lagoon-3c95b392.png
+      stdWrap.setContentToCurrent = 1
       stdWrap.typolink {
         parameter.data = current
         forceAbsoluteUrl = 1

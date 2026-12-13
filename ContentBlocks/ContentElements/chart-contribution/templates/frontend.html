@@ -45,7 +45,7 @@
                 <f:variable name="pointCount" value="{data.points -> f:count()}"/>
                 <f:variable name="chartSummary"><f:translate key="LLL:EXT:desiderio/ContentBlocks/ContentElements/chart-contribution/language/labels.xlf:aria.summary" arguments="{title: chartTitle, count: pointCount, unit: unitLabel}">{chartTitle} over {pointCount} time points.</f:translate></f:variable>
 
-                <div class="chart-contribution__chart" role="img"
+                <div class="chart-contribution__chart" role="img" tabindex="0" data-d-scroll-region
                      aria-label="{chartTitle -> f:format.htmlspecialchars()}"
                      aria-describedby="chart-contribution-summary-{data.uid}">
                     <p id="chart-contribution-summary-{data.uid}" class="sr-only">{chartSummary -> f:format.trim()}</p>

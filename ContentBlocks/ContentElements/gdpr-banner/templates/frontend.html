@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -10,7 +11,7 @@
 <f:variable name="checkboxInputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
 <f:variable name="checkboxIconClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
 
-<div class="gdpr-banner" hidden role="region" aria-label="{data.header -> f:or(alternative: '{ariaLabelFallback}')}" data-gdpr-banner="true">
+<div class="gdpr-banner" hidden role="region" aria-label="{data.header -> dv:fallback(alternative: '{ariaLabelFallback}')}" data-gdpr-banner="true">
     <d:layout.container>
         <div class="gdpr-banner__inner">
             <div class="gdpr-banner__content">

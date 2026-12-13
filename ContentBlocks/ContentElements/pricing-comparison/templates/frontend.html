@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -26,7 +27,7 @@
         </p>
         <div class="pricing-comparison__scroller" tabindex="0" role="region" aria-labelledby="pricing-comparison-{data.uid}-caption">
             <d:molecule.table class="pricing-comparison__table">
-                <caption id="pricing-comparison-{data.uid}-caption" class="d-sr-only">{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.comparison\', default: \'Comparison table\')}')}</caption>
+                <caption id="pricing-comparison-{data.uid}-caption" class="d-sr-only">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.comparison\', default: \'Comparison table\')}')}</caption>
                 <d:molecule.tableHeader>
                     <d:molecule.tableRow>
                         <th scope="col" data-slot="table-head" class="pricing-comparison__feature-col"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature"/></th>

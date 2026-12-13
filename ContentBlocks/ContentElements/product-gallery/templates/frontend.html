@@ -18,20 +18,20 @@
                         <f:if condition="{iter.isFirst}">
                             <div class="product-gallery__stage">
                                 <d:molecule.lightbox src="{f:uri.image(image: fileReference, maxWidth: 1440)}">
-                                    <d:atom.image image="{fileReference}" maxWidth="720" sizes="(min-width: 1280px) 509px, 100vw" alt="{fileReference.alternative -> f:or(alternative: galleryTitle)}" attributes="{itemprop: 'image'}" class="product-gallery__stage-image" data="{d-gallery-main: 'true'}"/>
+                                    <d:atom.image image="{fileReference}" maxWidth="720" sizes="(min-width: 1280px) 509px, 100vw" alt="{fileReference.alternative -> dv:fallback(alternative: galleryTitle)}" attributes="{itemprop: 'image'}" class="product-gallery__stage-image" data="{d-gallery-main: 'true'}"/>
                                 </d:molecule.lightbox>
                             </div>
                         </f:if>
                     </f:for>
 
                     <f:if condition="{data.images -> f:count()} > 1">
-                        <ul class="product-gallery__thumbnails product-gallery__thumbnails--cols-{data.columns -> f:or(alternative: '4')}" role="list" aria-label="{f:translate(key: 'LLL:EXT:desiderio/ContentBlocks/ContentElements/product-gallery/language/labels.xlf:thumbnails.label', default: 'More views')}">
+                        <ul class="product-gallery__thumbnails product-gallery__thumbnails--cols-{data.columns -> dv:fallback(alternative: '4')}" role="list" aria-label="{f:translate(key: 'LLL:EXT:desiderio/ContentBlocks/ContentElements/product-gallery/language/labels.xlf:thumbnails.label', default: 'More views')}">
                             <f:for each="{data.images}" as="fileReference" iteration="iter">
                                 <li class="product-gallery__thumb-item">
                                     <f:variable name="controlDataLargeSrc" value="{f:uri.image(image: fileReference, maxWidth: 720)}" />
                                     <f:variable name="controlDataLargeSrcset" value="{dv:imageSrcset(image: fileReference, maxWidth: 720)}" />
                                     <f:variable name="controlDataLargeSrc2X" value="{f:uri.image(image: fileReference, maxWidth: 1440)}" />
-                                    <f:variable name="controlDataThumbAlt" value="{fileReference.alternative -> f:or(alternative: '{galleryTitle} {iter.cycle}')}" />
+                                    <f:variable name="controlDataThumbAlt" value="{fileReference.alternative -> dv:fallback(alternative: '{galleryTitle} {iter.cycle}')}" />
                                     <f:variable name="controlAriaCurrent" value="{f:if(condition: iter.isFirst, then: 'true', else: 'false')}" />
                                     <f:variable name="controlAriaLabel" value="{galleryTitle} {iter.cycle}" />
                                     <f:variable name="thumbAttributes" value="{

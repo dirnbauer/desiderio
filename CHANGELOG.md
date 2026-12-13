@@ -4,6 +4,27 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Hyphenate long compounds in page and section headings on phones instead of cutting them off at the edge of the page ("Datenschutzerklärung", "Barrierefreiheitsprüfungen"). Applies to `h1` and `h2` up to 640px and to words of 16 letters or more; a browser that cannot limit hyphenation that way breaks the word without a hyphen.
+- Keep sections at full contrast while they rise into view. The rise follows the scroll position, and its fade left the first lines of a section almost invisible for as long as a reader stopped scrolling there (1.02:1 measured). Sections now only move.
+- Make chart plots that scroll sideways on narrow screens reachable by keyboard (chart, area, bar, contribution, heatmap, line, sparkline, stacked bar, metric dashboard) and give them a shared focus ring. A plot is a tab stop only while it scrolls, so wide screens gain no extra stops. Rich text tables and the shared table that scroll inside their frame behave the same way.
+- Fall back to the intended labels when optional fields are empty: navigation, footer and region labels, iframe titles, search labels, table captions and image alternative texts no longer render empty. The new `dv:fallback` ViewHelper treats blank strings like `null`; `f:or` only replaces `null`, while TYPO3 hands empty fields and missing alternative texts to Fluid as `''`. Class modifiers and column counts use it too, so an empty value no longer leaves `grid--cols-` behind.
+- Accept only absolute http(s) URLs as embed sources in the video and map elements (`dv:embedUrl`). The video testimonial renders no frame without such a URL.
+- Render the gallery without items instead of failing, and skip empty headings, quotes and figures in article hero, case study, compare, footer, founder quote, video embed and privacy notice.
+- Leave out what lost its content: the gallery and the logo carousel without any picture (no empty focusable region), the social links and the utility bar without any linked entry (no empty navigation landmark), logos without a file. The new `dv:anyWith` ViewHelper tells whether any entry of a collection has its link or file. A list or navigation without a single element inside is hidden for everyone, including screen readers.
+- Show a pagination entry without a link (the ellipsis between two page ranges) as text instead of dropping it and leaving an empty list item.
+- Show the deadline of the countdown hero in the page language ("31. März 2027, 23:59") instead of a fixed English date format.
+- Use valid ARIA roles: carousel slides in the review and testimonial carousel are plain groups, and the testimonial wall wraps each figure in its list item.
+- Let long words in the feature matrix wrap on phones (German, Hungarian), so the table needs no sideways scrolling there.
+
+### Added
+
+- Functional test that renders all 244 content elements filled, empty and without files and links, and checks each render for unresolved Fluid, duplicate ids, dangling ARIA references, missing alt attributes, empty headings, blank landmark labels, frames without a title or source, unsafe frame sources, cut-off class names, empty list items and, where the record has content, empty landmarks and empty tab stops.
+- Unit tests that render `dv:fallback`, `dv:embedUrl` and `dv:anyWith` through Fluid and check that editor text is escaped exactly once.
+
 ## [4.41.2] — 2026-12-13
 
 ### Fixed

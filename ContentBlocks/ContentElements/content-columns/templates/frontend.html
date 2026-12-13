@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -11,7 +12,7 @@
             <d:atom.typography tag="h2" variant="h2" class="content-columns__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <div class="content-columns__grid content-columns__grid--cols-{data.columns -> f:or(alternative: '2')}">
+        <div class="content-columns__grid content-columns__grid--cols-{data.columns -> dv:fallback(alternative: '2')}">
             <f:for each="{data.items}" as="item">
                 <div class="content-columns__col d-richtext"{item -> f:mark.item(collection: 'desiderio_contentcolumns_items')}>
                     {item -> f:render.text(field: 'content')}

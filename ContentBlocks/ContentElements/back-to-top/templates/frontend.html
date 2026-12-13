@@ -1,14 +1,15 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-back-to-top" href="{cb:assetPath()}/frontend.css"/>
 
-<f:variable name="btnLabel">{data.label -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:backToTop.label\', default: \'Back to top\')}')}</f:variable>
-<f:variable name="btnTitle">{data.header -> f:or(alternative: '{btnLabel}')}</f:variable>
+<f:variable name="btnLabel">{data.label -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:backToTop.label\', default: \'Back to top\')}')}</f:variable>
+<f:variable name="btnTitle">{data.header -> dv:fallback(alternative: '{btnLabel}')}</f:variable>
 
-<d:atom.button variant="outline" class="back-to-top back-to-top--{data.position -> f:or(alternative: 'bottom-right')} is-hidden"
+<d:atom.button variant="outline" class="back-to-top back-to-top--{data.position -> dv:fallback(alternative: 'bottom-right')} is-hidden"
                attributes="{aria-label: btnLabel, title: btnTitle, data-d-back-to-top: '1', data-threshold: '300'}">
     <d:atom.icon name="chevron-up" size="sm" class="back-to-top__icon" />
     <f:if condition="{data.show_label}">

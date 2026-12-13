@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -29,8 +30,8 @@
                 highlight-ready <pre><code> (f:render.text would nl2br inside <pre>).
             --></f:comment>
             <f:editMode>
-                <f:then><pre class="code-block__pre code-block__pre--editing" role="region" aria-label="{data.filename -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.aria\', default: \'Code sample\')}')}"><code class="code-block__code">{data -> f:render.text(field: 'code')}</code></pre></f:then>
-                <f:else><pre class="code-block__pre" tabindex="0" role="region" aria-label="{data.filename -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.aria\', default: \'Code sample\')}')}"><code id="code-block-{data.uid}" class="code-block__code" data-astro-highlight data-astro-language="{data.language}" data-astro-filename="{data.filename}">{data.code -> f:format.htmlspecialchars()}</code></pre></f:else>
+                <f:then><pre class="code-block__pre code-block__pre--editing" role="region" aria-label="{data.filename -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.aria\', default: \'Code sample\')}')}"><code class="code-block__code">{data -> f:render.text(field: 'code')}</code></pre></f:then>
+                <f:else><pre class="code-block__pre" tabindex="0" role="region" aria-label="{data.filename -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:code.aria\', default: \'Code sample\')}')}"><code id="code-block-{data.uid}" class="code-block__code" data-astro-highlight data-astro-language="{data.language}" data-astro-filename="{data.filename}">{data.code -> f:format.htmlspecialchars()}</code></pre></f:else>
             </f:editMode>
         </div>
     </d:layout.container>

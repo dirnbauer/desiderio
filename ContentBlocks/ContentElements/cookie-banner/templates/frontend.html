@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -8,7 +9,7 @@
 <f:variable name="cookieId" value="cookie-banner-{data.uid}"/>
 <f:variable name="cookieFallback"><f:translate key="LLL:EXT:desiderio/ContentBlocks/ContentElements/cookie-banner/language/labels.xlf:aria.region.fallback">Cookie consent</f:translate></f:variable>
 
-<div class="cookie-banner cookie-banner--{data.position -> f:or(alternative: 'bottom')}"
+<div class="cookie-banner cookie-banner--{data.position -> dv:fallback(alternative: 'bottom')}"
      hidden
      role="region"
      aria-labelledby="{f:if(condition: data.header, then: '{cookieId}-title', else: '')}"

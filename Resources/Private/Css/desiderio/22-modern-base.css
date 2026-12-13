@@ -737,9 +737,13 @@ body[data-section-seam="none"] {
     to { transform: none; }
 }
 
+/* Only moves. This animation follows the scroll position (view timeline),
+   so a reader can stop halfway through it for as long as they like. With a
+   fade the first lines of a section stayed far below a readable contrast at
+   the bottom of the screen (measured 1.02:1 on a guide page, WCAG 1.4.3). */
 @keyframes d-rise {
-    from { opacity: 0.001; transform: translateY(22px); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(22px); }
+    to { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

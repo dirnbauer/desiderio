@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-content-sidebar" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="content-sidebar content-sidebar--{data.sidebar_position -> f:or(alternative: 'right')}">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="content-sidebar content-sidebar--{data.sidebar_position -> dv:fallback(alternative: 'right')}">
     <d:layout.container>
         <f:if condition="{data.header}">
             <d:atom.typography tag="h2" variant="h2" class="content-sidebar__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>

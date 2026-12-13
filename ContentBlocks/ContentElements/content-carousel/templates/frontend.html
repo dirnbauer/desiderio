@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-content-carousel" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="content-carousel content-carousel--{data.variant -> f:or(alternative: 'default')}">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="content-carousel content-carousel--{data.variant -> dv:fallback(alternative: 'default')}">
     <d:layout.container>
         <f:if condition="{data.header}">
             <header class="content-carousel__intro">
@@ -52,7 +53,7 @@
                 <div class="content-carousel__viewport"
                      role="region"
                      aria-roledescription="carousel"
-                     aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.region\', default: \'Highlights carousel\')}')}"
+                     aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.region\', default: \'Highlights carousel\')}')}"
                      data-astro-content-carousel
                      data-astro-content-carousel-autoplay="{f:if(condition: '{data.variant} == {s:}autoplay{s:}', then: 'true', else: 'false')}"
                      data-astro-content-carousel-interval="{data.autoplay_interval -> f:or(alternative: '5000')}">

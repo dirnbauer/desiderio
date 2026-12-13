@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -7,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="navbar-split" spacing="none">
     <d:layout.container>
-        <nav class="navbar-split__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.split.aria\', default: \'Split navigation\')}')}">
+        <nav class="navbar-split__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.split.aria\', default: \'Split navigation\')}')}">
             <ul class="navbar-split__left" role="list">
                 <f:for each="{data.left_items}" as="item">
                     <li{item -> f:mark.item(collection: 'desiderio_navbarsplit_left_items')}><f:if condition="{item.link.url}"><f:then><d:atom.link typolink="{item.link}" variant="muted" class="navbar-split__link">{item -> f:render.text(field: 'label')}</d:atom.link></f:then><f:else><span class="navbar-split__link navbar-split__link--static">{item -> f:render.text(field: 'label')}</span></f:else></f:if></li>

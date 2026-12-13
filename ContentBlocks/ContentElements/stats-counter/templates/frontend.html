@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -18,7 +19,7 @@
             </header>
         </f:if>
 
-        <dl class="stats-counter__grid stats-counter__grid--cols-{data.columns -> f:or(alternative: '3')}">
+        <dl class="stats-counter__grid stats-counter__grid--cols-{data.columns -> dv:fallback(alternative: '3')}">
             <f:for each="{data.counters}" as="counter">
                 <div class="stats-counter__item" data-astro-reveal="slide-up"{counter -> f:mark.item(collection: 'desiderio_statscounter_counters')}>
                     <dt class="stats-counter__label">{counter -> f:render.text(field: 'label')}</dt>

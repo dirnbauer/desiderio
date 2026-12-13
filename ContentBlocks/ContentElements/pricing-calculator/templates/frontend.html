@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -23,7 +24,7 @@
 
         <div class="pricing-calculator__body">
             <d:molecule.table>
-                <caption class="sr-only">{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:calc.price_per\')}')}</caption>
+                <caption class="sr-only">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:calc.price_per\')}')}</caption>
                 <d:molecule.tableHeader>
                     <d:molecule.tableRow>
                         <d:molecule.tableCell header="{true}" class="pricing-calculator__cell pricing-calculator__cell--start"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:calc.tier"/></d:molecule.tableCell>

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -7,8 +8,8 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="legal-disclaimer-section">
     <d:layout.container size="md">
-        <aside class="legal-disclaimer legal-disclaimer--{data.variant -> f:or(alternative: 'default')}"
-               aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:disclaimer.aria\')}')}">
+        <aside class="legal-disclaimer legal-disclaimer--{data.variant -> dv:fallback(alternative: 'default')}"
+               aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:disclaimer.aria\')}')}">
             <f:if condition="{data.header}">
                 <d:atom.typography tag="h2" variant="large" class="legal-disclaimer__title"><d:atom.icon name="scale" size="sm" class="legal-disclaimer__icon" /><span>{data -> f:render.text(field: 'header')}</span></d:atom.typography>
             </f:if>

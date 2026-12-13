@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -13,22 +14,26 @@
             </header>
         </f:if>
 
-        <figure class="founder-quote__card">
-            <f:if condition="{data.image}">
-                <div class="founder-quote__image-wrapper">
-                    <f:for each="{data.image}" as="fileReference">
-                        <d:atom.image image="{fileReference}" width="120c" height="120c" alt="{fileReference.alternative -> f:or(alternative: data.name)}" class="founder-quote__image" densities="1,2"/>
-                    </f:for>
-                </div>
-            </f:if>
-            <blockquote class="founder-quote__text">{data -> f:render.text(field: 'quote')}</blockquote>
-            <f:if condition="{data.name} || {data.title}">
-                <figcaption class="founder-quote__author">
-                    <f:if condition="{data.name}"><cite class="founder-quote__name">{data -> f:render.text(field: 'name')}</cite></f:if>
-                    <f:if condition="{data.title}"><span class="founder-quote__title">{data -> f:render.text(field: 'title')}</span></f:if>
-                </figcaption>
-            </f:if>
-        </figure>
+        <f:if condition="{data.quote} || {data.name} || {data.title} || {data.image}">
+            <figure class="founder-quote__card">
+                <f:if condition="{data.image}">
+                    <div class="founder-quote__image-wrapper">
+                        <f:for each="{data.image}" as="fileReference">
+                            <d:atom.image image="{fileReference}" width="120c" height="120c" alt="{fileReference.alternative -> dv:fallback(alternative: data.name)}" class="founder-quote__image" densities="1,2"/>
+                        </f:for>
+                    </div>
+                </f:if>
+                <f:if condition="{data.quote}">
+                    <blockquote class="founder-quote__text">{data -> f:render.text(field: 'quote')}</blockquote>
+                </f:if>
+                <f:if condition="{data.name} || {data.title}">
+                    <figcaption class="founder-quote__author">
+                        <f:if condition="{data.name}"><cite class="founder-quote__name">{data -> f:render.text(field: 'name')}</cite></f:if>
+                        <f:if condition="{data.title}"><span class="founder-quote__title">{data -> f:render.text(field: 'title')}</span></f:if>
+                    </figcaption>
+                </f:if>
+            </figure>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

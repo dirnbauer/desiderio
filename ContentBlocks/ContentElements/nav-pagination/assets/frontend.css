@@ -80,6 +80,14 @@
     border-color: var(--d-primary);
     font-weight: var(--d-weight-medium);
 }
+/* An entry without a link (the ellipsis between two page ranges) is text,
+   not a control: no frame and no hover state. */
+.nav-pagination__page--gap,
+.nav-pagination__page--gap:hover {
+    border-color: transparent;
+    background: none;
+    color: var(--d-muted-foreground);
+}
 /* Phones: 44px squares. The previous/next words are screen-reader-only
    below sm (max-sm:sr-only), so chevron, five pages and chevron share one
    row on a 390px screen. */

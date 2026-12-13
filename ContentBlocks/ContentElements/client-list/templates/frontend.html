@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -21,7 +22,7 @@
             </header>
         </f:if>
 
-        <ul class="client-list__items" role="list" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:clients.aria\', default: \'Clients\')}')}">
+        <ul class="client-list__items" role="list" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:clients.aria\', default: \'Clients\')}')}">
             <f:for each="{data.clients}" as="client">
                 <li class="client-list__item"{client -> f:mark.item(collection: 'desiderio_clientlist_clients')}>
                     <f:if condition="{client.logo}">

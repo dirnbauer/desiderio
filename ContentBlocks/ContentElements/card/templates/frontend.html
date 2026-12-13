@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -10,7 +11,7 @@
         <f:switch expression="{data.variant}">
 
             <f:case value="horizontal">
-                <d:molecule.card class="card card--horizontal card--image-{data.image_position -> f:or(alternative: 'left')}">
+                <d:molecule.card class="card card--horizontal card--image-{data.image_position -> dv:fallback(alternative: 'left')}">
                     <div class="card__grid">
                         <f:if condition="{data.card_image}">
                             <div class="card__image">

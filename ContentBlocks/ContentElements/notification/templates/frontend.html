@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-notification" href="{cb:assetPath()}/frontend.css"/>
 
-<f:variable name="notificationVariant" value="{data.variant -> f:or(alternative: 'info')}"/>
+<f:variable name="notificationVariant" value="{data.variant -> dv:fallback(alternative: 'info')}"/>
 <f:variable name="notificationRole" value="{f:if(condition: '{notificationVariant} == \'warning\' || {notificationVariant} == \'error\'', then: 'alert', else: 'status')}"/>
 <f:variable name="notificationIcon">
     <f:switch expression="{notificationVariant}">

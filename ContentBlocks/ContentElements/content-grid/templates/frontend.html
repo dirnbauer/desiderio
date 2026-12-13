@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -11,7 +12,7 @@
             <d:atom.typography tag="h2" variant="h2" class="content-grid__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <d:layout.grid cols="{data.columns -> f:or(alternative: '2')}" gap="lg">
+        <d:layout.grid cols="{data.columns -> dv:fallback(alternative: '2')}" gap="lg">
             <f:for each="{data.items}" as="item">
                 <d:molecule.card class="content-grid__item" attributes="{item -> f:mark.item(collection: 'desiderio_contentgrid_items', format: 'array')}">
                     <div class="content-grid__body flex min-w-0 flex-col gap-1.5">

@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-team" href="{cb:assetPath()}/frontend.css"/>
 
-<f:variable name="teamVariant" value="{data.variant -> f:or(alternative: 'grid')}"/>
+<f:variable name="teamVariant" value="{data.variant -> dv:fallback(alternative: 'grid')}"/>
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="team team--{teamVariant}">
     <d:layout.container>
         <f:if condition="{data.eyebrow} || {data.header} || {data.subheadline}">
@@ -55,7 +56,7 @@
             </f:case>
 
             <f:case value="minimal">
-                <d:layout.grid cols="{data.columns -> f:or(alternative: '4')}" gap="lg" class="team__minimal">
+                <d:layout.grid cols="{data.columns -> dv:fallback(alternative: '4')}" gap="lg" class="team__minimal">
                     <f:for each="{data.members}" as="member">
                         <div class="team__minimal-item"{member -> f:mark.item(collection: 'desiderio_team_members')}>
                             <f:if condition="{member.image}">
@@ -81,7 +82,7 @@
 
             <f:defaultCase>
                 <f:comment>Grid variant (default)</f:comment>
-                <d:layout.grid cols="{data.columns -> f:or(alternative: '3')}" gap="lg" class="team__grid">
+                <d:layout.grid cols="{data.columns -> dv:fallback(alternative: '3')}" gap="lg" class="team__grid">
                     <f:for each="{data.members}" as="member">
                         <div class="team__cell"{member -> f:mark.item(collection: 'desiderio_team_members')}>
                             <d:molecule.card class="team__member">

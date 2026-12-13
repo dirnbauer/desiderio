@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -10,7 +11,7 @@
 <f:if condition="{pct} < 0"><f:variable name="pct" value="0"/></f:if>
 <f:variable name="labelId" value="d-progress-label-{data.uid}"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="progress-bar progress-bar--{data.variant -> f:or(alternative: 'default')}">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="progress-bar progress-bar--{data.variant -> dv:fallback(alternative: 'default')}">
     <d:layout.container size="md">
         <f:if condition="{data.header} && {data.variant} != 'labeled'">
             <d:atom.typography tag="h2" variant="h3" class="progress-bar__headline" attributes="{id: '{labelId}'}">{data -> f:render.text(field: 'header')}</d:atom.typography>
@@ -28,7 +29,7 @@
                 </div>
             </f:if>
 
-            <div class="progress-bar__track progress-bar__track--{data.color -> f:or(alternative: 'primary')}"
+            <div class="progress-bar__track progress-bar__track--{data.color -> dv:fallback(alternative: 'primary')}"
                  role="progressbar"
                  aria-valuenow="{pct}"
                  aria-valuemin="0"
@@ -36,7 +37,7 @@
                  aria-labelledby="{f:if(condition: data.header, then: labelId)}"
                  aria-label="{f:if(condition: '!{data.header}', then: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:progress.aria\', default: \'Progress\')}')}"
                  aria-valuetext="{pct}%">
-                <f:variable name="fillClass" value="progress-bar__fill progress-bar__fill--{data.color -> f:or(alternative: 'primary')}{f:if(condition: '{data.variant} == {s:}striped{s:}', then: ' progress-bar__fill--striped')}"/>
+                <f:variable name="fillClass" value="progress-bar__fill progress-bar__fill--{data.color -> dv:fallback(alternative: 'primary')}{f:if(condition: '{data.variant} == {s:}striped{s:}', then: ' progress-bar__fill--striped')}"/>
                 <div class="{fillClass}" style="inline-size: {pct}%"></div>
             </div>
 

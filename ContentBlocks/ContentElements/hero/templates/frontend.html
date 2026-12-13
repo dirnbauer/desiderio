@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -8,7 +9,7 @@
 <f:switch expression="{data.variant}">
 
     <f:case value="split">
-        <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="hero hero--split hero--image-{data.image_position -> f:or(alternative: 'right')}">
+        <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="hero hero--split hero--image-{data.image_position -> dv:fallback(alternative: 'right')}">
             <d:layout.container>
                 <div class="hero__grid">
                     <div class="hero__content">

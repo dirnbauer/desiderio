@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -30,12 +31,12 @@
     <d:layout.container size="lg">
         <f:if condition="{data.show_close_button}">
             <f:then>
-                <div class="alert alert--{data.variant -> f:or(alternative: 'default')}" role="{alertRole}" data-d-dismissible>
+                <div class="alert alert--{data.variant -> dv:fallback(alternative: 'default')}" role="{alertRole}" data-d-dismissible>
                     {alertInner -> f:format.raw()}
                 </div>
             </f:then>
             <f:else>
-                <div class="alert alert--{data.variant -> f:or(alternative: 'default')}" role="{alertRole}">
+                <div class="alert alert--{data.variant -> dv:fallback(alternative: 'default')}" role="{alertRole}">
                     {alertInner -> f:format.raw()}
                 </div>
             </f:else>

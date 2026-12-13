@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -11,7 +12,7 @@
             <d:atom.typography tag="h2" variant="h2" class="quote-section__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <figure class="quote quote--{data.variant -> f:or(alternative: 'bordered')}">
+        <figure class="quote quote--{data.variant -> dv:fallback(alternative: 'bordered')}">
             <span class="quote__mark-box" aria-hidden="true"><d:atom.icon name="quote" size="default" class="quote__mark" /></span>
             <blockquote class="quote__text">
                 <p>{data -> f:render.text(field: 'quote_text')}</p>

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -17,7 +18,7 @@
                 </f:if>
             </header>
         </f:if>
-        <div class="comparison-table__wrapper" role="region" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.comparison\', default: \'Comparison table\')}')}" tabindex="0">
+        <div class="comparison-table__wrapper" role="region" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.comparison\', default: \'Comparison table\')}')}" tabindex="0">
             <table class="comparison-table__table">
                 <f:if condition="{data.description}">
                     <f:then>

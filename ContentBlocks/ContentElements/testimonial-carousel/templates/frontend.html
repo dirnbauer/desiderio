@@ -30,7 +30,7 @@
              data-astro-carousel-autoplay="{f:if(condition: data.autoplay, then: 'true', else: 'false')}"
              data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}|{pauseLabel}|{playLabel}">
             <f:for each="{data.testimonials}" as="item" iteration="iter">
-                <article class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
+                <div class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
                          data-astro-carousel-slide
                          role="group"
                          aria-roledescription="{slideLabel}"
@@ -57,7 +57,7 @@
                             </f:if>
                         </div>
                     </div>
-                </article>
+                </div>
             </f:for>
             <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
         </div>

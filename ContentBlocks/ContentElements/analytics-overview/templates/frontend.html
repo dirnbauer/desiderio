@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -23,7 +24,7 @@
                         <dt class="analytics-overview__metric-label">{item -> f:render.text(field: 'label')}</dt>
                         <dd class="analytics-overview__metric-value">{item -> f:render.text(field: 'value')}</dd>
                         <f:if condition="{item.change}">
-                            <dd class="analytics-overview__metric-change analytics-overview__metric-change--{item.trend -> f:or(alternative: 'neutral')}">
+                            <dd class="analytics-overview__metric-change analytics-overview__metric-change--{item.trend -> dv:fallback(alternative: 'neutral')}">
                                 <span class="analytics-overview__metric-arrow" aria-hidden="true">
                                     <f:switch expression="{item.trend}">
                                         <f:case value="up"><d:atom.icon name="trending-up" size="xs" /></f:case>

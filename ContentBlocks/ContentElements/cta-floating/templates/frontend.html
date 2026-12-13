@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -10,7 +11,7 @@
 <f:variable name="dismissLabel"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:aria.dismiss" default="Dismiss this notice"/></f:variable>
 
 <f:comment>data-d-dismissible + data-d-dismiss: the shared runtime (desiderio.js) removes the bar when its close button is pressed.</f:comment>
-<div class="cta-floating cta-floating--{data.position -> f:or(alternative: 'bottom')}"
+<div class="cta-floating cta-floating--{data.position -> dv:fallback(alternative: 'bottom')}"
      role="region"
      aria-labelledby="{f:if(condition: data.header, then: headingId)}"
      aria-label="{f:if(condition: data.header, then: '', else: regionLabel)}"

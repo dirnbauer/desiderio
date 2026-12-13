@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -13,7 +14,7 @@
             </d:molecule.sectionIntro>
         </f:if>
 
-        <div class="feature-icons__grid feature-icons__grid--cols-{data.columns -> f:or(alternative: '4')}">
+        <div class="feature-icons__grid feature-icons__grid--cols-{data.columns -> dv:fallback(alternative: '4')}">
             <f:for each="{data.items}" as="item">
                 <d:molecule.featureItem prefix="feature-icons" class="feature-icons__item" icon="{item.icon}" iconSize="xl" attributes="{item -> f:mark.item(collection: 'desiderio_featureicons_items', format: 'array')}">
                     <f:fragment name="title">{item -> f:render.text(field: 'title')}</f:fragment>

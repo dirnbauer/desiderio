@@ -24,7 +24,8 @@
                     <p class="hero-countdown__deadline">
                         <d:atom.icon name="calendar" size="sm" class="hero-countdown__deadline-icon" />
                         <span class="hero-countdown__deadline-label"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:countdown.deadline"/>:</span>
-                        <time datetime="{data.target_date -> f:format.date(format: 'c')}">{data.target_date -> f:format.date(format: 'F j, Y, H:i')}</time>
+                        <f:comment>Date and time in the page language ("31. März 2027, 23:59"), not in a fixed English format.</f:comment>
+                        <time datetime="{data.target_date -> f:format.date(format: 'c')}">{data.target_date -> f:format.date(pattern: 'LONGDATE')}, {data.target_date -> f:format.date(pattern: 'SHORTTIME')}</time>
                     </p>
                     <div class="hero-countdown__units" aria-hidden="true">
                         <div class="hero-countdown__unit">

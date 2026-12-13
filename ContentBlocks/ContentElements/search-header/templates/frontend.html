@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -6,7 +7,7 @@
 <f:asset.css identifier="d-search-header" href="{cb:assetPath()}/frontend.css"/>
 
 <f:variable name="inputId" value="search-header-input-{data.uid}"/>
-<f:variable name="labelText" value="{data.placeholder -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\')}')}"/>
+<f:variable name="labelText" value="{data.placeholder -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\')}')}"/>
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="search-header">
     <d:layout.container size="md">
@@ -27,7 +28,7 @@
                 <label id="{inputId}-label" class="sr-only" for="{inputId}">{labelText}</label>
                 <div class="search-header__field">
                     <d:atom.icon name="search" size="default" class="search-header__icon" />
-                    <d:atom.searchInput class="search-header__input" id="{inputId}" placeholder="{data.placeholder -> f:or(alternative: labelText)}" autocomplete="off"/>
+                    <d:atom.searchInput class="search-header__input" id="{inputId}" placeholder="{data.placeholder -> dv:fallback(alternative: labelText)}" autocomplete="off"/>
                 </div>
                 <d:atom.button type="submit" size="lg" class="search-header__submit"><f:if condition="{data.button_text}"><f:then>{data -> f:render.text(field: 'button_text')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label"/></f:else></f:if></d:atom.button>
             </form>

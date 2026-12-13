@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
@@ -18,10 +19,10 @@
 
 <f:section name="player">
     <div class="feature-video__player">
-        <f:if condition="{data.video_url}">
+        <f:if condition="{data.video_url -> dv:embedUrl()}">
             <f:then>
                 <div class="feature-video__embed">
-                    <iframe src="{data.video_url}" title="{videoTitle -> f:format.trim()}" frameborder="0" allowfullscreen loading="lazy"
+                    <iframe src="{data.video_url -> dv:embedUrl()}" title="{videoTitle -> f:format.trim()}" frameborder="0" allowfullscreen loading="lazy"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
                 </div>
             </f:then>
@@ -68,14 +69,14 @@
     </f:if>
 </f:section>
 
-<f:variable name="videoTitle">{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video_title\')}')}</f:variable>
+<f:variable name="videoTitle">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video_title\')}')}</f:variable>
 
 <f:comment>
     Two layouts: "default" puts the intro above a wide player, centred;
     "portrait" puts a 9:16 player beside a left-aligned text column (a talk,
     a phone recording), stacked with the text first on small screens.
 </f:comment>
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="feature-video feature-video--{data.variant -> f:or(alternative: 'default')}">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="feature-video feature-video--{data.variant -> dv:fallback(alternative: 'default')}">
     <d:layout.container>
         <f:switch expression="{data.variant}">
             <f:case value="portrait">

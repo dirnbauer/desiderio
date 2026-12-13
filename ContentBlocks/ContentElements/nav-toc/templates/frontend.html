@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -17,7 +18,7 @@
             <nav class="nav-toc__nav" aria-labelledby="{f:if(condition: data.header, then: tocTitleId)}" aria-label="{f:if(condition: data.header, else: tocLabel)}">
                 <ul class="nav-toc__list" role="list">
                     <f:for each="{data.items}" as="item">
-                        <li class="nav-toc__item nav-toc__item--{item.level -> f:or(alternative: 'h2')}"{item -> f:mark.item(collection: 'desiderio_navtoc_items')}>
+                        <li class="nav-toc__item nav-toc__item--{item.level -> dv:fallback(alternative: 'h2')}"{item -> f:mark.item(collection: 'desiderio_navtoc_items')}>
                             <f:if condition="{item.anchor}">
                                 <f:then>
                                     <d:atom.link variant="unstyled" href="#{item.anchor}" class="nav-toc__link">{item -> f:render.text(field: 'label')}</d:atom.link>

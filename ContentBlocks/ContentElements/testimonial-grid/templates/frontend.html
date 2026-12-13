@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -18,7 +19,7 @@
             </header>
         </f:if>
 
-        <ul class="testimonial-grid__items testimonial-grid__items--cols-{data.columns -> f:or(alternative: '3')}" role="list">
+        <ul class="testimonial-grid__items testimonial-grid__items--cols-{data.columns -> dv:fallback(alternative: '3')}" role="list">
             <f:for each="{data.testimonials}" as="item">
                 <li{item -> f:mark.item(collection: 'desiderio_testimonialgrid_testimonials')}>
                     <figure class="testimonial-grid__card">

@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-feature-image" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="feature-image feature-image--{data.image_position -> f:or(alternative: 'right')}">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="feature-image feature-image--{data.image_position -> dv:fallback(alternative: 'right')}">
     <d:layout.container>
         <div class="feature-image__grid">
             <div class="feature-image__copy">
@@ -27,7 +28,7 @@
             <f:if condition="{data.image.0}">
                 <div class="feature-image__media">
                     <d:molecule.lightbox src="{f:uri.image(image: data.image.0, maxWidth: 1600)}">
-                        <d:atom.image image="{data.image.0}" alt="{data.image.0.alternative -> f:or(alternative: data.header)}" maxWidth="1280" class="feature-image__img"/>
+                        <d:atom.image image="{data.image.0}" alt="{data.image.0.alternative -> dv:fallback(alternative: data.header)}" maxWidth="1280" class="feature-image__img"/>
                     </d:molecule.lightbox>
                 </div>
             </f:if>

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -51,7 +52,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="chart-section">
     <d:layout.container>
-        <figure class="chart chart--{data.color_variant -> f:or(alternative: 'primary')}"
+        <figure class="chart chart--{data.color_variant -> dv:fallback(alternative: 'primary')}"
              data-chart-type="{chartType}"
              data-chart-data="{data.chart_data -> f:format.htmlspecialchars()}"
              data-unit="{unit -> f:format.htmlspecialchars()}"
@@ -78,10 +79,10 @@
                     <p class="chart__summary sr-only" id="{chartId}-summary">{data -> f:render.text(field: 'data_summary')}</p>
                 </f:if>
 
-                <div class="chart__body chart__body--legend-{data.legend_position -> f:or(alternative: 'bottom')}">
+                <div class="chart__body chart__body--legend-{data.legend_position -> dv:fallback(alternative: 'bottom')}">
                     <div class="chart__content">
-                        <div class="chart__figure" role="img" aria-label="{figureLabel}" aria-describedby="{describedBy -> f:format.trim()}">
-                            <svg class="chart__canvas chart__canvas--{data.chart_height -> f:or(alternative: 'medium')}"
+                        <div class="chart__figure" role="img" tabindex="0" data-d-scroll-region aria-label="{figureLabel}" aria-describedby="{describedBy -> f:format.trim()}">
+                            <svg class="chart__canvas chart__canvas--{data.chart_height -> dv:fallback(alternative: 'medium')}"
                                  id="{chartId}"
                                  aria-hidden="true"
                                  focusable="false"></svg>

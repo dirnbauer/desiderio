@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -43,7 +44,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="chart-line-section">
     <d:layout.container>
-        <figure class="chart-line chart-line--{data.color_variant -> f:or(alternative: 'primary')}"
+        <figure class="chart-line chart-line--{data.color_variant -> dv:fallback(alternative: 'primary')}"
              data-chart-data="{data.chart_data -> f:format.htmlspecialchars()}"
              data-series-label="{seriesLabel -> f:format.htmlspecialchars()}"
              data-unit="{unit -> f:format.htmlspecialchars()}"
@@ -62,7 +63,7 @@
                     </figcaption>
                 </f:if>
 
-                <div class="chart-line__content" role="img"
+                <div class="chart-line__content" role="img" tabindex="0" data-d-scroll-region
                      aria-label="{chartAriaLabel -> f:format.trim()}"
                      aria-describedby="chart-line-desc-{data.uid}">
                     <svg class="chart-line__canvas" id="chart-line-{data.uid}" aria-hidden="true"></svg>

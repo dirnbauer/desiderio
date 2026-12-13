@@ -27,7 +27,7 @@
              data-astro-carousel
              data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}">
             <f:for each="{data.reviews}" as="review" iteration="iter">
-                <article class="review-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
+                <div class="review-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
                          data-astro-carousel-slide
                          role="group"
                          aria-roledescription="{slideLabel}"
@@ -56,7 +56,7 @@
                             </f:if>
                         </div>
                     </div>
-                </article>
+                </div>
             </f:for>
             <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
         </div>

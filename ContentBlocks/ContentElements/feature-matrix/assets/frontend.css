@@ -14,10 +14,16 @@
     text-align: center;
 }
 /* On a phone a value that cannot wrap pushed the second plan out of the
-   card, behind a horizontal scroll nobody sees: there the values wrap. */
+   card, behind a horizontal scroll nobody sees: there the values wrap.
+   Long compounds ("Template-Entwicklung", "sablonfejlesztés") still set a
+   min-content width wider than a 320 px card in DE and HU, so values may
+   also hyphenate or break inside a word. Row labels keep whole words, so
+   the first column stays readable. */
 @media (max-width: 640px) {
     .feature-matrix__value {
         white-space: normal;
+        hyphens: auto;
+        overflow-wrap: anywhere;
     }
 }
 /* Header cells mirror the shared table-head primitive's look. */

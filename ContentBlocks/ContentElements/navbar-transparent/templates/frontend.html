@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -7,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="navbar-transparent" spacing="none">
     <d:layout.container>
-        <nav class="navbar-transparent__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.transparent.aria\', default: \'Transparent navigation\')}')}">
+        <nav class="navbar-transparent__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.transparent.aria\', default: \'Transparent navigation\')}')}">
             <f:if condition="{data.brand_link.url}">
                 <f:then><d:atom.link typolink="{data.brand_link}" variant="muted" class="navbar-transparent__brand navbar-transparent__brand--link">{data -> f:render.text(field: 'brand')}</d:atom.link></f:then>
                 <f:else><span class="navbar-transparent__brand">{data -> f:render.text(field: 'brand')}</span></f:else>

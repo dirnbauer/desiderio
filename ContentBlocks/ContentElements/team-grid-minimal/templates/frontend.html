@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -14,14 +15,14 @@
             </d:molecule.sectionIntro>
         </f:if>
 
-        <d:layout.grid cols="{data.columns -> f:or(alternative: '4')}" gap="lg" class="team-grid-minimal__grid">
+        <d:layout.grid cols="{data.columns -> dv:fallback(alternative: '4')}" gap="lg" class="team-grid-minimal__grid">
             <f:for each="{data.members}" as="member">
                 <article class="team-grid-minimal__member"{member -> f:mark.item(collection: 'desiderio_teamgridminimal_members')}>
                     <f:if condition="{member.image}">
                         <f:then>
                             <f:for each="{member.image}" as="fileReference">
                                 <d:atom.avatar size="xl" class="team-grid-minimal__avatar">
-                                    <d:atom.image image="{fileReference}" width="192c" height="192c" alt="{fileReference.alternative -> f:or(alternative: member.name)}" class="team-grid-minimal__image" densities="1,2"/>
+                                    <d:atom.image image="{fileReference}" width="192c" height="192c" alt="{fileReference.alternative -> dv:fallback(alternative: member.name)}" class="team-grid-minimal__image" densities="1,2"/>
                                 </d:atom.avatar>
                             </f:for>
                         </f:then>

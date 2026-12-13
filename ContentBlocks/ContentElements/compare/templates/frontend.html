@@ -23,7 +23,9 @@
 
         <div class="compare__grid">
             <article class="compare__panel">
-                <d:atom.typography tag="h3" variant="h3" class="compare__title">{data -> f:render.text(field: 'left_title')}</d:atom.typography>
+                <f:if condition="{data.left_title}">
+                    <d:atom.typography tag="h3" variant="h3" class="compare__title">{data -> f:render.text(field: 'left_title')}</d:atom.typography>
+                </f:if>
                 <f:if condition="{data.left_description}">
                     <div class="compare__panel-description d-richtext">{data -> f:render.text(field: 'left_description')}</div>
                 </f:if>
@@ -47,7 +49,9 @@
                 <f:if condition="{data.right_badge}">
                     <d:atom.badge variant="default" class="compare__badge">{data -> f:render.text(field: 'right_badge')}</d:atom.badge>
                 </f:if>
-                <d:atom.typography tag="h3" variant="h3" class="compare__title">{data -> f:render.text(field: 'right_title')}</d:atom.typography>
+                <f:if condition="{data.right_title}">
+                    <d:atom.typography tag="h3" variant="h3" class="compare__title">{data -> f:render.text(field: 'right_title')}</d:atom.typography>
+                </f:if>
                 <f:if condition="{data.right_description}">
                     <div class="compare__panel-description d-richtext">{data -> f:render.text(field: 'right_description')}</div>
                 </f:if>

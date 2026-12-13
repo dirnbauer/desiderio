@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -18,42 +19,49 @@
             </header>
         </f:if>
 
+        <f:comment>A logo without a file is left out; without any logo file there is no focusable row.</f:comment>
+        <f:if condition="{dv:anyWith(entries: data.logo_items, property: 'image')}">
         <div
-            class="logo-carousel__track logo-carousel__track--{data.speed -> f:or(alternative: 'normal')}"
+            class="logo-carousel__track logo-carousel__track--{data.speed -> dv:fallback(alternative: 'normal')}"
             role="group"
             tabindex="0"
-            aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:logoCloud.aria\', default: \'Trusted by leading teams\')}')}"
+            aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:logoCloud.aria\', default: \'Trusted by leading teams\')}')}"
         >
             <ul class="logo-carousel__slide-group" role="list">
                 <f:for each="{data.logo_items}" as="logo">
+                    <f:if condition="{logo.image}">
                     <li class="logo-carousel__item"{logo -> f:mark.item(collection: 'desiderio_logocarousel_logo_items')}>
                         <f:if condition="{logo.link.url}">
                             <f:then>
                                 <d:atom.link typolink="{logo.link}" variant="muted" class="logo-carousel__link">
                                     <f:for each="{logo.image}" as="fileReference">
-                                        <d:atom.image image="{fileReference}" maxWidth="260" alt="{fileReference.alternative -> f:or(alternative: logo.name)}" class="logo-carousel__image"/>
+                                        <d:atom.image image="{fileReference}" maxWidth="260" alt="{fileReference.alternative -> dv:fallback(alternative: logo.name)}" class="logo-carousel__image"/>
                                     </f:for>
                                 </d:atom.link>
                             </f:then>
                             <f:else>
                                 <f:for each="{logo.image}" as="fileReference">
-                                    <d:atom.image image="{fileReference}" maxWidth="260" alt="{fileReference.alternative -> f:or(alternative: logo.name)}" class="logo-carousel__image"/>
+                                    <d:atom.image image="{fileReference}" maxWidth="260" alt="{fileReference.alternative -> dv:fallback(alternative: logo.name)}" class="logo-carousel__image"/>
                                 </f:for>
                             </f:else>
                         </f:if>
                     </li>
+                    </f:if>
                 </f:for>
             </ul>
             <ul class="logo-carousel__slide-group" aria-hidden="true">
                 <f:for each="{data.logo_items}" as="logo">
+                    <f:if condition="{logo.image}">
                     <li class="logo-carousel__item"{logo -> f:mark.item(collection: 'desiderio_logocarousel_logo_items')}>
                         <f:for each="{logo.image}" as="fileReference">
                             <d:atom.image image="{fileReference}" maxWidth="260" alt="{fileReference.alternative}" class="logo-carousel__image"/>
                         </f:for>
                     </li>
+                    </f:if>
                 </f:for>
             </ul>
         </div>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 </html>

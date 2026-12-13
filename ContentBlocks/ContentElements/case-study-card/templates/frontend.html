@@ -29,7 +29,9 @@
                     </div>
                 </f:if>
                 <span class="case-study-card__eyebrow"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:case_study" default="Case study"/></span>
-                <d:atom.typography tag="h3" variant="h3" class="case-study-card__client">{data -> f:render.text(field: 'client_name')}</d:atom.typography>
+                <f:if condition="{data.client_name}">
+                    <d:atom.typography tag="h3" variant="h3" class="case-study-card__client">{data -> f:render.text(field: 'client_name')}</d:atom.typography>
+                </f:if>
                 <div class="case-study-card__summary d-richtext">{data -> f:render.text(field: 'summary')}</div>
 
                 <f:if condition="{data.result_value}">

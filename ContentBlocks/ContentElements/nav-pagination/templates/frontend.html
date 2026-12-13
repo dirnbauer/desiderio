@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -7,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-pagination">
     <d:layout.container>
-        <nav class="nav-pagination__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.aria\', default: \'Pagination\')}')}">
+        <nav class="nav-pagination__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.aria\', default: \'Pagination\')}')}">
             <f:comment>
                 Previous and next follow shadcn's pager: chevrons, and on phones
                 the words stay for screen readers only, so the pager keeps one row.
@@ -20,6 +21,7 @@
             </f:if>
             <ul class="nav-pagination__list" role="list">
                 <f:for each="{data.items}" as="item">
+                    <f:if condition="{item.label} || {item.link.url}">
                     <li{item -> f:mark.item(collection: 'desiderio_navpagination_items')}>
                         <f:if condition="{item.active}">
                             <f:then>
@@ -27,11 +29,13 @@
                             </f:then>
                             <f:else>
                                 <f:if condition="{item.link.url}">
-                                    <d:atom.link typolink="{item.link}" variant="muted" class="nav-pagination__page">{item -> f:render.text(field: 'label')}</d:atom.link>
+                                    <f:then><d:atom.link typolink="{item.link}" variant="muted" class="nav-pagination__page">{item -> f:render.text(field: 'label')}</d:atom.link></f:then>
+                                    <f:else><span class="nav-pagination__page nav-pagination__page--gap">{item -> f:render.text(field: 'label')}</span></f:else>
                                 </f:if>
                             </f:else>
                         </f:if>
                     </li>
+                    </f:if>
                 </f:for>
             </ul>
             <f:if condition="{data.next_link.url}">

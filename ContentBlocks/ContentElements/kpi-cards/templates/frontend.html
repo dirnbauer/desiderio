@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -15,7 +16,7 @@
             </d:molecule.sectionIntro>
         </f:if>
 
-        <div class="kpi-cards__grid kpi-cards__grid--cols-{data.columns -> f:or(alternative: '4')}">
+        <div class="kpi-cards__grid kpi-cards__grid--cols-{data.columns -> dv:fallback(alternative: '4')}">
             <f:for each="{data.items}" as="item">
                 <f:comment>No trend chosen, no arrow: the figure stands on its own.</f:comment>
                 <article class="kpi-cards__item{f:if(condition: item.trend, then: ' kpi-cards__item--{item.trend}')}"{item -> f:mark.item(collection: 'desiderio_kpicards_items')}>

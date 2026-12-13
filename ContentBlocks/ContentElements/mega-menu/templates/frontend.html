@@ -1,13 +1,14 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-mega-menu" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="mega-menu mega-menu--{data.shadcn_layout -> f:or(alternative: 'full-width')}" spacing="none">
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="mega-menu mega-menu--{data.shadcn_layout -> dv:fallback(alternative: 'full-width')}" spacing="none">
     <d:layout.container>
-        <nav class="mega-menu__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/ContentBlocks/ContentElements/mega-menu/language/labels.xlf:nav.aria\', default: \'Mega menu\')}')}">
+        <nav class="mega-menu__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/ContentBlocks/ContentElements/mega-menu/language/labels.xlf:nav.aria\', default: \'Mega menu\')}')}">
             <div class="mega-menu__header">
                 <div class="mega-menu__brand">
                     <f:if condition="{data.eyebrow}">

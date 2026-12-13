@@ -1,15 +1,18 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-footer" href="{cb:assetPath()}/frontend.css"/>
 
-<footer class="footer footer--{data.shadcn_layout -> f:or(alternative: 'two-columns')}" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
+<footer class="footer footer--{data.shadcn_layout -> dv:fallback(alternative: 'two-columns')}" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:footer.aria\', default: \'Footer\')}')}">
     <d:layout.container>
         <div class="footer__inner">
             <div class="footer__brand">
-                <d:atom.typography tag="h2" variant="large" class="footer__title">{data -> f:render.text(field: 'brand')}</d:atom.typography>
+                <f:if condition="{data.brand}">
+                    <d:atom.typography tag="h2" variant="large" class="footer__title">{data -> f:render.text(field: 'brand')}</d:atom.typography>
+                </f:if>
                 <f:if condition="{data.description}">
                     <div class="footer__description d-richtext">{data -> f:render.text(field: 'description')}</div>
                 </f:if>

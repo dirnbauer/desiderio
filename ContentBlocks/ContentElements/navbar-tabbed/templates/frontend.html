@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -7,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="navbar-tabbed" spacing="none">
     <d:layout.container>
-        <nav class="navbar-tabbed__inner" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.tabbed.aria\', default: \'Tabbed navigation\')}')}">
+        <nav class="navbar-tabbed__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:navbar.tabbed.aria\', default: \'Tabbed navigation\')}')}">
             <span class="navbar-tabbed__brand">{data -> f:render.text(field: 'brand')}</span>
             <ul class="navbar-tabbed__tabs" role="list">
                 <f:for each="{data.tabs}" as="tab">

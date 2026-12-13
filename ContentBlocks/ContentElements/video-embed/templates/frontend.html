@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-video-embed" href="{cb:assetPath()}/frontend.css"/>
 
-<f:variable name="videoTitle"><f:if condition="{data.caption}"><f:then>{data.caption}</f:then><f:else>{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video.fallback\', default: \'Embedded video\')}')}</f:else></f:if></f:variable>
+<f:variable name="videoTitle"><f:if condition="{data.caption}"><f:then>{data.caption}</f:then><f:else>{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:video.fallback\', default: \'Embedded video\')}')}</f:else></f:if></f:variable>
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="video-embed">
     <d:layout.container size="lg">
@@ -13,28 +14,30 @@
             <d:atom.typography tag="h2" variant="h2" class="video-embed__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <figure class="video-embed__figure">
-            <f:if condition="{data.video_url}">
-                <f:then>
-                    <div class="video-embed__wrapper video-embed__wrapper--{data.aspect_ratio -> f:or(alternative: '16-9')}">
-                        <iframe src="{data.video_url}" title="{videoTitle -> f:format.trim()}" frameborder="0" allowfullscreen loading="lazy"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                    </div>
-                </f:then>
-                <f:else>
-                    <f:if condition="{data.video_file.0}">
-                        <video class="video-embed__native video-embed__native--{data.aspect_ratio -> f:or(alternative: '16-9')}" controls playsinline preload="metadata"
-                               aria-label="{videoTitle -> f:format.trim()}">
-                            <source src="{data.video_file.0.publicUrl}" type="{data.video_file.0.mimeType}"/>
-                            <d:atom.file file="{data.video_file.0}" download="{false}" class="video-embed__fallback">{videoTitle -> f:format.trim()}</d:atom.file>
-                        </video>
-                    </f:if>
-                </f:else>
-            </f:if>
-            <f:if condition="{data.caption}">
-                <figcaption class="video-embed__caption">{data -> f:render.text(field: 'caption')}</figcaption>
-            </f:if>
-        </figure>
+        <f:if condition="{data.video_url -> dv:embedUrl()} || {data.video_file.0} || {data.caption}">
+            <figure class="video-embed__figure">
+                <f:if condition="{data.video_url -> dv:embedUrl()}">
+                    <f:then>
+                        <div class="video-embed__wrapper video-embed__wrapper--{data.aspect_ratio -> dv:fallback(alternative: '16-9')}">
+                            <iframe src="{data.video_url -> dv:embedUrl()}" title="{videoTitle -> f:format.trim()}" frameborder="0" allowfullscreen loading="lazy"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                        </div>
+                    </f:then>
+                    <f:else>
+                        <f:if condition="{data.video_file.0}">
+                            <video class="video-embed__native video-embed__native--{data.aspect_ratio -> dv:fallback(alternative: '16-9')}" controls playsinline preload="metadata"
+                                   aria-label="{videoTitle -> f:format.trim()}">
+                                <source src="{data.video_file.0.publicUrl}" type="{data.video_file.0.mimeType}"/>
+                                <d:atom.file file="{data.video_file.0}" download="{false}" class="video-embed__fallback">{videoTitle -> f:format.trim()}</d:atom.file>
+                            </video>
+                        </f:if>
+                    </f:else>
+                </f:if>
+                <f:if condition="{data.caption}">
+                    <figcaption class="video-embed__caption">{data -> f:render.text(field: 'caption')}</figcaption>
+                </f:if>
+            </figure>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

@@ -1,11 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:asset.css identifier="d-cta" href="{cb:assetPath()}/frontend.css"/>
 
-<f:variable name="variant" value="{data.variant -> f:or(alternative: 'centered')}"/>
+<f:variable name="variant" value="{data.variant -> dv:fallback(alternative: 'centered')}"/>
 <f:variable name="background" value="{data.background_style -> f:or(alternative: 'default')}"/>
 <f:variable name="sectionBg" value="{f:if(condition: '{variant} == \'banner\'', then: 'default', else: background)}"/>
 <f:variable name="hasActions" value="0"/>

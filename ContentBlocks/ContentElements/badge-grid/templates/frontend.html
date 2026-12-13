@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -15,15 +16,15 @@
         </f:if>
         <ul class="badge-grid__list" role="list">
             <f:for each="{data.items}" as="item">
-                <li class="badge-grid__cell badge-grid__cell--style-{data.variant -> f:or(alternative: 'default')}"{item -> f:mark.item(collection: 'desiderio_badgegrid_items')}>
+                <li class="badge-grid__cell badge-grid__cell--style-{data.variant -> dv:fallback(alternative: 'default')}"{item -> f:mark.item(collection: 'desiderio_badgegrid_items')}>
                     <f:if condition="{item.link.url}">
                         <f:then>
                             <d:atom.link typolink="{item.link}" variant="muted" class="badge-grid__link rounded-2xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/30">
-                                <d:atom.badge variant="{data.variant -> f:or(alternative: 'default')}" class="badge-grid__badge badge-grid__badge--{item.color -> f:or(alternative: 'default')}">{item -> f:render.text(field: 'text')}</d:atom.badge>
+                                <d:atom.badge variant="{data.variant -> f:or(alternative: 'default')}" class="badge-grid__badge badge-grid__badge--{item.color -> dv:fallback(alternative: 'default')}">{item -> f:render.text(field: 'text')}</d:atom.badge>
                             </d:atom.link>
                         </f:then>
                         <f:else>
-                            <d:atom.badge variant="{data.variant -> f:or(alternative: 'default')}" class="badge-grid__badge badge-grid__badge--{item.color -> f:or(alternative: 'default')}">{item -> f:render.text(field: 'text')}</d:atom.badge>
+                            <d:atom.badge variant="{data.variant -> f:or(alternative: 'default')}" class="badge-grid__badge badge-grid__badge--{item.color -> dv:fallback(alternative: 'default')}">{item -> f:render.text(field: 'text')}</d:atom.badge>
                         </f:else>
                     </f:if>
                 </li>

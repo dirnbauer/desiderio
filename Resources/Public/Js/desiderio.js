@@ -2577,4 +2577,59 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('focus', frameFocus);
   document.addEventListener('focusin', frameFocus);
   document.addEventListener('focusout', laterFrameFocus);
+
+  // Rich text tables and the shared Table molecule scroll inside their frame
+  // on narrow screens (28-richtext-defaults.css, data-slot=table-container),
+  // but that markup carries no tabindex, so keyboard users could not reach
+  // the hidden columns (WCAG 2.1.1, axe scrollable-region-focusable, found on
+  // /content-types/rte-combinations/ and /de/content-types/features-benefits/
+  // at 320 px). While a frame actually scrolls it becomes a tab stop and gets
+  // the shared [data-d-scroll-region] ring; a frame that fits again leaves
+  // the tab order. Frames that hold a link or control already receive focus,
+  // and frames whose wrapper owns the scrolling (overflow visible) stay
+  // untouched.
+  //
+  // Chart plots carry tabindex="0" and data-d-scroll-region in their
+  // template, so they are reachable without script. Here they leave the tab
+  // order while the plot fits its card (a wide screen has nothing to scroll,
+  // and nine silent tab stops on a dashboard page help nobody) and return to
+  // it as soon as the plot scrolls.
+  const scrollFrames = document.querySelectorAll(
+    ':where(.d-richtext, .ce-bodytext) :is(figure.table, table:not(figure.table > table)), [data-slot="table-container"], [data-d-scroll-region]'
+  );
+  if (scrollFrames.length > 0) {
+    const focusableInside = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+    const authoredFrames = new WeakSet(document.querySelectorAll('[data-d-scroll-region]'));
+    const syncScrollFrame = frame => {
+      const authored = authoredFrames.has(frame);
+      if (!authored && frame.querySelector(focusableInside)) {
+        return;
+      }
+      const overflowX = getComputedStyle(frame).overflowX;
+      const scrolls = (overflowX === 'auto' || overflowX === 'scroll') && frame.scrollWidth > frame.clientWidth + 1;
+      if (authored) {
+        if (scrolls) {
+          frame.setAttribute('tabindex', '0');
+        } else if (document.activeElement !== frame) {
+          frame.removeAttribute('tabindex');
+        }
+        return;
+      }
+      if (scrolls && !frame.hasAttribute('tabindex')) {
+        frame.setAttribute('tabindex', '0');
+        frame.dataset.dScrollRegion = 'auto';
+      } else if (!scrolls && frame.dataset.dScrollRegion === 'auto') {
+        frame.removeAttribute('tabindex');
+        delete frame.dataset.dScrollRegion;
+      }
+    };
+    if ('ResizeObserver' in window) {
+      const frameObserver = new ResizeObserver(entries => entries.forEach(entry => syncScrollFrame(entry.target)));
+      scrollFrames.forEach(frame => frameObserver.observe(frame));
+    } else {
+      scrollFrames.forEach(syncScrollFrame);
+    }
+    // Web fonts change the content width without resizing the frame.
+    document.fonts?.ready.then(() => scrollFrames.forEach(syncScrollFrame));
+  }
 });

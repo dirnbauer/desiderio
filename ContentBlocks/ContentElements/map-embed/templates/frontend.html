@@ -63,9 +63,9 @@
                             </div>
                         </f:if>
                     </div>
-                    <f:if condition="{data.embed_url}">
+                    <f:if condition="{data.embed_url -> dv:embedUrl()}">
                         <div class="map-embed__map">
-                            <iframe src="{data.embed_url}" class="map-embed__iframe" title="{mapEmbedTitle -> f:format.trim()}" allowfullscreen="allowfullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <iframe src="{data.embed_url -> dv:embedUrl()}" class="map-embed__iframe" title="{mapEmbedTitle -> f:format.trim()}" allowfullscreen="allowfullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                             <span class="map-embed__tint" aria-hidden="true"></span>
                         </div>
                     </f:if>
@@ -83,9 +83,9 @@
                         <f:if condition="{data.address}"><address class="map-embed__address">{data -> f:render.text(field: 'address')}</address></f:if>
                     </header>
                 </f:if>
-                <f:if condition="{data.embed_url}">
+                <f:if condition="{data.embed_url -> dv:embedUrl()}">
                     <div class="map-embed__frame" style="height: {mapEmbedHeight}px">
-                        <iframe src="{data.embed_url}" class="map-embed__iframe" title="{mapEmbedTitle -> f:format.trim()}" allowfullscreen="allowfullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe src="{data.embed_url -> dv:embedUrl()}" class="map-embed__iframe" title="{mapEmbedTitle -> f:format.trim()}" allowfullscreen="allowfullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </f:if>
             </d:layout.container>

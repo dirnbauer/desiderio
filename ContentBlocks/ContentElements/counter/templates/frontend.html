@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -10,7 +11,7 @@
         <f:if condition="{data.header}">
             <d:atom.typography tag="h2" variant="h2" class="counter__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
-        <dl class="counter__grid counter__grid--cols-{data.columns -> f:or(alternative: '3')}">
+        <dl class="counter__grid counter__grid--cols-{data.columns -> dv:fallback(alternative: '3')}">
             <f:for each="{data.items}" as="item">
                 <div class="counter__item" data-astro-reveal="slide-up"{item -> f:mark.item(collection: 'desiderio_counter_items')}>
                     <dt class="counter__value">

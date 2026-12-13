@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -14,8 +15,9 @@
             <f:if condition="{data.left_text}">
                 <p class="utility-bar__text">{data -> f:render.text(field: 'left_text')}</p>
             </f:if>
-            <f:if condition="{data.link_items}">
-                <nav class="utility-bar__nav" aria-label="{data.header -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:utility_bar.aria\', default: \'Utility navigation\')}')}">
+            <f:comment>Entries without a link are not rendered; without any linked entry there is no navigation landmark.</f:comment>
+            <f:if condition="{dv:anyWith(entries: data.link_items, property: 'link.url')}">
+                <nav class="utility-bar__nav" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:utility_bar.aria\', default: \'Utility navigation\')}')}">
                     <f:for each="{data.link_items}" as="item">
                         <f:if condition="{item.link.url}">
                             <d:atom.link typolink="{item.link}" variant="muted" class="utility-bar__link" attributes="{item -> f:mark.item(collection: 'desiderio_utilitybar_link_items', format: 'array')}">{item -> f:render.text(field: 'label')}</d:atom.link>

@@ -7,7 +7,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="privacy-notice-section">
     <d:layout.container>
-        <section class="privacy-notice" aria-labelledby="privacy-notice-{data.uid}-title">
+        <section class="privacy-notice" aria-labelledby="{f:if(condition: data.header, then: 'privacy-notice-{data.uid}-title')}">
             <f:if condition="{data.header}">
                 <d:atom.typography tag="h2" variant="h2" class="privacy-notice__title" attributes="{id: 'privacy-notice-{data.uid}-title'}">{data -> f:render.text(field: 'header')}</d:atom.typography>
             </f:if>

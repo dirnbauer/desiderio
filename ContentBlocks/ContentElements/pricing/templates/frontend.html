@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -21,7 +22,7 @@
             </header>
         </f:if>
 
-        <ul class="pricing__grid pricing__grid--cols-{data.columns -> f:or(alternative: '3')}" role="list">
+        <ul class="pricing__grid pricing__grid--cols-{data.columns -> dv:fallback(alternative: '3')}" role="list">
             <f:for each="{data.plans}" as="tier" iteration="iter">
                 <li class="pricing__item"{tier -> f:mark.item(collection: 'desiderio_pricing_plans')}>
                     <d:molecule.card

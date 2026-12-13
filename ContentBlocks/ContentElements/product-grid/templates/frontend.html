@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
@@ -6,13 +7,13 @@
 <f:asset.css identifier="d-product-grid" href="{cb:assetPath()}/frontend.css"/>
 
 <f:section name="products">
-    <div class="product-grid__items product-grid__items--cols-{data.columns -> f:or(alternative: '3')}">
+    <div class="product-grid__items product-grid__items--cols-{data.columns -> dv:fallback(alternative: '3')}">
         <f:for each="{data.products}" as="product">
             <article class="product-grid__card"{product -> f:mark.item(collection: 'desiderio_productgrid_products')}>
                 <f:if condition="{product.image}">
                     <div class="product-grid__media">
                         <f:for each="{product.image}" as="fileReference">
-                            <d:atom.image image="{fileReference}" maxWidth="400" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative -> f:or(alternative: product.name)}" class="product-grid__image"/>
+                            <d:atom.image image="{fileReference}" maxWidth="400" sizes="(min-width: 1280px) 390px, 100vw" alt="{fileReference.alternative -> dv:fallback(alternative: product.name)}" class="product-grid__image"/>
                         </f:for>
                     </div>
                 </f:if>

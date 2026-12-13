@@ -23,7 +23,8 @@
 
         <div class="testimonial-wall__masonry" role="list">
             <f:for each="{data.testimonials}" as="item">
-                <figure class="testimonial-wall__card" role="listitem"{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials')}>
+                <div class="testimonial-wall__card" role="listitem"{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials')}>
+                <figure class="testimonial-wall__figure">
                     <blockquote class="testimonial-wall__quote">
                         <p>{item -> f:render.text(field: 'quote')}</p>
                     </blockquote>
@@ -41,6 +42,7 @@
                         </span>
                     </figcaption>
                 </figure>
+                </div>
             </f:for>
         </div>
     </d:layout.container>

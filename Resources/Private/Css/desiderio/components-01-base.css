@@ -157,6 +157,48 @@ main[tabindex]:focus-visible {
   outline: none;
 }
 
+/* Horizontal scrollers that hold no focusable content (chart figures that keep
+   a readable plot width and scroll on narrow screens) are a tab stop of their
+   own, so keyboard users can scroll them with the arrow keys (WCAG 2.1.1,
+   axe scrollable-region-focusable). The ring is drawn inside the scroller:
+   chart cards clip what lies outside them. */
+[data-d-scroll-region]:focus-visible {
+  outline: max(2px, var(--d-ring-width, 2px)) solid var(--ring);
+  outline-offset: calc(-1 * max(2px, var(--d-ring-width, 2px)));
+  border-radius: var(--radius, 0.375rem);
+}
+
+/* Page and section headings on phones. A compound longer than the line
+   (German, Hungarian: "Datenschutzerklärung" at 36px needs 400px) ran out of
+   the page and was cut off there, because the page clips what overflows
+   sideways (WCAG 1.4.10). Such a word is now hyphenated by the page language;
+   only words of 16 letters or more, so ordinary headings keep whole words.
+   A browser that cannot limit hyphenation to long words breaks the word
+   without a hyphen instead of losing its end. Wider screens and headings in
+   cards (h3 and below) stay as they are. */
+@media (max-width: 640px) {
+  :where(main, footer) :where(h1, h2) {
+    overflow-wrap: anywhere;
+  }
+
+  @supports (hyphenate-limit-chars: 16 5 5) {
+    :where(main, footer) :where(h1, h2) {
+      hyphens: auto;
+      hyphenate-limit-chars: 16 5 5;
+    }
+  }
+}
+
+/* A list or navigation without a single element inside has nothing to show
+   and nothing to announce: every entry of a collection may lack its link or
+   its file, and a new element has no entries yet. It leaves the layout and
+   the accessibility tree (an empty "navigation" or "list, 0 items" otherwise
+   reaches screen readers). A list that a script fills (search suggestions)
+   returns as soon as it holds an entry. */
+:is(ul, ol, dl, menu, nav):not(:has(*)) {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

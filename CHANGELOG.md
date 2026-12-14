@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.42.1] — 2026-12-14
+
+### Fixed
+
+- Omit the blank space left by empty section tabs and sitemap grids. Keep active tabs, standalone sitemap headings and Visual Editor controls available.
+
 ## [4.42.0] — 2026-12-13
 
 ### Fixed

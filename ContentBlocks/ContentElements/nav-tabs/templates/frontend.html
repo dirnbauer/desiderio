@@ -6,30 +6,32 @@
 
 <f:asset.css identifier="d-nav-tabs" href="{cb:assetPath()}/frontend.css"/>
 
-<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-tabs nav-tabs--{data.variant -> dv:fallback(alternative: 'underline')}">
-    <d:layout.container>
-        <nav class="nav-tabs__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_tabs.aria\', default: \'Section navigation\')}')}">
-            <f:for each="{data.tabs}" as="tab">
-                <f:if condition="{tab.active}">
-                    <f:then>
-                        <f:if condition="{tab.link.url}">
-                            <f:then>
-                                <d:atom.typolink parameter="{tab.link}" class="nav-tabs__tab nav-tabs__tab--active" current="page" attributes="{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs', format: 'array')}">{tab -> f:render.text(field: 'label')}</d:atom.typolink>
-                            </f:then>
-                            <f:else>
-                                <span class="nav-tabs__tab nav-tabs__tab--active" aria-current="page"{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs')}>{tab -> f:render.text(field: 'label')}</span>
-                            </f:else>
-                        </f:if>
-                    </f:then>
-                    <f:else>
-                        <f:if condition="{tab.link.url}">
-                            <d:atom.link typolink="{tab.link}" variant="muted" class="nav-tabs__tab" attributes="{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs', format: 'array')}">{tab -> f:render.text(field: 'label')}</d:atom.link>
-                        </f:if>
-                    </f:else>
-                </f:if>
-            </f:for>
-        </nav>
-    </d:layout.container>
-</d:layout.section>
+<f:if condition="{dv:anyWith(entries: data.tabs, property: 'active')} || {dv:anyWith(entries: data.tabs, property: 'link.url')} || {f:editMode(then: 1)}">
+    <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="nav-tabs nav-tabs--{data.variant -> dv:fallback(alternative: 'underline')}">
+        <d:layout.container>
+            <nav class="nav-tabs__inner" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:nav_tabs.aria\', default: \'Section navigation\')}')}">
+                <f:for each="{data.tabs}" as="tab">
+                    <f:if condition="{tab.active}">
+                        <f:then>
+                            <f:if condition="{tab.link.url}">
+                                <f:then>
+                                    <d:atom.typolink parameter="{tab.link}" class="nav-tabs__tab nav-tabs__tab--active" current="page" attributes="{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs', format: 'array')}">{tab -> f:render.text(field: 'label')}</d:atom.typolink>
+                                </f:then>
+                                <f:else>
+                                    <span class="nav-tabs__tab nav-tabs__tab--active" aria-current="page"{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs')}>{tab -> f:render.text(field: 'label')}</span>
+                                </f:else>
+                            </f:if>
+                        </f:then>
+                        <f:else>
+                            <f:if condition="{tab.link.url}">
+                                <d:atom.link typolink="{tab.link}" variant="muted" class="nav-tabs__tab" attributes="{tab -> f:mark.item(collection: 'desiderio_navtabs_tabs', format: 'array')}">{tab -> f:render.text(field: 'label')}</d:atom.link>
+                            </f:if>
+                        </f:else>
+                    </f:if>
+                </f:for>
+            </nav>
+        </d:layout.container>
+    </d:layout.section>
+</f:if>
 
 </html>

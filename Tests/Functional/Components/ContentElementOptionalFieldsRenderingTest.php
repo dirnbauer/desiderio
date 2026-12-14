@@ -31,8 +31,8 @@ use Webconsulting\Desiderio\Data\ContentBlockDefinitionRegistry;
  * items without content.
  *
  * Empty records and entries without a file or link must not leave an empty
- * landmark, table or keyboard stop. The stylesheet removes lists and
- * navigation elements without children (components-01-base.css).
+ * landmark, table or keyboard stop. An empty navigation section would still
+ * reserve vertical space even if its navigation landmark were hidden.
  *
  * Set DESIDERIO_DUMP_RENDERS=/some/dir to also write every render to
  * <dir>/<state>/<CType>.html for manual review.
@@ -94,7 +94,9 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             'SELECT uid, CType FROM tt_content WHERE pid = ? AND deleted = 0 AND CType LIKE ? ORDER BY CType',
             [$folder, 'desiderio_%'],
         )->fetchAllAssociative();
-        $elementCount = count(glob(__DIR__ . '/../../../ContentBlocks/ContentElements/*/config.yaml') ?: []);
+        $definitions = glob(__DIR__ . '/../../../ContentBlocks/ContentElements/*/config.yaml');
+        self::assertIsArray($definitions);
+        $elementCount = count($definitions);
         self::assertGreaterThan(240, $elementCount);
         self::assertCount($elementCount, $rows, 'The element library seeds one record per content element.');
 
@@ -165,6 +167,12 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             return [$prefix . 'no element preview landmark'];
         }
 
+        if ($state === 'bare' && in_array($cType, ['desiderio_navtabs', 'desiderio_sitemapgrid'], true)
+            && str_contains($match[1], 'data-d-section=')
+        ) {
+            return [$prefix . 'empty navigation still reserves section space'];
+        }
+
         return array_map(static fn(string $problem): string => $prefix . $problem, self::problemsIn($match[1]));
     }
 
@@ -186,8 +194,7 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
         $xpath = new \DOMXPath($document);
 
         $ids = [];
-        foreach ($xpath->query('//*[@id]') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//*[@id]') as $node) {
             $id = $node->getAttribute('id');
             if (isset($ids[$id])) {
                 $problems[] = 'duplicate id "' . $id . '"';
@@ -195,10 +202,9 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             $ids[$id] = $node;
         }
 
-        foreach ($xpath->query('//*[@aria-labelledby or @aria-describedby or @aria-controls or self::label[@for]]') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//*[@aria-labelledby or @aria-describedby or @aria-controls or self::label[@for]]') as $node) {
             foreach (['aria-labelledby', 'aria-describedby', 'aria-controls', 'for'] as $attribute) {
-                foreach (preg_split('/\s+/', trim($node->getAttribute($attribute))) ?: [] as $reference) {
+                foreach (self::tokens($node->getAttribute($attribute)) as $reference) {
                     if ($reference !== '' && !isset($ids[$reference])) {
                         $problems[] = self::describe($node) . ' ' . $attribute . ' points to missing id "' . $reference . '"';
                     }
@@ -206,20 +212,17 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             }
         }
 
-        foreach ($xpath->query('//img[not(@alt)]') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//img[not(@alt)]') as $node) {
             $problems[] = self::describe($node) . ' has no alt attribute';
         }
 
-        foreach ($xpath->query('//h1|//h2|//h3|//h4|//h5|//h6') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//h1|//h2|//h3|//h4|//h5|//h6') as $node) {
             if (!self::isHidden($node) && self::accessibleName($node, $ids) === '') {
                 $problems[] = self::describe($node) . ' is an empty heading';
             }
         }
 
-        foreach ($xpath->query('//nav|//aside|//footer|//*[@role="region" or @role="img" or @role="dialog" or @role="navigation"]|//section[@aria-label or @aria-labelledby]') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//nav|//aside|//footer|//*[@role="region" or @role="img" or @role="dialog" or @role="navigation"]|//section[@aria-label or @aria-labelledby]') as $node) {
             // An empty aria-labelledby names nothing and is ignored; an empty aria-label is a blank label.
             $labelled = $node->hasAttribute('aria-label') || trim($node->getAttribute('aria-labelledby')) !== '' || $node->getAttribute('role') !== '';
             if ($labelled && !self::isHidden($node) && self::labelOf($node, $ids) === '') {
@@ -227,8 +230,7 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             }
         }
 
-        foreach ($xpath->query('//iframe') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//iframe') as $node) {
             if (trim($node->getAttribute('title')) === '') {
                 $problems[] = self::describe($node) . ' has no title';
             }
@@ -240,27 +242,24 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
             }
         }
 
-        foreach ($xpath->query('//*[@class]') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
-            foreach (preg_split('/\s+/', trim($node->getAttribute('class'))) ?: [] as $class) {
+        foreach (self::elements($xpath, '//*[@class]') as $node) {
+            foreach (self::tokens($node->getAttribute('class')) as $class) {
                 if (preg_match('/(?:--|__|[a-z0-9]-)$/', $class) === 1) {
                     $problems[] = self::describe($node) . ' carries the cut-off class "' . $class . '"';
                 }
             }
         }
 
-        foreach ($xpath->query('//li') ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
+        foreach (self::elements($xpath, '//li') as $node) {
             if (!self::isHidden($node) && !self::holdsContent($node, $xpath)) {
                 $problems[] = self::describe($node) . ' is an empty list item';
             }
         }
 
         $containers = '//nav|//aside|//footer|//table|//*[@role="region" or @role="group" or @role="navigation" or @role="list" or @role="tablist"]|//*[@tabindex="0"]';
-        foreach ($xpath->query($containers) ?: [] as $node) {
-            \assert($node instanceof \DOMElement);
-            // Without any element inside, the stylesheet removes a list or navigation.
-            $removedByStylesheet = in_array($node->tagName, ['ul', 'ol', 'dl', 'menu', 'nav'], true) && self::countNodes($xpath, '*', $node) === 0;
+        foreach (self::elements($xpath, $containers) as $node) {
+            // Without any element inside, the stylesheet removes a list.
+            $removedByStylesheet = in_array($node->tagName, ['ul', 'ol', 'dl', 'menu'], true) && self::countNodes($xpath, '*', $node) === 0;
             if (!$removedByStylesheet && !self::isHidden($node) && !self::holdsContent($node, $xpath)) {
                 $problems[] = self::describe($node) . ' is an empty container';
             }
@@ -275,7 +274,7 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
     private static function labelOf(\DOMElement $node, array $ids): string
     {
         $referenced = [];
-        foreach (preg_split('/\s+/', trim($node->getAttribute('aria-labelledby'))) ?: [] as $reference) {
+        foreach (self::tokens($node->getAttribute('aria-labelledby')) as $reference) {
             if (isset($ids[$reference])) {
                 $referenced[] = self::accessibleName($ids[$reference], $ids);
             }
@@ -319,11 +318,43 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
         return self::countNodes($xpath, './/img|.//svg|.//video|.//audio|.//iframe|.//canvas|.//input|.//select|.//textarea|.//button|.//a[@href]|.//hr|.//*[@role="img" or @role="separator" or @role="progressbar"]', $node) > 0;
     }
 
+    /**
+     * @return iterable<\DOMElement>
+     */
+    private static function elements(\DOMXPath $xpath, string $expression): iterable
+    {
+        $nodes = $xpath->query($expression);
+        if ($nodes === false) {
+            self::fail('Invalid XPath: ' . $expression);
+        }
+        foreach ($nodes as $node) {
+            if (!$node instanceof \DOMElement) {
+                self::fail('Expected elements for XPath: ' . $expression);
+            }
+            yield $node;
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function tokens(string $value): array
+    {
+        $tokens = preg_split('/\s+/', trim($value), -1, PREG_SPLIT_NO_EMPTY);
+        if ($tokens === false) {
+            self::fail('Could not split attribute into tokens.');
+        }
+        return $tokens;
+    }
+
     private static function countNodes(\DOMXPath $xpath, string $expression, \DOMElement $context): int
     {
         $nodes = $xpath->query($expression, $context);
 
-        return $nodes === false ? 0 : $nodes->length;
+        if ($nodes === false) {
+            self::fail('Invalid XPath: ' . $expression);
+        }
+        return $nodes->length;
     }
 
     private static function isHidden(\DOMElement $node): bool
@@ -339,7 +370,7 @@ final class ContentElementOptionalFieldsRenderingTest extends FunctionalTestCase
 
     private static function describe(\DOMElement $node): string
     {
-        $classes = array_slice(preg_split('/\s+/', trim($node->getAttribute('class'))) ?: [], 0, 2);
+        $classes = array_slice(self::tokens($node->getAttribute('class')), 0, 2);
 
         return '<' . $node->tagName . ($classes !== [] && $classes[0] !== '' ? '.' . implode('.', $classes) : '') . '>';
     }

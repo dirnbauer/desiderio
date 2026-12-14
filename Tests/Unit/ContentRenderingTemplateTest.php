@@ -14,12 +14,18 @@ final class ContentRenderingTemplateTest extends TestCase
     {
         $base = __DIR__ . '/../../Resources/Private/';
         $partial = file_get_contents($base . 'Templates/Partials/Presets/ContentArea.fluid.html');
+        self::assertIsString($partial);
         self::assertStringContainsString('condition="{content.identifier}"', $partial);
         foreach (['Templates/Pages/', 'ShadcnUi/Templates/Pages/'] as $directory) {
-            foreach (glob($base . $directory . '*.fluid.html') ?: [] as $page) {
+            $pages = glob($base . $directory . '*.fluid.html');
+            self::assertIsArray($pages);
+            self::assertNotEmpty($pages);
+            foreach ($pages as $page) {
+                $template = file_get_contents($page);
+                self::assertIsString($template);
                 self::assertDoesNotMatchRegularExpression(
                     '~<f:if condition="\{content\.(main|sidebar)\}">\s*<f:render\.contentArea~',
-                    (string)file_get_contents($page),
+                    $template,
                     $page,
                 );
             }

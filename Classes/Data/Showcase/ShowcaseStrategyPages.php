@@ -168,12 +168,12 @@ final class ShowcaseStrategyPages
                     'subheadline' => 'These rules guide all our products. Follow the links for examples, sources and tests.',
                     'items' => [
                         [
-                            'title' => 'Offer chat wherever people work',
-                            'description' => '<p>Open <a href="#in-practice">chat beside the page</a>, file or ticket. Show the selected record, the proposed change and the usual editing controls together.</p>',
+                            'title' => 'Edit each interface element through chat',
+                            'description' => '<p>We want you to be able to select <a href="#in-practice">any element in the interface</a> and edit it in a chat box. That includes headings, images and form fields.</p>',
                         ],
                         [
-                            'title' => 'Give agents a documented API',
-                            'description' => '<p><a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a> writes, “Do it for the agents.” Define each action once in a registry with its inputs, permissions, result and errors.</p>',
+                            'title' => '“Do it for the agents.”',
+                            'description' => '<p>We take <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch’s advice</a> to heart. We want agents to reach every function people use in the interface through an API. Each agent gets a token limited to its task.</p>',
                         ],
                         [
                             'title' => 'Use code for predictable steps',
@@ -258,8 +258,8 @@ final class ShowcaseStrategyPages
                     'subheadline' => 'Three examples from webconsulting show where people give instructions, where code runs and where the team takes over.',
                     'items' => [
                         [
-                            'title' => 'Ask about the page you are editing',
-                            'description' => '<p>Open <a href="{{page:ai/ai-assistant}}">AI Chat</a> beside a TYPO3 page. Check which page it sees and approve each change before it runs.</p><p>In the lab, nr-mcp-agent uses Lit for the chat panel and nr-llm to run tools. CSS gives it the shadcn/ui look. Our <a href="https://www.webconsulting.at/chatbot">website chat</a> uses the AI SDK for React.</p>',
+                            'title' => 'How a heading could change',
+                            'description' => '<p>Here is the interaction we plan. Select a heading and type “Shorten it to five words” in its chat box. Preview the suggestion in place. Only that heading changes when you confirm.</p><p>Today, <a href="{{page:ai/ai-assistant}}">AI Chat in the lab</a> already knows the current TYPO3 page and asks before writing. Its nr-mcp-agent panel uses Lit and shadcn/ui styles. The tools run through nr-llm. Our <a href="https://www.webconsulting.at/chatbot">website chat</a> uses the AI SDK for React.</p>',
                             'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-733f6769.webp', 'The chat follows you through the backend', 'AI Chat beside the TYPO3 Layout module, with the current page selected as context.', 'Live screenshot from the TYPO3 v14 lab.'),
                         ],
                         [
@@ -269,7 +269,7 @@ final class ShowcaseStrategyPages
                         ],
                         [
                             'title' => 'Check what an agent could do',
-                            'description' => '<p>The <a href="{{page:ai/typo3-abilities}}">abilities registry</a> defines what a tool accepts and which permissions it needs. Agents can call registered actions through an API, a command line or the Model Context Protocol (MCP).</p><p>Try a read-only account. A request to publish should fail, leave the live page unchanged and appear in the log.</p>',
+                            'description' => '<p>An editor can save a draft in TYPO3. We want an agent to do the same via an API, the command line or the Model Context Protocol (MCP). The <a href="{{page:ai/typo3-abilities}}">abilities registry</a> lists the actions and their permissions.</p><p>Try a token that allows drafting but excludes publishing. Saving a draft should work. A request to publish must fail, appear in the log and leave the live page unchanged.</p>',
                             'image' => ShowcaseBlocks::screenshot('feature-typo3-abilities-traces-878eacc5.webp', 'Every attempt is traced, denials included', 'Traces table, newest first, with ok and failed runs from MCP and CLI, durations, backend user ids and JSON inputs.', 'Live screenshot from the TYPO3 v14 lab.'),
                         ],
                     ],
@@ -285,7 +285,7 @@ final class ShowcaseStrategyPages
                     ],
                     'comparison_feature_items' => [
                         ['name' => 'Agent access', 'tier_values' => [['value' => 'OAuth, access tokens and user permissions'], ['value' => 'Record who delegated a task and when access ends']]],
-                        ['name' => 'Tools for agents', 'tier_values' => [['value' => 'MCP server and abilities registry'], ['value' => 'Test the same action and errors across clients']]],
+                        ['name' => 'Tools for agents', 'tier_values' => [['value' => 'MCP server and abilities registry'], ['value' => 'Check every interface action has an API equivalent']]],
                         ['name' => 'Reusable workflows', 'tier_values' => [['value' => 'Skillflow skills and review results in TYPO3'], ['value' => 'Turn failed reviews into repeatable tests']]],
                         ['name' => 'AI models and keys', 'tier_values' => [['value' => 'nr-llm for models and nr-vault for keys'], ['value' => 'Repeat a job with a local and an EU-hosted model']]],
                         ['name' => 'Review before publishing', 'tier_values' => [['value' => 'Workspaces and approval before each chat write'], ['value' => 'Request a fresh review when the source changes']]],

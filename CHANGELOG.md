@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.42.2] — 2026-12-18
+
+### Changed
+
+- The TYPO3 v14 strategy page now opens with ten practical decisions. It explains the plans for editing individual elements through chat and giving agents scoped access to every interface action. A translation example shows how to resume interrupted work.
+- Keep the ten lab areas in the comparison table and link each decision to examples, sources or tests. Update the capture headings for the overview film.
+
 ## [4.42.1] — 2026-12-14
 
 ### Fixed

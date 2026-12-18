@@ -61,19 +61,22 @@ final class ShowcaseSkillPagesTest extends TestCase
         'typo3-idea-extension-blog' => 'release-open-source',
     ];
 
-    /** ls skills/ in github.com/dirnbauer/typo3-skills on 8 November 2026. */
+    /** ls skills/ in github.com/dirnbauer/typo3-skills on 18 December 2026. */
     private const array COLLECTION = [
         'architecture-decision-records', 'enterprise-readiness', 'legal-impressum', 'php-modernization', 'postgres-best-practices',
         'security-audit', 'security-incident-reporting', 'thermo-nuclear-code-quality-review', 'typo3-a11y', 'typo3-accessibility',
-        'typo3-backend-rights', 'typo3-batch', 'typo3-ckeditor5', 'typo3-conformance', 'typo3-content-blocks', 'typo3-core-contributions',
-        'typo3-datahandler', 'typo3-ddev', 'typo3-design-system-page', 'typo3-docs', 'typo3-extension-upgrade', 'typo3-fractor',
-        'typo3-icon14', 'typo3-idea-extension-blog', 'typo3-initial-release', 'typo3-jev', 'typo3-news-tags', 'typo3-playwright',
-        'typo3-powermail', 'typo3-project-upgrade', 'typo3-records-list-types', 'typo3-rector', 'typo3-scheduler-jobs', 'typo3-security',
-        'typo3-seo', 'typo3-shadcn-content-elements', 'typo3-simplify', 'typo3-site-conformance', 'typo3-solr', 'typo3-structured-data',
-        'typo3-testing', 'typo3-translations', 'typo3-typoscript-ref', 'typo3-upgrade-baseline', 'typo3-upgrade-closure',
-        'typo3-upgrade-effort-model', 'typo3-upgrade-intake', 'typo3-upgrade-migration', 'typo3-upgrade-retrospective', 'typo3-upgrade-run',
-        'typo3-v14-reference', 'typo3-visual-editor', 'typo3-vite', 'typo3-wcag22-aa-agentic', 'typo3-webcomponents', 'typo3-webmcp',
-        'typo3-workspaces', 'web-design-guidelines', 'web-platform-design', 'webconsulting-branding', 'webconsulting-create-documentation',
+        'typo3-backend-rights', 'typo3-batch', 'typo3-ckeditor5', 'typo3-conformance', 'typo3-content-blocks',
+        'typo3-copyedit-document', 'typo3-copyedit-news', 'typo3-copyedit-website', 'typo3-core-contributions', 'typo3-datahandler',
+        'typo3-ddev', 'typo3-desiderio-content', 'typo3-design-system-page', 'typo3-docs', 'typo3-event-entry',
+        'typo3-event-report', 'typo3-extension-upgrade', 'typo3-fractor', 'typo3-icon14', 'typo3-idea-extension-blog',
+        'typo3-initial-release', 'typo3-jev', 'typo3-meeting-minutes', 'typo3-news-tags', 'typo3-playwright',
+        'typo3-powermail', 'typo3-project-upgrade', 'typo3-records-list-types', 'typo3-rector', 'typo3-scheduler-jobs',
+        'typo3-security', 'typo3-seo', 'typo3-shadcn-content-elements', 'typo3-simplify', 'typo3-site-conformance',
+        'typo3-solr', 'typo3-structured-data', 'typo3-testing', 'typo3-translations', 'typo3-typoscript-ref',
+        'typo3-unit-report', 'typo3-upgrade-baseline', 'typo3-upgrade-closure', 'typo3-upgrade-effort-model', 'typo3-upgrade-intake',
+        'typo3-upgrade-migration', 'typo3-upgrade-retrospective', 'typo3-upgrade-run', 'typo3-v14-reference', 'typo3-visual-editor',
+        'typo3-vite', 'typo3-wcag22-aa-agentic', 'typo3-webcomponents', 'typo3-webmcp', 'typo3-workspaces',
+        'web-design-guidelines', 'web-platform-design', 'webconsulting-branding', 'webconsulting-create-documentation',
     ];
 
     /** VENDORED.md: unchanged copies of other people's skills. */
@@ -159,11 +162,11 @@ final class ShowcaseSkillPagesTest extends TestCase
         foreach (ShowcaseSkillGroups::otherSkills() as $skill) {
             $others[$skill['name']] = $skill['group'];
         }
-        $all = [...$featured, ...array_keys($others), ...ShowcaseSkillGroups::unlistedSkills()];
+        $all = [...$featured, ...array_keys(ShowcaseSkillGroups::writingSkills()), ...array_keys($others), ...ShowcaseSkillGroups::unlistedSkills()];
 
         self::assertCount(47, $featured);
         self::assertSame(self::OTHERS, $others);
-        self::assertCount(61, $all);
+        self::assertCount(69, $all);
         self::assertCount(count($all), array_unique($all), 'Every skill appears once.');
         $sorted = $all;
         sort($sorted);
@@ -285,6 +288,21 @@ final class ShowcaseSkillPagesTest extends TestCase
             array_map(static fn(string $group): string => '{{page:ai/agentic-skills/' . $group . '}}', array_keys(self::GROUPS)),
             $links
         );
+    }
+
+    public function testWritingCardsCreditTheGuideAndOpenTheMatchingSearch(): void
+    {
+        $cards = array_values(array_filter(self::hub()['content'], static fn(array $block): bool => ($block['fields']['header'] ?? null) === 'Write and edit TYPO3 content'));
+        self::assertCount(1, $cards);
+        $fields = $cards[0]['fields'];
+        self::assertStringContainsString('Mathias Bolt Lesniak', (string)$fields['subheadline']);
+        $items = self::items($fields);
+        self::assertCount(8, $items);
+        self::assertSame(array_keys(ShowcaseSkillGroups::writingSkills()), array_column($items, 'title'));
+        foreach ($items as $item) {
+            self::assertIsArray($item);
+            self::assertSame('{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=' . $item['title'], $item['link']);
+        }
     }
 
     public function testTheOtherSkillsLinkTheirGroup(): void

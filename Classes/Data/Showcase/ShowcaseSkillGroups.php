@@ -10,7 +10,7 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  * on. ShowcaseSkillPages turns this into the group pages below
  * /ai/agentic-skills and the sections of the hub.
  *
- * Every statement about a skill comes from the public repository
+ * The original twelve groups use the public repository
  * (github.com/dirnbauer/typo3-skills at c158583, 8 November 2026): its
  * README, AGENTS.md, VENDORED.md, install.sh, the skill's SKILL.md and its
  * evals. "say" is a request from the skill's evals (agents/openai.yaml where
@@ -60,6 +60,25 @@ final class ShowcaseSkillGroups
             self::securityOperations(),
             self::testingQuality(),
             self::releaseOpenSource(),
+        ];
+    }
+
+    /**
+     * The writing workflows have their own searchable cards on the hub.
+     *
+     * @return array<string, string>
+     */
+    public static function writingSkills(): array
+    {
+        return [
+            'typo3-copyedit-news' => 'Review a TYPO3 News submission and flag questions for the author.',
+            'typo3-copyedit-document' => 'Fit a brochure, presentation or proposal to its audience and space.',
+            'typo3-copyedit-website' => 'Edit website copy and check that each page serves its readers.',
+            'typo3-event-entry' => 'Turn an organizer’s page into a calendar entry with verified details.',
+            'typo3-event-report' => 'Write a first-person event report from an attendee’s notes.',
+            'typo3-meeting-minutes' => 'Prepare public minutes while protecting confidential agenda items.',
+            'typo3-unit-report' => 'Explain a unit’s progress and trace each outcome to a source.',
+            'typo3-desiderio-content' => 'Create a Desiderio page and restore its translations after seeding.',
         ];
     }
 

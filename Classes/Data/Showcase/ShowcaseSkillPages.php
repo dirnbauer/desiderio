@@ -82,6 +82,7 @@ final class ShowcaseSkillPages
             self::nameOrLink(),
             self::devCompanion(),
             self::groupCards(),
+            self::writingCards(),
             self::otherSkills(),
         ];
     }
@@ -162,7 +163,7 @@ final class ShowcaseSkillPages
         $content[] = self::helpBlock($group);
         $content[] = ShowcaseBlocks::block('desiderio_ctabanner', [
             'header' => 'Add these skills to your agent',
-            'description' => 'One clone and one install script add all 61 skills to Claude Code, Codex, Cursor, Gemini and Windsurf. A git pull keeps them current.',
+            'description' => 'One clone and one install script add all 69 skills to Claude Code, Codex, Cursor, Gemini and Windsurf. A git pull keeps them current.',
             'cta_text' => 'Install the skills',
             'cta_link' => '{{page:' . ShowcaseSkillGroups::HUB . '}}#' . self::INSTALL_ANCHOR,
             'bg_style' => 'primary',
@@ -319,7 +320,7 @@ final class ShowcaseSkillPages
                 ['title' => 'Steps instead of improvising', 'description_text' => 'Ask for an upgrade, and the agent follows the upgrade skill step by step.'],
                 ['title' => 'TYPO3 v14, not TYPO3 in general', 'description_text' => 'The skills are written against the installed v14 source, not from memory.'],
                 ['title' => 'Rules the agent keeps', 'description_text' => '22 always-on rules, three of them for the agent itself, such as no claim without evidence.'],
-                ['title' => 'Tested before they ship', 'description_text' => 'The 41 skills maintained here have evals: requests where they must load, and where they must not.'],
+                ['title' => 'Tested before they ship', 'description_text' => 'The 49 skills maintained here have evals: requests where they must load, and where they must not.'],
             ],
         ]);
     }
@@ -503,6 +504,29 @@ final class ShowcaseSkillPages
                 ],
                 ShowcaseSkillGroups::groups(),
             ),
+        ]);
+    }
+
+    /**
+     * @return ShowcaseBlock
+     */
+    private static function writingCards(): array
+    {
+        $items = [];
+        foreach (ShowcaseSkillGroups::writingSkills() as $name => $line) {
+            $items[] = [
+                'title' => $name,
+                'description' => '<p>' . self::text($line) . '</p>',
+                'link' => self::searchLink($name),
+            ];
+        }
+
+        return ShowcaseBlocks::block('desiderio_benefitcards', [
+            'eyebrow' => '8 writing skills',
+            'header' => 'Write and edit TYPO3 content',
+            'subheadline' => 'Seven skills adapt the writing prompts by Mathias Bolt Lesniak in the TYPO3 Content and Marketing Guide. The eighth helps you build pages with Desiderio.',
+            'columns' => '2',
+            'items' => $items,
         ]);
     }
 

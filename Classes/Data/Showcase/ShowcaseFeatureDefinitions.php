@@ -1340,13 +1340,13 @@ final class ShowcaseFeatureDefinitions
             'slug' => 'agentic-skills',
             'product' => 'typo3-skills',
             'badge' => 'typo3-skills',
-            'title' => 'Agentic skills: 61 TYPO3 skills for agents',
+            'title' => 'Agentic skills: 69 TYPO3 skills for agents',
             'navTitle' => 'Agentic skills',
-            'description' => '61 open-source TYPO3 skills for Claude Code, Codex, Cursor and Gemini in 12 groups: upgrades, content, editing, design, accessibility and security.',
+            'description' => 'Explore 69 open-source TYPO3 skills for Claude Code, Codex, Cursor and Gemini. Browse 12 group pages and eight writing skills.',
             'abstract' => 'Open-source skills that teach coding agents TYPO3 v14: what skills are, how to install them, ten superfeatures and 12 groups of skills.',
             'hero' => [
                 'header' => 'Skills that teach your coding agent TYPO3 v14',
-                'subheadline' => 'A skill is a folder of instructions, references and scripts that your agent loads when a task matches. 61 open-source skills for Claude Code, Codex, Cursor and Gemini.',
+                'subheadline' => 'A skill is a folder of instructions, references and scripts that your agent loads when a task matches. 69 open-source skills for Claude Code, Codex, Cursor and Gemini.',
                 'primaryButton' => ['text' => 'Find a skill', 'link' => '{{page:' . ShowcaseSkillGroups::SEARCH . '}}'],
                 'secondaryButton' => ['text' => 'Install the skills', 'link' => '{{page:' . ShowcaseSkillGroups::HUB . '}}#' . ShowcaseSkillPages::INSTALL_ANCHOR],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-skills-install-64d548d2.webp', 'One script for every client', 'Terminal running ./install.sh --generate-only: catalogue and instruction files for 61 skills written for each client.', 'Screenshot of the typo3-skills repository, 4 November 2026.'),
@@ -1363,7 +1363,7 @@ final class ShowcaseFeatureDefinitions
                 'items' => [
                     ['question' => 'Which clients does it support?', 'answer' => 'Claude Code, Codex, Cursor, Gemini and Windsurf, per user or per project. ChatGPT desktop uses a local plugin that the repository builds for you.'],
                     ['question' => 'Is it free?', 'answer' => 'Yes. The code is MIT and the content CC BY-SA 4.0. The 20 vendored skills keep their own licences.'],
-                    ['question' => 'Is every skill tested?', 'answer' => 'The collection has 619 eval cases across 46 skills. A person has reviewed 52 of them, in five skills. The CI gate runs on every push.'],
+                    ['question' => 'Is every skill tested?', 'answer' => 'The collection has 667 eval cases across 54 skills. A person has reviewed 52 of them, in five skills. The CI gate runs on every push.'],
                     ['question' => 'Does the upgrade skill deploy?', 'answer' => 'No. It works in a local DDEV copy and never touches the live site. A staging deployment needs a person who authorises it.'],
                     ['question' => 'How can I help improve a skill?', 'answer' => 'Open an issue or a pull request on <a href="' . ShowcaseSkillGroups::ISSUES_URL . '">GitHub</a>. An eval helps most: a request where the skill should load, and one where it should not. Vendored skills are improved upstream, by their authors.'],
                     ['question' => 'Where can I read more?', 'answer' => 'In German on webconsulting.at: <a href="https://www.webconsulting.at/blog/agent-skills-faq">30 questions on agent skills</a>, and <a href="https://www.webconsulting.at/blog/saferinternet-typo3-14-update-evolution">how the upgrade skill moved from a loop to a graph</a>.'],
@@ -1375,7 +1375,7 @@ final class ShowcaseFeatureDefinitions
                 'names' => ['Netresearch', 'the TYPO3 community'],
                 'project' => 'the vendored skills',
                 'link' => 'https://github.com/lufox-digital',
-                'text' => '<p>20 of the 61 skills are vendored unchanged and pinned. 16 come from <a href="https://github.com/lufox-digital">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p>'
+                'text' => '<p>20 of the 69 skills are vendored unchanged and pinned. 16 come from <a href="https://github.com/lufox-digital">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p>'
                     . '<p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href="https://www.mtug.de/">MTUG</a>, which you can also follow on <a href="https://www.meetup.com/munich-typo3-user-group">Meetup</a>. Like <a href="https://www.typo3camp-muenchen.de/">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>',
             ],
             'cta' => ['header' => 'Give your coding agent our TYPO3 rules', 'description' => 'One clone and one install script give Claude Code, Codex, Cursor and Gemini the same TYPO3 knowledge. Start with the ten superfeatures.', 'text' => 'Get the skills', 'link' => $repo],

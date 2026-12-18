@@ -25,8 +25,8 @@ final class ShowcaseStrategyPages
     }
 
     /**
-     * The five points of the strategy, shared by the strategy page and the
-     * home page so both always say the same.
+     * The short version for the home page and the product pages. The
+     * strategy page shows how to apply these principles in ten decisions.
      *
      * @return list<array{title: string, description_text: string}>
      */
@@ -132,10 +132,8 @@ final class ShowcaseStrategyPages
     }
 
     /**
-     * The TYPO3 v14 strategy in plain language: a summary first, then one
-     * section per question a CTO or agency lead asks (why now, what is the
-     * plan, what runs today, what comes next, where do we stand, how to
-     * start). The long-form source is docs/typo3-agentic-strategy-2026.md.
+     * The product principles above in practice. The comparison keeps the ten
+     * original areas separate from the recommendations and pilot scenarios.
      *
      * @return ShowcasePage
      */
@@ -146,190 +144,225 @@ final class ShowcaseStrategyPages
             'navTitle' => 'Strategy: TYPO3 v14 and AI agents',
             'slug' => '/typo3-v14-strategy',
             'formerSlugs' => ['/desiderio/typo3-v14-strategy'],
-            'abstract' => 'A plan by webconsulting for TYPO3 v14 as a CMS that AI agents can use safely. It shows what runs today, what comes next and how to start.',
-            'description' => 'The TYPO3 v14 strategy for AI agents by webconsulting: what runs in the lab today, the roadmap to 2030, a readiness check and first steps.',
+            'seoTitle' => '10 rules for AI agents in TYPO3 v14',
+            'abstract' => 'An editor asks for 3 translations, but only 2 saves are confirmed. Our 10 rules show how the team can finish the job safely.',
+            'description' => 'See how webconsulting plans to use chat, bots and AI agents in TYPO3 v14. Check the drafts after a timeout and decide what goes live.',
             'parentSlug' => 'ai',
             'content' => [
-                // ------------------------------------------------ the answer first
                 ShowcaseBlocks::block('desiderio_herostats', [
                     'eyebrow' => 'Strategy 2026–2030',
-                    'header' => 'AI agents that work within TYPO3 permissions',
-                    'subheadline' => 'This is webconsulting’s plan for TYPO3 v14 as a platform that agents can use safely. Large parts of it already run in this lab.',
-                    'primary_button_text' => 'Book a call',
-                    'primary_button_link' => '{{page:desiderio-powermail/callback}}',
+                    'header' => 'TYPO3 v14 for editors and AI agents',
+                    'subheadline' => '“Change Friday’s closing time to noon in all 3 translations.” The bot loses its connection on the last save.',
+                    'primary_button_text' => 'Our 10 points',
+                    'primary_button_link' => '#top-10',
                     'stats' => [
-                        ['value' => '5', 'label' => 'Agent protocols running', 'stat_description' => 'A2UI, AG-UI, A2A, UCP and AP2, live in Agent Nexus.'],
-                        ['value' => '0', 'label' => 'Shared admin logins', 'stat_description' => 'Every agent acts as a real backend user with its own scope.'],
-                        ['value' => '11', 'label' => 'Readiness questions', 'stat_description' => 'They show where your installation stands today.'],
-                        ['value' => '2029', 'label' => 'End of TYPO3 v14 support', 'stat_description' => 'The LTS release from April 2026 is supported until then.'],
+                        ['value' => '3', 'label' => 'Translations requested', 'stat_description' => 'German, Chinese and Hungarian.'],
+                        ['value' => '2', 'label' => 'Drafts confirmed', 'stat_description' => 'TYPO3 confirms the German and Chinese drafts.'],
+                        ['value' => '1', 'label' => 'Missing reply', 'stat_description' => 'The Hungarian draft might already exist.'],
+                        ['value' => '0', 'label' => 'Blind retries', 'stat_description' => 'Check what TYPO3 saved before writing again.'],
                     ],
                 ]),
-                ShowcaseBlocks::block('desiderio_featurechecklist', [
-                    'eyebrow' => 'Summary',
-                    'header' => 'The strategy in five points',
-                    'items' => self::fivePoints(),
-                ]),
-
-                // ------------------------------------- the standard for everything
-                ShowcaseBlocks::block('desiderio_contenthighlight', [
-                    'header' => 'Not only TYPO3',
-                    'content' => '<p>The five points apply to everything we build: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus, the agentic skills and every TYPO3 site.</p>',
-                    'variant' => 'bordered',
-                    'alignment' => 'center',
-                ]),
-
-                // ------------------------------------------------------ why now
-                self::v14StrategyTextmedia(
-                    'Why TYPO3 needs a plan for agents now',
-                    'media-right',
-                    'Software agents now read, edit and buy on websites. Tenders for a CMS ask how agents can use it.',
-                    '<p>Four changes make this urgent.</p><ul><li><strong>TYPO3 v14 is the new LTS release.</strong> It came out in April 2026 and sets the base for the next three years.</li><li><strong>MCP is the standard for agent tools.</strong> The Model Context Protocol now belongs to the Linux Foundation.</li><li><strong>Other CMSs moved first.</strong> WordPress added a typed abilities API, and Drupal runs an AI initiative backed by many organisations.</li><li><strong>The EU AI Act applies.</strong> Since 2 August 2026, sites must disclose AI interaction and mark generated content.</li></ul>',
-                    self::strategyImage('strategy-why-now-e77b0626.webp', 'Page proofs on an editorial desk', 'Printed page layouts, a pencil and a closed laptop on a desk, standing for web work that is about to change.')
-                ),
-
-                // ------------------------------------------------------ the plan
-                ShowcaseBlocks::block('desiderio_featurealternating', [
-                    'header' => 'The plan has three layers',
-                    'subheadline' => 'Each layer builds on the one before. Agents get safe tools first, then their work is controlled, then the site opens to outside agents.',
+                ShowcaseBlocks::block('desiderio_featurenumbered', [
+                    'tx_desiderio_anchor' => 'top-10',
+                    'header' => 'Our strategy in 10 points',
+                    'subheadline' => 'These rules guide all our products. Follow the links for examples, sources and tests.',
                     'items' => [
                         [
-                            'title' => '1 · Give agents safe tools',
-                            'description' => '<p>Agents need clear tools, not a chat box wired to production.</p><ul><li><strong>Tools</strong>: an MCP server for pages, content, files, workspaces and search, plus a typed abilities registry.</li><li><strong>Access</strong>: OAuth, personal access tokens and WorkOS login, each bound to a real backend user.</li><li><strong>Skills</strong>: Skillflow stores tested workflows as TYPO3 records.</li></ul>',
-                            'image' => self::strategyImage('strategy-layer-tools-31203f33.webp', 'Tools in their outlines on a pegboard', 'Hand tools hanging in painted outlines on a pegboard, like a toolbox where every tool has its place.'),
+                            'title' => 'Offer chat wherever people work',
+                            'description' => '<p>Open <a href="#in-practice">chat beside the page</a>, file or ticket. Show the selected record, the proposed change and the usual editing controls together.</p>',
                         ],
                         [
-                            'title' => '2 · Keep agent work under control',
-                            'description' => '<p>Every agent action needs an owner, a record and a way back.</p><ul><li><strong>Running</strong>: workspace review, a policy gate that asks a person before risky writes, and a trace of every ability call.</li><li><strong>Next</strong>: one trace store for all agents, with costs, changes and rollback.</li><li><strong>Next</strong>: policies stored as TYPO3 records instead of configuration files.</li></ul>',
-                            'image' => self::strategyImage('strategy-layer-review-8b07a8c0.webp', 'Page proofs under review', 'Hands ticking printed page proofs next to a wooden stamp, standing for human review before anything goes live.'),
+                            'title' => 'Give agents a documented API',
+                            'description' => '<p><a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a> writes, “Do it for the agents.” Define each action once in a registry with its inputs, permissions, result and errors.</p>',
                         ],
                         [
-                            'title' => '3 · Open the site to outside agents',
-                            'description' => '<p>Agents now visit sites to ask, delegate and buy. Your TYPO3 site can answer them.</p><ul><li><strong>Running</strong>: llms.txt and agents.md per site, schema.org data, paid access with x402 and five agent protocols in Agent Nexus.</li><li><strong>Next</strong>: content credentials (C2PA) for media and labels for AI output, as the EU AI Act requires.</li></ul>',
-                            'image' => self::strategyImage('strategy-layer-open-web-5a95aec9.webp', 'An open reception counter', 'An open reception counter with a service bell and a card terminal, standing for a site that receives outside agents.'),
+                            'title' => 'Use code for predictable steps',
+                            'description' => '<p>A <a href="#workflow-vs-agent">workflow checks invoice totals</a>. An agent investigates a late payment, using each finding to decide where to look next.</p>',
+                        ],
+                        [
+                            'title' => 'Let bots handle routine checks',
+                            'description' => '<p>When an update arrives, have a bot <a href="{{page:software/t3-ops}}">test it on a copy</a>. Bots can also flag broken links, missing image descriptions and overdue backups.</p>',
+                        ],
+                        [
+                            'title' => 'Resume unfinished work after a restart',
+                            'description' => '<p>Save progress outside the chat. <a href="#durable-bots">Check the last result</a> before resuming unfinished work. Give unresolved cases to a named person.</p>',
+                        ],
+                        [
+                            'title' => 'Keep people in charge of publishing',
+                            'description' => '<p>Give each bot only the access it needs. An editor compares the drafts in a <a href="{{page:features/easy-workspace}}">TYPO3 workspace</a> and decides which changes go live.</p>',
+                        ],
+                        [
+                            'title' => 'Show where each answer came from',
+                            'description' => '<p>Link to the current source and its revision. Check who can read it. If <a href="#failure-tests">a price changes</a>, seek approval before sending the quote.</p>',
+                        ],
+                        [
+                            'title' => 'Keep providers interchangeable',
+                            'description' => '<p>Keep control of your data, rules, tests and logs. <a href="#provider-switch">Try the same job with a second model</a> and check where it processes the data.</p>',
+                        ],
+                        [
+                            'title' => 'Build a software factory',
+                            'description' => '<p>Follow the <a href="#software-factory">same steps from ticket to release</a>. A coding agent such as Devin prepares a patch. A developer reviews it.</p>',
+                        ],
+                        [
+                            'title' => 'Measure the cost per approved result',
+                            'description' => '<p>Count <a href="#roadmap">retries, review time and corrections</a>. Set a time and spending limit per job. Turn each failure into a test for the next run.</p>',
                         ],
                     ],
                 ]),
 
-                // ------------------------------------------------ what runs today
-                ShowcaseBlocks::block('desiderio_comparisontable', [
-                    'header' => 'Where each part stands today',
-                    'description' => '<p>This lab is a working TYPO3 v14 installation. The first column shows what runs there now.</p>',
-                    'column_items' => [
-                        ['name' => 'In the lab now', 'highlighted' => 1],
-                        ['name' => 'Next step', 'highlighted' => 0],
-                    ],
-                    'comparison_feature_items' => [
-                        ['name' => 'Agent access', 'tier_values' => [['value' => 'OAuth, access tokens and WorkOS login'], ['value' => 'Agent users with delegation records']]],
-                        ['name' => 'Tools for agents', 'tier_values' => [['value' => 'MCP server and abilities registry'], ['value' => 'Listing in the official MCP registry']]],
-                        ['name' => 'Reusable workflows', 'tier_values' => [['value' => 'Skillflow skills as TYPO3 records'], ['value' => 'Test sets built on run results']]],
-                        ['name' => 'AI models and keys', 'tier_values' => [['value' => 'nr_llm and nr_vault by Netresearch'], ['value' => 'EU and local model profiles']]],
-                        ['name' => 'Review before publishing', 'tier_values' => [['value' => 'Workspaces and a human approval gate'], ['value' => 'Policies stored as TYPO3 records']]],
-                        ['name' => 'Traces and costs', 'tier_values' => [['value' => 'Every ability call is logged'], ['value' => 'One trace store with costs and rollback']]],
-                        ['name' => 'Knowledge for agents', 'tier_values' => [['value' => 'Solr search and typed records'], ['value' => 'Semantic search that respects permissions']]],
-                        ['name' => 'Site for machines', 'tier_values' => [['value' => 'llms.txt, agents.md, JSON-LD and x402'], ['value' => 'Paid access tiers for AI crawlers']]],
-                        ['name' => 'Agent protocols', 'tier_values' => [['value' => 'Five protocols live in Agent Nexus'], ['value' => 'Two of them ready for production']]],
-                        ['name' => 'Media provenance', 'tier_values' => [['value' => 'Not in the lab yet'], ['value' => 'C2PA credentials in file metadata']]],
+                ShowcaseBlocks::block('desiderio_featuretimeline', [
+                    'tx_desiderio_anchor' => 'durable-bots',
+                    'header' => 'The missing reply from TYPO3',
+                    'subheadline' => 'Our translation bot would save each step in a database. A durable bot can pick up where it left off after a restart or an approval.',
+                    'items' => [
+                        [
+                            'step' => '1',
+                            'title' => 'Save a checkpoint for each language',
+                            'description' => '<p>Before writing, store the job ID, language, source revision and owner. Give each save a unique key. Record the draft ID when TYPO3 replies.</p>',
+                        ],
+                        [
+                            'step' => '2',
+                            'title' => 'Look up the Hungarian draft',
+                            'description' => '<p>After the timeout, check the workspace for that key. If the draft matches the requested revision, mark it complete. Leave the other 2 drafts alone.</p>',
+                        ],
+                        [
+                            'step' => '3',
+                            'title' => 'Retry only when safe',
+                            'description' => '<p>Retry a missing draft only if the service prevents duplicates. Reuse the key. Allow 2 delayed retries here. Stop if access or the source changes.</p>',
+                        ],
+                        [
+                            'step' => '4',
+                            'title' => 'Hand the open case to the editor',
+                            'description' => '<p>When the result stays unclear or retries run out, pause. Send the editor the drafts, error and last confirmed step. They can resume, finish by hand or discard the drafts.</p>',
+                        ],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_callout', [
-                    'header' => 'What is not built yet',
-                    'content' => '<p>Three parts are still plans: semantic search that respects permissions, one trace store for all agents, and C2PA credentials for media. We show them as next steps, not as features.</p>',
+                    'header' => 'Try closing the chat halfway through',
+                    'content' => '<p>Reopen the job. Expect 1 draft per language or a visible request for help. The live pages must stay unchanged. The <a href="https://www.webconsulting.at/en/knowledge-base/6877">webconsulting knowledge base</a> explains how bots can wait between events.</p>',
                     'variant' => 'note',
                 ]),
 
-                // ------------------------------------------------- what comes next
-                ShowcaseBlocks::block('desiderio_timeline', [
-                    'header' => 'The roadmap to 2030',
-                    'subheadline' => 'The dates come from TYPO3 and the EU. The work items are ours.',
+                self::v14StrategyTextmedia(
+                    'workflow-vs-agent',
+                    'When to use a workflow or an agent',
+                    'media-right',
+                    'The same invoice can give you two very different jobs.',
+                    '<p><strong>Check the total.</strong> A workflow follows fixed steps. It reads the items, adds them up in code and sends the invoice for approval. A mismatch stops the process.</p><p><strong>Find out why payment is late.</strong> An agent chooses its next step from the evidence. It might check the invoice, a delivery note or a reminder. It cites its sources and flags missing documents. Only the accounts team can release a payment.</p><p>Try the example in our <a href="https://www.webconsulting.at/blog/ki-workshop">AI workshop in German</a>.</p>',
+                    self::strategyImage('strategy-why-now-e77b0626.webp', 'Page proofs on an editorial desk', 'Printed page layouts, a pencil and a closed laptop on a desk, standing for web work that is about to change.')
+                ),
+
+                ShowcaseBlocks::block('desiderio_featurealternating', [
+                    'tx_desiderio_anchor' => 'in-practice',
+                    'header' => 'How we apply the rules',
+                    'subheadline' => 'Three examples from webconsulting show where people give instructions, where code runs and where the team takes over.',
                     'items' => [
-                        ['step' => 'Since August 2026', 'title' => 'AI Act transparency rules apply', 'content' => '<p>Sites must disclose AI interaction and mark generated content. We add labels and marking to the AI workflows.</p>'],
-                        ['step' => 'Late 2026', 'title' => 'One trace store and policy records', 'content' => '<p>All agent runs land in one log with costs and rollback paths. Policies move from configuration files into TYPO3 records.</p>'],
-                        ['step' => '2027', 'title' => 'Long jobs and a proposal to TYPO3', 'content' => '<p>Long agent jobs follow the MCP Tasks standard. We propose the abilities registry to the TYPO3 AI initiative before the next LTS release.</p>'],
-                        ['step' => 'December 2027', 'title' => 'High-risk AI rules take effect', 'content' => '<p>The high-risk duties of the EU AI Act begin. Some clients then need the governance layer by law.</p>'],
-                        ['step' => '2028–2030', 'title' => 'Many sites move to TYPO3 v14', 'content' => '<p>TYPO3 v14 is supported until 2029, so many older sites move in these years. Each relaunch can include the agent layer from the start.</p>'],
+                        [
+                            'title' => 'Ask about the page you are editing',
+                            'description' => '<p>Open <a href="{{page:ai/ai-assistant}}">AI Chat</a> beside a TYPO3 page. Check which page it sees and approve each change before it runs.</p><p>In the lab, nr-mcp-agent uses Lit for the chat panel and nr-llm to run tools. CSS gives it the shadcn/ui look. Our <a href="https://www.webconsulting.at/chatbot">website chat</a> uses the AI SDK for React.</p>',
+                            'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-733f6769.webp', 'The chat follows you through the backend', 'AI Chat beside the TYPO3 Layout module, with the current page selected as context.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        ],
+                        [
+                            'title' => 'Test an update before release',
+                            'description' => '<p>A dependency bot such as Renovate can propose a new version. In <a href="{{page:software/t3-ops}}">T3 Ops</a>, scripts check the backup, run the update on a staging copy and compare pages before and after.</p><p>If a form fails, hold the release. A developer gets the failing test and the screenshots. A person approves the tested version for release.</p>',
+                            'image' => ShowcaseBlocks::screenshot('frontend-feature-t3ops-update-assistant-0c6c3071.webp', 'Review the update on a copy', 'T3 Ops overview of four demo projects, their TYPO3 versions and the pages selected for testing.', 'Screenshot of the T3 Ops demo with fictional sites.'),
+                        ],
+                        [
+                            'title' => 'Check what an agent could do',
+                            'description' => '<p>The <a href="{{page:ai/typo3-abilities}}">abilities registry</a> defines what a tool accepts and which permissions it needs. Agents can call registered actions through an API, a command line or the Model Context Protocol (MCP).</p><p>Try a read-only account. A request to publish should fail, leave the live page unchanged and appear in the log.</p>',
+                            'image' => ShowcaseBlocks::screenshot('feature-typo3-abilities-traces-878eacc5.webp', 'Every attempt is traced, denials included', 'Traces table, newest first, with ok and failed runs from MCP and CLI, durations, backend user ids and JSON inputs.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        ],
                     ],
                 ]),
 
-                // --------------------------------------------- why self-hosted
+                ShowcaseBlocks::block('desiderio_comparisontable', [
+                    'tx_desiderio_anchor' => 'lab-status',
+                    'header' => 'Where each part stands today',
+                    'description' => '<p>These are the 10 areas we track in the lab. The last column lists work we still want to test, including the recovery plan above.</p>',
+                    'column_items' => [
+                        ['name' => 'In the lab now', 'highlighted' => 0],
+                        ['name' => 'Next step', 'highlighted' => 0],
+                    ],
+                    'comparison_feature_items' => [
+                        ['name' => 'Agent access', 'tier_values' => [['value' => 'OAuth, access tokens and user permissions'], ['value' => 'Record who delegated a task and when access ends']]],
+                        ['name' => 'Tools for agents', 'tier_values' => [['value' => 'MCP server and abilities registry'], ['value' => 'Test the same action and errors across clients']]],
+                        ['name' => 'Reusable workflows', 'tier_values' => [['value' => 'Skillflow skills and review results in TYPO3'], ['value' => 'Turn failed reviews into repeatable tests']]],
+                        ['name' => 'AI models and keys', 'tier_values' => [['value' => 'nr-llm for models and nr-vault for keys'], ['value' => 'Repeat a job with a local and an EU-hosted model']]],
+                        ['name' => 'Review before publishing', 'tier_values' => [['value' => 'Workspaces and approval before each chat write'], ['value' => 'Request a fresh review when the source changes']]],
+                        ['name' => 'Traces and costs', 'tier_values' => [['value' => 'Logs of ability calls and model usage'], ['value' => 'Link cost, saved steps and recovery to one job ID']]],
+                        ['name' => 'Knowledge for agents', 'tier_values' => [['value' => 'Solr search and typed records'], ['value' => 'Check access and revision on each search result']]],
+                        ['name' => 'Site for machines', 'tier_values' => [['value' => 'llms.txt, agents.md, JSON-LD and x402'], ['value' => 'Test which pages outside agents can read or buy']]],
+                        ['name' => 'Agent protocols', 'tier_values' => [['value' => 'Agent Nexus demos for A2UI, AG-UI, A2A, UCP, AP2 and Poppy'], ['value' => 'Check handovers when a user declines a request']]],
+                        ['name' => 'Media provenance', 'tier_values' => [['value' => 'Image credits and file metadata'], ['value' => 'Check C2PA credentials after an image is resized']]],
+                    ],
+                ]),
+
                 self::v14StrategyTextmedia(
-                    'Run the whole stack on EU infrastructure',
+                    'software-factory',
+                    'A software factory for a broken form',
                     'media-left',
-                    'Many European clients can’t move content work to US cloud services. A self-hosted TYPO3 stack solves that.',
-                    '<ul><li><strong>Self-hosted</strong>: TYPO3, the MCP server, the agent tools and the audit log run on your servers.</li><li><strong>Model choice</strong>: use your own models, EU-hosted APIs or, if you opt in, models outside the EU.</li><li><strong>Regulation</strong>: the EU Data Act asks for providers you can switch and protection from non-EU access.</li></ul>',
+                    'After an update, the contact form accepts an empty email address. Give the team a test it can run again.',
+                    '<ol><li><strong>Reproduce the fault.</strong> The ticket includes a failing example and a valid submission that must still work.</li><li><strong>Prepare a small fix.</strong> A coding agent such as <a href="https://docs.devin.ai/get-started/devin-intro">Devin</a> works on a separate branch. The team’s test system runs both cases and the full set of required checks.</li><li><strong>Review the evidence.</strong> A developer checks the change and the test report. After approval, release the tested version and check the form again.</li><li><strong>Keep a way back.</strong> If the live check fails, stop the rollout and restore the last working version.</li></ol><p>The <a href="https://www.webconsulting.at/en/knowledge-base/6173">software factory example</a> shows why teams share tools, tests and instructions. See more <a href="{{page:developer-tools/software-factories|resources}}">examples from the lab</a>.</p>',
+                    self::strategyImage('strategy-layer-review-8b07a8c0.webp', 'Page proofs under review', 'Hands ticking printed page proofs next to a wooden stamp, standing for human review before anything goes live.')
+                ),
+
+                ShowcaseBlocks::block('desiderio_faq', [
+                    'tx_desiderio_anchor' => 'failure-tests',
+                    'header' => 'What goes wrong in practice',
+                    'subheadline' => 'These reports from Reddit describe individual experiences. Each gives us a test we can run before handing work to a bot.',
+                    'items' => [
+                        [
+                            'question' => 'How do we catch duplicate saves?',
+                            'answer' => '<p>Simulate a <a href="https://www.reddit.com/r/AI_Agents/comments/1vwfujf/what_do_you_guys_do_when_an_agent_times_out_but/">lost reply after a save</a>. Send the same job twice. The service should return the same draft ID both times. If it cannot check the result, ask a person to resolve it.</p>',
+                        ],
+                        [
+                            'question' => 'What if the price changes mid-task?',
+                            'answer' => '<p>Try the <a href="https://www.reddit.com/r/Rag/comments/1yja4pu/how_do_you_handle_a_source_changing_between/">outdated source case</a>. Change a price after the bot reads it. Before sending a quote, check the revision again. If it changed, get a fresh price and a new approval.</p>',
+                        ],
+                        [
+                            'question' => 'Did the agent run every required test?',
+                            'answer' => '<p>An agent <a href="https://www.reddit.com/r/ClaudeCode/comments/1ww3knt/claude_kept_telling_me_all_tests_pass_after/">reported success after one test file</a>. Leave a second required test failing. The release must stay blocked until the test system records a full pass for that exact change.</p>',
+                        ],
+                        [
+                            'question' => 'What if changes pile up for review?',
+                            'answer' => '<p>A <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1xnl43h/the_agentic_code_review_dilemma/">discussion about code review</a> raises a practical limit. Set a maximum number of changes awaiting review. When the queue is full, pause new jobs. Measure how long a person needs to check each change.</p>',
+                        ],
+                        [
+                            'question' => 'How do we stop a costly loop?',
+                            'answer' => '<p>Simulate a <a href="https://www.reddit.com/r/LocalLLaMA/comments/1r41h6v/how_do_you_handle_agent_loops_and_cost_overruns/">loop with no progress</a>. Make the tool return the same error. The program must stop at its limit, show the cost so far and say who takes over.</p>',
+                        ],
+                    ],
+                ]),
+
+                self::v14StrategyTextmedia(
+                    'provider-switch',
+                    'Test a change of provider',
+                    'media-right',
+                    'Keep an export of the source records, instructions, checks and job history. Use it to repeat a completed task with another provider.',
+                    '<p>Try a model on your own servers and one hosted in the EU. Check where each sends the text, stores logs and keeps backups. Use only the data the task needs.</p><p>Repeat the test with an account that cannot read the price list. The system must block access before either model sees a price. A person must still be able to finish the job if both services fail.</p>',
                     self::strategyImage('strategy-own-infrastructure-b72491fc.webp', 'A server cabinet in a bright office', 'A small server cabinet with its door open in a bright office, standing for infrastructure you run yourself.')
                 ),
 
-                // ------------------------------------------- the floor under the five
-                // What the five points do not yet say: one line per standard
-                // that applies to every product. Text only; nothing is built.
-                ShowcaseBlocks::block('desiderio_featurechecklist', [
-                    'eyebrow' => 'What else counts',
-                    'header' => 'The floor under the five points',
+                ShowcaseBlocks::block('desiderio_timeline', [
+                    'tx_desiderio_anchor' => 'roadmap',
+                    'header' => 'The roadmap to 2030',
+                    'subheadline' => 'Start with one task your team already knows. Expand only when you can show that the result is worth the review time.',
                     'items' => [
-                        ['title' => 'Agents are first-class users', 'description_text' => 'A documented API, typed data, llms.txt and agents.md, and typed browser tools (WebMCP) where visitors complete tasks.'],
-                        ['title' => 'Accessible by default', 'description_text' => 'WCAG 2.2 AA, automated scans plus a review by people, and an accessibility statement for every site.'],
-                        ['title' => 'Secure down to the supply chain', 'description_text' => 'Dependency audits around every update, signed releases with an SBOM, MFA for every backend and a plan for the Cyber Resilience Act.'],
-                        ['title' => 'Every change proven', 'description_text' => 'A change to a live site goes out with evidence: a baseline, a staging run and a before-and-after comparison. Agent changes too.'],
-                        ['title' => 'Operated from the first day', 'description_text' => 'Monitoring, verified backups, an incident process and a record of every update.'],
-                        ['title' => 'Fast and light', 'description_text' => 'Core Web Vitals in the green, static caching, modern image formats and EU hosting with a small footprint.'],
-                        ['title' => 'Private by design', 'description_text' => 'Little data, EU-based models without retention, no training on client data, labelled AI output, and outside embeds that load after a click.'],
-                        ['title' => 'Costs you can see', 'description_text' => 'Every AI task shows its cost and runs under a cap, so AI work can have a fixed price.'],
+                        ['step' => 'Now', 'title' => 'Set a baseline', 'content' => '<p>Time a manual translation, including review. Repeat it with a bot in a workspace. Count approved drafts, corrections and total cost per approved draft.</p>'],
+                        ['step' => 'Next', 'title' => 'Test the failure cases', 'content' => '<p>Interrupt a save, change the source and withdraw access. Rerun these <a href="https://www.webconsulting.at/en/knowledge-base/6650">failure tests</a> before changing a model, tool or instruction.</p>'],
+                        ['step' => 'By 2030', 'title' => 'Reuse what works across products', 'content' => '<p>Share tested actions, approval rules and recovery steps across TYPO3 sites and our other software. Keep a log that clients can inspect and export.</p>'],
                     ],
                 ]),
-
-                // ----------------------------------------------- where do we stand
-                ShowcaseBlocks::block('desiderio_featurenumbered', [
-                    'header' => 'Readiness check: 11 questions',
-                    'subheadline' => 'If you can’t answer a question clearly, you have found a gap to plan for.',
-                    'items' => [
-                        ['title' => 'Which agent changed which record, and why?', 'description' => '<p>You need a trace with the agent, its permission and the reason.</p>'],
-                        ['title' => 'Can you undo or replay a failed run?', 'description' => '<p>Rollback and safe retries keep automation from becoming a risk.</p>'],
-                        ['title' => 'Is the agent’s context current and sourced?', 'description' => '<p>Agents should work from scoped, current records with sources.</p>'],
-                        ['title' => 'Do people review risky changes first?', 'description' => '<p>High-risk writes should wait for a human decision.</p>'],
-                        ['title' => 'Can you price and cap AI costs?', 'description' => '<p>Visible costs per task let you sell AI work at a fixed price.</p>'],
-                        ['title' => 'Can long jobs pause and resume?', 'description' => '<p>Imports, translations and launches must survive waits and handovers.</p>'],
-                        ['title' => 'Do you disclose and mark AI output?', 'description' => '<p>Article 50 of the EU AI Act requires both.</p>'],
-                        ['title' => 'Can you prove where media comes from?', 'description' => '<p>Content credentials and checks for manipulated media build trust.</p>'],
-                        ['title' => 'Can outside agents see what you offer?', 'description' => '<p>llms.txt, agents.md and structured data tell them, and you can charge for access.</p>'],
-                        ['title' => 'Which protocols besides MCP do you support?', 'description' => '<p>A2UI, AG-UI, A2A, UCP and AP2 cover interfaces, delegation and commerce.</p>'],
-                        ['title' => 'Can the stack run on EU infrastructure?', 'description' => '<p>That includes models you can swap without rebuilding the site.</p>'],
-                    ],
+                ShowcaseBlocks::block('desiderio_callout', [
+                    'header' => 'Before anything goes live',
+                    'content' => '<p>Review access, dependencies and backups. Test the page with a keyboard and check load times. Label AI contributions and document image sources. Treat instructions inside uploaded files as untrusted text. Assign someone to monitor the release and rehearse a restore.</p>',
+                    'variant' => 'note',
                 ]),
-
-                // ------------------------------------------------------ how to start
-                // A numbered timeline, not how-to-steps: how-to-steps has an image
-                // per step, and the seeder fills an empty image field with a demo
-                // photo, which put random portraits next to these steps.
-                ShowcaseBlocks::block('desiderio_featuretimeline', [
-                    'header' => 'Start with one workflow in four steps',
-                    'subheadline' => 'You don’t need the whole platform at once. Start small and grow from measured results.',
-                    'items' => [
-                        ['step' => '1', 'title' => 'Run the readiness check', 'description' => '<p>Answer the 11 questions with your team. The gaps show where to start.</p>'],
-                        ['step' => '2', 'title' => 'Pick one repeated task', 'description' => '<p>Good first tasks are translations, content checks or accessibility reviews. They repeat often and are easy to measure.</p>'],
-                        ['step' => '3', 'title' => 'Run it in a workspace', 'description' => '<p>The agent works through scoped tools, and every change waits for review in a TYPO3 workspace.</p>'],
-                        ['step' => '4', 'title' => 'Measure, then widen the scope', 'description' => '<p>Compare time and cost with the manual process. Then add the next task or move to production.</p>'],
-                    ],
-                ]),
-
-                // ------------------------------------------------------------ FAQ
-                ShowcaseBlocks::block('desiderio_faq', [
-                    'header' => 'Questions from CTOs and agency leads',
-                    'subheadline' => 'Short answers to the questions that come up first.',
-                    'items' => [
-                        ['question' => 'Is this part of TYPO3 core?', 'answer' => '<p>No. It is a set of TYPO3 v14 extensions that run in this lab. We plan to propose the proven parts, such as the abilities registry, to the TYPO3 AI initiative.</p>'],
-                        ['question' => 'Which AI models can we use?', 'answer' => '<p>Any provider that nr_llm supports: your own models, EU-hosted APIs or, if you opt in, others. nr_llm and nr_vault, which stores API keys encrypted, are open-source extensions by Netresearch DTT GmbH (now Lufox Digital GmbH).</p>'],
-                        ['question' => 'Can an agent publish without approval?', 'answer' => '<p>Only if your policy allows it. Agents write into workspaces, and the policy gate can ask a person to approve risky actions. In the backend AI assistant, every write waits for your confirmation.</p>'],
-                        ['question' => 'Does this replace our editors?', 'answer' => '<p>No. Editors keep the TYPO3 backend and decide what goes live. Agents take on repeated tasks such as translations and checks, and their work waits for review.</p>'],
-                        ['question' => 'Do we have to upgrade to TYPO3 v14?', 'answer' => '<p>Yes. The extensions are built for TYPO3 v14, the LTS release that is supported until 2029. We can plan the upgrade and the agent layer together.</p>'],
-                    ],
-                ]),
-
-                // ------------------------------------------------------------ CTA
                 ShowcaseBlocks::block('desiderio_ctawithimage', [
-                    'header' => 'Plan your TYPO3 v14 platform with webconsulting',
-                    'description' => '<p>In a call, we go through the readiness check with you and pick a first workflow for a pilot.</p>',
+                    'header' => 'Bring one task to webconsulting',
+                    'description' => '<p>Bring a routine job and one case that went wrong. We’ll decide what code can handle, where an agent helps and who approves the result.</p>',
                     'cta_text' => 'Book a call',
-                    'cta_link' => '{{page:desiderio-powermail/callback}}',
+                    'cta_link' => '{{page:resources/desiderio-powermail/callback|desiderio-powermail/callback}}',
                     'image_position' => 'right',
                     'image' => self::strategyImage('strategy-planning-call-7fe89208.webp', 'Two people planning at a table', 'Two people planning at a table with a notebook sketch and a laptop, as in a first strategy call.'),
                 ]),
@@ -341,9 +374,10 @@ final class ShowcaseStrategyPages
      * @param array{file: string, title: string, alternative: string, description: string, source: string}|null $media
      * @return ShowcaseBlock
      */
-    private static function v14StrategyTextmedia(string $header, string $layout, string $subheadline, string $content, ?array $media = null): array
+    private static function v14StrategyTextmedia(string $anchor, string $header, string $layout, string $subheadline, string $content, ?array $media = null): array
     {
         $fields = [
+            'tx_desiderio_anchor' => $anchor,
             'header' => $header,
             'shadcn_layout' => $layout,
             'subheadline' => $subheadline,

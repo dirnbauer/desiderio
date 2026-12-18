@@ -23,7 +23,7 @@
             "colorScheme": "light",
             "steps": [
                 {
-                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('The strategy in five points')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
+                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('Our strategy in 10 points')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
                     "wait": 700
                 }
             ],
@@ -37,7 +37,7 @@
             "colorScheme": "light",
             "steps": [
                 {
-                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('The plan has three layers')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
+                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('How we apply the rules')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
                     "wait": 700
                 }
             ],
@@ -79,7 +79,7 @@
             "colorScheme": "light",
             "steps": [
                 {
-                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('Readiness check: 11 questions')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
+                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const h = [...document.querySelectorAll('h1, h2, h3')].find((e) => e.textContent.trim().startsWith('What goes wrong in practice')); if (h) window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 120, behavior: 'instant' }); })()",
                     "wait": 700
                 }
             ],

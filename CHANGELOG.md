@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.43.2] — 2026-12-19
+
+### Fixed
+
+- The skills hub no longer puts the seven TYPO3 Association writing skills under CC BY-SA 4.0: only webconsulting’s own content is CC BY-SA, those skills stay under the original guide’s CC BY 4.0 and the 20 vendored skills keep their own licences.
+
 ## [4.43.1] — 2026-12-19
 
 ### Fixed

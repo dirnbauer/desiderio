@@ -1362,7 +1362,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Clients, licence, testing, limits and how to help.',
                 'items' => [
                     ['question' => 'Which clients does it support?', 'answer' => 'Claude Code, Codex, Cursor, Gemini and Windsurf, per user or per project. ChatGPT desktop uses a local plugin that the repository builds for you.'],
-                    ['question' => 'Is it free?', 'answer' => 'Yes. The code is MIT and the content CC BY-SA 4.0. The 20 vendored skills keep their own licences.'],
+                    ['question' => 'Is it free?', 'answer' => 'Yes. The code is MIT and webconsulting’s own content CC BY-SA 4.0. The 20 vendored skills keep their own licences, and the seven TYPO3 Association skills stay under CC BY 4.0.'],
                     ['question' => 'Is every skill tested?', 'answer' => 'The collection has 667 eval cases across 54 skills. A person has reviewed 52 of them, in five skills. The CI gate runs on every push.'],
                     ['question' => 'Does the upgrade skill deploy?', 'answer' => 'No. It works in a local DDEV copy and never touches the live site. A staging deployment needs a person who authorises it.'],
                     ['question' => 'How can I help improve a skill?', 'answer' => 'Open an issue or a pull request on <a href="' . ShowcaseSkillGroups::ISSUES_URL . '">GitHub</a>. An eval helps most: a request where the skill should load, and one where it should not. Vendored skills are improved upstream, by their authors.'],

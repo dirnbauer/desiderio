@@ -72,9 +72,11 @@ final class FrontendLabelTranslationTest extends TestCase
             new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root . '/Resources/Private', \FilesystemIterator::SKIP_DOTS)),
             '/\.html$/'
         );
+        $elements = glob($root . '/ContentBlocks/ContentElements/*/templates/frontend.html');
+        self::assertIsArray($elements);
         $paths = array_merge(
             array_map(static fn(mixed $file): string => (string)$file, iterator_to_array($files, false)),
-            glob($root . '/ContentBlocks/ContentElements/*/templates/frontend.html') ?: []
+            $elements
         );
         foreach ($paths as $path) {
             if (str_contains($path, 'Styleguide') || str_contains($path, '/Email/')) {

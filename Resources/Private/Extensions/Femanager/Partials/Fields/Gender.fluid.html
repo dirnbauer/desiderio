@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:variable name="radioClass"><d:atom.controlClass slot="radioInput" /></f:variable>
+<f:variable name="dotClass"><d:atom.controlClass slot="radioDot" /></f:variable>
+<f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+
+<d:molecule.fieldSet>
+    <d:molecule.fieldLegend><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.gender" /></d:molecule.fieldLegend>
+    <f:for each="{0: 1, 1: 0, 2: 2}" as="value">
+        <d:molecule.optionLabel for="femanager_field_gender{value}">
+            <d:molecule.radioControl>
+                <f:form.radio id="femanager_field_gender{value}" property="gender" value="{value}" class="{radioClass -> f:format.trim()}" />
+                <span class="{dotClass -> f:format.trim()}" aria-hidden="true"></span>
+            </d:molecule.radioControl>
+            <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.gender.{value}" /></span>
+        </d:molecule.optionLabel>
+    </f:for>
+</d:molecule.fieldSet>
+</html>

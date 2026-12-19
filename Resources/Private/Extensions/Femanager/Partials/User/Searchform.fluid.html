@@ -1,0 +1,32 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="filter" type="array" optional="{true}" default="{}" />
+<f:argument name="settings" type="array" optional="{true}" default="{}" />
+
+<f:if condition="{settings.list.filterActivate}">
+    <search>
+        <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+        <f:form name="filter" action="list" class="desiderio-form w-full max-w-2xl">
+            <d:molecule.field role="">
+                <d:molecule.fieldLabel for="femanager_search"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search" /></d:molecule.fieldLabel>
+                <div class="flex flex-wrap gap-2">
+                    <f:form.textfield
+                        id="femanager_search"
+                        name="filter[searchword]"
+                        value="{filter.searchword}"
+                        type="search"
+                        maxlength="80"
+                        class="{inputClass -> f:format.trim()} flex-1"
+                        data="{slot: 'input'}"
+                        aria="{describedby: 'femanager_hint_search'}" />
+                    <d:atom.button type="submit"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search.submit" /></d:atom.button>
+                </div>
+                <p id="femanager_hint_search" class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search.hint" /></p>
+            </d:molecule.field>
+        </f:form>
+    </search>
+</f:if>
+</html>

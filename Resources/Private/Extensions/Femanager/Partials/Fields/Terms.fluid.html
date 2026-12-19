@@ -1,0 +1,33 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="settings" type="array" optional="{true}" default="{}" />
+
+<f:variable name="checkboxClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+<f:variable name="checkClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+<f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="required" value="{femanager:validation.isRequiredField(fieldName: 'terms')}" />
+
+<d:molecule.field role="">
+    <d:molecule.optionLabel for="femanager_field_terms">
+        <d:molecule.checkboxControl>
+            <f:form.checkbox
+                id="femanager_field_terms"
+                property="terms"
+                value="1"
+                class="{checkboxClass -> f:format.trim()}"
+                additionalAttributes="{f:if(condition: required, then: '{required: \'required\'}', else: '{}')}"
+                aria="{describedby: 'femanager_error_terms'}" />
+            <d:atom.icon name="check" size="sm" class="{checkClass -> f:format.trim()}" />
+        </d:molecule.checkboxControl>
+        <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.terms" /><f:if condition="{required}"> <span class="text-destructive" aria-hidden="true">*</span></f:if></span>
+    </d:molecule.optionLabel>
+    <f:render partial="Member/FieldError" arguments="{property: 'terms'}" />
+    <f:if condition="{settings.misc.termsUrl}">
+        <p class="text-xs"><d:atom.link typolink="{settings.misc.termsUrl}" variant="underline"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.terms.link" /></d:atom.link></p>
+    </f:if>
+</d:molecule.field>
+</html>

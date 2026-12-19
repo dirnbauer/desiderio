@@ -1,0 +1,26 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    femanager deletes the account on a plain link. Here it is a form of its
+    own that a member has to open first, so neither a stray click nor a
+    prefetched link ends the membership, and it works without JavaScript.
+</f:comment>
+<f:argument name="user" type="object" />
+<f:argument name="token" type="string" />
+<f:argument name="settings" type="array" optional="{true}" default="{}" />
+
+<f:if condition="{settings.edit.showDeleteLink}">
+    <details class="rounded-lg border border-border p-4">
+        <summary class="cursor-pointer text-sm font-medium"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.title" /></summary>
+        <f:form action="delete" class="mt-4">
+            <p class="mb-4 text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.text" /></p>
+            <f:form.hidden name="user[__identity]" value="{user.uid}" respectSubmittedDataValue="{false}" />
+            <f:form.hidden name="token" value="{token}" respectSubmittedDataValue="{false}" />
+            <d:atom.button type="submit" variant="destructive"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.submit" /></d:atom.button>
+        </f:form>
+    </details>
+</f:if>
+</html>

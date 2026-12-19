@@ -1,0 +1,29 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The filled fields of a member as a description list.</f:comment>
+<f:argument name="user" type="object" />
+<f:argument name="fields" type="string" />
+
+<dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[max-content_minmax(0,1fr)]">
+    <f:for each="{femanager:misc.explode(string: fields)}" as="field">
+        <f:variable name="value" value="{user.{field}}" />
+        <f:if condition="{value}">
+            <dt class="text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.{field}" /></dt>
+            <dd class="min-w-0 break-words font-medium">
+                <f:switch expression="{field}">
+                    <f:case value="email"><d:atom.link href="mailto:{value}">{value}</d:atom.link></f:case>
+                    <f:case value="telephone"><d:atom.link href="{value}" variant="phone" class="text-link underline-offset-4 hover:underline">{value}</d:atom.link></f:case>
+                    <f:case value="www"><f:link.typolink parameter="{value}" additionalAttributes="{rel: 'nofollow ugc'}" class="text-link underline-offset-4 hover:underline">{value}</f:link.typolink></f:case>
+                    <f:case value="country"><f:variable name="countries" value="{di:member.countryOptions()}" />{f:if(condition: '{countries.{value}}', then: '{countries.{value}}', else: value)}</f:case>
+                    <f:defaultCase>{value}</f:defaultCase>
+                </f:switch>
+            </dd>
+        </f:if>
+    </f:for>
+</dl>
+</html>

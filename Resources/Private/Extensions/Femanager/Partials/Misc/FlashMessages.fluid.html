@@ -1,0 +1,26 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    Severity 2 is an error. Errors interrupt a screen reader, everything else is announced politely.
+    f:flashMessages renders nothing and leaves "hasMessages" unset when there is no message; `emptyText` is shown then.
+</f:comment>
+<f:argument name="emptyText" type="string" optional="{true}" default="" />
+
+<f:flashMessages as="flashMessages">
+    <f:variable name="hasMessages" value="{true}" />
+    <d:layout.stack gap="md">
+        <f:for each="{flashMessages}" as="flashMessage">
+            <d:molecule.alert
+                variant="{f:if(condition: '{flashMessage.severity.value} == 2', then: 'destructive', else: 'default')}"
+                role="{f:if(condition: '{flashMessage.severity.value} == 2', then: 'alert', else: 'status')}">
+                <f:if condition="{flashMessage.title}"><d:molecule.alertTitle>{flashMessage.title}</d:molecule.alertTitle></f:if>
+                <d:molecule.alertDescription>{flashMessage.message}</d:molecule.alertDescription>
+            </d:molecule.alert>
+        </f:for>
+    </d:layout.stack>
+</f:flashMessages>
+<f:if condition="!{hasMessages} && {emptyText}"><p>{emptyText}</p></f:if>
+</html>

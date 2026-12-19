@@ -1,0 +1,5 @@
+# femanager stores an uploaded member picture in this folder and accepts it
+# even when the form shows no picture field. The Desiderio forms have none, so
+# the folder is empty and no upload is accepted. A site that adds the picture
+# field names its folder in its own settings.
+plugin.tx_femanager.settings.uploadFolder: ''

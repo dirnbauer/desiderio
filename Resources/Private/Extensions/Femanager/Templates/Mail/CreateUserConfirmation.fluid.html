@@ -1,0 +1,13 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Members" />
+
+<f:section name="main">
+    <p><f:if condition="{user.firstName}"><f:then><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.hello" arguments="{name: '{user.firstName} {user.lastName}'}" /></f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.hello" arguments="{name: user.username}" /></f:else></f:if></p>
+    <p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.text" /><br /><a href="{confirmByUserUrl}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.link" /></a></p>
+    <f:if condition="{linkValidUntil}"><p><f:variable name="dateFormat" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.dateFormat')}" /><f:variable name="date" value="{linkValidUntil -> f:format.date(format: dateFormat)}" /><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.valid" arguments="{date: date}" /></p></f:if>
+    <p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.ignore" /><br /><a href="{refuseByUserUrl}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.ignore.link" /></a></p>
+</f:section>
+</html>

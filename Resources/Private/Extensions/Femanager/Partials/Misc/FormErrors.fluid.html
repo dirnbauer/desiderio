@@ -1,0 +1,28 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The summary above the form: how many fields, and a link to each of them.</f:comment>
+<f:form.validationResults>
+    <f:if condition="{validationResults.flattenedErrors}">
+        <d:molecule.alert variant="destructive">
+            <d:molecule.alertTitle><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.summary" arguments="{count: '{validationResults.flattenedErrors -> f:count()}'}" /></d:molecule.alertTitle>
+            <d:molecule.alertDescription>
+                <ul class="mt-2 list-disc ps-5">
+                    <f:for each="{validationResults.flattenedErrors}" key="path" as="errors">
+                        <f:variable name="property" value="{path -> f:replace(search: 'user.', replace: '')}" />
+                        <f:if condition="{property} == 'user'"><f:variable name="property" value="passwordRepeat" /></f:if>
+                        <f:variable name="target" value="{f:if(condition: '{property} == \'passwordRepeat\'', then: 'password_repeat', else: property)}" />
+                        <f:for each="{errors}" as="error" iteration="position">
+                            <f:if condition="{position.isFirst}">
+                                <li><a href="#femanager_field_{target}"><f:if condition="{property} == 'terms'"><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.{property}" default="{property}" />: </f:else></f:if><f:render partial="Member/ErrorText" arguments="{error: error, property: property}" /></a></li>
+                            </f:if>
+                        </f:for>
+                    </f:for>
+                </ul>
+            </d:molecule.alertDescription>
+        </d:molecule.alert>
+    </f:if>
+</f:form.validationResults>
+</html>

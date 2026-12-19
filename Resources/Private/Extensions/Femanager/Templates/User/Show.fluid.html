@@ -1,0 +1,29 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+
+<f:section name="main">
+    <d:layout.stack gap="lg" class="mt-8 w-full max-w-2xl">
+        <f:render partial="Misc/FlashMessages" />
+        <f:if condition="{user}">
+            <f:then>
+                <div class="flex items-center gap-4">
+                    <f:render partial="User/Avatar" arguments="{user: user, size: 'xl'}" />
+                    <div class="min-w-0 space-y-1">
+                        <d:atom.typography tag="h2" variant="h3">{user.title} {user.firstName} {user.lastName}</d:atom.typography>
+                        <f:render partial="User/Badge" arguments="{user: user}" />
+                    </div>
+                </div>
+                <f:render partial="Member/Facts" arguments="{user: user, fields: 'company,address,zip,city,country,telephone,email,www,username'}" />
+            </f:then>
+            <f:else><p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.empty" /></p></f:else>
+        </f:if>
+        <f:if condition="{data.CType} == 'femanager_list'">
+            <d:molecule.actionGroup><d:atom.button variant="outline" href="{f:uri.action(action: 'list')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.back" /></d:atom.button></d:molecule.actionGroup>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+</html>

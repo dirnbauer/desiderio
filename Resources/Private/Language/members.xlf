@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="desiderio-members">
+    <unit id="field.username">
+      <segment>
+        <source>Username</source>
+      </segment>
+    </unit>
+    <unit id="field.password">
+      <segment>
+        <source>Password</source>
+      </segment>
+    </unit>
+    <unit id="field.passwordRepeat">
+      <segment>
+        <source>Password again</source>
+      </segment>
+    </unit>
+    <unit id="field.newPassword">
+      <segment>
+        <source>New password</source>
+      </segment>
+    </unit>
+    <unit id="field.newPasswordRepeat">
+      <segment>
+        <source>New password again</source>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment>
+        <source>E-mail address</source>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="field.name">
+      <segment>
+        <source>Full name</source>
+      </segment>
+    </unit>
+    <unit id="field.firstName">
+      <segment>
+        <source>First name</source>
+      </segment>
+    </unit>
+    <unit id="field.middleName">
+      <segment>
+        <source>Middle name</source>
+      </segment>
+    </unit>
+    <unit id="field.lastName">
+      <segment>
+        <source>Last name</source>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment>
+        <source>Company</source>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment>
+        <source>Street and number</source>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment>
+        <source>Postal code</source>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment>
+        <source>City</source>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment>
+        <source>Country</source>
+      </segment>
+    </unit>
+    <unit id="field.telephone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="field.fax">
+      <segment>
+        <source>Fax</source>
+      </segment>
+    </unit>
+    <unit id="field.www">
+      <segment>
+        <source>Website</source>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment>
+        <source>Gender</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.0">
+      <segment>
+        <source>Male</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.1">
+      <segment>
+        <source>Female</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.2">
+      <segment>
+        <source>Diverse</source>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment>
+        <source>Date of birth</source>
+      </segment>
+    </unit>
+    <unit id="field.terms">
+      <segment>
+        <source>I accept the terms of use.</source>
+      </segment>
+    </unit>
+    <unit id="field.terms.link">
+      <segment>
+        <source>Read the terms of use</source>
+      </segment>
+    </unit>
+    <unit id="field.user">
+      <segment>
+        <source>Account</source>
+      </segment>
+    </unit>
+    <unit id="field.choose">
+      <segment>
+        <source>Please choose</source>
+      </segment>
+    </unit>
+    <unit id="hint.required">
+      <segment>
+        <source>Fields marked with * are required.</source>
+      </segment>
+    </unit>
+    <unit id="hint.username">
+      <segment>
+        <source>Without spaces. You log in with this name.</source>
+      </segment>
+    </unit>
+    <unit id="hint.password">
+      <segment>
+        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+      </segment>
+    </unit>
+    <unit id="hint.date">
+      <segment>
+        <source>Day, month and year in this order: {format}</source>
+      </segment>
+    </unit>
+    <unit id="hint.www">
+      <segment>
+        <source>For example https://www.example.org</source>
+      </segment>
+    </unit>
+    <unit id="register.legend">
+      <segment>
+        <source>Create an account</source>
+      </segment>
+    </unit>
+    <unit id="register.submit">
+      <segment>
+        <source>Create account</source>
+      </segment>
+    </unit>
+    <unit id="register.resend">
+      <segment>
+        <source>No e-mail received?</source>
+      </segment>
+    </unit>
+    <unit id="register.login">
+      <segment>
+        <source>Already a member? Log in</source>
+      </segment>
+    </unit>
+    <unit id="status.title">
+      <segment>
+        <source>Your registration</source>
+      </segment>
+    </unit>
+    <unit id="status.empty">
+      <segment>
+        <source>There is nothing to show here at the moment.</source>
+      </segment>
+    </unit>
+    <unit id="status.login">
+      <segment>
+        <source>Go to the login</source>
+      </segment>
+    </unit>
+    <unit id="status.again">
+      <segment>
+        <source>Back to the registration form</source>
+      </segment>
+    </unit>
+    <unit id="confirm.user.title">
+      <segment>
+        <source>Confirm your account</source>
+      </segment>
+    </unit>
+    <unit id="confirm.user.text">
+      <segment>
+        <source>One click is missing: confirm that you want this account.</source>
+      </segment>
+    </unit>
+    <unit id="confirm.user.submit">
+      <segment>
+        <source>Confirm account</source>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.title">
+      <segment>
+        <source>Delete this registration</source>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.text">
+      <segment>
+        <source>The account was not activated yet. Deleting removes it.</source>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.submit">
+      <segment>
+        <source>Delete registration</source>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.title">
+      <segment>
+        <source>Approve this account</source>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.text">
+      <segment>
+        <source>After your approval the member can log in.</source>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.submit">
+      <segment>
+        <source>Approve account</source>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.title">
+      <segment>
+        <source>Reject this account</source>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.text">
+      <segment>
+        <source>The account is deleted and the person gets an e-mail about it.</source>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuseSilent.text">
+      <segment>
+        <source>The account is deleted. The person gets no e-mail.</source>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.submit">
+      <segment>
+        <source>Reject account</source>
+      </segment>
+    </unit>
+    <unit id="resend.title">
+      <segment>
+        <source>Send the confirmation e-mail again</source>
+      </segment>
+    </unit>
+    <unit id="resend.text">
+      <segment>
+        <source>Enter the e-mail address you registered with.</source>
+      </segment>
+    </unit>
+    <unit id="resend.submit">
+      <segment>
+        <source>Send again</source>
+      </segment>
+    </unit>
+    <unit id="profile.legend">
+      <segment>
+        <source>Your details</source>
+      </segment>
+    </unit>
+    <unit id="profile.password.legend">
+      <segment>
+        <source>Change password</source>
+      </segment>
+    </unit>
+    <unit id="profile.password.keep">
+      <segment>
+        <source>Leave both fields empty to keep your current password.</source>
+      </segment>
+    </unit>
+    <unit id="profile.submit">
+      <segment>
+        <source>Save changes</source>
+      </segment>
+    </unit>
+    <unit id="profile.login.title">
+      <segment>
+        <source>You are not logged in</source>
+      </segment>
+    </unit>
+    <unit id="profile.login.text">
+      <segment>
+        <source>Log in to see and change your details.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.title">
+      <segment>
+        <source>Delete account</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.text">
+      <segment>
+        <source>You are logged out at once and cannot log in with this account again.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.submit">
+      <segment>
+        <source>Delete my account now</source>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.title">
+      <segment>
+        <source>Your account is deleted</source>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.text">
+      <segment>
+        <source>You are logged out. Thank you for having been a member.</source>
+      </segment>
+    </unit>
+    <unit id="list.search">
+      <segment>
+        <source>Search members</source>
+      </segment>
+    </unit>
+    <unit id="list.search.hint">
+      <segment>
+        <source>Name, company, city or postal code</source>
+      </segment>
+    </unit>
+    <unit id="list.search.submit">
+      <segment>
+        <source>Search</source>
+      </segment>
+    </unit>
+    <unit id="list.search.reset">
+      <segment>
+        <source>Show all members</source>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment>
+        <source>{count, plural, one {One member} other {# members}}</source>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment>
+        <source>No member matches your search.</source>
+      </segment>
+    </unit>
+    <unit id="list.profile">
+      <segment>
+        <source>Profile of {name}</source>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment>
+        <source>Back to all members</source>
+      </segment>
+    </unit>
+    <unit id="detail.empty">
+      <segment>
+        <source>This member is not available.</source>
+      </segment>
+    </unit>
+    <unit id="error.summary">
+      <segment>
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+      </segment>
+    </unit>
+    <unit id="error.default">
+      <segment>
+        <source>Please check this field.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired">
+      <segment>
+        <source>Please fill in this field.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired.terms">
+      <segment>
+        <source>Please accept the terms of use.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorEmail">
+      <segment>
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMin">
+      <segment>
+        <source>This entry is too short.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMax">
+      <segment>
+        <source>This entry is too long.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInt">
+      <segment>
+        <source>Please use digits only.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorLetters">
+      <segment>
+        <source>Please use letters only.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorUnique">
+      <segment>
+        <source>This is already taken. Please choose something else.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustInclude">
+      <segment>
+        <source>Please use a capital letter, a number and a special character.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustNotInclude">
+      <segment>
+        <source>This entry contains a character that is not allowed, for example a space.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInList">
+      <segment>
+        <source>Please choose one of the offered values.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorPasswordRepeat">
+      <segment>
+        <source>The two passwords must match.</source>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorDate">
+      <segment>
+        <source>Please check the date.</source>
+      </segment>
+    </unit>
+    <unit id="mail.hello">
+      <segment>
+        <source>Hello {name},</source>
+      </segment>
+    </unit>
+    <unit id="mail.ignore">
+      <segment>
+        <source>You did not register? Then delete this registration:</source>
+      </segment>
+    </unit>
+    <unit id="mail.ignore.link">
+      <segment>
+        <source>Delete registration</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.subject">
+      <segment>
+        <source>Please confirm your account</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment>
+        <source>Thank you for your registration. Please confirm your account with this link:</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.link">
+      <segment>
+        <source>Confirm account</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.valid">
+      <segment>
+        <source>The link works until {date}.</source>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.subject">
+      <segment>
+        <source>Your account is ready</source>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.text">
+      <segment>
+        <source>Your account is active. Log in with your username and password.</source>
+      </segment>
+    </unit>
+    <unit id="mail.refused.subject">
+      <segment>
+        <source>Your registration</source>
+      </segment>
+    </unit>
+    <unit id="mail.refused.text">
+      <segment>
+        <source>Thank you for your interest. We could not approve your registration and have deleted it.</source>
+      </segment>
+    </unit>
+    <unit id="mail.dateFormat">
+      <segment>
+        <source>m/d/Y, H:i</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,16 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The button to the login page. After logging in the visitor comes back to `return`.</f:comment>
+<f:argument name="label" type="string" />
+<f:argument name="variant" type="string" optional="{true}" default="default" />
+<f:argument name="return" type="string" optional="{true}" default="" />
+
+<f:variable name="loginPage" value="{di:member.loginPage()}" />
+<f:if condition="{loginPage}">
+    <d:atom.button variant="{variant}" href="{f:uri.typolink(parameter: loginPage, additionalParams: '{f:if(condition: return, then: \'&return_url={return -> f:format.urlencode()}\')}')}">{label}</d:atom.button>
+</f:if>
+</html>

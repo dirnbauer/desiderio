@@ -1,0 +1,9 @@
+<f:if condition="{user.firstName}"><f:then>{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.hello', arguments: {name: '{user.firstName} {user.lastName}'}) -> f:format.raw()}</f:then><f:else>{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.hello', arguments: {name: user.username}) -> f:format.raw()}</f:else></f:if>
+
+{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.text')}
+{confirmByUserUrl -> f:format.raw()}
+<f:if condition="{linkValidUntil}">
+<f:variable name="dateFormat" value="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.dateFormat')}" /><f:variable name="date" value="{linkValidUntil -> f:format.date(format: dateFormat)}" /><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.valid" arguments="{date: date}" />
+</f:if>
+{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.ignore')}
+{refuseByUserUrl -> f:format.raw()}

@@ -1,0 +1,8 @@
+name: webconsulting/desiderio-members
+label: "Desiderio Member Area Templates (femanager)"
+hidden: true
+dependencies:
+  - in2code/femanager
+optionalDependencies:
+  # The address of the login page (desiderio.login.pageId) comes from here.
+  - webconsulting/desiderio

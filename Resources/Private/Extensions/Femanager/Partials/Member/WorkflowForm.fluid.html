@@ -1,0 +1,27 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The page behind a link of a mail: one question, one button. Opening the link alone changes nothing.</f:comment>
+<f:argument name="user" type="object" />
+<f:argument name="hash" type="string" />
+<f:argument name="workflowAction" type="string" />
+<f:argument name="title" type="string" />
+<f:argument name="text" type="string" />
+<f:argument name="submit" type="string" />
+<f:argument name="variant" type="string" optional="{true}" default="default" />
+<f:argument name="showUser" type="boolean" optional="{true}" default="{false}" />
+
+<d:atom.typography tag="h2" variant="h3">{title}</d:atom.typography>
+<p>{text}</p>
+<f:if condition="{showUser}">
+    <f:render partial="Member/Facts" arguments="{user: user, fields: 'username,firstName,lastName,company,city,email'}" />
+</f:if>
+<f:form action="processRegistrationWorkflow">
+    <f:form.hidden name="user" value="{user.uid}" />
+    <f:form.hidden name="hash" value="{hash}" />
+    <f:form.hidden name="workflowAction" value="{workflowAction}" />
+    <d:atom.button type="submit" variant="{variant}">{submit}</d:atom.button>
+</f:form>
+</html>

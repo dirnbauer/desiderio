@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="desiderio-members">
+    <unit id="field.username">
+      <segment state="final">
+        <source>Username</source>
+        <target>Felhasználónév</target>
+      </segment>
+    </unit>
+    <unit id="field.password">
+      <segment state="final">
+        <source>Password</source>
+        <target>Jelszó</target>
+      </segment>
+    </unit>
+    <unit id="field.passwordRepeat">
+      <segment state="final">
+        <source>Password again</source>
+        <target>Jelszó még egyszer</target>
+      </segment>
+    </unit>
+    <unit id="field.newPassword">
+      <segment state="final">
+        <source>New password</source>
+        <target>Új jelszó</target>
+      </segment>
+    </unit>
+    <unit id="field.newPasswordRepeat">
+      <segment state="final">
+        <source>New password again</source>
+        <target>Új jelszó még egyszer</target>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment state="final">
+        <source>E-mail address</source>
+        <target>E-mail-cím</target>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titulus</target>
+      </segment>
+    </unit>
+    <unit id="field.name">
+      <segment state="final">
+        <source>Full name</source>
+        <target>Teljes név</target>
+      </segment>
+    </unit>
+    <unit id="field.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>Keresztnév</target>
+      </segment>
+    </unit>
+    <unit id="field.middleName">
+      <segment state="final">
+        <source>Middle name</source>
+        <target>Második keresztnév</target>
+      </segment>
+    </unit>
+    <unit id="field.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>Vezetéknév</target>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment state="final">
+        <source>Company</source>
+        <target>Cég</target>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment state="final">
+        <source>Street and number</source>
+        <target>Utca és házszám</target>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment state="final">
+        <source>Postal code</source>
+        <target>Irányítószám</target>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment state="final">
+        <source>City</source>
+        <target>Település</target>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>Ország</target>
+      </segment>
+    </unit>
+    <unit id="field.telephone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="field.fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>Fax</target>
+      </segment>
+    </unit>
+    <unit id="field.www">
+      <segment state="final">
+        <source>Website</source>
+        <target>Weboldal</target>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment state="final">
+        <source>Gender</source>
+        <target>Nem</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.0">
+      <segment state="final">
+        <source>Male</source>
+        <target>Férfi</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.1">
+      <segment state="final">
+        <source>Female</source>
+        <target>Nő</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.2">
+      <segment state="final">
+        <source>Diverse</source>
+        <target>Egyéb</target>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment state="final">
+        <source>Date of birth</source>
+        <target>Születési dátum</target>
+      </segment>
+    </unit>
+    <unit id="field.terms">
+      <segment state="final">
+        <source>I accept the terms of use.</source>
+        <target>Elfogadom a használati feltételeket.</target>
+      </segment>
+    </unit>
+    <unit id="field.terms.link">
+      <segment state="final">
+        <source>Read the terms of use</source>
+        <target>A használati feltételek elolvasása</target>
+      </segment>
+    </unit>
+    <unit id="field.user">
+      <segment state="final">
+        <source>Account</source>
+        <target>Fiók</target>
+      </segment>
+    </unit>
+    <unit id="field.choose">
+      <segment state="final">
+        <source>Please choose</source>
+        <target>Kérjük, válasszon</target>
+      </segment>
+    </unit>
+    <unit id="hint.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>A *-gal jelölt mezők kitöltése kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="hint.username">
+      <segment state="final">
+        <source>Without spaces. You log in with this name.</source>
+        <target>Szóköz nélkül. Ezzel a névvel fog bejelentkezni.</target>
+      </segment>
+    </unit>
+    <unit id="hint.password">
+      <segment state="final">
+        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+        <target>Legalább 8 karakter, köztük nagybetű, szám és különleges karakter, például ! vagy ?.</target>
+      </segment>
+    </unit>
+    <unit id="hint.date">
+      <segment state="final">
+        <source>Day, month and year in this order: {format}</source>
+        <target>Dátum ebben a formában: {format}</target>
+      </segment>
+    </unit>
+    <unit id="hint.www">
+      <segment state="final">
+        <source>For example https://www.example.org</source>
+        <target>Például https://www.example.org</target>
+      </segment>
+    </unit>
+    <unit id="register.legend">
+      <segment state="final">
+        <source>Create an account</source>
+        <target>Fiók létrehozása</target>
+      </segment>
+    </unit>
+    <unit id="register.submit">
+      <segment state="final">
+        <source>Create account</source>
+        <target>Fiók létrehozása</target>
+      </segment>
+    </unit>
+    <unit id="register.resend">
+      <segment state="final">
+        <source>No e-mail received?</source>
+        <target>Nem kapott e-mailt?</target>
+      </segment>
+    </unit>
+    <unit id="register.login">
+      <segment state="final">
+        <source>Already a member? Log in</source>
+        <target>Már tag? Bejelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="status.title">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>Az Ön regisztrációja</target>
+      </segment>
+    </unit>
+    <unit id="status.empty">
+      <segment state="final">
+        <source>There is nothing to show here at the moment.</source>
+        <target>Itt jelenleg nincs megjeleníthető információ.</target>
+      </segment>
+    </unit>
+    <unit id="status.login">
+      <segment state="final">
+        <source>Go to the login</source>
+        <target>Tovább a bejelentkezéshez</target>
+      </segment>
+    </unit>
+    <unit id="status.again">
+      <segment state="final">
+        <source>Back to the registration form</source>
+        <target>Vissza a regisztrációs űrlaphoz</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.title">
+      <segment state="final">
+        <source>Confirm your account</source>
+        <target>Fiók megerősítése</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.text">
+      <segment state="final">
+        <source>One click is missing: confirm that you want this account.</source>
+        <target>Már csak egy kattintás hiányzik: erősítse meg, hogy szeretné ezt a fiókot.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.submit">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>Fiók megerősítése</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.title">
+      <segment state="final">
+        <source>Delete this registration</source>
+        <target>Regisztráció törlése</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.text">
+      <segment state="final">
+        <source>The account was not activated yet. Deleting removes it.</source>
+        <target>A fiók még nem aktív. A törléssel eltávolítja.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.submit">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>Regisztráció törlése</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.title">
+      <segment state="final">
+        <source>Approve this account</source>
+        <target>Fiók jóváhagyása</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.text">
+      <segment state="final">
+        <source>After your approval the member can log in.</source>
+        <target>A jóváhagyás után a tag bejelentkezhet.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.submit">
+      <segment state="final">
+        <source>Approve account</source>
+        <target>Fiók jóváhagyása</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.title">
+      <segment state="final">
+        <source>Reject this account</source>
+        <target>Fiók elutasítása</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.text">
+      <segment state="final">
+        <source>The account is deleted and the person gets an e-mail about it.</source>
+        <target>A fiók törlődik, az érintett e-mailben értesül róla.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuseSilent.text">
+      <segment state="final">
+        <source>The account is deleted. The person gets no e-mail.</source>
+        <target>A fiók törlődik. Az érintett nem kap e-mailt.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.submit">
+      <segment state="final">
+        <source>Reject account</source>
+        <target>Fiók elutasítása</target>
+      </segment>
+    </unit>
+    <unit id="resend.title">
+      <segment state="final">
+        <source>Send the confirmation e-mail again</source>
+        <target>Megerősítő e-mail újraküldése</target>
+      </segment>
+    </unit>
+    <unit id="resend.text">
+      <segment state="final">
+        <source>Enter the e-mail address you registered with.</source>
+        <target>Adja meg azt az e-mail-címet, amellyel regisztrált.</target>
+      </segment>
+    </unit>
+    <unit id="resend.submit">
+      <segment state="final">
+        <source>Send again</source>
+        <target>Újraküldés</target>
+      </segment>
+    </unit>
+    <unit id="profile.legend">
+      <segment state="final">
+        <source>Your details</source>
+        <target>Az Ön adatai</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.legend">
+      <segment state="final">
+        <source>Change password</source>
+        <target>Jelszó módosítása</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.keep">
+      <segment state="final">
+        <source>Leave both fields empty to keep your current password.</source>
+        <target>Ha nem módosítja a jelszavát, hagyja üresen mindkét mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="profile.submit">
+      <segment state="final">
+        <source>Save changes</source>
+        <target>Módosítások mentése</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.title">
+      <segment state="final">
+        <source>You are not logged in</source>
+        <target>Ön nincs bejelentkezve</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.text">
+      <segment state="final">
+        <source>Log in to see and change your details.</source>
+        <target>Jelentkezzen be adatai megtekintéséhez és módosításához.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.title">
+      <segment state="final">
+        <source>Delete account</source>
+        <target>Fiók törlése</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.text">
+      <segment state="final">
+        <source>You are logged out at once and cannot log in with this account again.</source>
+        <target>Azonnal kijelentkeztetjük, és ezzel a fiókkal többé nem tud bejelentkezni.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.submit">
+      <segment state="final">
+        <source>Delete my account now</source>
+        <target>Fiókom törlése most</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.title">
+      <segment state="final">
+        <source>Your account is deleted</source>
+        <target>A fiókja törölve</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.text">
+      <segment state="final">
+        <source>You are logged out. Thank you for having been a member.</source>
+        <target>Kijelentkeztettük. Köszönjük, hogy tagunk volt.</target>
+      </segment>
+    </unit>
+    <unit id="list.search">
+      <segment state="final">
+        <source>Search members</source>
+        <target>Tagok keresése</target>
+      </segment>
+    </unit>
+    <unit id="list.search.hint">
+      <segment state="final">
+        <source>Name, company, city or postal code</source>
+        <target>Név, cég, település vagy irányítószám</target>
+      </segment>
+    </unit>
+    <unit id="list.search.submit">
+      <segment state="final">
+        <source>Search</source>
+        <target>Keresés</target>
+      </segment>
+    </unit>
+    <unit id="list.search.reset">
+      <segment state="final">
+        <source>Show all members</source>
+        <target>Összes tag megjelenítése</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One member} other {# members}}</source>
+        <target>{count, plural, one {Egy tag} other {# tag}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No member matches your search.</source>
+        <target>A keresésnek egyetlen tag sem felel meg.</target>
+      </segment>
+    </unit>
+    <unit id="list.profile">
+      <segment state="final">
+        <source>Profile of {name}</source>
+        <target>{name} profilja</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>Back to all members</source>
+        <target>Vissza az összes taghoz</target>
+      </segment>
+    </unit>
+    <unit id="detail.empty">
+      <segment state="final">
+        <source>This member is not available.</source>
+        <target>Ez a tag nem elérhető.</target>
+      </segment>
+    </unit>
+    <unit id="error.summary">
+      <segment state="final">
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+        <target>{count, plural, one {Kérjük, ellenőrizzen egy mezőt.} other {Kérjük, ellenőrizzen # mezőt.}}</target>
+      </segment>
+    </unit>
+    <unit id="error.default">
+      <segment state="final">
+        <source>Please check this field.</source>
+        <target>Kérjük, ellenőrizze ezt a mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Kérjük, töltse ki ezt a mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired.terms">
+      <segment state="final">
+        <source>Please accept the terms of use.</source>
+        <target>Kérjük, fogadja el a használati feltételeket.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorEmail">
+      <segment state="final">
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <target>Kérjük, adjon meg érvényes e-mail-címet, például: name@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMin">
+      <segment state="final">
+        <source>This entry is too short.</source>
+        <target>A megadott érték túl rövid.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMax">
+      <segment state="final">
+        <source>This entry is too long.</source>
+        <target>A megadott érték túl hosszú.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInt">
+      <segment state="final">
+        <source>Please use digits only.</source>
+        <target>Kérjük, csak számjegyeket használjon.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorLetters">
+      <segment state="final">
+        <source>Please use letters only.</source>
+        <target>Kérjük, csak betűket használjon.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorUnique">
+      <segment state="final">
+        <source>This is already taken. Please choose something else.</source>
+        <target>Ez már foglalt. Kérjük, válasszon mást.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustInclude">
+      <segment state="final">
+        <source>Please use a capital letter, a number and a special character.</source>
+        <target>Kérjük, használjon nagybetűt, számot és különleges karaktert.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustNotInclude">
+      <segment state="final">
+        <source>This entry contains a character that is not allowed, for example a space.</source>
+        <target>A megadott érték nem engedélyezett karaktert tartalmaz, például szóközt.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInList">
+      <segment state="final">
+        <source>Please choose one of the offered values.</source>
+        <target>Kérjük, válasszon a felkínált értékek közül.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorPasswordRepeat">
+      <segment state="final">
+        <source>The two passwords must match.</source>
+        <target>A két jelszónak egyeznie kell.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorDate">
+      <segment state="final">
+        <source>Please check the date.</source>
+        <target>Kérjük, ellenőrizze a dátumot.</target>
+      </segment>
+    </unit>
+    <unit id="mail.hello">
+      <segment state="final">
+        <source>Hello {name},</source>
+        <target>Tisztelt {name}!</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore">
+      <segment state="final">
+        <source>You did not register? Then delete this registration:</source>
+        <target>Nem Ön regisztrált? Akkor törölje ezt a regisztrációt:</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore.link">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>Regisztráció törlése</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.subject">
+      <segment state="final">
+        <source>Please confirm your account</source>
+        <target>Kérjük, erősítse meg fiókját</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment state="final">
+        <source>Thank you for your registration. Please confirm your account with this link:</source>
+        <target>Köszönjük a regisztrációt. Kérjük, erősítse meg fiókját ezen a hivatkozáson:</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.link">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>Fiók megerősítése</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.valid">
+      <segment state="final">
+        <source>The link works until {date}.</source>
+        <target>A hivatkozás eddig érvényes: {date}.</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.subject">
+      <segment state="final">
+        <source>Your account is ready</source>
+        <target>Fiókja elkészült</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.text">
+      <segment state="final">
+        <source>Your account is active. Log in with your username and password.</source>
+        <target>Fiókja aktív. Jelentkezzen be felhasználónevével és jelszavával.</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.subject">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>Az Ön regisztrációja</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.text">
+      <segment state="final">
+        <source>Thank you for your interest. We could not approve your registration and have deleted it.</source>
+        <target>Köszönjük érdeklődését. Regisztrációját nem tudtuk jóváhagyni, ezért töröltük.</target>
+      </segment>
+    </unit>
+    <unit id="mail.dateFormat">
+      <segment state="final">
+        <source>m/d/Y, H:i</source>
+        <target>Y.m.d. H:i</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

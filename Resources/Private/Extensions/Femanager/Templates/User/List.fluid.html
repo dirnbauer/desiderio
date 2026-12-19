@@ -1,0 +1,45 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+
+<f:section name="main">
+    <d:layout.stack gap="lg" class="mt-8">
+        <f:render partial="Misc/FlashMessages" />
+        <f:render partial="User/Searchform" arguments="{filter: filter, settings: settings}" />
+
+        <f:variable name="count" value="{users -> f:count()}" />
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground" role="status">
+            <f:if condition="{count}">
+                <f:then><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.count" arguments="{count: count}" /></f:then>
+                <f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.empty" /></f:else>
+            </f:if>
+            <f:if condition="{filter.searchword}"><d:atom.link href="{f:uri.action(action: 'list')}" variant="underline"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search.reset" /></d:atom.link></f:if>
+        </div>
+
+        <f:if condition="{count}">
+            <ul class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                <f:for each="{users}" as="user">
+                    <d:molecule.card tag="li">
+                        <d:molecule.cardContent>
+                            <div class="flex items-start gap-4">
+                                <f:render partial="User/Avatar" arguments="{user: user}" />
+                                <div class="min-w-0 space-y-1">
+                                    <h3 class="text-base font-medium">
+                                        <f:link.action action="show" arguments="{user: user, hash: '{showHashes.{user.uid}}'}" class="{f:render(partial: 'Member/TitleLinkClass') -> f:format.trim()}">{user.firstName} {user.lastName}</f:link.action>
+                                    </h3>
+                                    <f:if condition="{user.company}"><p>{user.company}</p></f:if>
+                                    <f:if condition="{user.city}"><p class="text-muted-foreground">{user.city}</p></f:if>
+                                    <f:render partial="User/Badge" arguments="{user: user}" />
+                                </div>
+                            </div>
+                        </d:molecule.cardContent>
+                    </d:molecule.card>
+                </f:for>
+            </ul>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+</html>

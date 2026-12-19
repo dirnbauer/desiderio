@@ -1,0 +1,38 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+
+<f:section name="main">
+    <d:layout.stack gap="lg" class="desiderio-form mt-8 w-full max-w-2xl">
+        <d:atom.typography tag="h2" variant="h3"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:resend.title" /></d:atom.typography>
+        <f:render partial="Misc/FlashMessages" />
+        <f:render partial="Member/AfterMessages" arguments="{_all}" />
+        <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+        <f:form name="user" action="resendConfirmationMail" additionalAttributes="{spellcheck: 'false'}">
+            <d:molecule.fieldGroup>
+                <d:molecule.field role="">
+                    <d:molecule.fieldLabel for="femanager_field_email"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.email" /></d:molecule.fieldLabel>
+                    <f:form.textfield
+                        id="femanager_field_email"
+                        name="user[email]"
+                        type="email"
+                        required="{true}"
+                        autocomplete="email"
+                        maxlength="255"
+                        class="{inputClass -> f:format.trim()}"
+                        data="{slot: 'input'}"
+                        aria="{describedby: 'femanager_hint_email'}" />
+                    <p id="femanager_hint_email" class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:resend.text" /></p>
+                </d:molecule.field>
+                <d:molecule.actionGroup>
+                    <d:atom.button type="submit"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:resend.submit" /></d:atom.button>
+                    <d:atom.button variant="link" href="{f:uri.action(action: 'new')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.again" /></d:atom.button>
+                </d:molecule.actionGroup>
+            </d:molecule.fieldGroup>
+        </f:form>
+    </d:layout.stack>
+</f:section>
+</html>

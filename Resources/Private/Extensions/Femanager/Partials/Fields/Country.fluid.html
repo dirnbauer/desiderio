@@ -1,0 +1,28 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:variable name="selectClass"><d:atom.controlClass slot="selectNative" /></f:variable>
+<f:variable name="iconClass"><d:atom.controlClass slot="selectIcon" /></f:variable>
+<f:variable name="required" value="{femanager:validation.isRequiredField(fieldName: 'country')}" />
+
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="femanager_field_country" mandatory="{required}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.country" /></d:molecule.fieldLabel>
+    <d:molecule.selectNative>
+        <f:form.select
+            id="femanager_field_country"
+            property="country"
+            options="{di:member.countryOptions()}"
+            prependOptionLabel="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.choose')}"
+            prependOptionValue=""
+            required="{required}"
+            class="{selectClass -> f:format.trim()}"
+            additionalAttributes="{data-slot: 'select-trigger', data-size: 'default', autocomplete: 'country'}" />
+        <d:atom.icon name="chevron-down" size="sm" class="{iconClass -> f:format.trim()}" />
+    </d:molecule.selectNative>
+    <f:render partial="Member/FieldError" arguments="{property: 'country'}" />
+</d:molecule.field>
+</html>

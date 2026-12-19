@@ -1,0 +1,37 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    One text field of the member forms: label, hint, value, error. `property`
+    is the property of femanager's user model.
+</f:comment>
+<f:argument name="property" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="text" />
+<f:argument name="autocomplete" type="string" optional="{true}" default="" />
+<f:argument name="maxlength" type="integer" optional="{true}" default="255" />
+<f:argument name="hint" type="string" optional="{true}" default="" />
+
+<f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+<f:variable name="required" value="{femanager:validation.isRequiredField(fieldName: property)}" />
+<f:variable name="error"><f:render partial="Member/FieldError" arguments="{property: property}" /></f:variable>
+<f:variable name="error" value="{error -> f:format.trim()}" />
+<f:variable name="describedBy">{f:if(condition: hint, then: 'femanager_hint_{property}')} {f:if(condition: error, then: 'femanager_error_{property}')}</f:variable>
+<f:variable name="attributes" value="{data-slot: 'input', maxlength: maxlength, autocomplete: autocomplete, aria-invalid: '{f:if(condition: error, then: \'true\', else: \'false\')}'}" />
+<f:if condition="{describedBy -> f:format.trim()}"><f:variable name="attributes" value="{f:merge(array: attributes, with: {aria-describedby: '{describedBy -> f:format.trim()}'})}" /></f:if>
+
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="femanager_field_{property}" mandatory="{required}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.{property}" /></d:molecule.fieldLabel>
+    <femanager:form.textfield
+        id="femanager_field_{property}"
+        property="{property}"
+        type="{type}"
+        required="{required}"
+        class="{inputClass -> f:format.trim()}"
+        additionalAttributes="{attributes}" />
+    <f:if condition="{hint}"><p id="femanager_hint_{property}" class="text-xs text-muted-foreground">{hint}</p></f:if>
+    <f:render partial="Member/FieldError" arguments="{property: property}" />
+</d:molecule.field>
+</html>

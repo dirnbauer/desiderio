@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="de">
+  <file id="desiderio-members">
+    <unit id="field.username">
+      <segment state="final">
+        <source>Username</source>
+        <target>Benutzername</target>
+      </segment>
+    </unit>
+    <unit id="field.password">
+      <segment state="final">
+        <source>Password</source>
+        <target>Passwort</target>
+      </segment>
+    </unit>
+    <unit id="field.passwordRepeat">
+      <segment state="final">
+        <source>Password again</source>
+        <target>Passwort wiederholen</target>
+      </segment>
+    </unit>
+    <unit id="field.newPassword">
+      <segment state="final">
+        <source>New password</source>
+        <target>Neues Passwort</target>
+      </segment>
+    </unit>
+    <unit id="field.newPasswordRepeat">
+      <segment state="final">
+        <source>New password again</source>
+        <target>Neues Passwort wiederholen</target>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment state="final">
+        <source>E-mail address</source>
+        <target>E-Mail-Adresse</target>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="field.name">
+      <segment state="final">
+        <source>Full name</source>
+        <target>Vollständiger Name</target>
+      </segment>
+    </unit>
+    <unit id="field.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>Vorname</target>
+      </segment>
+    </unit>
+    <unit id="field.middleName">
+      <segment state="final">
+        <source>Middle name</source>
+        <target>Zweiter Vorname</target>
+      </segment>
+    </unit>
+    <unit id="field.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>Nachname</target>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment state="final">
+        <source>Company</source>
+        <target>Firma</target>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment state="final">
+        <source>Street and number</source>
+        <target>Straße und Hausnummer</target>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment state="final">
+        <source>Postal code</source>
+        <target>Postleitzahl</target>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment state="final">
+        <source>City</source>
+        <target>Ort</target>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>Land</target>
+      </segment>
+    </unit>
+    <unit id="field.telephone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="field.fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>Fax</target>
+      </segment>
+    </unit>
+    <unit id="field.www">
+      <segment state="final">
+        <source>Website</source>
+        <target>Website</target>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment state="final">
+        <source>Gender</source>
+        <target>Geschlecht</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.0">
+      <segment state="final">
+        <source>Male</source>
+        <target>Männlich</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.1">
+      <segment state="final">
+        <source>Female</source>
+        <target>Weiblich</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.2">
+      <segment state="final">
+        <source>Diverse</source>
+        <target>Divers</target>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment state="final">
+        <source>Date of birth</source>
+        <target>Geburtsdatum</target>
+      </segment>
+    </unit>
+    <unit id="field.terms">
+      <segment state="final">
+        <source>I accept the terms of use.</source>
+        <target>Ich akzeptiere die Nutzungsbedingungen.</target>
+      </segment>
+    </unit>
+    <unit id="field.terms.link">
+      <segment state="final">
+        <source>Read the terms of use</source>
+        <target>Nutzungsbedingungen lesen</target>
+      </segment>
+    </unit>
+    <unit id="field.user">
+      <segment state="final">
+        <source>Account</source>
+        <target>Konto</target>
+      </segment>
+    </unit>
+    <unit id="field.choose">
+      <segment state="final">
+        <source>Please choose</source>
+        <target>Bitte wählen</target>
+      </segment>
+    </unit>
+    <unit id="hint.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>Felder mit * sind Pflichtfelder.</target>
+      </segment>
+    </unit>
+    <unit id="hint.username">
+      <segment state="final">
+        <source>Without spaces. You log in with this name.</source>
+        <target>Ohne Leerzeichen. Mit diesem Namen melden Sie sich an.</target>
+      </segment>
+    </unit>
+    <unit id="hint.password">
+      <segment state="final">
+        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+        <target>Mindestens 8 Zeichen, darunter ein Großbuchstabe, eine Ziffer und ein Sonderzeichen wie ! oder ?.</target>
+      </segment>
+    </unit>
+    <unit id="hint.date">
+      <segment state="final">
+        <source>Day, month and year in this order: {format}</source>
+        <target>Tag, Monat und Jahr in dieser Form: {format}</target>
+      </segment>
+    </unit>
+    <unit id="hint.www">
+      <segment state="final">
+        <source>For example https://www.example.org</source>
+        <target>Zum Beispiel https://www.example.org</target>
+      </segment>
+    </unit>
+    <unit id="register.legend">
+      <segment state="final">
+        <source>Create an account</source>
+        <target>Konto erstellen</target>
+      </segment>
+    </unit>
+    <unit id="register.submit">
+      <segment state="final">
+        <source>Create account</source>
+        <target>Konto erstellen</target>
+      </segment>
+    </unit>
+    <unit id="register.resend">
+      <segment state="final">
+        <source>No e-mail received?</source>
+        <target>Keine E-Mail erhalten?</target>
+      </segment>
+    </unit>
+    <unit id="register.login">
+      <segment state="final">
+        <source>Already a member? Log in</source>
+        <target>Schon Mitglied? Zum Login</target>
+      </segment>
+    </unit>
+    <unit id="status.title">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>Ihre Registrierung</target>
+      </segment>
+    </unit>
+    <unit id="status.empty">
+      <segment state="final">
+        <source>There is nothing to show here at the moment.</source>
+        <target>Hier gibt es im Moment nichts anzuzeigen.</target>
+      </segment>
+    </unit>
+    <unit id="status.login">
+      <segment state="final">
+        <source>Go to the login</source>
+        <target>Zum Login</target>
+      </segment>
+    </unit>
+    <unit id="status.again">
+      <segment state="final">
+        <source>Back to the registration form</source>
+        <target>Zurück zum Registrierungsformular</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.title">
+      <segment state="final">
+        <source>Confirm your account</source>
+        <target>Konto bestätigen</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.text">
+      <segment state="final">
+        <source>One click is missing: confirm that you want this account.</source>
+        <target>Ein Klick fehlt noch: Bestätigen Sie, dass Sie dieses Konto möchten.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.submit">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>Konto bestätigen</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.title">
+      <segment state="final">
+        <source>Delete this registration</source>
+        <target>Registrierung löschen</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.text">
+      <segment state="final">
+        <source>The account was not activated yet. Deleting removes it.</source>
+        <target>Das Konto ist noch nicht aktiv. Mit dem Löschen wird es entfernt.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.submit">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>Registrierung löschen</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.title">
+      <segment state="final">
+        <source>Approve this account</source>
+        <target>Konto freigeben</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.text">
+      <segment state="final">
+        <source>After your approval the member can log in.</source>
+        <target>Nach Ihrer Freigabe kann sich das Mitglied anmelden.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.submit">
+      <segment state="final">
+        <source>Approve account</source>
+        <target>Konto freigeben</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.title">
+      <segment state="final">
+        <source>Reject this account</source>
+        <target>Konto ablehnen</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.text">
+      <segment state="final">
+        <source>The account is deleted and the person gets an e-mail about it.</source>
+        <target>Das Konto wird gelöscht. Die Person erfährt es per E-Mail.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuseSilent.text">
+      <segment state="final">
+        <source>The account is deleted. The person gets no e-mail.</source>
+        <target>Das Konto wird gelöscht. Die Person bekommt keine E-Mail.</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.submit">
+      <segment state="final">
+        <source>Reject account</source>
+        <target>Konto ablehnen</target>
+      </segment>
+    </unit>
+    <unit id="resend.title">
+      <segment state="final">
+        <source>Send the confirmation e-mail again</source>
+        <target>Bestätigungsmail erneut senden</target>
+      </segment>
+    </unit>
+    <unit id="resend.text">
+      <segment state="final">
+        <source>Enter the e-mail address you registered with.</source>
+        <target>Geben Sie die E-Mail-Adresse Ihrer Registrierung ein.</target>
+      </segment>
+    </unit>
+    <unit id="resend.submit">
+      <segment state="final">
+        <source>Send again</source>
+        <target>Erneut senden</target>
+      </segment>
+    </unit>
+    <unit id="profile.legend">
+      <segment state="final">
+        <source>Your details</source>
+        <target>Ihre Angaben</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.legend">
+      <segment state="final">
+        <source>Change password</source>
+        <target>Passwort ändern</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.keep">
+      <segment state="final">
+        <source>Leave both fields empty to keep your current password.</source>
+        <target>Lassen Sie beide Felder leer, wenn Ihr Passwort gleich bleiben soll.</target>
+      </segment>
+    </unit>
+    <unit id="profile.submit">
+      <segment state="final">
+        <source>Save changes</source>
+        <target>Änderungen speichern</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.title">
+      <segment state="final">
+        <source>You are not logged in</source>
+        <target>Sie sind nicht angemeldet</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.text">
+      <segment state="final">
+        <source>Log in to see and change your details.</source>
+        <target>Melden Sie sich an, um Ihre Angaben zu sehen und zu ändern.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.title">
+      <segment state="final">
+        <source>Delete account</source>
+        <target>Konto löschen</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.text">
+      <segment state="final">
+        <source>You are logged out at once and cannot log in with this account again.</source>
+        <target>Sie werden sofort abgemeldet und können sich mit diesem Konto nicht mehr anmelden.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.submit">
+      <segment state="final">
+        <source>Delete my account now</source>
+        <target>Mein Konto jetzt löschen</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.title">
+      <segment state="final">
+        <source>Your account is deleted</source>
+        <target>Ihr Konto ist gelöscht</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.text">
+      <segment state="final">
+        <source>You are logged out. Thank you for having been a member.</source>
+        <target>Sie sind abgemeldet. Danke, dass Sie Mitglied waren.</target>
+      </segment>
+    </unit>
+    <unit id="list.search">
+      <segment state="final">
+        <source>Search members</source>
+        <target>Mitglieder suchen</target>
+      </segment>
+    </unit>
+    <unit id="list.search.hint">
+      <segment state="final">
+        <source>Name, company, city or postal code</source>
+        <target>Name, Firma, Ort oder Postleitzahl</target>
+      </segment>
+    </unit>
+    <unit id="list.search.submit">
+      <segment state="final">
+        <source>Search</source>
+        <target>Suchen</target>
+      </segment>
+    </unit>
+    <unit id="list.search.reset">
+      <segment state="final">
+        <source>Show all members</source>
+        <target>Alle Mitglieder zeigen</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One member} other {# members}}</source>
+        <target>{count, plural, one {Ein Mitglied} other {# Mitglieder}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No member matches your search.</source>
+        <target>Zu Ihrer Suche gibt es kein Mitglied.</target>
+      </segment>
+    </unit>
+    <unit id="list.profile">
+      <segment state="final">
+        <source>Profile of {name}</source>
+        <target>Profil von {name}</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>Back to all members</source>
+        <target>Zurück zu allen Mitgliedern</target>
+      </segment>
+    </unit>
+    <unit id="detail.empty">
+      <segment state="final">
+        <source>This member is not available.</source>
+        <target>Dieses Mitglied ist nicht verfügbar.</target>
+      </segment>
+    </unit>
+    <unit id="error.summary">
+      <segment state="final">
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+        <target>{count, plural, one {Bitte prüfen Sie ein Feld.} other {Bitte prüfen Sie # Felder.}}</target>
+      </segment>
+    </unit>
+    <unit id="error.default">
+      <segment state="final">
+        <source>Please check this field.</source>
+        <target>Bitte prüfen Sie dieses Feld.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Bitte füllen Sie dieses Feld aus.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired.terms">
+      <segment state="final">
+        <source>Please accept the terms of use.</source>
+        <target>Bitte akzeptieren Sie die Nutzungsbedingungen.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorEmail">
+      <segment state="final">
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <target>Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMin">
+      <segment state="final">
+        <source>This entry is too short.</source>
+        <target>Diese Eingabe ist zu kurz.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMax">
+      <segment state="final">
+        <source>This entry is too long.</source>
+        <target>Diese Eingabe ist zu lang.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInt">
+      <segment state="final">
+        <source>Please use digits only.</source>
+        <target>Bitte verwenden Sie nur Ziffern.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorLetters">
+      <segment state="final">
+        <source>Please use letters only.</source>
+        <target>Bitte verwenden Sie nur Buchstaben.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorUnique">
+      <segment state="final">
+        <source>This is already taken. Please choose something else.</source>
+        <target>Das ist schon vergeben. Bitte wählen Sie etwas anderes.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustInclude">
+      <segment state="final">
+        <source>Please use a capital letter, a number and a special character.</source>
+        <target>Bitte verwenden Sie einen Großbuchstaben, eine Ziffer und ein Sonderzeichen.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustNotInclude">
+      <segment state="final">
+        <source>This entry contains a character that is not allowed, for example a space.</source>
+        <target>Diese Eingabe enthält ein Zeichen, das nicht erlaubt ist, zum Beispiel ein Leerzeichen.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInList">
+      <segment state="final">
+        <source>Please choose one of the offered values.</source>
+        <target>Bitte wählen Sie einen der angebotenen Werte.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorPasswordRepeat">
+      <segment state="final">
+        <source>The two passwords must match.</source>
+        <target>Die beiden Passwörter müssen gleich sein.</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorDate">
+      <segment state="final">
+        <source>Please check the date.</source>
+        <target>Bitte prüfen Sie das Datum.</target>
+      </segment>
+    </unit>
+    <unit id="mail.hello">
+      <segment state="final">
+        <source>Hello {name},</source>
+        <target>Guten Tag, {name},</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore">
+      <segment state="final">
+        <source>You did not register? Then delete this registration:</source>
+        <target>Sie haben sich nicht registriert? Dann löschen Sie diese Registrierung:</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore.link">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>Registrierung löschen</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.subject">
+      <segment state="final">
+        <source>Please confirm your account</source>
+        <target>Bitte bestätigen Sie Ihr Konto</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment state="final">
+        <source>Thank you for your registration. Please confirm your account with this link:</source>
+        <target>Danke für Ihre Registrierung. Bitte bestätigen Sie Ihr Konto mit diesem Link:</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.link">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>Konto bestätigen</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.valid">
+      <segment state="final">
+        <source>The link works until {date}.</source>
+        <target>Der Link gilt bis {date}.</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.subject">
+      <segment state="final">
+        <source>Your account is ready</source>
+        <target>Ihr Konto ist bereit</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.text">
+      <segment state="final">
+        <source>Your account is active. Log in with your username and password.</source>
+        <target>Ihr Konto ist aktiv. Melden Sie sich mit Benutzernamen und Passwort an.</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.subject">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>Ihre Registrierung</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.text">
+      <segment state="final">
+        <source>Thank you for your interest. We could not approve your registration and have deleted it.</source>
+        <target>Danke für Ihr Interesse. Wir konnten Ihre Registrierung nicht freigeben und haben sie gelöscht.</target>
+      </segment>
+    </unit>
+    <unit id="mail.dateFormat">
+      <segment state="final">
+        <source>m/d/Y, H:i</source>
+        <target>d.m.Y, H:i</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

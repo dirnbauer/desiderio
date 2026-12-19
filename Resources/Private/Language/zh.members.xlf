@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="desiderio-members">
+    <unit id="field.username">
+      <segment state="final">
+        <source>Username</source>
+        <target>用户名</target>
+      </segment>
+    </unit>
+    <unit id="field.password">
+      <segment state="final">
+        <source>Password</source>
+        <target>密码</target>
+      </segment>
+    </unit>
+    <unit id="field.passwordRepeat">
+      <segment state="final">
+        <source>Password again</source>
+        <target>再次输入密码</target>
+      </segment>
+    </unit>
+    <unit id="field.newPassword">
+      <segment state="final">
+        <source>New password</source>
+        <target>新密码</target>
+      </segment>
+    </unit>
+    <unit id="field.newPasswordRepeat">
+      <segment state="final">
+        <source>New password again</source>
+        <target>再次输入新密码</target>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment state="final">
+        <source>E-mail address</source>
+        <target>电子邮箱</target>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>头衔</target>
+      </segment>
+    </unit>
+    <unit id="field.name">
+      <segment state="final">
+        <source>Full name</source>
+        <target>姓名</target>
+      </segment>
+    </unit>
+    <unit id="field.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>名字</target>
+      </segment>
+    </unit>
+    <unit id="field.middleName">
+      <segment state="final">
+        <source>Middle name</source>
+        <target>中间名</target>
+      </segment>
+    </unit>
+    <unit id="field.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>姓氏</target>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment state="final">
+        <source>Company</source>
+        <target>公司</target>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment state="final">
+        <source>Street and number</source>
+        <target>街道和门牌号</target>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment state="final">
+        <source>Postal code</source>
+        <target>邮政编码</target>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment state="final">
+        <source>City</source>
+        <target>城市</target>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>国家或地区</target>
+      </segment>
+    </unit>
+    <unit id="field.telephone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="field.fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>传真</target>
+      </segment>
+    </unit>
+    <unit id="field.www">
+      <segment state="final">
+        <source>Website</source>
+        <target>网站</target>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment state="final">
+        <source>Gender</source>
+        <target>性别</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.0">
+      <segment state="final">
+        <source>Male</source>
+        <target>男</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.1">
+      <segment state="final">
+        <source>Female</source>
+        <target>女</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.2">
+      <segment state="final">
+        <source>Diverse</source>
+        <target>其他</target>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment state="final">
+        <source>Date of birth</source>
+        <target>出生日期</target>
+      </segment>
+    </unit>
+    <unit id="field.terms">
+      <segment state="final">
+        <source>I accept the terms of use.</source>
+        <target>我接受使用条款。</target>
+      </segment>
+    </unit>
+    <unit id="field.terms.link">
+      <segment state="final">
+        <source>Read the terms of use</source>
+        <target>阅读使用条款</target>
+      </segment>
+    </unit>
+    <unit id="field.user">
+      <segment state="final">
+        <source>Account</source>
+        <target>账户</target>
+      </segment>
+    </unit>
+    <unit id="field.choose">
+      <segment state="final">
+        <source>Please choose</source>
+        <target>请选择</target>
+      </segment>
+    </unit>
+    <unit id="hint.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>标有 * 的字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="hint.username">
+      <segment state="final">
+        <source>Without spaces. You log in with this name.</source>
+        <target>不能包含空格。您将使用此名称登录。</target>
+      </segment>
+    </unit>
+    <unit id="hint.password">
+      <segment state="final">
+        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+        <target>至少 8 个字符，并包含一个大写字母、一个数字和一个特殊字符（例如 ! 或 ?）。</target>
+      </segment>
+    </unit>
+    <unit id="hint.date">
+      <segment state="final">
+        <source>Day, month and year in this order: {format}</source>
+        <target>请按以下格式填写日期：{format}</target>
+      </segment>
+    </unit>
+    <unit id="hint.www">
+      <segment state="final">
+        <source>For example https://www.example.org</source>
+        <target>例如 https://www.example.org</target>
+      </segment>
+    </unit>
+    <unit id="register.legend">
+      <segment state="final">
+        <source>Create an account</source>
+        <target>创建账户</target>
+      </segment>
+    </unit>
+    <unit id="register.submit">
+      <segment state="final">
+        <source>Create account</source>
+        <target>创建账户</target>
+      </segment>
+    </unit>
+    <unit id="register.resend">
+      <segment state="final">
+        <source>No e-mail received?</source>
+        <target>没有收到邮件？</target>
+      </segment>
+    </unit>
+    <unit id="register.login">
+      <segment state="final">
+        <source>Already a member? Log in</source>
+        <target>已是会员？前往登录</target>
+      </segment>
+    </unit>
+    <unit id="status.title">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>您的注册</target>
+      </segment>
+    </unit>
+    <unit id="status.empty">
+      <segment state="final">
+        <source>There is nothing to show here at the moment.</source>
+        <target>此处目前没有可显示的内容。</target>
+      </segment>
+    </unit>
+    <unit id="status.login">
+      <segment state="final">
+        <source>Go to the login</source>
+        <target>前往登录</target>
+      </segment>
+    </unit>
+    <unit id="status.again">
+      <segment state="final">
+        <source>Back to the registration form</source>
+        <target>返回注册表单</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.title">
+      <segment state="final">
+        <source>Confirm your account</source>
+        <target>确认您的账户</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.text">
+      <segment state="final">
+        <source>One click is missing: confirm that you want this account.</source>
+        <target>还差一步：请确认您要创建此账户。</target>
+      </segment>
+    </unit>
+    <unit id="confirm.user.submit">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>确认账户</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.title">
+      <segment state="final">
+        <source>Delete this registration</source>
+        <target>删除此注册</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.text">
+      <segment state="final">
+        <source>The account was not activated yet. Deleting removes it.</source>
+        <target>该账户尚未激活。删除后账户将被移除。</target>
+      </segment>
+    </unit>
+    <unit id="confirm.refuse.submit">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>删除注册</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.title">
+      <segment state="final">
+        <source>Approve this account</source>
+        <target>批准此账户</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.text">
+      <segment state="final">
+        <source>After your approval the member can log in.</source>
+        <target>批准后，该会员即可登录。</target>
+      </segment>
+    </unit>
+    <unit id="confirm.admin.submit">
+      <segment state="final">
+        <source>Approve account</source>
+        <target>批准账户</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.title">
+      <segment state="final">
+        <source>Reject this account</source>
+        <target>拒绝此账户</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.text">
+      <segment state="final">
+        <source>The account is deleted and the person gets an e-mail about it.</source>
+        <target>该账户将被删除，并通过电子邮件通知对方。</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuseSilent.text">
+      <segment state="final">
+        <source>The account is deleted. The person gets no e-mail.</source>
+        <target>该账户将被删除，不会发送电子邮件。</target>
+      </segment>
+    </unit>
+    <unit id="confirm.adminRefuse.submit">
+      <segment state="final">
+        <source>Reject account</source>
+        <target>拒绝账户</target>
+      </segment>
+    </unit>
+    <unit id="resend.title">
+      <segment state="final">
+        <source>Send the confirmation e-mail again</source>
+        <target>重新发送确认邮件</target>
+      </segment>
+    </unit>
+    <unit id="resend.text">
+      <segment state="final">
+        <source>Enter the e-mail address you registered with.</source>
+        <target>请输入您注册时使用的电子邮箱。</target>
+      </segment>
+    </unit>
+    <unit id="resend.submit">
+      <segment state="final">
+        <source>Send again</source>
+        <target>重新发送</target>
+      </segment>
+    </unit>
+    <unit id="profile.legend">
+      <segment state="final">
+        <source>Your details</source>
+        <target>您的资料</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.legend">
+      <segment state="final">
+        <source>Change password</source>
+        <target>修改密码</target>
+      </segment>
+    </unit>
+    <unit id="profile.password.keep">
+      <segment state="final">
+        <source>Leave both fields empty to keep your current password.</source>
+        <target>如不修改密码，请将两个字段留空。</target>
+      </segment>
+    </unit>
+    <unit id="profile.submit">
+      <segment state="final">
+        <source>Save changes</source>
+        <target>保存更改</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.title">
+      <segment state="final">
+        <source>You are not logged in</source>
+        <target>您尚未登录</target>
+      </segment>
+    </unit>
+    <unit id="profile.login.text">
+      <segment state="final">
+        <source>Log in to see and change your details.</source>
+        <target>请登录以查看和修改您的资料。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.title">
+      <segment state="final">
+        <source>Delete account</source>
+        <target>删除账户</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.text">
+      <segment state="final">
+        <source>You are logged out at once and cannot log in with this account again.</source>
+        <target>您将立即退出登录，且无法再使用此账户登录。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.submit">
+      <segment state="final">
+        <source>Delete my account now</source>
+        <target>立即删除我的账户</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.title">
+      <segment state="final">
+        <source>Your account is deleted</source>
+        <target>您的账户已删除</target>
+      </segment>
+    </unit>
+    <unit id="profile.deleted.text">
+      <segment state="final">
+        <source>You are logged out. Thank you for having been a member.</source>
+        <target>您已退出登录。感谢您曾经成为我们的会员。</target>
+      </segment>
+    </unit>
+    <unit id="list.search">
+      <segment state="final">
+        <source>Search members</source>
+        <target>搜索会员</target>
+      </segment>
+    </unit>
+    <unit id="list.search.hint">
+      <segment state="final">
+        <source>Name, company, city or postal code</source>
+        <target>姓名、公司、城市或邮政编码</target>
+      </segment>
+    </unit>
+    <unit id="list.search.submit">
+      <segment state="final">
+        <source>Search</source>
+        <target>搜索</target>
+      </segment>
+    </unit>
+    <unit id="list.search.reset">
+      <segment state="final">
+        <source>Show all members</source>
+        <target>显示所有会员</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One member} other {# members}}</source>
+        <target>{count, plural, other {# 位会员}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No member matches your search.</source>
+        <target>没有找到符合条件的会员。</target>
+      </segment>
+    </unit>
+    <unit id="list.profile">
+      <segment state="final">
+        <source>Profile of {name}</source>
+        <target>{name} 的个人资料</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>Back to all members</source>
+        <target>返回会员列表</target>
+      </segment>
+    </unit>
+    <unit id="detail.empty">
+      <segment state="final">
+        <source>This member is not available.</source>
+        <target>该会员不可用。</target>
+      </segment>
+    </unit>
+    <unit id="error.summary">
+      <segment state="final">
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+        <target>{count, plural, other {请检查 # 个字段。}}</target>
+      </segment>
+    </unit>
+    <unit id="error.default">
+      <segment state="final">
+        <source>Please check this field.</source>
+        <target>请检查此字段。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>请填写此字段。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorRequired.terms">
+      <segment state="final">
+        <source>Please accept the terms of use.</source>
+        <target>请接受使用条款。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorEmail">
+      <segment state="final">
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <target>请输入有效的电子邮箱，例如 name@example.org。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMin">
+      <segment state="final">
+        <source>This entry is too short.</source>
+        <target>输入内容过短。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMax">
+      <segment state="final">
+        <source>This entry is too long.</source>
+        <target>输入内容过长。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInt">
+      <segment state="final">
+        <source>Please use digits only.</source>
+        <target>请仅使用数字。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorLetters">
+      <segment state="final">
+        <source>Please use letters only.</source>
+        <target>请仅使用字母。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorUnique">
+      <segment state="final">
+        <source>This is already taken. Please choose something else.</source>
+        <target>已被占用，请另选一个。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustInclude">
+      <segment state="final">
+        <source>Please use a capital letter, a number and a special character.</source>
+        <target>请包含一个大写字母、一个数字和一个特殊字符。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorMustNotInclude">
+      <segment state="final">
+        <source>This entry contains a character that is not allowed, for example a space.</source>
+        <target>输入内容包含不允许的字符，例如空格。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorInList">
+      <segment state="final">
+        <source>Please choose one of the offered values.</source>
+        <target>请选择列表中的选项。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorPasswordRepeat">
+      <segment state="final">
+        <source>The two passwords must match.</source>
+        <target>两次输入的密码必须一致。</target>
+      </segment>
+    </unit>
+    <unit id="error.validationErrorDate">
+      <segment state="final">
+        <source>Please check the date.</source>
+        <target>请检查日期。</target>
+      </segment>
+    </unit>
+    <unit id="mail.hello">
+      <segment state="final">
+        <source>Hello {name},</source>
+        <target>您好，{name}：</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore">
+      <segment state="final">
+        <source>You did not register? Then delete this registration:</source>
+        <target>如果不是您本人注册，请删除此注册：</target>
+      </segment>
+    </unit>
+    <unit id="mail.ignore.link">
+      <segment state="final">
+        <source>Delete registration</source>
+        <target>删除注册</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.subject">
+      <segment state="final">
+        <source>Please confirm your account</source>
+        <target>请确认您的账户</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment state="final">
+        <source>Thank you for your registration. Please confirm your account with this link:</source>
+        <target>感谢您的注册。请通过以下链接确认您的账户：</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.link">
+      <segment state="final">
+        <source>Confirm account</source>
+        <target>确认账户</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.valid">
+      <segment state="final">
+        <source>The link works until {date}.</source>
+        <target>该链接有效期至 {date}。</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.subject">
+      <segment state="final">
+        <source>Your account is ready</source>
+        <target>您的账户已就绪</target>
+      </segment>
+    </unit>
+    <unit id="mail.welcome.text">
+      <segment state="final">
+        <source>Your account is active. Log in with your username and password.</source>
+        <target>您的账户已激活。请使用用户名和密码登录。</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.subject">
+      <segment state="final">
+        <source>Your registration</source>
+        <target>您的注册</target>
+      </segment>
+    </unit>
+    <unit id="mail.refused.text">
+      <segment state="final">
+        <source>Thank you for your interest. We could not approve your registration and have deleted it.</source>
+        <target>感谢您的关注。我们无法批准您的注册，并已将其删除。</target>
+      </segment>
+    </unit>
+    <unit id="mail.dateFormat">
+      <segment state="final">
+        <source>m/d/Y, H:i</source>
+        <target>Y-m-d H:i</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

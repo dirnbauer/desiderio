@@ -1,0 +1,15 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The picture of the member, or the initials.</f:comment>
+<f:argument name="user" type="object" />
+<f:argument name="size" type="string" optional="{true}" default="lg" />
+
+<f:variable name="initials" value="{user.firstName -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: 0)}{user.lastName -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: 0)}" />
+<f:if condition="{user.firstImage}">
+    <f:then><d:atom.avatar src="{f:uri.image(image: user.firstImage, width: '128c', height: '128c')}" alt="" size="{size}" /></f:then>
+    <f:else><span aria-hidden="true"><d:atom.avatar fallback="{initials}" size="{size}" /></span></f:else>
+</f:if>
+</html>

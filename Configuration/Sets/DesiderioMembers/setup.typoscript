@@ -1,0 +1,108 @@
+# in2code/femanager owns the plugins, the mails and the database work. This set
+# replaces what they print with the Desiderio components.
+
+# The forms work without JavaScript: femanager checks every field on the
+# server, the browser checks the native attributes (required, type, maxlength).
+# The script of femanager expects Bootstrap markup and sends each value to the
+# server while the visitor types, so script, style and both endpoints are off.
+page.includeCSS.femanagerMain >
+page.includeJSFooter.femanagerValidation >
+page.includeJSFooter.femanager >
+femanager_validation >
+feManagerStateSelection >
+
+plugin.tx_femanager {
+  view {
+    templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Templates/
+    partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Partials/
+    layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Layouts/
+  }
+
+  settings {
+    email {
+      templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Templates/Mail/
+      partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Partials/Mail/
+      layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Femanager/Layouts/Mail/
+    }
+
+    new {
+      # Opening the link of the mail confirms the account. It does not log in:
+      # the member does that with the password, on the login page.
+      login = 0
+
+      # Back to the page of the form, but without the empty form below the message.
+      requestRedirect = TEXT
+      requestRedirect.typolink {
+        parameter.data = page:uid
+        additionalParams = &tx_femanager_registration[controller]=New&tx_femanager_registration[action]=createStatus
+        returnLast = url
+      }
+      redirect < .requestRedirect
+      userConfirmationRedirect < .requestRedirect
+      userConfirmationRefusedRedirect < .requestRedirect
+      adminConfirmationRedirect < .requestRedirect
+      adminConfirmationRefusedRedirect < .requestRedirect
+      adminConfirmationRefusedSilentRedirect < .requestRedirect
+
+      validation {
+        _enable.client = 0
+        username.max = 80
+        email.max = 255
+        firstName.required = 1
+        lastName.required = 1
+        terms.required = 1
+        # femanager does not ask TYPO3's password policy. These rules come closest to it.
+        password {
+          min = 8
+          max = 100
+          mustInclude = number,letter,special,uppercase
+        }
+      }
+
+      email {
+        createUserConfirmation {
+          subject.data = LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.confirm.subject
+          # Mail scanners open links. Only the button on the page decides.
+          confirmUserConfirmation = 1
+          confirmUserConfirmationRefused = 1
+          confirmAdminConfirmation = 1
+        }
+        createUserNotify.subject.data = LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.welcome.subject
+        createUserNotifyRefused.subject.data = LLL:EXT:desiderio/Resources/Private/Language/members.xlf:mail.refused.subject
+      }
+    }
+
+    # Deleting the account also ends the session, and the message with it. The
+    # address tells the page what to say instead.
+    delete.redirect = TEXT
+    delete.redirect.typolink {
+      parameter.data = page:uid
+      additionalParams = &tx_femanager_edit[deleted]=1
+      returnLast = url
+    }
+
+    edit {
+      validation {
+        _enable.client = 0
+        # femanager checks this on registration only. Without it a member could
+        # take the username of somebody else.
+        username {
+          uniqueInDb = 1
+          max = 80
+        }
+        email.max = 255
+        firstName.required = 1
+        lastName.required = 1
+        password {
+          min = 8
+          max = 100
+          mustInclude = number,letter,special,uppercase
+        }
+      }
+    }
+  }
+}
+
+[traverse(request.getQueryParams(), 'tx_femanager_edit/deleted') == '1']
+  plugin.tx_femanager.settings.edit.accountDeleted = 1
+[global]

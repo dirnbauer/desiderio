@@ -1,0 +1,20 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+
+<f:section name="main">
+    <d:layout.stack gap="lg" class="mt-8 w-full max-w-2xl">
+        <f:render partial="Misc/FlashMessages" />
+        <f:switch expression="{workflowAction}">
+            <f:case value="userConfirmation"><f:render partial="Member/WorkflowForm" arguments="{user: user, hash: hash, workflowAction: workflowAction, variant: 'default', showUser: 0, title: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.user.title\')}', text: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.user.text\')}', submit: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.user.submit\')}'}" /></f:case>
+            <f:case value="userConfirmationRefused"><f:render partial="Member/WorkflowForm" arguments="{user: user, hash: hash, workflowAction: workflowAction, variant: 'destructive', showUser: 0, title: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.refuse.title\')}', text: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.refuse.text\')}', submit: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.refuse.submit\')}'}" /></f:case>
+            <f:case value="adminConfirmation"><f:render partial="Member/WorkflowForm" arguments="{user: user, hash: hash, workflowAction: workflowAction, variant: 'default', showUser: 1, title: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.admin.title\')}', text: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.admin.text\')}', submit: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.admin.submit\')}'}" /></f:case>
+            <f:case value="adminConfirmationRefused"><f:render partial="Member/WorkflowForm" arguments="{user: user, hash: hash, workflowAction: workflowAction, variant: 'destructive', showUser: 1, title: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuse.title\')}', text: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuse.text\')}', submit: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuse.submit\')}'}" /></f:case>
+            <f:case value="adminConfirmationRefusedSilent"><f:render partial="Member/WorkflowForm" arguments="{user: user, hash: hash, workflowAction: workflowAction, variant: 'destructive', showUser: 1, title: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuse.title\')}', text: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuseSilent.text\')}', submit: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:confirm.adminRefuse.submit\')}'}" /></f:case>
+        </f:switch>
+    </d:layout.stack>
+</f:section>
+</html>

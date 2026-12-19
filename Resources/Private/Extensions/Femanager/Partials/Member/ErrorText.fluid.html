@@ -1,0 +1,20 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="error" type="object" />
+<f:argument name="property" type="string" optional="{true}" default="" />
+
+<f:switch expression="{error.message}">
+    <f:case value="validationErrorUniqueDb"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.validationErrorUnique" /></f:case>
+    <f:case value="validationErrorUniquePage"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.validationErrorUnique" /></f:case>
+    <f:case value="validationErrorSameAs"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.validationErrorPasswordRepeat" /></f:case>
+    <f:case value="validationErrorRequired">
+        <f:if condition="{property} == 'terms'">
+            <f:then><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.validationErrorRequired.terms" /></f:then>
+            <f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.validationErrorRequired" /></f:else>
+        </f:if>
+    </f:case>
+    <f:defaultCase><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.{error.message}" default="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:error.default')}" /></f:defaultCase>
+</f:switch>
+</html>

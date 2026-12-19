@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+
+<f:section name="main">
+    <d:layout.stack gap="lg" class="mt-8 w-full max-w-2xl">
+        <d:atom.typography tag="h2" variant="h3"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.title" /></d:atom.typography>
+        <f:render partial="Misc/FlashMessages" arguments="{emptyText: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.empty\')}'}" />
+        <f:render partial="Member/AfterMessages" arguments="{_all}" />
+        <d:molecule.actionGroup>
+            <f:render partial="Member/LoginLink" arguments="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.login\')}'}" />
+            <d:atom.button variant="link" href="{f:uri.action(action: 'new')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.again" /></d:atom.button>
+            <f:if condition="{settings.new.confirmByUser}">
+                <d:atom.button variant="link" href="{f:uri.action(action: 'resendConfirmationDialogue')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.resend" /></d:atom.button>
+            </f:if>
+        </d:molecule.actionGroup>
+    </d:layout.stack>
+</f:section>
+</html>

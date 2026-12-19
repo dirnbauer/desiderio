@@ -17,6 +17,9 @@ sets. Edit the values in :guilabel:`Site Management > Settings`.
     Languages
     Glossary
     Jobs
+    Members
+    Downloads
+    Events
     IconFonts
     VisualEditor
     RichTextEditor

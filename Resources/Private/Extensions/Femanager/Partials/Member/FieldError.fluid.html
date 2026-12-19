@@ -1,0 +1,17 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>The errors of one field, below it. The id is what the field names in aria-describedby.</f:comment>
+<f:argument name="property" type="string" />
+
+<f:form.validationResults for="user.{property}">
+    <f:if condition="{validationResults.errors}">
+        <f:variable name="errorClass"><d:atom.controlClass slot="fieldError" /></f:variable>
+        <p id="femanager_error_{property}" class="{errorClass -> f:format.trim()}">
+            <f:for each="{validationResults.errors}" as="error" iteration="position"><f:if condition="{position.isFirst}"><f:render partial="Member/ErrorText" arguments="{error: error, property: property}" /></f:if></f:for>
+        </p>
+    </f:if>
+</f:form.validationResults>
+</html>

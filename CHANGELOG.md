@@ -15,6 +15,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Jobs: templates for `itx/jobapplications` (set `webconsulting/desiderio-jobs`),
   the fields "Employer" and "Employer website" on a job, and schema.org
   `JobPosting` data on its detail page.
+- Member area: templates for `in2code/femanager` 14 (set
+  `webconsulting/desiderio-members`) for registration, confirmation, profile,
+  directory and mails in four languages.
+- Documentation for member areas and protected downloads.
 
 ### Changed
 
@@ -23,6 +27,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `desiderio:login:seed-pages` sends members back to the protected page they
+  asked for. A second run corrects login elements that still hold the old
+  redirect settings.
+- File lists show the title and description of a file instead of its name.
 - Text of a record in `.prose` (news, blog, comments, addresses, events) keeps
   the space between its paragraphs and the markers of its lists.
 

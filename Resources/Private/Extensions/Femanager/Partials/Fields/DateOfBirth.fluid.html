@@ -1,0 +1,26 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>femanager reads the date in the format of its own label, so the hint and the value use that label.</f:comment>
+<f:argument name="user" type="object" optional="{true}" />
+
+<f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+<f:variable name="required" value="{femanager:validation.isRequiredField(fieldName: 'dateOfBirth')}" />
+<f:variable name="dateFormat" value="{f:translate(key: 'LLL:EXT:femanager/Resources/Private/Language/locallang.xlf:tx_femanager_domain_model_user.dateFormat')}" />
+
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="femanager_field_dateOfBirth" mandatory="{required}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.dateOfBirth" /></d:molecule.fieldLabel>
+    <femanager:form.textfield
+        id="femanager_field_dateOfBirth"
+        property="dateOfBirth"
+        value="{f:if(condition: user.dateOfBirth, then: '{user.dateOfBirth -> f:format.date(format: dateFormat)}')}"
+        required="{required}"
+        class="{inputClass -> f:format.trim()}"
+        additionalAttributes="{data-slot: 'input', autocomplete: 'bday', aria-describedby: 'femanager_hint_dateOfBirth'}" />
+    <p id="femanager_hint_dateOfBirth" class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:hint.date" arguments="{format: '{f:translate(key: \'LLL:EXT:femanager/Resources/Private/Language/locallang.xlf:tx_femanager_domain_model_user.dateOfBirth.placeholder\')}'}" /></p>
+    <f:render partial="Member/FieldError" arguments="{property: 'dateOfBirth'}" />
+</d:molecule.field>
+</html>

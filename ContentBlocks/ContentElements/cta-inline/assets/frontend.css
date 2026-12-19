@@ -1,19 +1,10 @@
 .cta-inline__bar {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--d-flow-grid);
     padding: var(--d-spacing-lg) var(--d-spacing-xl);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    transition: border-color var(--d-motion-fast) var(--d-ease), box-shadow var(--d-motion-fast) var(--d-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-    .cta-inline__bar:hover {
-        border-color: color-mix(in oklab, var(--ring) 45%, transparent);
-        box-shadow: var(--d-shadow-sm);
-    }
 }
 .cta-inline__text {
     display: grid;

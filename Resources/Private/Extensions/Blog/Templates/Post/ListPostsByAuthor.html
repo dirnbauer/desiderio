@@ -33,7 +33,8 @@
                             <p class="max-w-3xl text-base leading-7 text-muted-foreground" lang="{authorLang}">{author.bio}</p>
                         </f:if>
                     </div>
-                    <blogvh:link.author class="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground !no-underline transition-colors hover:bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/40" rss="true" author="{author}">
+                    <f:variable name="outlineClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+                    <blogvh:link.author class="{outlineClass -> f:format.trim()} w-fit !no-underline" rss="true" author="{author}">
                         <d:atom.icon name="rss" size="xs"/>
                         <span><f:translate extensionName="Blog" key="link.rss" default="RSS"/></span>
                     </blogvh:link.author>
@@ -56,10 +57,10 @@
             <f:render partial="List" arguments="{_all}" />
             <f:if condition="{settings.authorUid}">
                 <footer class="mt-8">
-                    <f:link.page pageUid="{settings.authorUid}" class="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground !no-underline transition-colors hover:bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
+                    <d:atom.button href="{f:uri.page(pageUid: settings.authorUid)}" variant="outline" class="w-fit !no-underline">
                         <d:atom.icon name="arrow-left" size="xs"/>
                         <span><f:translate extensionName="Blog" key="list.backlink.authors">Back to all authors</f:translate></span>
-                    </f:link.page>
+                    </d:atom.button>
                 </footer>
             </f:if>
         </f:then>

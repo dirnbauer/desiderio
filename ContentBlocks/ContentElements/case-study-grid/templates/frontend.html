@@ -21,7 +21,7 @@
 
         <div class="case-study-grid__items case-study-grid__items--cols-{data.columns -> dv:fallback(alternative: '3')}">
             <f:for each="{data.cases}" as="item">
-                <article class="case-study-grid__card"{item -> f:mark.item(collection: 'desiderio_casestudygrid_cases')}>
+                <d:molecule.card tag="article" class="case-study-grid__card" attributes="{item -> f:mark.item(collection: 'desiderio_casestudygrid_cases', format: 'array')}">
                     <f:if condition="{item.image}">
                         <div class="case-study-grid__media">
                             <f:for each="{item.image}" as="fileReference">
@@ -43,7 +43,7 @@
                             </d:atom.link>
                         </f:if>
                     </div>
-                </article>
+                </d:molecule.card>
             </f:for>
         </div>
     </d:layout.container>

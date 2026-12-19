@@ -19,13 +19,13 @@
         <dl class="stats__grid stats__grid--cols-{data.columns -> dv:fallback(alternative: '4')}"
             aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:stats.aria')}">
             <f:for each="{data.stats}" as="stat">
-                <div class="stats__item" data-astro-reveal="slide-up"{stat -> f:mark.item(collection: 'desiderio_stats_stats')}>
+                <d:molecule.card class="stats__item" attributes="{stat -> f:mark.item(collection: 'desiderio_stats_stats', format: 'array') -> f:merge(with: {data-astro-reveal: 'slide-up'})}">
                     <dt class="stats__label">{stat -> f:render.text(field: 'label')}</dt>
                     <dd class="stats__value" data-astro-counter>{stat -> f:render.text(field: 'value')}</dd>
                     <f:if condition="{stat.description}">
                         <dd class="stats__item-description d-richtext">{stat -> f:render.text(field: 'description')}</dd>
                     </f:if>
-                </div>
+                </d:molecule.card>
             </f:for>
         </dl>
     </d:layout.container>

@@ -10,6 +10,8 @@ use TYPO3\CMS\Core\Configuration\Tca\TcaMigration;
 use TYPO3\CMS\Core\Configuration\Tca\TcaPreparation;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
+use TYPO3Fluid\Fluid\Core\Component\AbstractComponentCollection;
+use TYPO3Fluid\Fluid\View\TemplatePaths;
 use TYPO3Fluid\Fluid\View\TemplateView;
 use Webconsulting\Desiderio\Command\PowermailDemoSeeder;
 use Webconsulting\Desiderio\Data\PowermailDemoFormDefinitions;
@@ -88,14 +90,21 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringContainsString('<div class="mt-8 w-full max-w-2xl">', $form);
         self::assertStringContainsString('<d:molecule.cardContent', $form);
         self::assertStringContainsString('<d:atom.controlClass slot="card"', $form);
-        self::assertStringContainsString('data-slot="card-header"', $form);
+        self::assertStringContainsString('<d:molecule.cardHeader', $form);
         // Behaviour, not styling: powermail_cond's script only starts on a
         // .powermail_form, and Powermail's own date handling keys on it too.
         // Without it no condition is ever asked (fixed in 4.7.1).
         self::assertStringContainsString('class="powermail_form powermail_form_{form.uid} ', $form);
-        self::assertStringContainsString('data-powermail-morestep-show', $form);
-        self::assertStringContainsString('data-state="{f:if(condition: iterationPages.isFirst', $form);
-        self::assertStringContainsString('aria-current="{f:if(condition: iterationPages.isFirst', $form);
+        self::assertStringContainsString('<d:atom.controlClass slot="tabsTrigger"', $form);
+        self::assertStringContainsString('<d:atom.button type="button" variant="unstyled"', $form);
+        self::assertStringContainsString('data-powermail-morestep-show: iterationPages.index', $form);
+        self::assertStringContainsString('data-powermail-morestep-current: iterationPages.index', $form);
+        self::assertStringContainsString('data-powermail-fieldset: page.uid', $form);
+        self::assertStringContainsString("aria-controls: 'powermail_fieldset_{page.uid}'", $form);
+        self::assertStringContainsString('data-state: stepState', $form);
+        self::assertStringContainsString("iterationPages.isFirst, then: 'active', else: 'inactive'", $form);
+        self::assertStringContainsString('aria-current: stepCurrent', $form);
+        self::assertStringContainsString("iterationPages.isFirst, then: 'step', else: 'false'", $form);
         // Step tabs take their name from their content ("Step 1 of 4: Contact"), which
         // contains the visible title; an aria-label did not (axe label-content-name-mismatch).
         self::assertStringNotContainsString('data-powermail-step-label', $form);
@@ -139,13 +148,13 @@ final class PowermailIntegrationTest extends TestCase
         // A server rejection (a failed CAPTCHA has no field marker) must stay
         // visible when the client-side summary is switched off.
         self::assertStringContainsString('<f:translate key="validationerror_{singleError.message}" extensionName="Powermail">{singleError.message}</f:translate>', $formError);
-        self::assertMatchesRegularExpression('#</header>\s*</f:if>\s*<!--[^>]*-->\s*<f:render partial="Misc/FormError" arguments="\{_all\}" />#', $form);
+        self::assertMatchesRegularExpression('#</d:molecule.cardHeader>\s*</f:if>\s*<!--[^>]*-->\s*<f:render partial="Misc/FormError" arguments="\{_all\}" />#', $form);
+        self::assertStringContainsString('<d:atom.link variant="underline" href="#powermail_field_{singleError.arguments.marker}"', $formError);
 
         $input = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Field/Input.html');
         $fieldLabel = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/FieldLabel.html');
         self::assertStringContainsString('<d:molecule.field role=""', $input);
         self::assertStringContainsString('<d:atom.controlClass slot="input"', $input);
-        self::assertStringContainsString('border-destructive ring-1 ring-destructive/20', $input);
         self::assertStringNotContainsString('powermail_input', $input);
         self::assertStringContainsString('<d:molecule.fieldLabel', $fieldLabel);
         self::assertStringNotContainsString('ms-1 text-destructive', $fieldLabel);
@@ -155,14 +164,14 @@ final class PowermailIntegrationTest extends TestCase
 
         $select = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Field/Select.html');
         self::assertStringContainsString('<d:molecule.selectNative', $select);
-        self::assertStringContainsString('<di:icon name="chevron-down"', $select);
+        self::assertStringContainsString('<d:atom.icon name="chevron-down"', $select);
         self::assertStringContainsString('<d:atom.controlClass slot="selectNative"', $select);
         self::assertStringContainsString('<d:atom.controlClass slot="selectIcon"', $select);
 
         $checkbox = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Field/Check.html');
         self::assertStringContainsString('<d:molecule.checkboxControl', $checkbox);
         self::assertStringContainsString('xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"', $checkbox);
-        self::assertStringContainsString('<di:icon name="check"', $checkbox);
+        self::assertStringContainsString('<d:atom.icon name="check"', $checkbox);
         self::assertStringContainsString('<d:atom.controlClass slot="checkboxInput"', $checkbox);
         self::assertStringContainsString('<d:molecule.optionLabel', $checkbox);
         self::assertStringContainsString('<d:molecule.fieldLegend', $checkbox);
@@ -197,10 +206,7 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringNotContainsString('has-data-checked:bg-primary', $controlClass);
 
         $componentsCss = self::componentsCss();
-        self::assertStringContainsString('.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control)', $componentsCss);
-        self::assertStringContainsString('border-color: var(--input);', $componentsCss);
-        self::assertStringContainsString('border-color: var(--destructive);', $componentsCss);
-        self::assertStringContainsString('accent-color: var(--foreground);', $componentsCss);
+        self::assertStringNotContainsString('.d-powermail :where(input.d-shadcn-control', $componentsCss, 'The control recipes own border, focus, checked and error states.');
         self::assertStringContainsString('.d-powermail .powermail-errors-list', $componentsCss);
         self::assertStringNotContainsString('.d-powermail .powermail-errors-list::before', $componentsCss);
 
@@ -211,12 +217,17 @@ final class PowermailIntegrationTest extends TestCase
 
         $flashMessages = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Misc/FlashMessages.html');
         self::assertStringContainsString('as="flashMessages"', $flashMessages);
+        self::assertStringContainsString('<d:molecule.alert variant="destructive"', $flashMessages);
         self::assertStringNotContainsString('<f:flashMessages queueIdentifier="extbase.flashmessages.tx_powermail_pi1" class=', $flashMessages);
 
         $page = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Page.html');
         self::assertStringContainsString('<f:argument name="iterationPages" type="array"', $page);
         self::assertStringContainsString('powermail_fieldset_{page.uid}', $page);
-        self::assertStringContainsString('data-powermail-morestep-show="{iterationPages.index - 1}"', $page);
+        self::assertStringContainsString('<d:molecule.actionGroup', $page);
+        self::assertSame(2, substr_count($page, '<d:atom.button type="button"'));
+        self::assertStringContainsString('name="previousIndex" value="{iterationPages.index - 1}"', $page);
+        self::assertStringContainsString('data-powermail-morestep-show: previousIndex, data-powermail-morestep-previous:', $page);
+        self::assertStringContainsString('data-powermail-morestep-validate: settings.validation.morestep.fieldset, data-powermail-morestep-show: iterationPages.cycle', $page);
         // A multi-step form sends from its last page only: no page renders a submit
         // field among its fields (one on step 1 posted the whole form from there),
         // and the last page's renders once, in the step row.
@@ -258,6 +269,62 @@ final class PowermailIntegrationTest extends TestCase
         self::assertStringContainsString('friendlyCaptchaTestMode', $friendlyCaptcha);
         self::assertStringContainsString('class="frc-captcha"', $friendlyCaptcha);
         self::assertStringContainsString('configuration_missing', $friendlyCaptcha);
+    }
+
+    public function testBoundControlsKeepPowermailHelpersAndUseSharedInvalidState(): void
+    {
+        $root = __DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/Field/';
+        foreach ([
+            'Input' => ['f:form.textfield', 'input'],
+            'Date' => ['f:form.textfield', 'input'],
+            'Location' => ['f:form.textfield', 'input'],
+            'Password' => ['f:form.password', 'input'],
+            'Captcha' => ['f:form.textfield', 'input'],
+            'Textarea' => ['f:form.textarea', 'textarea'],
+            'Country' => ['vh:form.selectField', 'selectNative'],
+            'Select' => ['vh:form.selectField', 'selectNative'],
+            'File' => ['vh:form.multiUpload', 'fileInput'],
+            'Radio' => ['f:form.radio', 'radioInput'],
+            'Check' => ['f:form.checkbox', 'checkboxInput'],
+        ] as $name => [$helper, $slot]) {
+            $partial = (string)file_get_contents($root . $name . '.html');
+            self::assertStringContainsString('<' . $helper, $partial, $name);
+            self::assertStringContainsString('<d:atom.controlClass slot="' . $slot . '"', $partial, $name);
+            self::assertStringContainsString('property="{field.marker}"', $partial, $name);
+            self::assertStringContainsString("vh:validation.errorClass(field: field, class: 'powermail_field_error')", $partial, $name);
+            self::assertSame(substr_count($partial, '<' . $helper), substr_count($partial, 'aria-invalid='), $name);
+            self::assertStringNotContainsString('ring-destructive', $partial, $name);
+        }
+
+        $select = (string)file_get_contents($root . 'Select.html');
+        self::assertStringContainsString('<d:atom.controlClass slot="select"', $select);
+        self::assertStringContainsString('multiple="{field.multiselectForField}"', $select);
+        self::assertStringContainsString('<vh:validation.captcha field="{field}"', (string)file_get_contents($root . 'Captcha.html'));
+    }
+
+    public function testActionButtonsKeepPowermailHooksAndBoundSubmitControls(): void
+    {
+        $root = __DIR__ . '/../../Resources/Private/Extensions/Powermail/';
+        $fields = $root . 'Partials/Form/Field/';
+        $reset = (string)file_get_contents($fields . 'Reset.html');
+        $file = (string)file_get_contents($fields . 'File.html');
+        $submit = (string)file_get_contents($fields . 'Submit.html');
+        $confirmation = (string)file_get_contents($root . 'Templates/Form/Confirmation.html');
+        self::assertStringContainsString('<d:atom.button type="reset" variant="outline" class="powermail_reset"', $reset);
+        self::assertStringContainsString('<d:atom.button type="button" variant="destructive" class="deleteAllFiles', $file);
+        self::assertStringContainsString('<f:form.submit value="{field.title}"', $submit);
+        self::assertStringContainsString('<d:atom.controlClass slot="buttonDefault"', $submit);
+        self::assertSame(2, substr_count($confirmation, '<f:form.submit'));
+        self::assertStringContainsString('<d:atom.controlClass slot="buttonOutline"', $confirmation);
+        self::assertStringContainsString('<d:atom.controlClass slot="buttonDefault"', $confirmation);
+        self::assertStringContainsString("data-powermail-form-ajax: 'confirmation'", $confirmation);
+        self::assertStringContainsString("data-powermail-form-ajax: 'submit'", $confirmation);
+
+        foreach (['Create', 'Confirmation'] as $step) {
+            $template = (string)file_get_contents($root . 'Templates/Form/' . $step . '.html');
+            self::assertStringContainsString('<d:molecule.card ', $template);
+            self::assertStringNotContainsString('slot="cardCompact"', $template, 'Do not duplicate the card recipe on the card molecule.');
+        }
     }
 
     /**
@@ -365,6 +432,9 @@ final class PowermailIntegrationTest extends TestCase
         $ids = [];
         foreach ($descriptions as $description) {
             self::assertInstanceOf(\DOMElement::class, $description);
+            $text = $xpath->query('./span[@data-slot="typography" and @data-variant="muted"]', $description);
+            self::assertNotFalse($text);
+            self::assertSame(1, $text->length);
             $ids[] = $description->getAttribute('id');
         }
         self::assertSame([$contactId, $newsletterId], $ids, 'Two different ids on one page.');
@@ -469,14 +539,25 @@ final class PowermailIntegrationTest extends TestCase
 
     /**
      * Renders Partials/Form/FieldDescription.html with standalone Fluid. The
-     * partial's f: namespace is TYPO3's; for this render it points at Fluid's
-     * own ViewHelpers, which hold f:if.
+     * partial uses Fluid's own f:if and the real Desiderio components, with
+     * the EXT:desiderio path resolved locally without a TYPO3 bootstrap.
      */
     private function renderDescription(object $field): string
     {
         $source = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Powermail/Partials/Form/FieldDescription.html');
-        $source = str_replace('http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers', 'http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers', $source);
+        $source = str_replace([
+            'xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"',
+            'xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"',
+        ], '', $source);
         $view = new TemplateView();
+        $view->getRenderingContext()->getViewHelperResolver()->addNamespace('d', new class extends AbstractComponentCollection {
+            public function getTemplatePaths(): TemplatePaths
+            {
+                $paths = new TemplatePaths();
+                $paths->setTemplateRootPaths([__DIR__ . '/../../Resources/Private/Components/']);
+                return $paths;
+            }
+        });
         $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($source);
         $view->assign('field', $field);
 

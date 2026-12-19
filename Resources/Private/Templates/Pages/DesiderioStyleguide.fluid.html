@@ -14,7 +14,7 @@
         <aside class="docs__sidebar" id="docs-sidebar">
             <div class="docs__sidebar-inner">
                 <div class="docs__search">
-                    <input id="docs-search" class="input" type="search" placeholder="Search components..." aria-label="Search" />
+                    <dc:atom.input type="search" id="docs-search" placeholder="Search components..." attributes="{aria-label: 'Search'}" />
                 </div>
 
                 <nav class="docs__nav" aria-label="Component navigation">
@@ -51,16 +51,16 @@
             <div class="docs__welcome" id="docs-welcome">
                 <div class="docs__welcome-inner">
                     <div class="docs__welcome-hero">
-                        <h1 class="typography typography--h1">Content Elements</h1>
-                        <p class="typography typography--lead">
+                        <dc:atom.typography tag="h1" variant="h1">Content Elements</dc:atom.typography>
+                        <dc:atom.typography tag="p" variant="lead">
                             244 production-ready Desiderio Content Blocks built from shadcn/ui style recipes.
                             Select a component to inspect its fixture preview and Fluid template pattern.
-                        </p>
+                        </dc:atom.typography>
                         <div class="stack stack--horizontal stack--gap-sm">
-                            <span class="badge badge--secondary">shadcn/ui</span>
-                            <span class="badge badge--secondary">TYPO3 v14</span>
-                            <span class="badge badge--secondary">Fluid 5</span>
-                            <span class="badge badge--secondary">Atomic Design</span>
+                            <dc:atom.badge variant="secondary">shadcn/ui</dc:atom.badge>
+                            <dc:atom.badge variant="secondary">TYPO3 v14</dc:atom.badge>
+                            <dc:atom.badge variant="secondary">Fluid 5</dc:atom.badge>
+                            <dc:atom.badge variant="secondary">Atomic Design</dc:atom.badge>
                         </div>
                     </div>
 
@@ -70,7 +70,7 @@
                                 <section class="docs__overview-group" aria-labelledby="overview-{group.groupId}">
                                     <div class="docs__overview-group-header">
                                         <h2 id="overview-{group.groupId}" class="docs__overview-title">{group.groupTitle}</h2>
-                                        <span class="badge badge--outline">{group.elements -> f:count()} elements</span>
+                                        <dc:atom.badge variant="outline">{group.elements -> f:count()} elements</dc:atom.badge>
                                     </div>
                                     <div class="docs__overview-grid">
                                         <f:for each="{group.elements}" as="element">
@@ -99,7 +99,7 @@
                     <div>
                         <h1 class="typography typography--h1" id="docs-component-name"></h1>
                         <div class="stack stack--horizontal stack--gap-sm" style="margin-top:0.5rem;">
-                            <span class="badge badge--outline" id="docs-component-ctype" style="font-family:var(--font-mono);font-size:0.75rem;"></span>
+                            <dc:atom.badge variant="outline" class="font-mono" attributes="{id: 'docs-component-ctype'}"></dc:atom.badge>
                         </div>
                     </div>
                 </header>
@@ -118,15 +118,15 @@
                 <div class="docs__preview" id="docs-preview-panel">
                     <div class="docs__preview-toolbar">
                         <div class="stack stack--horizontal stack--gap-sm">
-                            <button type="button" class="btn btn--ghost btn--sm docs__viewport-btn docs__viewport-btn--active" data-viewport="desktop" title="Desktop">
+                            <dc:atom.button variant="ghost" size="icon-sm" class="docs__viewport-btn docs__viewport-btn--active" attributes="{data-viewport: 'desktop', title: 'Desktop', aria-label: 'Desktop'}">
                                 <dc:atom.icon name="monitor" size="sm"/>
-                            </button>
-                            <button type="button" class="btn btn--ghost btn--sm docs__viewport-btn" data-viewport="tablet" title="Tablet">
+                            </dc:atom.button>
+                            <dc:atom.button variant="ghost" size="icon-sm" class="docs__viewport-btn" attributes="{data-viewport: 'tablet', title: 'Tablet', aria-label: 'Tablet'}">
                                 <dc:atom.icon name="tablet" size="sm"/>
-                            </button>
-                            <button type="button" class="btn btn--ghost btn--sm docs__viewport-btn" data-viewport="mobile" title="Mobile">
+                            </dc:atom.button>
+                            <dc:atom.button variant="ghost" size="icon-sm" class="docs__viewport-btn" attributes="{data-viewport: 'mobile', title: 'Mobile', aria-label: 'Mobile'}">
                                 <dc:atom.icon name="smartphone" size="sm"/>
-                            </button>
+                            </dc:atom.button>
                         </div>
                     </div>
                     <div class="docs__preview-frame" id="docs-preview-frame">

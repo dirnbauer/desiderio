@@ -1,6 +1,6 @@
 .status-indicator {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--card); overflow: hidden;
+    display: block;
+    padding: 0;
 }
 .status-indicator__header { padding: var(--d-spacing-lg); border-bottom: 1px solid var(--border); }
 .status-indicator__title { margin-block-end: var(--d-spacing-sm); }

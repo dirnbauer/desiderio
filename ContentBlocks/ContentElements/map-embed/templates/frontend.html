@@ -28,7 +28,7 @@
         <f:variable name="mapLinkTarget">{f:if(condition: data.primary_button_link.url, then: data.primary_button_link.target, else: '_blank')}</f:variable>
         <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="map-embed map-embed--split">
             <d:layout.container>
-                <div class="map-embed__card" style="--map-embed-height: {mapEmbedHeight}px">
+                <d:molecule.card class="map-embed__card" attributes="{style: '--map-embed-height: {mapEmbedHeight}px'}">
                     <div class="map-embed__panel">
                         <div class="map-embed__place">
                             <f:if condition="{data.eyebrow}">
@@ -69,7 +69,7 @@
                             <span class="map-embed__tint" aria-hidden="true"></span>
                         </div>
                     </f:if>
-                </div>
+                </d:molecule.card>
             </d:layout.container>
         </d:layout.section>
     </f:then>

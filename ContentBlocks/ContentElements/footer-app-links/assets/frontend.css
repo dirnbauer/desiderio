@@ -17,10 +17,8 @@
 .footer-app-links__button::after { content: ""; position: absolute; inset: -0.25rem 0; }
 /* QR code sits on a framed card surface so it reads as a scannable badge. */
 .footer-app-links__qr {
+    display: block;
     padding: var(--d-spacing-sm);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
 }
 .footer-app-links__qr img {
     display: block;

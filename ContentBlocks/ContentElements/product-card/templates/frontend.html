@@ -8,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="product-card">
     <d:layout.container>
-        <article class="product-card__wrapper">
+        <d:molecule.card tag="article" class="product-card__wrapper">
             <f:if condition="{data.image}">
                 <div class="product-card__media">
                     <f:if condition="{data.badge}">
@@ -39,7 +39,7 @@
                     </d:atom.button>{data -> f:render.link(field: 'button_link')}
                 </f:if>
             </div>
-        </article>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 </html>

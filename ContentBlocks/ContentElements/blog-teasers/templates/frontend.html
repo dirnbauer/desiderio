@@ -19,7 +19,7 @@
             <ul class="blog-teasers__grid blog-teasers__grid--cols-{data.columns -> dv:fallback(alternative: '3')}" role="list">
                 <f:for each="{data.posts}" as="post">
                     <li class="blog-teasers__cell"{post -> f:mark.item(collection: 'desiderio_blogteasers_posts')}>
-                        <article class="blog-teasers__item">
+                        <d:molecule.card tag="article" class="blog-teasers__item">
                             <f:if condition="{post.image.0}">
                                 <div class="blog-teasers__image-wrapper">
                                     <d:atom.image image="{post.image.0}" alt="{post.image.0.alternative}" maxWidth="960" class="blog-teasers__image"/>
@@ -40,7 +40,7 @@
                                     <div class="blog-teasers__excerpt d-richtext">{post -> f:render.text(field: 'excerpt')}</div>
                                 </f:if>
                             </div>
-                        </article>
+                        </d:molecule.card>
                     </li>
                 </f:for>
             </ul>

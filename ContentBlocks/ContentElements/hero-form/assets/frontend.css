@@ -16,16 +16,12 @@
     margin-inline: auto;
     margin-bottom: var(--d-spacing-8);
 }
-.hero-form__form {
+.hero-form__card {
+    display: block;
     width: min(100%, 32rem);
     margin-inline: auto;
     text-align: left;
     padding: var(--d-spacing-6);
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-lg);
-    box-shadow: var(--d-shadow-sm);
 }
 
 /* Form-renderer bridge: inline email + submit row inside the card. */

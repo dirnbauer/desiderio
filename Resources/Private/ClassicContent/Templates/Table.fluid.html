@@ -17,31 +17,31 @@
                             <caption class="ce-fsc-table__caption">{record.table_caption}</caption>
                         </f:if>
                         <f:if condition="{record.table_header_position} == 1">
-                            <thead>
+                            <dc:molecule.tableHeader>
                                 <f:for each="{table}" as="columns" iteration="rowIterator">
                                     <f:if condition="{rowIterator.isFirst}">
-                                        <tr>
+                                        <dc:molecule.tableRow>
                                             <f:for each="{columns}" as="column">
-                                                <th scope="col">{column}</th>
+                                                <dc:molecule.tableCell header="{true}">{column}</dc:molecule.tableCell>
                                             </f:for>
-                                        </tr>
+                                        </dc:molecule.tableRow>
                                     </f:if>
                                 </f:for>
-                            </thead>
+                            </dc:molecule.tableHeader>
                         </f:if>
                         <tbody>
                             <f:for each="{table}" as="columns" iteration="rowIterator">
                                 <f:if condition="{record.table_header_position} == 1 && {rowIterator.isFirst}">
                                     <f:then></f:then>
                                     <f:else>
-                                        <tr>
+                                        <dc:molecule.tableRow>
                                             <f:for each="{columns}" as="column" iteration="columnIterator">
                                                 <f:if condition="{record.table_header_position} == 2 && {columnIterator.isFirst}">
-                                                    <f:then><th scope="row">{column}</th></f:then>
-                                                    <f:else><td>{column}</td></f:else>
+                                                    <f:then><dc:molecule.tableCell header="{true}" scope="row">{column}</dc:molecule.tableCell></f:then>
+                                                    <f:else><dc:molecule.tableCell>{column}</dc:molecule.tableCell></f:else>
                                                 </f:if>
                                             </f:for>
-                                        </tr>
+                                        </dc:molecule.tableRow>
                                     </f:else>
                                 </f:if>
                             </f:for>

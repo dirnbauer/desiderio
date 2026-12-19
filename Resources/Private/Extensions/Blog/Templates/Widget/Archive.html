@@ -10,6 +10,7 @@
 <f:section name="Title"><f:translate extensionName="Blog" key="headline.archive">Archive</f:translate></f:section>
 
 <f:section name="Content">
+    <f:variable name="rowLink"><d:atom.controlClass slot="linkRow" /></f:variable>
     <f:comment>The lists sit 0.5rem outside the widget, so the year and month text lines up with the widget title while the hover fill keeps its padding.</f:comment>
     <f:variable name="years" value="{archiveData}" />
     <f:if condition="{years}">
@@ -19,7 +20,7 @@
                     <ul role="list" class="-mx-2 flex flex-col gap-2" data-blog-archive-type="year" data-archive-type="year">
                         <f:for each="{years}" key="year" as="months">
                             <li data-blog-archive-year="{year}">
-                                <blogvh:link.archive year="{year}" title="{year}" class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm font-medium text-foreground !no-underline transition-colors hover:bg-muted hover:text-link focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
+                                <blogvh:link.archive year="{year}" title="{year}" class="{rowLink -> f:format.trim()} font-medium text-foreground">
                                     <span class="inline-flex items-center gap-2">
                                         <span class="inline-flex size-6 items-center justify-center rounded-md bg-muted text-muted-foreground" aria-hidden="true"><d:atom.icon name="calendar" size="xs"/></span>
                                         <span>{year}</span>
@@ -66,8 +67,9 @@
 </f:section>
 
 <f:section name="Month">
+    <f:variable name="rowLink"><d:atom.controlClass slot="linkRow" /></f:variable>
     <li data-blog-archive-year="{year}" data-blog-archive-month="{month.month}">
-        <blogvh:link.archive year="{year}" month="{month.month}" title="{f:format.date(format: '{settings.widgets.archive.monthDateFormat} {settings.widgets.archive.yearDateFormat}', date: month.timestamp)}" class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-muted-foreground !no-underline transition-colors hover:bg-muted hover:text-link focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
+        <blogvh:link.archive year="{year}" month="{month.month}" title="{f:format.date(format: '{settings.widgets.archive.monthDateFormat} {settings.widgets.archive.yearDateFormat}', date: month.timestamp)}" class="{rowLink -> f:format.trim()} text-muted-foreground">
             <span>
                 <f:if condition="{settings.widgets.archive.groupByYear} == 1">
                     <f:then>{f:format.date(format: '{settings.widgets.archive.monthDateFormat}', date: month.timestamp)}</f:then>

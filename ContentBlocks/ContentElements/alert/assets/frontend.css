@@ -1,5 +1,6 @@
-.alert {
-    position: relative;
+/* Two attributes deep: the docs browser's own .alert specimen
+   (components-03-elements.css) loads later and stacks its children. */
+[data-slot="alert"].alert {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     /* Icon, heading and close button share the first line; centring them
@@ -11,10 +12,10 @@
     border-radius: var(--d-radius-lg);
     background: color-mix(in oklch, var(--muted) 42%, var(--card));
 }
-.alert--info { background: color-mix(in oklch, var(--d-info-muted) 34%, var(--card)); }
-.alert--success { background: color-mix(in oklch, var(--d-success-muted) 34%, var(--card)); }
-.alert--warning { background: color-mix(in oklch, var(--d-warning-muted) 34%, var(--card)); }
-.alert--destructive { border-color: color-mix(in oklch, var(--destructive) 42%, var(--border)); background: color-mix(in oklch, var(--d-danger-muted) 34%, var(--card)); }
+[data-slot="alert"].alert--info { background: color-mix(in oklch, var(--d-info-muted) 34%, var(--card)); }
+[data-slot="alert"].alert--success { background: color-mix(in oklch, var(--d-success-muted) 34%, var(--card)); }
+[data-slot="alert"].alert--warning { background: color-mix(in oklch, var(--d-warning-muted) 34%, var(--card)); }
+[data-slot="alert"].alert--destructive { border-color: color-mix(in oklch, var(--destructive) 42%, var(--border)); background: color-mix(in oklch, var(--d-danger-muted) 34%, var(--card)); }
 .alert__icon {
     display: inline-flex;
     align-items: center;
@@ -31,13 +32,13 @@
 .alert--warning .alert__icon { color: var(--d-warning); }
 .alert--destructive .alert__icon { color: var(--destructive); }
 .alert__content { flex: 1; min-width: 0; }
-.alert__title { margin: 0 0 var(--d-spacing-0-5); font-size: var(--d-text-base); font-weight: var(--d-weight-semibold); line-height: var(--d-leading-snug); }
+.alert .alert__title { margin: 0 0 var(--d-spacing-0-5); font-size: var(--d-text-base); font-weight: var(--d-weight-semibold); line-height: var(--d-leading-snug); color: var(--foreground); }
 /* Body copy stays on the foreground token: the variant backgrounds are
    tinted, and muted-foreground drops below 4.5:1 on them in dark mode.
    Only the icon (and border) carry the variant tint. The legacy .alert
    component styles (components-03-elements.css) fade this text to 0.9,
    which would undo exactly that, so the opacity is reset here. */
-.alert__description {
+.alert .alert__description {
     max-width: 68ch;
     font-size: var(--d-text-sm);
     line-height: var(--d-leading-normal);
@@ -50,7 +51,7 @@
    later cannot repaint links on the tinted surface. */
 .alert .alert__description a { color: var(--d-link-on-muted, var(--primary)); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) {
-    .alert {
+    [data-slot="alert"].alert {
         grid-template-columns: auto minmax(0, 1fr);
     }
     .alert__close {

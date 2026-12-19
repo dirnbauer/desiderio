@@ -9,12 +9,14 @@
 <f:argument name="months" type="iterable" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
 
+<f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
+
 <div data-blog-archive-year="{year}">
-<d:molecule.card class="border-border bg-card">
+<d:molecule.card>
     <d:molecule.cardHeader class="pb-1">
         <div class="flex items-center justify-between gap-3">
             <d:atom.typography tag="h2" variant="large" class="text-foreground" attributes="{itemprop: 'name'}">
-                <blogvh:link.archive year="{year}" title="{year}" class="!no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40">{year}</blogvh:link.archive>
+                <blogvh:link.archive year="{year}" title="{year}" class="{titleLink -> f:format.trim()}">{year}</blogvh:link.archive>
             </d:atom.typography>
             <span class="inline-flex size-8 items-center justify-center rounded-md bg-muted text-muted-foreground" aria-hidden="true">
                 <d:atom.icon name="calendar" size="sm"/>
@@ -25,7 +27,7 @@
         <ul role="list" class="flex flex-col gap-0.5 text-sm">
             <f:for each="{months}" as="month">
                 <li class="flex items-center justify-between gap-3 py-1.5" data-blog-archive-year="{year}" data-blog-archive-month="{month.month}">
-                    <blogvh:link.archive year="{year}" month="{month.month}" title="{f:format.date(format: '{settings.archive.monthDateFormat} {settings.archive.yearDateFormat}', date: month.timestamp)}" class="font-medium text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40">
+                    <blogvh:link.archive year="{year}" month="{month.month}" title="{f:format.date(format: '{settings.archive.monthDateFormat} {settings.archive.yearDateFormat}', date: month.timestamp)}" class="{titleLink -> f:format.trim()} font-medium">
                         {f:format.date(format: '{settings.archive.monthDateFormat}', date: month.timestamp)}
                     </blogvh:link.archive>
                     <f:if condition="{settings.archive.showCounter} == 1">

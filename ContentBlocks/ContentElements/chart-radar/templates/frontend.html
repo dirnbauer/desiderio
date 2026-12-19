@@ -43,7 +43,7 @@
              data-chart-json="{data.chart_data -> f:format.htmlspecialchars()}"
              data-fill-opacity="{data.fill_opacity -> f:or(alternative: '0.25')}"
              data-chart-id="chart-radar-{data.uid}">
-            <div class="chart-radar__card">
+            <d:molecule.card class="chart-radar__card">
                 <f:if condition="{data.header} || {data.description}">
                     <figcaption class="chart-radar__header">
                         <f:if condition="{data.header}">
@@ -112,7 +112,7 @@
                         </f:for>
                     </tbody>
                 </table>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

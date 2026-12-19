@@ -19,17 +19,17 @@
             <d:molecule.table class="feature-matrix__table">
                 <d:molecule.tableHeader>
                     <d:molecule.tableRow>
-                        <th scope="col" data-slot="table-head" class="feature-matrix__head feature-matrix__head--left">
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-matrix__head--left">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature"/>
-                        </th>
-                        <th scope="col" data-slot="table-head" class="feature-matrix__head feature-matrix__value"><f:if condition="{data.left_label}"><f:then>{data -> f:render.text(field: 'left_label')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.a" default="Plan A"/></f:else></f:if></th>
-                        <th scope="col" data-slot="table-head" class="feature-matrix__head feature-matrix__value"><f:if condition="{data.right_label}"><f:then>{data -> f:render.text(field: 'right_label')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.b" default="Plan B"/></f:else></f:if></th>
+                        </d:molecule.tableCell>
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-matrix__value"><f:if condition="{data.left_label}"><f:then>{data -> f:render.text(field: 'left_label')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.a" default="Plan A"/></f:else></f:if></d:molecule.tableCell>
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-matrix__value"><f:if condition="{data.right_label}"><f:then>{data -> f:render.text(field: 'right_label')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.b" default="Plan B"/></f:else></f:if></d:molecule.tableCell>
                     </d:molecule.tableRow>
                 </d:molecule.tableHeader>
                 <tbody data-slot="table-body" class="[&_tr:last-child]:border-0">
                     <f:for each="{data.rows}" as="row">
                         <d:molecule.tableRow attributes="{row -> f:mark.item(collection: 'desiderio_featurematrix_rows', format: 'array')}">
-                            <th scope="row" data-slot="table-head" class="feature-matrix__head feature-matrix__head--left">{row -> f:render.text(field: 'label')}</th>
+                            <d:molecule.tableCell header="{true}" scope="row" class="feature-matrix__head--left">{row -> f:render.text(field: 'label')}</d:molecule.tableCell>
                             <d:molecule.tableCell class="feature-matrix__value">{row -> f:render.text(field: 'left_value')}</d:molecule.tableCell>
                             <d:molecule.tableCell class="feature-matrix__value">{row -> f:render.text(field: 'right_value')}</d:molecule.tableCell>
                         </d:molecule.tableRow>

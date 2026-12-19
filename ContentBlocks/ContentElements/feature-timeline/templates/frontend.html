@@ -21,12 +21,12 @@
                     <div class="feature-timeline__marker">
                         <span class="feature-timeline__dot{f:if(condition: '{stepLength} > 3', then: ' feature-timeline__dot--long')}">{item -> f:render.text(field: 'step')}</span>
                     </div>
-                    <div class="feature-timeline__card">
+                    <d:molecule.card class="feature-timeline__card">
                         <d:atom.typography tag="h3" variant="h3" class="feature-timeline__title">{item -> f:render.text(field: 'title')}</d:atom.typography>
                         <f:if condition="{item.description}">
                             <div class="feature-timeline__description d-richtext">{item -> f:render.text(field: 'description')}</div>
                         </f:if>
-                    </div>
+                    </d:molecule.card>
                 </li>
             </f:for>
         </ol>

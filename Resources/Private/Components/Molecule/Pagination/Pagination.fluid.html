@@ -41,7 +41,7 @@
                 <li>
                     <a href="{f:uri.action(action: actionName, arguments: {currentPage: previousPage}, addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
                         <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
-                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.previous" /></span>
+                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
                     </a>
                 </li>
             </f:if>
@@ -82,7 +82,7 @@
             <f:if condition="{nextPage} && {nextPage} > {currentPage}">
                 <li>
                     <a href="{f:uri.action(action: actionName, arguments: {currentPage: nextPage}, addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
-                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.next" /></span>
+                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
                         <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
                     </a>
                 </li>

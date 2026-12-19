@@ -25,7 +25,6 @@
 <f:variable name="loadMoreCount" value="{settings.list.loadMoreCount -> f:or(alternative: 3)}"/>
 <f:variable name="totalItems" value="{f:count(subject: newsList)}"/>
 <f:variable name="loadMoreId" value="news-load-more-{contentObjectData.uid -> f:or(alternative: 'plugin')}"/>
-<f:variable name="buttonOutlineClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
 
 <f:if condition="{newsList}">
     <div
@@ -51,12 +50,7 @@
 
         <f:if condition="{totalItems} > {initialCount}">
             <div class="flex flex-col items-center gap-2 pt-2" data-news-loadmore="actions" hidden>
-                <button
-                    type="button"
-                    class="{buttonOutlineClass -> f:format.trim()}"
-                    data-news-loadmore="trigger"
-                    aria-controls="{loadMoreId}"
-                >
+                <d:atom.button type="button" variant="outline" attributes="{data-news-loadmore: 'trigger', aria-controls: loadMoreId}">
                     <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
                     <span data-news-loadmore="label">
                         <f:translate key="news.loadMore" extensionName="desiderio">Load more articles</f:translate>
@@ -64,7 +58,7 @@
                     <d:atom.badge variant="secondary" class="ml-1">
                         <span data-news-loadmore="counter">+{loadMoreCount}</span>
                     </d:atom.badge>
-                </button>
+                </d:atom.button>
                 <p
                     class="text-xs text-muted-foreground"
                     aria-live="polite"
@@ -113,7 +107,7 @@
             var next = Math.min(visible + step, items.length);
             for (var j = visible; j < next; j += 1) {
                 items[j].removeAttribute('hidden');
-                var firstFocusable = items[j].querySelector('a, button, [tabindex]:not([tabindex="-1"])');
+                var firstFocusable = items[j].querySelector('a[href]:not([tabindex="-1"]), button, [tabindex]:not([tabindex="-1"])');
                 if (j === visible && firstFocusable) {
                     firstFocusable.setAttribute('data-news-loadmore-focus', 'true');
                 }

@@ -1,4 +1,5 @@
 <f:argument name="header" type="bool" optional="{true}" default="{false}" />
+<f:argument name="scope" type="string" optional="{true}" default="col" />
 <f:argument name="class" type="string" optional="{true}" default="" /><f:comment>
     `attributes` carries what a row or control needs beyond the shadcn contract
     (aria-*, data-* hooks, the Visual Editor's row markers). Keys are
@@ -8,7 +9,7 @@
 
 <f:if condition="{header}">
     <f:then>
-        <th data-slot="table-head" class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0 {class}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:slot /></th>
+        <th scope="{scope}" data-slot="table-head" class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0 {class}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:slot /></th>
     </f:then>
     <f:else>
         <td data-slot="table-cell" class="p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 {class}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>><f:slot /></td>

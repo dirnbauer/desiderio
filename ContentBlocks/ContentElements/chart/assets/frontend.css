@@ -1,10 +1,6 @@
 .chart__card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
+    display: block;
+    padding: 0;
 }
 .chart__header { padding: var(--d-spacing-lg) var(--d-spacing-lg) 0; }
 .chart__title { font-size: var(--d-text-lg); font-weight: var(--d-weight-semibold); }

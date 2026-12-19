@@ -11,15 +11,9 @@
 /* The slide wears the surface of d:molecule.card (22-modern-base.css): the
    shared radius, a hairline ring and the preset's surface shadow. */
 .testimonial-carousel__slide {
+    display: block;
     text-align: center;
     padding: var(--d-spacing-xl);
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
 }
 /* Only the active slide is shown; non-active slides carry aria-hidden="true". */
 .testimonial-carousel__slide[aria-hidden="true"] { display: none; }
@@ -28,11 +22,12 @@
    for people who did not ask for less motion. @starting-style runs when a
    slide leaves display: none, so nothing waits for JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
-    .testimonial-carousel__slide {
-        transition: opacity var(--d-motion) var(--d-ease), transform var(--d-motion) var(--d-ease);
-    }
+
     @starting-style {
-        .testimonial-carousel__slide { opacity: 0; transform: translateY(0.25rem); }
+        .testimonial-carousel__slide {
+            opacity: 0;
+            transform: translateY(0.25rem);
+        }
     }
 }
 

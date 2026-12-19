@@ -1,0 +1,25 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="name" type="string" />
+<f:argument name="id" type="string" />
+<f:argument name="label" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="text" />
+<f:argument name="autocomplete" type="string" optional="{true}" default="" />
+
+<f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="{id}">{label}</d:molecule.fieldLabel>
+    <f:form.textfield
+        type="{type}"
+        name="{name}"
+        id="{id}"
+        required="{true}"
+        autocomplete="{autocomplete}"
+        data-slot="input"
+        class="{inputClass -> f:format.trim()}" />
+</d:molecule.field>
+</html>

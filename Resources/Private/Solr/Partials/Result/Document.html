@@ -1,6 +1,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -11,45 +12,35 @@
 <f:argument name="logging" type="array" optional="true"/>
 
 <f:section name="Document">
-    <article class="search-result results-entry d-solr-result-card{f:if(condition:document.isElevated, then: ' results-elevated')}"
-        data-slot="card"
-        data-document-score="{document.score}"
-        data-document-id="{document.id}"
-        data-document-url="{document.url}"
-    >
+    <d:molecule.card tag="article" class="search-result results-entry d-solr-result-card{f:if(condition:document.isElevated, then: ' results-elevated')}"
+        attributes="{data-document-score: document.score, data-document-id: document.id, data-document-url: document.url}">
         <f:if condition="{document.isElevated}">
-            <div class="d-solr-result-card__sponsored" data-slot="badge">
+            <d:atom.badge variant="secondary" class="d-solr-result-card__sponsored">
                 <f:translate key="solr.sponsored" domain="desiderio.labels"/>
-            </div>
+            </d:atom.badge>
         </f:if>
 
         <header class="d-solr-result-card__header">
             <div class="d-solr-result-card__title-group">
                 <h3 class="d-solr-result-card__title">
-                    <a href="{s:uri.result.addSearchWordList(url:document.url, searchWords:resultSet.usedQuery.query)}">
-                        <d:searchSnippet text="{document.title}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="140"/>
-                    </a>
+                    <d:atom.link variant="unstyled" href="{s:uri.result.addSearchWordList(url:document.url, searchWords:resultSet.usedQuery.query)}">
+                        <di:searchSnippet text="{document.title}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="140"/>
+                    </d:atom.link>
                 </h3>
                 <f:if condition="{document.url}">
                     <p class="d-solr-result-card__url">{document.url}</p>
                 </f:if>
             </div>
             <f:if condition="{document.type}">
-                <span class="d-solr-result-card__type" data-slot="badge">
-                    <f:switch expression="{document.type}">
-                        <f:case value="pages"><f:translate key="solr.contentType.pages" domain="desiderio.labels">Pages</f:translate></f:case>
-                        <f:case value="tx_news_domain_model_news"><f:translate key="solr.contentType.news" domain="desiderio.labels">News</f:translate></f:case>
-                        <f:case value="tt_address"><f:translate key="solr.contentType.addresses" domain="desiderio.labels">Addresses</f:translate></f:case>
-                        <f:case value="tx_skillflow_skill"><f:translate key="solr.contentType.skills" domain="desiderio.labels">Skills</f:translate></f:case>
-                        <f:defaultCase>{document.type}</f:defaultCase>
-                    </f:switch>
-                </span>
+                <d:atom.badge variant="outline" class="d-solr-result-card__type">
+                    <f:render partial="Result/TypeLabel" arguments="{type: document.type}"/>
+                </d:atom.badge>
             </f:if>
         </header>
 
         <div class="d-solr-result-card__body">
             <p class="result-content d-solr-result-card__content">
-                <d:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/>
+                <di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/>
             </p>
             <f:if condition="{document.type} == 'tx_solr_file'">
                 <div class="d-solr-result-card__file">
@@ -57,11 +48,11 @@
                     <p><f:translate key="solr.fileReferenced" domain="desiderio.labels"/>:</p>
                     <ul role="list" class="d-solr-result-card__file-list">
                         <f:if condition="{document.fileReferenceUrl}">
-                            <li><f:link.typolink title="{document.fileReferenceTitle}" parameter="{document.fileReferenceUrl}">{document.fileReferenceTitle}</f:link.typolink></li>
+                            <li><d:atom.typolink title="{document.fileReferenceTitle}" parameter="{document.fileReferenceUrl}">{document.fileReferenceTitle}</d:atom.typolink></li>
                         </f:if>
                         <f:if condition="{document.variants}">
                             <f:for each="{document.variants}" as="variant">
-                                <li><f:link.typolink title="{variant.fileReferenceTitle}" parameter="{variant.fileReferenceUrl}">{variant.fileReferenceTitle}</f:link.typolink></li>
+                                <li><d:atom.typolink title="{variant.fileReferenceTitle}" parameter="{variant.fileReferenceUrl}">{variant.fileReferenceTitle}</d:atom.typolink></li>
                             </f:for>
                         </f:if>
                     </ul>
@@ -75,7 +66,7 @@
                 </f:if>
             </f:if>
         </div>
-    </article>
+    </d:molecule.card>
 </f:section>
 
 </html>

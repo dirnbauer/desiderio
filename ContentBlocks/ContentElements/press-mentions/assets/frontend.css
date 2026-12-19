@@ -8,16 +8,9 @@
     position: relative;
     min-width: 0;
     padding: var(--d-spacing-lg);
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
     display: flex;
     flex-direction: column;
     gap: var(--d-spacing-md);
-    transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
 }
 /* Fixed-height logo bar — intrinsic aspect ratio preserved, transparent
    background, no letterboxing. */
@@ -83,17 +76,8 @@
         filter: none;
         opacity: 1;
     }
-    .press-mentions__item:has(.press-mentions__link):hover {
-        box-shadow:
-            0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),
-            var(--d-shadow-md),
-            inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    }
-    .press-mentions__item:hover .press-mentions__link { text-decoration: underline; }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .press-mentions__item:has(.press-mentions__link):hover { transform: translateY(-2px); }
+    .press-mentions__item:hover .press-mentions__link { text-decoration: underline; }
 }
 
 /* Heading-to-teaser rhythm: consistent gap inside the intro block. */

@@ -353,9 +353,9 @@ final class ShadcnThemeTest extends TestCase
         $formTemplate = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Solr/Partials/Search/Form.html');
         $javascript = (string)file_get_contents(__DIR__ . '/../../Resources/Public/Js/desiderio.js');
 
-        self::assertStringContainsString("data-d-solr-type-label-pages=\"{f:translate(key: 'solr.contentType.pages'", $formTemplate);
-        self::assertStringContainsString("data-d-solr-type-label-news=\"{f:translate(key: 'solr.contentType.news'", $formTemplate);
-        self::assertStringContainsString("data-d-solr-type-label-addresses=\"{f:translate(key: 'solr.contentType.addresses'", $formTemplate);
+        self::assertStringContainsString("data-d-solr-type-label-pages: '{f:translate(key: \\'solr.contentType.pages\\'", $formTemplate);
+        self::assertStringContainsString("data-d-solr-type-label-news: '{f:translate(key: \\'solr.contentType.news\\'", $formTemplate);
+        self::assertStringContainsString("data-d-solr-type-label-addresses: '{f:translate(key: \\'solr.contentType.addresses\\'", $formTemplate);
         self::assertStringContainsString('tx_news_domain_model_news: input.dataset.dSolrTypeLabelNews', $javascript);
         self::assertStringContainsString('tt_address: input.dataset.dSolrTypeLabelAddresses', $javascript);
         self::assertStringContainsString('resultType: this.getContentTypeLabel(document.type)', $javascript);
@@ -451,8 +451,8 @@ final class ShadcnThemeTest extends TestCase
         }
         $overview = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Templates/Partials/Pages/PresetOverview.fluid.html');
         self::assertStringContainsString('<d:molecule.table class="preset-matrix">', $overview);
-        self::assertStringContainsString('<th scope="col" data-slot="table-head"', $overview);
-        self::assertStringContainsString('<th scope="row" data-slot="table-head"', $overview);
+        self::assertStringContainsString('<d:molecule.tableCell header="{true}">', $overview);
+        self::assertStringContainsString('<d:molecule.tableCell header="{true}" scope="row"', $overview);
         self::assertStringContainsString('role="region" tabindex="0" aria-labelledby="preset-matrix-title"', $overview);
     }
 

@@ -1,0 +1,49 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<formvh:renderRenderable renderable="{element}">
+    <f:render partial="Field/Field" arguments="{element: element, renderFieldset: '{element.properties.renderFieldset}', doNotShowLabel: '{element.properties.legendVisuallyHidden}'}" contentAs="elementContent">
+        <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+            <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
+            <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
+            <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+
+            <div id="{element.uniqueIdentifier}" class="grid gap-3" role="radiogroup" data-slot="radio-group" aria-label="{element.label}">
+                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                    <f:if condition="{element.properties.elementDescription}">
+                        <f:variable name="aria" value="{describedby: '{element.uniqueIdentifier}-desc'}" />
+                    </f:if>
+                    <f:if condition="{validationResults.errors} && {idIterator.isFirst}">
+                        <f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" />
+                    </f:if>
+
+                    <d:molecule.optionLabel for="{element.uniqueIdentifier}-{idIterator.index}">
+                        <d:molecule.radioControl>
+                            <f:form.radio
+                                property="{element.identifier}"
+                                id="{element.uniqueIdentifier}-{idIterator.index}"
+                                class="{inputClass -> f:format.trim()}"
+                                value="{value}"
+                                additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                                aria="{aria}" />
+                            <span class="{markClass -> f:format.trim()}"></span>
+                        </d:molecule.radioControl>
+                        <span data-slot="label" class="{textClass -> f:format.trim()}">{formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}</span>
+                    </d:molecule.optionLabel>
+                </f:for>
+            </div>
+            <f:if condition="{validationResults.flattenedErrors} && {element.properties.renderFieldset} == '1'">
+                <span id="{element.uniqueIdentifier}-errors" class="{element.rootForm.renderingOptions.fieldProperties.errorMsgClassAttribute}" role="alert">
+                    <f:for each="{validationResults.errors}" as="error">
+                        <f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars>
+                        <br/>
+                    </f:for>
+                </span>
+            </f:if>
+        </f:form.validationResults>
+    </f:render>
+</formvh:renderRenderable>
+</html>

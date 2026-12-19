@@ -16,7 +16,7 @@
 
         <d:layout.grid cols="3" gap="lg" class="board-members__grid">
             <f:for each="{data.members}" as="member">
-                <article class="board-members__card"{member -> f:mark.item(collection: 'desiderio_boardmembers_members')}>
+                <d:molecule.card tag="article" class="board-members__card" attributes="{member -> f:mark.item(collection: 'desiderio_boardmembers_members', format: 'array')}">
                     <f:if condition="{member.image}">
                         <f:then>
                             <figure class="board-members__image-wrapper">
@@ -38,7 +38,7 @@
                         <f:if condition="{member.affiliation}"><p class="board-members__affiliation">{member -> f:render.text(field: 'affiliation')}</p></f:if>
                         <f:if condition="{member.bio}"><div class="board-members__bio d-richtext">{member -> f:render.text(field: 'bio')}</div></f:if>
                     </div>
-                </article>
+                </d:molecule.card>
             </f:for>
         </d:layout.grid>
     </d:layout.container>

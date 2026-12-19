@@ -15,7 +15,7 @@
         </f:if>
 
         <f:if condition="{data.quote} || {data.name} || {data.title} || {data.image}">
-            <figure class="founder-quote__card">
+            <d:molecule.card tag="figure" class="founder-quote__card">
                 <f:if condition="{data.image}">
                     <div class="founder-quote__image-wrapper">
                         <f:for each="{data.image}" as="fileReference">
@@ -32,7 +32,7 @@
                         <f:if condition="{data.title}"><span class="founder-quote__title">{data -> f:render.text(field: 'title')}</span></f:if>
                     </figcaption>
                 </f:if>
-            </figure>
+            </d:molecule.card>
         </f:if>
     </d:layout.container>
 </d:layout.section>

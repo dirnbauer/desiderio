@@ -24,6 +24,12 @@
 <f:if condition="{variant} == 'button'">
     <f:variable name="variantClass" value="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" />
 </f:if>
+<f:if condition="{variant} == 'title'">
+    <f:variable name="variantClass"><d:atom.controlClass slot="linkTitle" /></f:variable>
+</f:if>
+<f:if condition="{variant} == 'action'">
+    <f:variable name="variantClass"><d:atom.controlClass slot="linkAction" /></f:variable>
+</f:if>
 
 <f:comment>Element-specific styles own the appearance of these links. Keep the displayed contact value intact.</f:comment>
 <f:if condition="{variant} == 'unstyled' || {variant} == 'phone' || {variant} == 'email'">

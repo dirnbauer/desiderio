@@ -12,13 +12,11 @@
    expertise line wrapped. */
 .advisor-grid__card {
     display: flex;
+    flex-direction: row;
     gap: var(--d-spacing-md);
     align-items: flex-start;
     height: 100%;
     padding: var(--d-spacing-lg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
 }
 .advisor-grid__avatar {
     width: 72px;

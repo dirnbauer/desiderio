@@ -10,24 +10,20 @@
     <d:layout.stack gap="md" class="news-menu-view">
         <f:for each="{data.single}" key="year" as="months">
             <d:molecule.card size="sm">
-                <d:molecule.cardHeader>
-                    <div class="flex items-center gap-2">
-                        <f:render partial="General/NewsIcons" section="Published"/>
-                        <span data-slot="card-title" class="cn-font-heading text-sm font-medium">{year}</span>
-                    </div>
-                </d:molecule.cardHeader>
+                <f:render partial="General/CardHeader" arguments="{icon: 'calendar', title: year}"/>
                 <d:molecule.cardContent>
                     <ul role="list" class="divide-y divide-border">
                         <f:for each="{months}" key="month" as="count">
                             <li>
-                                <f:link.action action="list" pageUid="{listPid}" arguments="{overwriteDemand: {year: year, month: month}}" class="flex items-center justify-between gap-3 py-2 text-sm text-muted-foreground transition-colors hover:text-link">
+                                <d:atom.link href="{f:uri.action(action: 'list', pageUid: listPid, arguments: {overwriteDemand: {year: year, month: month}})}"
+                                             variant="muted" class="flex items-center justify-between gap-3 py-2 text-sm">
                                     <span><f:translate key="month.{month}" /> {year}</span>
                                     <d:atom.badge variant="secondary">
                                         <f:translate key="news.entries.count" extensionName="desiderio" arguments="{count: count}">
                                             {count} entries
                                         </f:translate>
                                     </d:atom.badge>
-                                </f:link.action>
+                                </d:atom.link>
                             </li>
                         </f:for>
                     </ul>

@@ -8,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="status-indicator-section">
     <d:layout.container>
-        <section class="status-indicator" aria-label="{f:if(condition: data.header, then: '{data.header}', else: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:status.aria\', default: \'Service status\')}')}">
+        <d:molecule.card tag="section" class="status-indicator" attributes="{aria-label: '{f:if(condition: data.header, then: \'{data.header}\', else: \'{f:translate(key: \\\'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:status.aria\\\', default: \\\'Service status\\\')}\')}'}">
             <div class="status-indicator__header">
                 <f:if condition="{data.header}">
                     <d:atom.typography tag="h2" variant="h4" class="status-indicator__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
@@ -49,7 +49,7 @@
                     </li>
                 </f:for>
             </ul>
-        </section>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 

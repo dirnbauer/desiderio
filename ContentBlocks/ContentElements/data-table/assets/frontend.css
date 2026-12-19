@@ -27,15 +27,6 @@
        the note under it ran off-screen, cut mid-sentence. */
     max-width: 100cqi;
 }
-/* Row header cells mirror the shared table-cell primitive's look. */
-.data-table__row-head {
-    padding: var(--d-spacing-xs);
-    text-align: left;
-    vertical-align: middle;
-    white-space: nowrap;
-    font-weight: var(--d-weight-medium);
-    color: var(--foreground);
-}
 
 /* Phones: the first column (the row labels) stays put while the figures
    scroll under it. Sticky cells need an opaque surface, so the row hover

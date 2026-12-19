@@ -10,7 +10,14 @@
 
 /* The surface takes the card radius and elevation of d:molecule.card; its
    colours stay. */
-.product-grid__card { position: relative; min-width: 0; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); overflow: hidden; background: var(--card); color: var(--card-foreground); box-shadow: var(--d-surface-shadow); transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease); display: flex; flex-direction: column; }
+.product-grid__card {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+}
 .product-grid__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--muted); flex-shrink: 0; }
 .product-grid__image { width: 100%; height: 100%; object-fit: cover; transition: transform var(--d-motion) var(--d-ease); }
 .product-grid__body { padding: var(--d-spacing-md); display: flex; flex-direction: column; flex: 1 1 auto; align-items: flex-start; }
@@ -25,10 +32,13 @@
 /* In the Visual Editor every element sits in a <ve-content-element>; there
    the stretched layer would swallow the clicks meant for the inline editors. */
 ve-content-element .product-grid__link::after { content: none; }
-.product-grid__card:has(.product-grid__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.product-grid__card:has(.product-grid__link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
 .product-grid__arrow { transition: transform var(--d-motion-fast) var(--d-ease); }
 @media (hover: hover) and (pointer: fine) {
-    .product-grid__card:has(.product-grid__link:hover) { border-color: var(--primary); }
+
     .product-grid__card:has(.product-grid__link:hover) .product-grid__image { transform: scale(1.05); }
     .product-grid__link:hover { text-decoration: underline; }
     .product-grid__link:hover .product-grid__arrow { transform: translateX(2px); }

@@ -16,19 +16,10 @@
     height: 100%;
     min-width: 0;
     padding: var(--d-spacing-lg) var(--d-spacing-md);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
+    gap: 0;
 }
 /* Only an investor with a link answers the pointer: the card is that link's
    hit area (see .investor-grid__link::after). */
-@media (hover: hover) and (pointer: fine) {
-    .investor-grid__item:has(.investor-grid__link):hover {
-        border-color: var(--primary);
-        box-shadow: var(--d-shadow-sm);
-    }
-}
 /* Two logos per row on a phone: a logo wall reads as a wall, not as a
    column of tall cards. */
 @media (max-width: 639px) {

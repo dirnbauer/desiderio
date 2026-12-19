@@ -6,6 +6,64 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.44.0] — 2026-12-19
+
+### Added
+
+- Shadcn-styled templates for the TYPO3 Form Framework and for the frontend
+  login (EXT:felogin), including password recovery and validation messages.
+  Both belong to the base set and need no extra configuration.
+- `desiderio:login:seed-pages` sets up a login area for website users: login
+  page, protected member page, user folder and group, in four languages. The
+  settings `desiderio.login.pageId` and `desiderio.login.memberPageId` show a
+  person icon in the header; they are empty by default.
+- `Configuration/Yaml/FormControls.yaml`: the generator writes the class
+  recipes for text fields, selects, text areas, uploads and form buttons, so
+  Form Framework fields look like `d:atom.input` and its siblings.
+- `id` and `attributes` on `d:atom.input`, `d:atom.select` and
+  `d:atom.textarea`; `attributes` on `d:atom.avatar`, `d:molecule.alert` and
+  `d:molecule.table`; `role` on `d:molecule.alert`; `scope` on
+  `d:molecule.tableCell` for header cells.
+- Link variants `title` and `action`, and the `linkRow` slot of
+  `d:atom.controlClass` for archive and facet rows.
+- `Solr/Partials/Result/TypeLabel.html`: override this one file to name
+  further index types.
+- Documentation: how to add a language, with the plural forms of TYPO3 14.
+- A unit test that fails when an element or extension template draws its own
+  table, card or icon instead of calling the component.
+
+### Changed
+
+- Content elements, page header, cookie notice and the templates for Solr,
+  News, Powermail and Blog take buttons, fields, cards, badges, alerts,
+  tables and icons from the component library. The integrations retain their
+  own routing, form binding, validation and JavaScript hooks. No content
+  migration is needed.
+- The card surface is defined once. An element that emphasises one card only
+  adds its accent.
+
+### Removed
+
+- `d:atom.searchInput`. Use `d:atom.input type="search"`; it has the same
+  height, border and focus ring.
+- 60 labels that no template used or that existed twice. `locallang.xlf` has
+  68 labels left to translate.
+
+### Fixed
+
+- `desiderio:templates:lint` no longer calls `f:security.*` deprecated. TYPO3
+  14 supports these ViewHelpers.
+- The alert element no longer stacks its icon and close button above the text.
+- Sidebars, the Powermail captcha image and three item labels had English
+  names in every language. The Chinese label of the review links read as if the
+  platform were a number.
+
+### Upgrade notes
+
+- Projects that override `Solr/Partials/Result/Document.html` should drop the
+  copy or adopt the new card and badge atoms: the CSS that styled the former
+  markup is gone.
+
 ## [4.43.3] — 2026-12-19
 
 ### Fixed

@@ -9,6 +9,9 @@
 <f:argument name="settings" type="array" optional="true"/>
 <f:argument name="iterator" type="array" optional="true"/>
 
+<f:variable name="actionLink"><d:atom.controlClass slot="linkAction" /></f:variable>
+<f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
+
 <article
     class="group/blog-post min-w-0"
     data-blog-tag="{f:if(condition: post.tags, then: post.tags.0.uid, else: 0)}"
@@ -18,7 +21,7 @@
 >
     <div class="grid min-w-0 gap-5 {f:if(condition: post.featuredImage, then: 'md:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] md:items-start')}">
         <f:if condition="{post.featuredImage}">
-            <blogvh:link.post post="{post}" class="group/media block min-w-0 w-full max-w-full overflow-hidden rounded-xl bg-muted !no-underline outline-none ring-1 ring-border transition-colors hover:ring-primary/40 focus-visible:ring-3 focus-visible:ring-ring/40" additionalAttributes="{aria-hidden: 'true', tabindex: '-1'}">
+            <blogvh:link.post post="{post}" class="group/media block min-w-0 w-full max-w-full overflow-hidden rounded-xl bg-muted !no-underline outline-none ring-1 ring-border transition-colors hover:ring-primary/40" additionalAttributes="{aria-hidden: 'true', tabindex: '-1'}">
                 <f:render partial="General/FeaturedImage" arguments="{image: post.featuredImage, settings: settings.lists.featuredImage, priority: iterator.isFirst}" />
             </blogvh:link.post>
         </f:if>
@@ -28,7 +31,7 @@
                 <header class="min-w-0">
                     <div class="flex min-w-0 flex-col gap-3">
                         <d:atom.typography tag="h2" variant="h3" class="min-w-0 max-w-3xl text-balance leading-tight tracking-normal" attributes="{itemprop: 'headline'}">
-                            <blogvh:link.post post="{post}" class="rounded-md text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40">
+                            <blogvh:link.post post="{post}" class="{titleLink -> f:format.trim()}">
                                 {post.title}
                             </blogvh:link.post>
                         </d:atom.typography>
@@ -49,7 +52,7 @@
                 </f:if>
 
                 <div>
-                    <blogvh:link.post post="{post}" class="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-link !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40">
+                    <blogvh:link.post post="{post}" class="{actionLink -> f:format.trim()}">
                         <span><f:translate extensionName="Blog" key="read_more" default="Read more"/></span>
                         <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
                     </blogvh:link.post>

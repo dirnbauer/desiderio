@@ -2,11 +2,13 @@
     margin-block-end: var(--d-spacing-lg);
 }
 .code-block {
+    display: block;
     /*
      * Syntax palette: rich-but-muted named hues, kept mostly at full strength
      * (only a ~12% nudge toward --foreground for micro-contrast on the card).
      * Light mode uses darker, saturated bases (rebeccapurple/teal/firebrick)
-     * that read clearly on the near-white card; the dark block below swaps in
+     * that read clearly on the near-white card;
+    the dark block below swaps in
      * lighter bases. Named colours are used on purpose: the element audit
      * forbids raw functional or hex color literals but allows color-mix and
      * colour keywords, and the hues stay constant across theme presets.
@@ -20,11 +22,8 @@
     --d-code-function: color-mix(in oklch, steelblue 88%, var(--foreground));
     --d-code-number: color-mix(in oklch, darkgoldenrod 82%, var(--foreground));
     --d-code-operator: color-mix(in oklch, var(--muted-foreground) 86%, var(--foreground));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
     background: color-mix(in oklch, var(--card) 92%, var(--muted));
-    box-shadow: var(--shadow-sm);
+    padding: 0;
 }
 
 .dark .code-block,

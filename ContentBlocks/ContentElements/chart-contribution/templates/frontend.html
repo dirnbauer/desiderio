@@ -27,7 +27,7 @@
              data-chart-json="{chartJson -> f:format.htmlspecialchars()}"
              data-unit="{unitLabel -> f:format.htmlspecialchars()}"
              data-chart-id="chart-contribution-{data.uid}">
-            <div class="chart-contribution__card">
+            <d:molecule.card class="chart-contribution__card">
                 <div class="chart-contribution__head">
                     <div class="chart-contribution__titles">
                         <f:if condition="{data.header}">
@@ -101,7 +101,7 @@
                         </d:atom.button>{data -> f:render.link(field: 'primary_button_link')}
                     </d:molecule.actionGroup>
                 </f:if>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

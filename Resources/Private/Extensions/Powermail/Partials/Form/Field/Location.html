@@ -4,10 +4,19 @@
 <f:argument name="mail" type="object" optional="{true}" />
 
 <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:render partial="Form/FieldLabel" arguments="{field: field}" />
-    <f:form.textfield property="{field.marker}" value="{vh:misc.prefillField(field: field, mail: mail)}" class="{inputClass -> f:format.trim()}" additionalAttributes="{di:powermail.describedBy(field: field)}" id="powermail_field_{field.marker}" />
+    <f:form.textfield
+        property="{field.marker}"
+        value="{vh:misc.prefillField(field: field, mail: mail)}"
+        data-slot="input"
+        aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+        class="{inputClass -> f:format.trim()} {errorClass}"
+        autocomplete="{vh:string.autocomplete(field: field)}"
+        additionalAttributes="{di:powermail.describedBy(field: field)}"
+        id="powermail_field_{field.marker}" />
     <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
 </d:molecule.field>

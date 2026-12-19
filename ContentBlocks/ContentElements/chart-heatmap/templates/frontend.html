@@ -43,7 +43,7 @@
         <figure class="chart-heatmap"
              data-chart-json="{data.chart_data -> f:format.htmlspecialchars()}"
              data-chart-id="chart-heatmap-{data.uid}">
-            <div class="chart-heatmap__card">
+            <d:molecule.card class="chart-heatmap__card">
                 <f:if condition="{data.header} || {data.description}">
                     <figcaption class="chart-heatmap__header">
                         <f:if condition="{data.header}">
@@ -93,7 +93,7 @@
                         </f:for>
                     </tbody>
                 </table>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

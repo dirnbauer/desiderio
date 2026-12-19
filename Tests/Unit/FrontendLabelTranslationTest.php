@@ -40,6 +40,56 @@ final class FrontendLabelTranslationTest extends TestCase
         }
     }
 
+    /**
+     * @return iterable<string, array{0: string, 1: string}>
+     */
+    public static function frontendLabelFiles(): iterable
+    {
+        foreach (['forms', 'labels', 'locallang', 'powermail'] as $name) {
+            foreach (self::LANGUAGES as $language) {
+                yield $language . '.' . $name => [$name, $language];
+            }
+        }
+    }
+
+    #[DataProvider('frontendLabelFiles')]
+    public function testEveryFrontendLabelIsTranslated(string $name, string $language): void
+    {
+        $directory = dirname(__DIR__, 2) . '/Resources/Private/Language/';
+        $translated = array_filter($this->units($directory . $language . '.' . $name . '.xlf'), static fn(array $unit): bool => ($unit[1] ?? '') !== '');
+
+        self::assertSame([], array_keys(array_diff_key($this->units($directory . $name . '.xlf'), $translated)));
+    }
+
+    /**
+     * Texts for screen readers are easily forgotten: nobody sees them.
+     */
+    public function testFrontendTemplatesNameNothingInEnglishOnly(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $problems = [];
+        $files = new \RegexIterator(
+            new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root . '/Resources/Private', \FilesystemIterator::SKIP_DOTS)),
+            '/\.html$/'
+        );
+        $paths = array_merge(
+            array_map(static fn(mixed $file): string => (string)$file, iterator_to_array($files, false)),
+            glob($root . '/ContentBlocks/ContentElements/*/templates/frontend.html') ?: []
+        );
+        foreach ($paths as $path) {
+            if (str_contains($path, 'Styleguide') || str_contains($path, '/Email/')) {
+                continue;
+            }
+            $template = (string)preg_replace('/<f:comment>.*?<\/f:comment>/s', '', (string)file_get_contents($path));
+            preg_match_all('/\s(?:aria-label|title|placeholder|alt)="[^"{}]*[A-Za-z]{3}[^"{}]*"/', $template, $matches);
+            foreach ($matches[0] as $attribute) {
+                $problems[] = substr($path, strlen($root) + 1) . ':' . $attribute;
+            }
+        }
+
+        self::assertSame([], $problems);
+    }
+
     #[DataProvider('translationFiles')]
     public function testTranslationsKeepPlaceholdersAndMarkup(string $sourceFile, string $translationFile): void
     {

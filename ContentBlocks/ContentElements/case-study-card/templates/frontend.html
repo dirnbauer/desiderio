@@ -11,7 +11,7 @@
             <d:atom.typography tag="h2" variant="h2" class="case-study-card__heading">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <article class="case-study-card__wrapper">
+        <d:molecule.card tag="article" class="case-study-card__wrapper">
             <f:if condition="{data.image}">
                 <div class="case-study-card__media">
                     <f:for each="{data.image}" as="fileReference">
@@ -49,7 +49,7 @@
                     </d:atom.link>
                 </f:if>
             </div>
-        </article>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 </html>

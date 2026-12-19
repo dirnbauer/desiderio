@@ -27,16 +27,16 @@
         <div class="product-specs__layout">
             <f:if condition="{data.specs} || {f:editMode(then: 1)}">
                 <div class="product-specs__table-wrap">
-                    <table class="product-specs__table" aria-labelledby="{f:if(condition: data.header, then: specsTitleId)}">
+                    <d:molecule.table class="product-specs__table" attributes="{aria-labelledby: '{f:if(condition: data.header, then: specsTitleId)}'}">
                         <tbody>
                             <f:for each="{data.specs}" as="spec">
-                                <tr{spec -> f:mark.item(collection: 'desiderio_productspecs_specs')}>
-                                    <th scope="row" class="product-specs__label">{spec -> f:render.text(field: 'label')}</th>
-                                    <td class="product-specs__value">{spec -> f:render.text(field: 'value')}</td>
-                                </tr>
+                                <d:molecule.tableRow attributes="{spec -> f:mark.item(collection: 'desiderio_productspecs_specs', format: 'array')}">
+                                    <d:molecule.tableCell header="{true}" scope="row" class="product-specs__label">{spec -> f:render.text(field: 'label')}</d:molecule.tableCell>
+                                    <d:molecule.tableCell class="product-specs__value">{spec -> f:render.text(field: 'value')}</d:molecule.tableCell>
+                                </d:molecule.tableRow>
                             </f:for>
                         </tbody>
-                    </table>
+                    </d:molecule.table>
                 </div>
 
             </f:if>

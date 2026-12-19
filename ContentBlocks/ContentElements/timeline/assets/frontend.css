@@ -99,25 +99,19 @@
     position: relative;
     z-index: 1;
     overflow: visible;
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-lg);
     padding: var(--d-spacing-lg);
-    background: color-mix(in oklch, var(--card) 94%, var(--muted));
-    color: var(--card-foreground);
-    box-shadow: var(--shadow-sm);
 }
 .timeline__item:nth-child(even) .timeline__content {
     grid-column: 1;
     grid-row: 1;
 }
-/* Offsets count from the padding box, 1px inside the card's border: the
-   chevron's centre lands on the card's outer edge, level with the dot's
+/* The chevron's centre sits on the card's outer edge, level with the dot's
    centre. */
 .timeline__content::before {
     content: '';
     position: absolute;
-    top: calc(var(--timeline-joint-y) - 1px);
-    left: calc(var(--timeline-chevron-size) / -2 - 1px);
+    top: var(--timeline-joint-y);
+    left: calc(var(--timeline-chevron-size) / -2);
     width: var(--timeline-chevron-size);
     height: var(--timeline-chevron-size);
     border-left: 1px solid var(--border);
@@ -128,7 +122,7 @@
 }
 .timeline__item:nth-child(even) .timeline__content::before {
     left: auto;
-    right: calc(var(--timeline-chevron-size) / -2 - 1px);
+    right: calc(var(--timeline-chevron-size) / -2);
     border: 0;
     border-right: 1px solid var(--border);
     border-top: 1px solid var(--border);
@@ -210,7 +204,7 @@
     }
     .timeline__content::before,
     .timeline__item:nth-child(even) .timeline__content::before {
-        left: calc(var(--timeline-chevron-size) / -2 - 1px);
+        left: calc(var(--timeline-chevron-size) / -2);
         right: auto;
         border: 0;
         border-left: 1px solid var(--border);

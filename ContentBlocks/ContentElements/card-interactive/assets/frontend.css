@@ -6,12 +6,6 @@
        the right half of a full-width card empty. */
     max-width: 48rem;
     padding: var(--d-spacing-lg);
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-lg);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow: var(--shadow-sm);
-    transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease), translate var(--d-motion) var(--d-ease);
 }
 /* The whole card is the hit area: the call to action's ::after covers it
    (stretched link). Only a card that leads somewhere reacts to the pointer,
@@ -33,17 +27,15 @@ ve-content-element .card-interactive__link::after {
     content: none;
 }
 @media (hover: hover) and (pointer: fine) {
-    .card-interactive:has(.card-interactive__link:hover) {
-        border-color: color-mix(in oklch, var(--ring) 45%, var(--border));
-        box-shadow: var(--shadow-md);
-        translate: 0 -2px;
-    }
+
     .card-interactive:has(.card-interactive__link:hover) .card-interactive__link-icon {
         translate: 0.125rem 0;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .card-interactive { transition: none; }
+    .card-interactive {
+        transition: none;
+    }
     .card-interactive:has(.card-interactive__link:hover),
     .card-interactive:has(.card-interactive__link:hover) .card-interactive__link-icon { translate: none; }
 }

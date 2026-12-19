@@ -26,16 +26,8 @@
         overflow-wrap: anywhere;
     }
 }
-/* Header cells mirror the shared table-head primitive's look. */
-.feature-matrix__head {
-    height: 2.5rem;
-    padding-inline: var(--d-spacing-xs);
-    vertical-align: middle;
-    font-weight: var(--d-weight-medium);
-    color: var(--foreground);
-}
 .feature-matrix__head--left {
-    text-align: left;
+    white-space: normal;
 }
 /* Breathing room between rows: lift the block padding of every body cell
    above the primitive's compact default. */

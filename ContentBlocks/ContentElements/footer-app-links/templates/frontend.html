@@ -34,11 +34,11 @@
                 </div>
             </div>
             <f:if condition="{data.qr_image}">
-                <div class="footer-app-links__qr">
+                <d:molecule.card class="footer-app-links__qr">
                     <f:for each="{data.qr_image}" as="file">
                         <d:atom.image image="{file}" alt="{f:if(condition: file.alternative, then: file.alternative, else: qrAltFallback)}" maxWidth="192" sizes="(min-width: 1600px) 192px, (min-width: 1067px) 12vw, 128px"/>
                     </f:for>
-                </div>
+                </d:molecule.card>
             </f:if>
         </div>
         <f:if condition="{data.copyright}">

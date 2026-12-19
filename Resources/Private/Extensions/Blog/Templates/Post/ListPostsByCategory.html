@@ -22,7 +22,8 @@
                             <p class="max-w-3xl text-base leading-7 text-muted-foreground">{category.description}</p>
                         </f:if>
                     </div>
-                    <blogvh:link.category class="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground !no-underline transition-colors hover:bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/40" rss="true" category="{category}">
+                    <f:variable name="outlineClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+                    <blogvh:link.category class="{outlineClass -> f:format.trim()} w-fit !no-underline" rss="true" category="{category}">
                         <d:atom.icon name="rss" size="xs"/>
                         <span><f:translate extensionName="Blog" key="link.rss" default="RSS"/></span>
                     </blogvh:link.category>
@@ -33,10 +34,10 @@
                 <footer class="mt-10 flex flex-col gap-6">
                     <f:if condition="{settings.categoryUid}">
                         <div>
-                            <f:link.page pageUid="{settings.categoryUid}" class="inline-flex h-9 w-fit shrink-0 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground !no-underline transition-colors hover:bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
+                            <d:atom.button href="{f:uri.page(pageUid: settings.categoryUid)}" variant="outline" class="w-fit !no-underline">
                                 <d:atom.icon name="arrow-left" size="xs"/>
                                 <span><f:translate extensionName="Blog" key="list.backlink.categories">Back to all categories</f:translate></span>
-                            </f:link.page>
+                            </d:atom.button>
                         </div>
                     </f:if>
                     <f:if condition="{category.content}">

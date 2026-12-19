@@ -303,13 +303,10 @@ final class ContentRenderingTemplateTest extends TestCase
     {
         $css = self::componentsCss();
 
-        self::assertStringContainsString('.desiderio-form .form-control:focus', $css);
-        self::assertStringContainsString('.desiderio-form .form-control:focus-visible', $css);
-        self::assertStringContainsString('border-color: var(--input);', $css);
-        self::assertStringContainsString('accent-color: var(--foreground);', $css);
-        self::assertStringContainsString('.desiderio-form .form-control[aria-invalid="true"]', $css);
-        self::assertStringContainsString('.desiderio-form textarea.is-invalid', $css);
-        self::assertStringContainsString('border-color: var(--destructive);', $css);
+        // The control recipes own border, focus, checked and error states; the
+        // bridge only lays the form out and draws the message.
+        self::assertStringNotContainsString('.desiderio-form .form-control', $css);
+        self::assertStringNotContainsString('.desiderio-form textarea.is-invalid', $css);
         self::assertStringContainsString('.desiderio-form .invalid-feedback::before', $css);
         // The "!" marker is drawn with background layers instead of a text
         // glyph so it stays centered regardless of the preset font's metrics.
@@ -728,7 +725,8 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('width: var(--timeline-connector-width);', $timelineCss);
         self::assertStringContainsString('.timeline__content', $timelineCss);
         self::assertStringContainsString('position: relative;', $timelineCss);
-        self::assertStringContainsString('border-radius: var(--d-radius-lg);', $timelineCss);
+        self::assertStringContainsString('<d:molecule.card class="timeline__content"', (string)file_get_contents(__DIR__ . '/../../ContentBlocks/ContentElements/timeline/templates/frontend.html'));
+        self::assertStringNotContainsString('box-shadow: var(--shadow-sm);', $timelineCss, 'The card draws its own surface.');
         self::assertStringContainsString('padding: var(--d-spacing-lg);', $timelineCss);
     }
 
@@ -1538,7 +1536,7 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('desiderio.brand.wordmark', $headerOrganism);
         self::assertStringContainsString('desiderio-header__brand-mark', $headerOrganism);
         self::assertStringContainsString('desiderio-header__logo-text', $headerOrganism);
-        self::assertStringContainsString('aria-controls="desiderio-main-nav"', $headerOrganism);
+        self::assertStringContainsString("aria-controls: 'desiderio-main-nav'", $headerOrganism);
         self::assertStringContainsString("aria-current: \\'page\\'", $headerOrganism, 'Active nav links must declare aria-current="page" via additionalAttributes.');
         self::assertMatchesRegularExpression(
             '/aria-pressed="\{f:if\(condition: \'\{themeDefault\} == /',

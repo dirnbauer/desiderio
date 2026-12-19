@@ -11,34 +11,25 @@
 
 <f:variable name="captchaConfiguration" value="{friendlycaptcha:configuration()}" />
 <f:variable name="friendlyCaptchaTestMode" value="{di:friendlyCaptchaTestModeEnabled()}" />
-<f:variable name="fieldErrorClass"><d:atom.controlClass slot="fieldError" /></f:variable>
 
-<f:if condition="{friendlyCaptchaTestMode}">
-    <f:then>
-        <d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
-            <f:render partial="Form/FieldLabel" arguments="{field: field}" />
-            <f:form.hidden property="{field.marker}" value="1" id="powermail_field_{field.marker}" respectSubmittedDataValue="false" />
+<d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
+    <f:render partial="Form/FieldLabel" arguments="{field: field}" />
+    <f:form.hidden property="{field.marker}" value="1" id="powermail_field_{field.marker}" respectSubmittedDataValue="false" />
+    <f:if condition="{friendlyCaptchaTestMode}">
+        <f:then>
             <d:molecule.captchaPlaceholder />
-            <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
-        </d:molecule.field>
-    </f:then>
-    <f:else>
-        <d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
-            <f:render partial="Form/FieldLabel" arguments="{field: field}" />
-            <f:form.hidden property="{field.marker}" value="1" id="powermail_field_{field.marker}" respectSubmittedDataValue="false" />
-            <f:if condition="{captchaConfiguration.enabled}">
-                <f:then>
-                    <f:asset.script defer="1" async="1" identifier="friendlycaptcha" src="{captchaConfiguration.jsPath}" useNonce="true" />
-                    <div class="frc-captcha" data-sitekey="{captchaConfiguration.siteKey}" {f:if(condition: '{captchaConfiguration.useEuPuzzleEndpoint}', then: 'data-api-endpoint="eu"')}></div>
-                </f:then>
-                <f:else>
-                    <p class="{fieldErrorClass -> f:format.trim()}">
-                        <f:translate key="LLL:EXT:friendlycaptcha_official/Resources/Private/Language/locallang.xlf:configuration_missing" />
-                    </p>
-                </f:else>
-            </f:if>
-            <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
-        </d:molecule.field>
-    </f:else>
-</f:if>
+        </f:then>
+        <f:else if="{captchaConfiguration.enabled}">
+            <f:asset.script defer="1" async="1" identifier="friendlycaptcha" src="{captchaConfiguration.jsPath}" csp="true" />
+            <div class="frc-captcha" data-sitekey="{captchaConfiguration.siteKey}" {f:if(condition: '{captchaConfiguration.useEuPuzzleEndpoint}', then: 'data-api-endpoint="eu"')}></div>
+        </f:else>
+        <f:else>
+            <f:variable name="fieldErrorClass"><d:atom.controlClass slot="fieldError" /></f:variable>
+            <p class="{fieldErrorClass -> f:format.trim()}">
+                <f:translate key="LLL:EXT:friendlycaptcha_official/Resources/Private/Language/locallang.xlf:configuration_missing" />
+            </p>
+        </f:else>
+    </f:if>
+    <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />
+</d:molecule.field>
 </html>

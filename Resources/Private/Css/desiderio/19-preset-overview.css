@@ -114,7 +114,7 @@
     background-color: var(--muted);
 }
 
-/* Real controls, not pictures of controls: the same .btn and .badge rules the
+/* Real controls, not pictures of controls: the same button and badge atoms the
    rest of the site uses, resolving against this card's tokens. They are
    inert (tabindex="-1", aria-hidden) because they are a specimen — there is
    nothing to activate. */
@@ -171,11 +171,6 @@
 
 .preset-matrix__region [data-slot="table-container"] {
     overflow-x: visible;
-}
-
-.preset-matrix__name {
-    white-space: nowrap;
-    font-weight: var(--d-weight-medium);
 }
 
 /* A dot rather than a swatch column: the row already names the preset, and

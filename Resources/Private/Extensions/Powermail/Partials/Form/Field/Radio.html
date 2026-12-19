@@ -6,6 +6,7 @@
 <f:variable name="radioInputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
 <f:variable name="radioDotClass"><d:atom.controlClass slot="radioDot" /></f:variable>
 <f:variable name="optionTextClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.fieldSet class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:if condition="{field.css} != 'nolabel'">
@@ -16,7 +17,7 @@
     <div data-slot="radio-group" class="grid gap-3 sm:grid-cols-2">
         <f:for each="{field.modifiedSettings}" as="setting" iteration="index">
             <div>
-                <d:molecule.optionLabel for="powermail_field_{field.marker}_{index.cycle}" class="{vh:validation.errorClass(field: field, class: 'text-destructive')}">
+                <d:molecule.optionLabel for="powermail_field_{field.marker}_{index.cycle}">
                     <d:molecule.radioControl>
                         <f:form.radio
                             property="{field.marker}"
@@ -24,7 +25,8 @@
                             checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
                             id="powermail_field_{field.marker}_{index.cycle}"
                             additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
-                            class="{radioInputClass -> f:format.trim()}" />
+                            aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+                            class="{radioInputClass -> f:format.trim()} {errorClass}" />
                         <span class="{radioDotClass -> f:format.trim()}"></span>
                     </d:molecule.radioControl>
                     <span data-slot="label" class="{optionTextClass -> f:format.trim()}">

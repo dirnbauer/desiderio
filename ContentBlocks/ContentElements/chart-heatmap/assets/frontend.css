@@ -3,12 +3,8 @@
     margin: 0;
 }
 .chart-heatmap__card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow: var(--d-shadow-sm);
-    overflow: hidden;
+    display: block;
+    padding: 0;
 }
 .chart-heatmap__header {
     /* The plot below paints a graph-paper grid from its top edge; the

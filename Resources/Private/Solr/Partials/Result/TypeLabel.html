@@ -1,0 +1,17 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:comment>Override this partial to name further index types; the result card stays shared.</f:comment>
+<f:argument name="type" type="string"/>
+
+<f:switch expression="{type}">
+    <f:case value="pages"><f:translate key="solr.contentType.pages" domain="desiderio.labels">Pages</f:translate></f:case>
+    <f:case value="tx_news_domain_model_news"><f:translate key="solr.contentType.news" domain="desiderio.labels">News</f:translate></f:case>
+    <f:case value="tt_address"><f:translate key="solr.contentType.addresses" domain="desiderio.labels">Addresses</f:translate></f:case>
+    <f:case value="tx_skillflow_skill"><f:translate key="solr.contentType.skills" domain="desiderio.labels">Skills</f:translate></f:case>
+    <f:defaultCase>{type}</f:defaultCase>
+</f:switch>
+
+</html>

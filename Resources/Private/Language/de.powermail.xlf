@@ -70,5 +70,11 @@
     <unit id="powermail.validation.max">
       <segment state="final"><source>Enter a value of at most %s.</source><target>Geben Sie höchstens %s ein.</target></segment>
     </unit>
+    <unit id="captcha.image.alt">
+      <segment state="final">
+        <source>Image with the characters to type in</source>
+        <target>Bild mit den Zeichen zum Eintippen</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

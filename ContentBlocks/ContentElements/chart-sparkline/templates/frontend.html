@@ -62,7 +62,7 @@
              data-chart-json="{data.chart_data -> f:format.htmlspecialchars()}"
              data-chart-unit="{unit -> f:format.htmlspecialchars()}"
              data-chart-id="chart-sparkline-{data.uid}">
-            <div class="chart-sparkline__card">
+            <d:molecule.card class="chart-sparkline__card">
                 <div class="chart-sparkline__head">
                     <div class="chart-sparkline__titles">
                         <f:if condition="{data.header}">
@@ -73,16 +73,14 @@
                         </f:if>
                     </div>
                     <f:if condition="{badge}">
-                        <span class="chart-sparkline__badge chart-sparkline__badge--{trendKey}">
-                            <span class="chart-sparkline__badge-icon" aria-hidden="true">
-                                <f:switch expression="{trendKey}">
-                                    <f:case value="up"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></f:case>
-                                    <f:case value="down"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></f:case>
-                                    <f:defaultCase><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></f:defaultCase>
-                                </f:switch>
-                            </span>
+                        <d:atom.badge variant="outline" class="chart-sparkline__badge chart-sparkline__badge--{trendKey}">
+                            <f:switch expression="{trendKey}">
+                                <f:case value="up"><d:atom.icon name="trending-up" size="xs"/></f:case>
+                                <f:case value="down"><d:atom.icon name="trending-down" size="xs"/></f:case>
+                                <f:defaultCase><d:atom.icon name="trending-flat" size="xs"/></f:defaultCase>
+                            </f:switch>
                             <span>{data -> f:render.text(field: 'trend_badge')}</span>
-                        </span>
+                        </d:atom.badge>
                     </f:if>
                 </div>
 
@@ -124,7 +122,7 @@
                         </tfoot>
                     </f:if>
                 </table>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

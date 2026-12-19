@@ -1,6 +1,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -10,20 +10,17 @@
 <f:section name="PerPage">
     <div id="results-per-page">
         <form method="post" action="{s:uri.search.currentSearch()}" class="d-solr-per-page">
-            <label class="d-solr-per-page__label" for="results-per-page-select">
+            <d:atom.label class="d-solr-per-page__label" for="results-per-page-select">
                 <f:translate key="solr.resultsPerPage" domain="desiderio.labels">Results per page:</f:translate>
-            </label>
-            <span class="d-solr-per-page__select-wrap" data-slot="native-select">
-                <select id="results-per-page-select" name="{resultSet.usedSearchRequest.argumentNameSpace}[resultsPerPage]" onchange="this.form.submit()" class="d-solr-per-page__select d-shadcn-control" data-slot="select">
-                    <f:for each="{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchResultsPerPageSwitchOptionsAsArray}" as="availablePerPage">
-                        <f:if condition="{availablePerPage}=={resultSet.usedResultsPerPage}">
-                            <f:then><option selected="selected" value="{availablePerPage}">{availablePerPage}</option></f:then>
-                            <f:else><option value="{availablePerPage}">{availablePerPage}</option></f:else>
-                        </f:if>
-                    </f:for>
-                </select>
-                <di:icon name="chevron-down" size="sm" class="d-solr-per-page__chevron" />
-            </span>
+            </d:atom.label>
+            <d:atom.select id="results-per-page-select" name="{resultSet.usedSearchRequest.argumentNameSpace}[resultsPerPage]" class="d-solr-per-page__select" attributes="{onchange: 'this.form.submit()'}">
+                <f:for each="{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchResultsPerPageSwitchOptionsAsArray}" as="availablePerPage">
+                    <f:if condition="{availablePerPage} == {resultSet.usedResultsPerPage}">
+                        <f:then><option selected="selected" value="{availablePerPage}">{availablePerPage}</option></f:then>
+                        <f:else><option value="{availablePerPage}">{availablePerPage}</option></f:else>
+                    </f:if>
+                </f:for>
+            </d:atom.select>
         </form>
     </div>
 </f:section>

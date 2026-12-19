@@ -31,12 +31,7 @@
                  data-astro-carousel-autoplay="{f:if(condition: data.autoplay, then: 'true', else: 'false')}"
                  data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}|{pauseLabel}|{playLabel}">
                 <f:for each="{data.testimonials}" as="item" iteration="iter">
-                    <div class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
-                             data-astro-carousel-slide
-                             role="group"
-                             aria-roledescription="{slideLabel}"
-                             aria-label="{iter.cycle} / {iter.total}"
-                             aria-hidden="{f:if(condition: iter.isFirst, then: 'false', else: 'true')}"{item -> f:mark.item(collection: 'desiderio_testimonialcarousel_testimonials')}>
+                    <d:molecule.card class="testimonial-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}" attributes="{item -> f:mark.item(collection: 'desiderio_testimonialcarousel_testimonials', format: 'array') -> f:merge(with: {data-astro-carousel-slide: '', role: 'group', aria-roledescription: slideLabel, aria-label: '{iter.cycle} / {iter.total}', aria-hidden: '{f:if(condition: iter.isFirst, then: \'false\', else: \'true\')}'})}">
                         <f:if condition="{item.rating} > 0">
                             <div class="testimonial-carousel__rating" role="img" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:rating.sr.rated', arguments: {0: item.rating}, default: 'Rated {item.rating} out of 5')}">
                                 <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5}" as="star">
@@ -58,7 +53,7 @@
                                 </f:if>
                             </div>
                         </div>
-                    </div>
+                    </d:molecule.card>
                 </f:for>
                 <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
             </div>

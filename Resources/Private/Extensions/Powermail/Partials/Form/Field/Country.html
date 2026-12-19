@@ -11,6 +11,7 @@
 
 <f:variable name="selectNativeClass"><d:atom.controlClass slot="selectNative" /></f:variable>
 <f:variable name="selectIconClass"><d:atom.controlClass slot="selectIcon" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:render partial="Form/FieldLabel" arguments="{field: field}" />
@@ -18,12 +19,14 @@
         <vh:form.selectField
             options="{field.modifiedSettings}"
             property="{field.marker}"
-            class="{selectNativeClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
+            data-slot="select-trigger" data-size="default"
+            aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+            class="{selectNativeClass -> f:format.trim()} {errorClass}"
             id="powermail_field_{field.marker}"
             autocomplete="{vh:string.autocomplete(field: field)}"
             additionalAttributes="{vh:validation.validationDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
             value="{vh:misc.prefillField(field: field, mail: mail)}" />
-        <di:icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
+        <d:atom.icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
     </d:molecule.selectNative>
     <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />

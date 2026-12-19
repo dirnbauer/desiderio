@@ -23,12 +23,14 @@
     .kpi-cards__grid--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .kpi-cards__item {
-    text-align: center; padding: var(--d-spacing-lg);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--card);
+    display: block;
+    text-align: center;
+    padding: var(--d-spacing-lg);
 }
 @media (max-width: 639px) {
-    .kpi-cards__item { padding: var(--d-spacing-md); }
+    .kpi-cards__item {
+        padding: var(--d-spacing-md);
+    }
 }
 .kpi-cards__value {
     display: inline-flex;

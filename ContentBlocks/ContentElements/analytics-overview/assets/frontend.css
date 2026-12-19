@@ -1,6 +1,6 @@
 .analytics-overview__card {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--card); padding: var(--d-spacing-xl);
+    display: block;
+    padding: var(--d-spacing-xl);
 }
 .analytics-overview__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--d-spacing-sm) var(--d-spacing-md); margin-block-end: var(--d-spacing-lg); }
 .analytics-overview__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--d-flow-grid); margin: 0; }
@@ -20,7 +20,9 @@
 /* Phones: a 2 x 2 board of figures instead of a one-tile-per-screen stack.
    An odd last tile takes the full row rather than standing alone. */
 @media (max-width: 640px) {
-    .analytics-overview__card { padding: var(--d-spacing-lg); }
+    .analytics-overview__card {
+        padding: var(--d-spacing-lg);
+    }
     .analytics-overview__metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--d-spacing-sm);

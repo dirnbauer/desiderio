@@ -13,13 +13,11 @@
 <f:argument name="mail" type="object" optional="{true}" />
 
 <f:section name="main">
-    <f:variable name="flashMessageClass"><d:atom.controlClass slot="flashDestructive" /></f:variable>
     <f:render partial="Misc/FlashMessages" arguments="{_all}" />
 
     <f:if condition="{form}">
         <f:then>
             <f:variable name="formCardClass"><d:atom.controlClass slot="card" /></f:variable>
-            <f:variable name="cardHeaderClass"><d:atom.controlClass slot="cardHeaderBordered" /></f:variable>
             <f:variable name="cardTitleClass"><d:atom.controlClass slot="cardTitle" /></f:variable>
             <f:variable name="cardDescriptionClass"><d:atom.controlClass slot="cardDescription" /></f:variable>
             <div class="mt-8 w-full max-w-2xl">
@@ -33,6 +31,8 @@
                     requestToken="{requestToken}"
                     additionalAttributes="{vh:validation.enableJavascriptValidationAndAjax(form: form)}"
                     addQueryString="{settings.misc.addQueryString}"
+                    data-slot="card"
+                    data-size="default"
                     data-powermail-message-number="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.validation.number')}"
                     data-powermail-message-required="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.validation.required')}"
                     data-powermail-message-integer="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.validation.integer')}"
@@ -43,24 +43,24 @@
                     class="powermail_form powermail_form_{form.uid} {form.css} {vh:misc.morestepClass(activate: settings.main.moresteps)} {formCardClass -> f:format.trim()}">
 
                     <f:if condition="{form.css} != 'nolabel'">
-                        <header data-slot="card-header" class="{cardHeaderClass -> f:format.trim()}">
+                        <d:molecule.cardHeader class="border-b">
                             <h2 data-slot="card-title" class="{cardTitleClass -> f:format.trim()}">{form.title}</h2>
                             <p data-slot="card-description" class="{cardDescriptionClass -> f:format.trim()}">
                                 <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.form.requiredHint.before" /><span class="text-destructive">*</span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.form.requiredHint.after" />
                             </p>
-                        </header>
+                        </d:molecule.cardHeader>
                     </f:if>
 
                     <!-- Server rejections must remain visible when the client summary is disabled. -->
                     <f:render partial="Misc/FormError" arguments="{_all}" />
 
                     <div class="d-powermail-client-errors hidden mb-6" data-powermail-error-summary hidden role="alert">
-                        <h3 class="mb-2 font-medium text-destructive" data-powermail-error-summary-title>
+                        <d:atom.typography tag="h3" variant="small" class="mb-2 text-destructive" attributes="{data-powermail-error-summary-title: ''}">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.validation.summary.title" />
-                        </h3>
-                        <p class="mb-3 text-sm text-muted-foreground" data-powermail-error-summary-description>
+                        </d:atom.typography>
+                        <d:atom.typography variant="muted" class="mb-3" attributes="{data-powermail-error-summary-description: ''}">
                             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.validation.summary.description" />
-                        </p>
+                        </d:atom.typography>
                         <ol class="list-decimal space-y-1 ps-4 text-sm" data-powermail-error-summary-list></ol>
                     </div>
 
@@ -74,16 +74,23 @@
                              and only the active step shows its label. -->
                         <nav class="{tabsListClass -> f:format.trim()} d-powermail-steps flex w-full items-stretch gap-1 sm:gap-2" data-variant="default" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.multistep.label')}">
                             <f:for each="{form.pages}" as="page" iteration="iterationPages">
-                                <button class="{tabsTriggerClass -> f:format.trim()} d-powermail-step group/steptab min-w-0 flex-none max-sm:data-[active=true]:flex-1 sm:flex-1"
-                                        type="button"
-                                        data-active="{f:if(condition: iterationPages.isFirst, then: 'true', else: 'false')}"
-                                        data-state="{f:if(condition: iterationPages.isFirst, then: 'active', else: 'inactive')}"
-                                        data-powermail-morestep-validate="{settings.validation.morestep.fieldset}"
-                                        data-powermail-fieldset="{page.uid}"
-                                        data-powermail-morestep-current="{iterationPages.index}"
-                                        data-powermail-morestep-show="{iterationPages.index}"
-                                        aria-controls="powermail_fieldset_{page.uid}"
-                                        aria-current="{f:if(condition: iterationPages.isFirst, then: 'step', else: 'false')}">
+                                <f:comment>Powermail owns step navigation. Use the tabs recipe without
+                                    the tabs runtime, tab roles or roving tabindex.</f:comment>
+                                <f:variable name="stepActive" value="{f:if(condition: iterationPages.isFirst, then: 'true', else: 'false')}" />
+                                <f:variable name="stepState" value="{f:if(condition: iterationPages.isFirst, then: 'active', else: 'inactive')}" />
+                                <f:variable name="stepCurrent" value="{f:if(condition: iterationPages.isFirst, then: 'step', else: 'false')}" />
+                                <d:atom.button type="button" variant="unstyled"
+                                    class="{tabsTriggerClass -> f:format.trim()} d-powermail-step group/steptab min-w-0 flex-none max-sm:data-[active=true]:flex-1 sm:flex-1"
+                                    attributes="{
+                                        data-active: stepActive,
+                                        data-state: stepState,
+                                        data-powermail-morestep-validate: settings.validation.morestep.fieldset,
+                                        data-powermail-fieldset: page.uid,
+                                        data-powermail-morestep-current: iterationPages.index,
+                                        data-powermail-morestep-show: iterationPages.index,
+                                        aria-controls: 'powermail_fieldset_{page.uid}',
+                                        aria-current: stepCurrent
+                                    }">
                                     <f:comment>The name comes from the content, not from an aria-label: "Step 1 of 4: Contact"
                                          contains the visible title (WCAG 2.5.3, label in name); aria-current marks the
                                          current step. The number chip is visual only.</f:comment>
@@ -94,7 +101,7 @@
                                          fieldset and skip validation. Keep the button the target. -->
                                     <span class="{stepIndexClass -> f:format.trim()} pm-step-num pointer-events-none" aria-hidden="true">{iterationPages.cycle}</span>
                                     <span class="pointer-events-none min-w-0 truncate max-sm:sr-only max-sm:group-data-[active=true]/steptab:not-sr-only">{page.title}</span>
-                                </button>
+                                </d:atom.button>
                             </f:for>
                         </nav>
                     </f:if>
@@ -114,10 +121,11 @@
             </div>
         </f:then>
         <f:else>
-            <f:variable name="alertClass"><d:atom.controlClass slot="alertDestructive" /></f:variable>
-            <div class="{alertClass -> f:format.trim()}">
-                <f:translate key="error_no_form" extensionName="Powermail" />
-            </div>
+            <d:molecule.alert variant="destructive">
+                <d:molecule.alertDescription>
+                    <f:translate key="error_no_form" extensionName="Powermail" />
+                </d:molecule.alertDescription>
+            </d:molecule.alert>
         </f:else>
     </f:if>
 </f:section>

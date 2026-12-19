@@ -24,7 +24,7 @@
         <ul class="pricing-toggle__grid" role="list">
             <f:for each="{data.plans}" as="plan" iteration="iter">
                 <li class="pricing-toggle__item"{plan -> f:mark.item(collection: 'desiderio_pricingtoggle_plans')}>
-                    <article class="pricing-toggle__plan" aria-labelledby="pricing-toggle-{data.uid}-{iter.cycle}">
+                    <d:molecule.card tag="article" class="pricing-toggle__plan" attributes="{aria-labelledby: 'pricing-toggle-{data.uid}-{iter.cycle}'}">
                         <d:atom.typography tag="h3" variant="h3" class="pricing-toggle__title" attributes="{id: 'pricing-toggle-{data.uid}-{iter.cycle}'}">{plan -> f:render.text(field: 'title')}</d:atom.typography>
                         <div class="pricing-toggle__prices">
                             <p class="pricing-toggle__price">
@@ -56,7 +56,7 @@
                                 </d:atom.button>{plan -> f:render.link(field: 'button_link')}
                             </div>
                         </f:if>
-                    </article>
+                    </d:molecule.card>
                 </li>
             </f:for>
         </ul>

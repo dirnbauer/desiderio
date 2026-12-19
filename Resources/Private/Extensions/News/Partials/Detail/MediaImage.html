@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
 
@@ -10,21 +11,18 @@
 <div class="mediaelement mediaelement-image">
     <f:if condition="{mediaElement.link}">
         <f:then>
-            <f:link.typolink parameter="{mediaElement.link}" target="{n:targetLink(link: mediaElement.link)}">
-                <f:image image="{mediaElement}" title="{mediaElement.title}" alt="{mediaElement.alternative}" loading="{settings.detail.media.image.lazyLoading}" maxWidth="{f:if(condition: settings.media.maxWidth, then: settings.media.maxWidth, else: settings.detail.media.image.maxWidth)}" maxHeight="{f:if(condition: settings.media.maxHeight, then: settings.media.maxHeight, else: settings.detail.media.image.maxHeight)}" itemprop="image" class="aspect-[4/3] w-full object-cover" />
-            </f:link.typolink>
+            <d:atom.link typolink="{mediaElement.link}" target="{n:targetLink(link: mediaElement.link)}" variant="unstyled">
+                <f:render section="Image" arguments="{mediaElement: mediaElement, settings: settings}"/>
+            </d:atom.link>
         </f:then>
+        <f:else if="{settings.detail.media.image.lightbox.enabled}">
+            <a href="{f:uri.image(image: mediaElement, width: '{settings.detail.media.image.lightbox.width}', height: '{settings.detail.media.image.lightbox.height}')}"
+               title="{mediaElement.title}" class="{settings.detail.media.image.lightbox.class}" rel="{settings.detail.media.image.lightbox.rel}">
+                <f:render section="Image" arguments="{mediaElement: mediaElement, settings: settings}"/>
+            </a>
+        </f:else>
         <f:else>
-            <f:if condition="{settings.detail.media.image.lightbox.enabled}">
-                <f:then>
-                    <a href="{f:uri.image(image: mediaElement, width: '{settings.detail.media.image.lightbox.width}', height: '{settings.detail.media.image.lightbox.height}')}" title="{mediaElement.title}" class="{settings.detail.media.image.lightbox.class}" rel="{settings.detail.media.image.lightbox.rel}">
-                        <f:image image="{mediaElement}" title="{mediaElement.title}" alt="{mediaElement.alternative}" loading="{settings.detail.media.image.lazyLoading}" maxWidth="{f:if(condition: settings.media.maxWidth, then: settings.media.maxWidth, else: settings.detail.media.image.maxWidth)}" maxHeight="{f:if(condition: settings.media.maxHeight, then: settings.media.maxHeight, else: settings.detail.media.image.maxHeight)}" itemprop="image" class="aspect-[4/3] w-full object-cover" />
-                    </a>
-                </f:then>
-                <f:else>
-                    <f:image image="{mediaElement}" title="{mediaElement.title}" alt="{mediaElement.alternative}" loading="{settings.detail.media.image.lazyLoading}" maxWidth="{f:if(condition: settings.media.maxWidth, then: settings.media.maxWidth, else: settings.detail.media.image.maxWidth)}" maxHeight="{f:if(condition: settings.media.maxHeight, then: settings.media.maxHeight, else: settings.detail.media.image.maxHeight)}" itemprop="image" class="aspect-[4/3] w-full object-cover" />
-                </f:else>
-            </f:if>
+            <f:render section="Image" arguments="{mediaElement: mediaElement, settings: settings}"/>
         </f:else>
     </f:if>
 </div>
@@ -33,5 +31,12 @@
         {mediaElement.description}
     </figcaption>
 </f:if>
+
+<f:section name="Image">
+    <d:atom.image image="{mediaElement}" alt="{mediaElement.alternative}" loading="{settings.detail.media.image.lazyLoading}"
+                  maxWidth="{settings.media.maxWidth -> f:or(alternative: settings.detail.media.image.maxWidth)}"
+                  maxHeight="{settings.media.maxHeight -> f:or(alternative: settings.detail.media.image.maxHeight)}"
+                  attributes="{title: mediaElement.title, itemprop: 'image'}" class="aspect-[4/3] w-full object-cover"/>
+</f:section>
 
 </html>

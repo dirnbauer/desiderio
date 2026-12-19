@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:form.validationResults>
+    <f:if condition="{validationResults.flattenedErrors}">
+        <d:molecule.alert variant="destructive">
+            <d:molecule.alertDescription>
+                <f:for each="{validationResults.flattenedErrors}" as="errors">
+                    <f:for each="{errors}" as="error">
+                        <p>{error}</p>
+                    </f:for>
+                </f:for>
+            </d:molecule.alertDescription>
+        </d:molecule.alert>
+    </f:if>
+</f:form.validationResults>
+</html>

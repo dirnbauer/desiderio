@@ -9,6 +9,9 @@
 <f:argument name="author" type="T3G\AgencyPack\Blog\Domain\Model\Author" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
 
+<f:variable name="actionLink"><d:atom.controlClass slot="linkAction" /></f:variable>
+<f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
+
 <f:comment>
     The biography, job title and location are in the language of the author
     record, which may not be the page's (authors are not translated): they
@@ -67,7 +70,7 @@
                             </ul>
                         </f:if>
                         <f:if condition="{author.detailsPage} || {settings.authorUid}">
-                            <blogvh:link.author author="{author}" class="inline-flex h-7 items-center gap-1 rounded-md text-sm font-medium text-link !no-underline transition-colors hover:text-link focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
+                            <blogvh:link.author author="{author}" class="{actionLink -> f:format.trim()} h-7">
                                 <span><f:translate extensionName="Blog" key="author.more.posts">More posts by this author</f:translate></span>
                                 <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
                             </blogvh:link.author>
@@ -80,7 +83,7 @@
 
     <f:section name="ProfileLink">
         <f:if condition="{author.detailsPage} || {settings.authorUid}">
-            <f:then><blogvh:link.author rel="author" author="{author}" class="rounded-sm text-foreground !no-underline hover:text-link focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/40"><span itemprop="name">{content}</span></blogvh:link.author></f:then>
+            <f:then><blogvh:link.author rel="author" author="{author}" class="{titleLink -> f:format.trim()}"><span itemprop="name">{content}</span></blogvh:link.author></f:then>
             <f:else><span itemprop="name">{content}</span></f:else>
         </f:if>
     </f:section>

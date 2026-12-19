@@ -282,8 +282,9 @@ body {
 /* A card that opens with media shows it flush with its top edge. The card
    component does this for a bare <img> (has-[>img:first-child]:pt-0); media
    wrapped in a <figure> (with a credit) or a <picture> got the card's top
-   padding as an empty strip above the photo. */
-[data-slot="card"]:has(> figure:first-child, > picture:first-child) {
+   padding as an empty strip above the photo. A figure around a quotation is
+   text and keeps the padding. */
+[data-slot="card"]:has(> figure:first-child > :first-child:not(blockquote), > picture:first-child) {
     padding-block-start: 0;
 }
 
@@ -636,6 +637,14 @@ body[data-section-seam="none"] {
 /* ------------------------------------------------------------------ */
 /*  4. Surfaces                                                        */
 /* ------------------------------------------------------------------ */
+
+/* Cards on a page hold page copy, not application UI: the text size comes
+   from the page instead of the card recipe's 12px. :where() keeps it below
+   every size an element sets itself. */
+:where(.desiderio-section [data-slot="card"]) {
+    font-size: inherit;
+    line-height: inherit;
+}
 
 /* Cards: a hairline ring, the preset's surface shadow, a one-pixel top
    highlight. Only a card that leads somewhere lifts on hover. The ring is

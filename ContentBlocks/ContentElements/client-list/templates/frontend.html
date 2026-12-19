@@ -24,7 +24,7 @@
 
         <ul class="client-list__items" role="list" aria-label="{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:clients.aria\', default: \'Clients\')}')}">
             <f:for each="{data.clients}" as="client">
-                <li class="client-list__item"{client -> f:mark.item(collection: 'desiderio_clientlist_clients')}>
+                <d:molecule.card tag="li" class="client-list__item" attributes="{client -> f:mark.item(collection: 'desiderio_clientlist_clients', format: 'array')}">
                     <f:if condition="{client.logo}">
                         <div class="client-list__media">
                             <f:for each="{client.logo}" as="fileReference">
@@ -45,7 +45,7 @@
                             <span class="client-list__industry">{client -> f:render.text(field: 'industry')}</span>
                         </f:if>
                     </div>
-                </li>
+                </d:molecule.card>
             </f:for>
         </ul>
     </d:layout.container>

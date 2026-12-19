@@ -10,6 +10,11 @@ Blog, News, Solr and Powermail support is delivered as separate site sets that
 only do something when the matching extension is installed. Enable the set in
 :guilabel:`Site Management > Sites` after installing the extension.
 
+The TYPO3 Form Framework, the frontend login and the classic content elements
+need no extra set: their templates are part of the base set. Every integration
+takes its buttons, fields, cards and alerts from the component library, so a
+theme preset reaches all of them.
+
 ..  _configuration-extensions-forms:
 
 Forms
@@ -20,6 +25,8 @@ Desiderio ships shadcn-styled TYPO3 Form Framework templates and a shared
 by default and switch to destructive styling only for invalid states.
 
 *   TYPO3 Form Framework finishers
+*   frontend login and password recovery (EXT:felogin) built from the same
+    fields and alerts
 *   Friendly Captcha integration with a Development-context bypass
     (:ref:`configuration-friendly-captcha`)
 *   Brevo contact synchronization through ``BrevoContactFinisher``, including
@@ -31,6 +38,32 @@ by default and switch to destructive styling only for invalid states.
 The ``desiderio.forms.*`` settings are listed under
 :ref:`configuration-forms`; the Brevo API key comes from the environment
 (``BREVO_API_KEY``), never from site settings.
+
+..  _configuration-extensions-login:
+
+Login area (EXT:felogin)
+========================
+
+One command creates a login area for website users (``fe_users``):
+
+..  code-block:: bash
+
+    vendor/bin/typo3 desiderio:login:seed-pages --parent=<page-uid> --demo-user=demo
+
+It adds a login page with "Forgot your password?", a page that only the group
+"Members" may open, a folder for the users and the group itself, in every site
+language Desiderio has texts for (English, German, Chinese, Hungarian). The
+command prints two configuration snippets with the new page IDs:
+
+*   The TYPO3 error handler for code 403 sends visitors from a protected page
+    to the login and, after logging in, back to that page.
+*   ``desiderio.login.pageId`` shows a person icon in the header. It leads to
+    the login page or, for logged-in visitors, to
+    ``desiderio.login.memberPageId``. Both settings are empty by default, the
+    header then shows no icon.
+
+Registration is not part of EXT:felogin. Create users in the folder "Website
+users" or add an extension for it.
 
 ..  _configuration-extensions-search:
 

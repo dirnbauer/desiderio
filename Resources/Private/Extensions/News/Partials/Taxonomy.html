@@ -43,24 +43,29 @@
     <f:for each="{newsItem.categories}" as="category">
         <li data-news-category="{category.uid}">
             <meta itemprop="articleSection" content="{category.title}"/>
-            <f:if condition="{category.shortcut}">
-                <f:then>
-                    <f:link.typolink parameter="{category.shortcut}" class="!no-underline">
-                        <d:atom.badge variant="secondary">
-                            <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Category"/></span>
-                            <span>{category.title}</span>
-                        </d:atom.badge>
-                    </f:link.typolink>
-                </f:then>
-                <f:else>
-                    <d:atom.badge variant="secondary">
-                        <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Category"/></span>
-                        <span>{category.title}</span>
-                    </d:atom.badge>
-                </f:else>
-            </f:if>
+            <f:render section="CategoryBadge" arguments="{category: category}"/>
         </li>
     </f:for>
+</f:section>
+
+<f:section name="CategoryBadge">
+    <f:if condition="{category.shortcut}">
+        <f:then>
+            <d:atom.link typolink="{category.shortcut}" variant="unstyled" class="!no-underline">
+                <f:render section="CategoryLabel" arguments="{category: category}"/>
+            </d:atom.link>
+        </f:then>
+        <f:else>
+            <f:render section="CategoryLabel" arguments="{category: category}"/>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="CategoryLabel">
+    <d:atom.badge variant="secondary">
+        <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Category"/></span>
+        <span>{category.title}</span>
+    </d:atom.badge>
 </f:section>
 
 <f:section name="Tags">
@@ -68,21 +73,12 @@
         <li data-news-tag="{tag.uid}">
             <meta itemprop="keywords" content="{tag.title}"/>
             <f:if condition="{settings.listPid}">
-                <f:then>
-                    <f:link.page title="{tag.title}" pageUid="{settings.listPid}" additionalParams="{tx_news_pi1: {overwriteDemand: {tags: tag}}}" class="!no-underline">
-                        <d:atom.badge variant="outline">
-                            <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Tag"/></span>
-                            <span>{tag.title}</span>
-                        </d:atom.badge>
-                    </f:link.page>
-                </f:then>
-                <f:else>
-                    <d:atom.badge variant="outline">
-                        <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Tag"/></span>
-                        <span>{tag.title}</span>
-                    </d:atom.badge>
-                </f:else>
+                <f:variable name="tagUrl" value="{f:uri.page(pageUid: settings.listPid, additionalParams: {tx_news_pi1: {overwriteDemand: {tags: tag}}})}"/>
             </f:if>
+            <d:atom.badge variant="outline" href="{tagUrl}" attributes="{title: tag.title}" class="!no-underline">
+                <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Tag"/></span>
+                <span>{tag.title}</span>
+            </d:atom.badge>
         </li>
     </f:for>
 </f:section>

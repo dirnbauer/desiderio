@@ -34,7 +34,7 @@
     <unit id="desiderio-booking.element.email.properties.label">
       <segment state="final">
         <source>Email</source>
-        <target>电子邮件</target>
+        <target>电子邮箱</target>
       </segment>
     </unit>
     <unit id="desiderio-booking.element.phone.properties.label">
@@ -124,7 +124,7 @@
     <unit id="desiderio-contact.element.email.properties.label">
       <segment state="final">
         <source>Email</source>
-        <target>电子邮件</target>
+        <target>电子邮箱</target>
       </segment>
     </unit>
     <unit id="desiderio-contact.element.message.properties.label">
@@ -166,7 +166,7 @@
     <unit id="desiderio-data-request.element.email.properties.label">
       <segment state="final">
         <source>Email</source>
-        <target>电子邮件</target>
+        <target>电子邮箱</target>
       </segment>
     </unit>
     <unit id="desiderio-data-request.element.requestType.properties.label">
@@ -226,7 +226,7 @@
     <unit id="desiderio-download.element.email.properties.label">
       <segment state="final">
         <source>Email</source>
-        <target>电子邮件</target>
+        <target>电子邮箱</target>
       </segment>
     </unit>
     <unit id="desiderio-feedback.element.desiderio-feedback.renderingOptions.submitButtonLabel">
@@ -382,7 +382,7 @@
     <unit id="desiderio-newsletter.element.email.properties.label">
       <segment state="final">
         <source>Email</source>
-        <target>电子邮件</target>
+        <target>电子邮箱</target>
       </segment>
     </unit>
     <unit id="desiderio-estimate.element.desiderio-estimate.renderingOptions.submitButtonLabel"><segment state="final"><source>Send request</source><target>发送请求</target></segment></unit>

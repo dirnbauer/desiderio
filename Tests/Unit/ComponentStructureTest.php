@@ -8,11 +8,11 @@ use PHPUnit\Framework\TestCase;
 
 final class ComponentStructureTest extends TestCase
 {
-    private const int EXPECTED_TOTAL = 67;
+    private const int EXPECTED_TOTAL = 66;
     private const string COMPONENTS_DIR = __DIR__ . '/../../Resources/Private/Components';
     private const array EXPECTED_ATOMS = [
         'AspectRatio', 'Avatar', 'Badge', 'Button', 'ControlClass', 'File', 'Icon', 'Image', 'Input',
-        'Label', 'Link', 'Progress', 'ScrollArea', 'SearchInput', 'Select', 'Separator',
+        'Label', 'Link', 'Progress', 'ScrollArea', 'Select', 'Separator',
         'Skeleton', 'Textarea', 'Typography', 'Typolink',
     ];
     private const array EXPECTED_MOLECULES = [
@@ -35,7 +35,7 @@ final class ComponentStructureTest extends TestCase
         $organismDirectories = glob(self::COMPONENTS_DIR . '/Organism/*', GLOB_ONLYDIR);
         $organisms = is_array($organismDirectories) ? $organismDirectories : [];
 
-        self::assertCount(20, $atoms, 'Expected 20 atoms');
+        self::assertCount(19, $atoms, 'Expected 19 atoms');
         self::assertCount(39, $molecules, 'Expected 39 molecules');
         self::assertCount(4, $layouts, 'Expected 4 layouts');
         self::assertCount(4, $organisms, 'Expected 4 organisms');
@@ -179,7 +179,7 @@ final class ComponentStructureTest extends TestCase
         $rootTags = [
             'CheckedListItem' => ['<li data-slot="checked-list-item"'],
             'TableRow' => ['<tr data-slot="table-row"'],
-            'TableCell' => ['<th data-slot="table-head"', '<td data-slot="table-cell"'],
+            'TableCell' => ['<th scope="{scope}" data-slot="table-head"', '<td data-slot="table-cell"'],
             'FeatureItem' => ['<div data-slot="feature-item"'],
             'TabsTrigger' => ['<button'],
             'TabsContent' => ['<div'],

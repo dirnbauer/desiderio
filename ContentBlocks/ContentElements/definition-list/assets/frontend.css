@@ -7,7 +7,7 @@
 .definition-list__entry {
     padding-block: var(--d-spacing-md);
 }
-.definition-list__entry + .definition-list__entry {
+.definition-list:not(.definition-list--grid) .definition-list__entry + .definition-list__entry {
     border-top: 1px solid var(--border);
 }
 .definition-list__term {
@@ -42,14 +42,14 @@
 .definition-list--inline .definition-list__entry:nth-child(odd) {
     background: color-mix(in oklab, var(--muted) 60%, transparent);
 }
-.definition-list--inline .definition-list__entry + .definition-list__entry {
+.definition-list.definition-list--inline .definition-list__entry + .definition-list__entry {
     border-top: 0;
 }
 .definition-list--inline .definition-list__term {
     margin-block-end: 0;
 }
 
-/* Grid: each pair becomes its own bordered card. */
+/* Grid: each pair is its own card (molecule.card). */
 .definition-list--grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -57,11 +57,8 @@
     max-width: 56rem;
 }
 .definition-list--grid .definition-list__entry {
+    display: block;
     padding: var(--d-spacing-lg);
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-md);
-    background: var(--card);
-    box-shadow: var(--d-shadow-xs);
 }
 
 @media (max-width: 768px) {

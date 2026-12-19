@@ -30,21 +30,21 @@
                 <caption id="pricing-comparison-{data.uid}-caption" class="d-sr-only">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:table.aria.comparison\', default: \'Comparison table\')}')}</caption>
                 <d:molecule.tableHeader>
                     <d:molecule.tableRow>
-                        <th scope="col" data-slot="table-head" class="pricing-comparison__feature-col"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature"/></th>
+                        <d:molecule.tableCell header="{true}" scope="col" class="pricing-comparison__feature-col"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature"/></d:molecule.tableCell>
                         <f:for each="{data.plans}" as="plan">
-                            <th scope="col" data-slot="table-head" class="pricing-comparison__plan-col"{plan -> f:mark.item(collection: 'desiderio_pricingcomparison_plans')}>
+                            <d:molecule.tableCell header="{true}" scope="col" class="pricing-comparison__plan-col" attributes="{plan -> f:mark.item(collection: 'desiderio_pricingcomparison_plans', format: 'array')}">
                                 <span class="pricing-comparison__plan-name">{plan -> f:render.text(field: 'name')}</span>
                                 <f:if condition="{plan.price}">
                                     <span class="pricing-comparison__plan-price">{plan -> f:render.text(field: 'price')}</span>
                                 </f:if>
-                            </th>
+                            </d:molecule.tableCell>
                         </f:for>
                     </d:molecule.tableRow>
                 </d:molecule.tableHeader>
                 <tbody>
                     <f:for each="{data.pricing_feature_items}" as="row">
                         <d:molecule.tableRow attributes="{row -> f:mark.item(collection: 'desiderio_pricingcomparison_pricing_feature_items', format: 'array')}">
-                            <th scope="row" data-slot="table-head" class="pricing-comparison__feature-name">{row -> f:render.text(field: 'feature_name')}</th>
+                            <d:molecule.tableCell header="{true}" scope="row" class="pricing-comparison__feature-name">{row -> f:render.text(field: 'feature_name')}</d:molecule.tableCell>
                             <f:for each="{row.tier_values}" as="val">
                                 <d:molecule.tableCell class="pricing-comparison__cell" attributes="{val -> f:mark.item(collection: 'tier_values', format: 'array')}">{val -> f:render.text(field: 'value')}</d:molecule.tableCell>
                             </f:for>

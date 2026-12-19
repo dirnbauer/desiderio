@@ -633,25 +633,9 @@
 }
 
 .desiderio-header__search-input {
-    width: 100%;
-    min-width: 0;
     height: 2.25rem;
-    border: 1px solid var(--input);
-    border-radius: var(--radius);
+    padding-inline-end: 2.25rem;
     background-color: var(--background);
-    color: var(--foreground);
-    padding: 0 2.25rem 0 0.75rem;
-    font-size: 0.8125rem;
-    outline: none;
-}
-
-.desiderio-header__search-input::placeholder {
-    color: var(--muted-foreground);
-}
-
-.desiderio-header__search-input:focus-visible {
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
 }
 
 .desiderio-header__search-submit {
@@ -784,9 +768,11 @@
         white-space: nowrap;
     }
 
+    /* The menu is the main target of the phone header: a touch-sized box. */
     .desiderio-header__menu-toggle {
         display: inline-flex;
-        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
     }
 
     .desiderio-header__actions {

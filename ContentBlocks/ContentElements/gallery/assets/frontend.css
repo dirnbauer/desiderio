@@ -11,12 +11,9 @@
     margin-inline: auto;
 }
 .gallery__featured {
+    display: block;
     margin: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-md);
-    background: var(--card);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
+    padding: 0;
 }
 .gallery__featured-image {
     width: 100%;

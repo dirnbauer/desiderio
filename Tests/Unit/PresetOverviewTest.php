@@ -142,7 +142,7 @@ final class PresetOverviewTest extends TestCase
             self::assertStringContainsString($accent, $card[1], sprintf('The card of "%s" states another menu accent than a site on that preset renders.', $preset));
 
             self::assertSame(1, preg_match(
-                sprintf('/<d:molecule\.tableRow>\s*<th[^>]*>\s*<span class="preset-matrix__dot" data-shadcn-preset-sample="%s">(.*?)<\/d:molecule\.tableRow>/s', preg_quote($preset, '/')),
+                sprintf('/<d:molecule\.tableRow>\s*<d:molecule\.tableCell header="\{true\}" scope="row"[^>]*>\s*<span class="preset-matrix__dot" data-shadcn-preset-sample="%s">(.*?)<\/d:molecule\.tableRow>/s', preg_quote($preset, '/')),
                 $partial,
                 $row,
             ), $preset);

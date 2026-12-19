@@ -29,7 +29,7 @@
             carries the selection. Without JavaScript every tier stays visible
             as a card and the dialog button is hidden.
         </f:comment>
-        <div class="pricing-slider__body" data-d-pricing-slider>
+        <d:molecule.card class="pricing-slider__body" attributes="{data-d-pricing-slider: ''}">
             <div class="pricing-slider__control">
                 <label class="pricing-slider__label" for="pricing-slider-range-{data.uid}">{unitLabel -> f:format.trim()}</label>
                 <input id="pricing-slider-range-{data.uid}" type="range" class="pricing-slider__range" min="0" max="{tierCount - 1}" step="1" value="0" data-d-pricing-slider-range/>
@@ -76,7 +76,7 @@
                 </div>
                 <d:molecule.formRenderer persistenceIdentifier="EXT:desiderio/Resources/Private/Forms/DesiderioEstimate.form.yaml" record="{data}" class="pricing-slider__form"/>
             </dialog>
-        </div>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 </html>

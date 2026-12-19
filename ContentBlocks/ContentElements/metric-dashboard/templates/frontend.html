@@ -22,7 +22,7 @@
         <dl class="metric-dashboard__grid">
             <f:for each="{data.items}" as="item">
                 <f:variable name="metricTrend">{item.trend -> f:or(alternative: 'neutral')}</f:variable>
-                <div class="metric-dashboard__card"{item -> f:mark.item(collection: 'desiderio_metricdashboard_items')}>
+                <d:molecule.card class="metric-dashboard__card" attributes="{item -> f:mark.item(collection: 'desiderio_metricdashboard_items', format: 'array')}">
                     <dt class="metric-dashboard__label">{item -> f:render.text(field: 'label')}</dt>
                     <dd class="metric-dashboard__value">{item -> f:render.text(field: 'value')}</dd>
                     <f:if condition="{item.change}">
@@ -44,18 +44,14 @@
                             <span class="metric-dashboard__change-text">{item -> f:render.text(field: 'change')}</span>
                         </dd>
                     </f:if>
-                </div>
+                </d:molecule.card>
             </f:for>
         </dl>
 
         <f:if condition="{data.chart_data}">
             <f:variable name="chartSeriesLabel">{data.chart_series_label -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:metric.series.fallback\', default: \'Monthly recurring revenue\')}')}</f:variable>
             <f:variable name="chartUnit">{data.chart_unit -> f:or(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:metric.unit.fallback\', default: \'k USD\')}')}</f:variable>
-            <div class="metric-dashboard__chart"
-                 data-chart-data="{data.chart_data -> f:format.htmlspecialchars()}"
-                 data-chart-series-label="{chartSeriesLabel -> f:format.htmlspecialchars()}"
-                 data-chart-unit="{chartUnit -> f:format.htmlspecialchars()}"
-                 data-chart-id="metric-dash-{data.uid}">
+            <d:molecule.card class="metric-dashboard__chart" attributes="{data-chart-data: data.chart_data, data-chart-series-label: chartSeriesLabel, data-chart-unit: chartUnit, data-chart-id: 'metric-dash-{data.uid}'}">
                 <f:variable name="chartAriaSubject">{data.header -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:stats.aria\', default: \'Key statistics\')}')}</f:variable>
                 <div class="metric-dashboard__plot" role="img" tabindex="0" data-d-scroll-region aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:metric.chart.aria', arguments: {0: chartAriaSubject}, default: '{chartAriaSubject} trend over time')}">
                     <svg class="metric-dashboard__sparkline" id="metric-dash-{data.uid}" aria-hidden="true" focusable="false"></svg>
@@ -65,7 +61,7 @@
                     <span>{chartSeriesLabel}</span>
                     <span class="metric-dashboard__legend-unit">{chartUnit}</span>
                 </div>
-            </div>
+            </d:molecule.card>
         </f:if>
     </d:layout.container>
 </d:layout.section>

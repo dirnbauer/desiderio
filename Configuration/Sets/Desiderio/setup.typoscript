@@ -11,6 +11,14 @@ plugin.tx_form.settings.yamlConfigurations.1777100144 = EXT:desiderio/Configurat
 [ELSE]
 plugin.tx_form.settings.yamlConfigurations.1777100143 = EXT:desiderio/Configuration/Yaml/FriendlyCaptchaFallbackFormSetup.yaml
 [END]
+# The classes of every EXT:form control, generated from the registry recipes
+# (npm run shadcn:sync-fluid). Frontend of the Desiderio sites only: the form
+# editor and other themes keep their own rendering.
+plugin.tx_form.settings.yamlConfigurations.1777100145 = EXT:desiderio/Configuration/Yaml/FormControls.yaml
+
+# The core login form, rendered with the Desiderio components.
+plugin.tx_felogin_login.view.templateRootPaths.1777100145 = EXT:desiderio/Resources/Private/Extensions/Felogin/Templates/
+plugin.tx_felogin_login.view.partialRootPaths.1777100145 = EXT:desiderio/Resources/Private/Extensions/Felogin/Partials/
 
 lib.desiderioFormRenderer = USER
 lib.desiderioFormRenderer {

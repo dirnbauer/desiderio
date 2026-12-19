@@ -18,7 +18,7 @@
                 </d:layout.stack>
 
                 <f:if condition="{content.sidebar}">
-                    <aside class="min-w-0 border-t pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0" aria-label="News sidebar">
+                    <aside class="min-w-0 border-t pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0" aria-label="{f:translate(extensionName: 'desiderio', key: 'a11y.sidebar.news', default: 'More news')}">
                         <div class="lg:sticky lg:top-24">
                             <d:layout.stack gap="lg">
                                 <f:render.contentArea contentArea="{content.sidebar}"/>

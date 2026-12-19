@@ -8,12 +8,8 @@
     --chart-pie-5: var(--chart-5);
 }
 .chart-pie__card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow: var(--d-shadow-sm);
-    overflow: hidden;
+    display: block;
+    padding: 0;
 }
 .chart-pie__header {
     padding: var(--d-spacing-lg) var(--d-spacing-lg) 0;

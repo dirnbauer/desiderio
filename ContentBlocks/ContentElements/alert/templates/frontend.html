@@ -8,39 +8,27 @@
 
 <f:variable name="alertRole" value="{f:if(condition: '{data.variant} == \'destructive\'', then: 'alert', else: 'note')}"/>
 
-<f:variable name="alertInner">
-    <f:if condition="{data.icon}">
-        <span class="alert__icon" aria-hidden="true">
-            <d:atom.icon name="{data.icon}" size="lg"/>
-        </span>
-    </f:if>
-    <div class="alert__content">
-        <f:if condition="{data.header}">
-            <d:atom.typography tag="h2" variant="h2" class="alert__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
-        </f:if>
-        <div class="alert__description d-richtext">
-            {data -> f:render.text(field: 'description')}
-        </div>
-    </div>
-    <f:if condition="{data.show_close_button}">
-        <d:molecule.dismissButton class="alert__close" />
-    </f:if>
-</f:variable>
-
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="alert-section">
     <d:layout.container size="lg">
-        <f:if condition="{data.show_close_button}">
-            <f:then>
-                <div class="alert alert--{data.variant -> dv:fallback(alternative: 'default')}" role="{alertRole}" data-d-dismissible>
-                    {alertInner -> f:format.raw()}
+        <f:comment>The shared runtime (desiderio.js) removes the box when its close button is pressed.</f:comment>
+        <d:molecule.alert role="{alertRole}" class="alert alert--{data.variant -> dv:fallback(alternative: 'default')}" attributes="{data-d-dismissible: 'true'}">
+            <f:if condition="{data.icon}">
+                <span class="alert__icon" aria-hidden="true">
+                    <d:atom.icon name="{data.icon}" size="lg"/>
+                </span>
+            </f:if>
+            <div class="alert__content">
+                <f:if condition="{data.header}">
+                    <d:atom.typography tag="h2" variant="h2" class="alert__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
+                </f:if>
+                <div class="alert__description d-richtext">
+                    {data -> f:render.text(field: 'description')}
                 </div>
-            </f:then>
-            <f:else>
-                <div class="alert alert--{data.variant -> dv:fallback(alternative: 'default')}" role="{alertRole}">
-                    {alertInner -> f:format.raw()}
-                </div>
-            </f:else>
-        </f:if>
+            </div>
+            <f:if condition="{data.show_close_button}">
+                <d:molecule.dismissButton class="alert__close" />
+            </f:if>
+        </d:molecule.alert>
     </d:layout.container>
 </d:layout.section>
 

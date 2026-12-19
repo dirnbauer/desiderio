@@ -25,8 +25,8 @@ Desiderio is intentionally layered:
     Component layer
       Fluid 5 atoms, molecules, layouts, and organisms with typed arguments
 
-The component layer currently contains 20 atoms, 39 molecules, 4 layout
-primitives, and 4 site organisms (67 typed Fluid components in total). Content
+The component layer currently contains 19 atoms, 39 molecules, 4 layout
+primitives, and 4 site organisms (66 typed Fluid components in total). Content
 elements combine these components with semantic HTML and local styles.
 ``Tests/Unit/AtomicDesignConformanceTest`` checks the layer boundaries.
 

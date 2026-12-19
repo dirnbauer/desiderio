@@ -5,6 +5,7 @@
 <f:variable name="buttonDefaultClass"><d:atom.controlClass slot="buttonDefault" /></f:variable>
 
 <div data-slot="form-item" class="powermail_fieldwrap_{field.marker} {field.css}">
-    <f:form.submit value="{field.title}" class="{buttonDefaultClass -> f:format.trim()}" />
+    <f:form.submit value="{field.title}" data-slot="button" data-variant="default" data-size="default"
+                   class="{buttonDefaultClass -> f:format.trim()}" />
 </div>
 </html>

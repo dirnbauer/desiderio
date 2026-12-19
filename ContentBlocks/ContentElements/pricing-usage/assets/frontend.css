@@ -9,7 +9,15 @@
    neighbours. The surface takes the card radius and elevation of
    d:molecule.card; its colours stay. */
 .pricing-usage__item { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; }
-.pricing-usage__card { position: relative; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; min-width: 0; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: var(--d-spacing-lg); background: var(--card); color: var(--card-foreground); box-shadow: var(--d-surface-shadow); transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease), border-color var(--d-motion) var(--d-ease); }
+.pricing-usage__card {
+    position: relative;
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-width: 0;
+    padding: var(--d-spacing-lg);
+}
 .pricing-usage__title { grid-row: 1; font-size: var(--d-text-lg); font-weight: var(--d-weight-bold); }
 .pricing-usage__rate-row { grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--d-spacing-1); margin: var(--d-spacing-sm) 0 0; }
 .pricing-usage__rate { font-size: var(--d-text-2xl); font-weight: var(--d-weight-display); color: var(--primary); }
@@ -26,14 +34,13 @@
    the stretched layer would swallow the clicks meant for the inline editors. */
 ve-content-element .pricing-usage__link::after { content: none; }
 .pricing-usage__link:focus-visible { outline: none; }
-.pricing-usage__card:has(.pricing-usage__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.pricing-usage__card:has(.pricing-usage__link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
 .pricing-usage__arrow { transition: transform var(--d-motion-fast) var(--d-ease); }
 @media (hover: hover) and (pointer: fine) {
-    .pricing-usage__card:has(.pricing-usage__link:hover) {
-        transform: translateY(-2px);
-        border-color: color-mix(in oklab, var(--primary) 32%, var(--border));
-        box-shadow: var(--shadow-md, var(--d-surface-shadow));
-    }
+
     .pricing-usage__link:hover { text-decoration: underline; text-underline-offset: 0.22em; }
     .pricing-usage__link:hover .pricing-usage__arrow { transform: translateX(2px); }
 }

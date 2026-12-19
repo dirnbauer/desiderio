@@ -14,9 +14,12 @@
 }
 /* The surface takes the card radius and elevation of d:molecule.card; its
    colours stay. */
-.category-cards__card { position: relative; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: var(--d-spacing-lg); display: flex; flex-direction: column; background: var(--card); color: var(--card-foreground); box-shadow: var(--d-surface-shadow); transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease); }
-@media (hover: hover) and (pointer: fine) {
-    .category-cards__card:has(.category-cards__link:hover) { border-color: var(--d-link, var(--primary)); box-shadow: var(--d-shadow-sm); }
+.category-cards__card {
+    position: relative;
+    padding: var(--d-spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 .category-cards__header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--d-spacing-sm); }
 .category-cards__title { min-width: 0; font-size: var(--d-text-lg); font-weight: var(--d-weight-bold); line-height: var(--d-leading-snug); }
@@ -37,7 +40,10 @@ ve-content-element .category-cards__link::after { content: none; }
     .category-cards__link:hover .category-cards__link-arrow { transform: translateX(0.125rem); }
 }
 .category-cards__link:focus-visible { outline: none; }
-.category-cards__card:has(.category-cards__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.category-cards__card:has(.category-cards__link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
     .category-cards__card,
     .category-cards__link-arrow { transition: none; }

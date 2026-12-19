@@ -13,13 +13,6 @@
 .testimonial-grid__card {
     margin: 0;
     width: 100%;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
     padding: var(--d-spacing-lg);
     display: flex;
     flex-direction: column;

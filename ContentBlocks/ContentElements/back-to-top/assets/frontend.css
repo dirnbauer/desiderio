@@ -1,11 +1,8 @@
 .back-to-top {
     position: fixed; z-index: 100;
-    display: inline-flex; align-items: center; justify-content: center; gap: var(--d-spacing-xs);
     min-inline-size: 2.75rem; min-block-size: 2.75rem;
     padding: var(--d-spacing-sm);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--card); color: var(--foreground);
-    cursor: pointer; box-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 8%, transparent);
+    box-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 8%, transparent);
     /* Arrives with a short rise; `translate` (not `transform`) so the
        centred variant keeps its translateX(-50%). */
     transition:
@@ -13,10 +10,6 @@
         visibility var(--d-motion) var(--d-ease),
         translate var(--d-motion) var(--d-ease),
         background-color var(--d-motion-fast) var(--d-ease);
-}
-.back-to-top:focus-visible {
-    outline: 2px solid var(--d-ring);
-    outline-offset: 2px;
 }
 .back-to-top.is-hidden {
     opacity: 0;
@@ -28,7 +21,6 @@
 }
 .back-to-top__icon { transition: translate var(--d-motion-fast) var(--d-ease); }
 @media (hover: hover) and (pointer: fine) {
-    .back-to-top:hover { background: var(--muted); }
     .back-to-top:hover .back-to-top__icon { translate: 0 -2px; }
 }
 /* The safe-area term keeps the button clear of a phone's home indicator. */

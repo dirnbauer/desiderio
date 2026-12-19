@@ -37,16 +37,9 @@
     position: relative;
     display: flex;
     min-width: 0;
-    overflow: hidden;
     flex-direction: column;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
+    gap: 0;
+    padding: 0;
 }
 
 .awards__media {
@@ -120,12 +113,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .awards__item:has(.awards__title-link):hover {
-        box-shadow:
-            0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),
-            var(--d-shadow-md),
-            inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    }
 
     .awards__item:hover .awards__title-link {
         color: var(--d-link, var(--primary));
@@ -135,9 +122,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .awards__item:has(.awards__title-link):hover {
-        transform: translateY(-2px);
-    }
 
     .awards__item:has(.awards__title-link):hover .awards__media-image {
         transform: scale(1.03);

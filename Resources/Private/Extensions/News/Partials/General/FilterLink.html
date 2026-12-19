@@ -1,0 +1,24 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="href" type="string"/>
+<f:argument name="title" type="string"/>
+<f:argument name="icon" type="string"/>
+<f:argument name="count" type="integer"/>
+
+<d:atom.link href="{href}" title="{title}" variant="unstyled" class="inline-flex items-center gap-2 !no-underline">
+    <d:atom.badge variant="outline" class="h-7">
+        <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="{icon}"/></span>
+        <span>{title}</span>
+    </d:atom.badge>
+    <f:if condition="{count}">
+        <d:atom.badge variant="secondary">
+            <f:translate key="news.entries.count" extensionName="desiderio" arguments="{count: count}">{count} entries</f:translate>
+        </d:atom.badge>
+    </f:if>
+</d:atom.link>
+
+</html>

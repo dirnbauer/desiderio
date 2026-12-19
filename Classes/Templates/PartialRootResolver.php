@@ -35,6 +35,8 @@ final class PartialRootResolver
         // Blog comment form: TYPO3 Form Framework partials (BlogCommentFormFactory).
         'Resources/Private/Extensions/Blog/Partials/Form/' => ['local' => ['Extensions/Blog/Partials/Form'], 'external' => ['form' => 'Resources/Private/Frontend/Partials']],
         'Resources/Private/Extensions/Blog/' => ['local' => ['Extensions/Blog/Partials'], 'external' => ['blog' => 'Resources/Private/Partials']],
+        'Resources/Private/Extensions/Form/' => ['local' => ['Extensions/Form/Partials'], 'external' => ['form' => 'Resources/Private/Frontend/Partials']],
+        'Resources/Private/Extensions/Felogin/' => ['local' => ['Extensions/Felogin/Partials'], 'external' => ['felogin' => 'Resources/Private/Partials']],
         'Resources/Private/Extensions/Powermail/' => ['local' => ['Extensions/Powermail/Partials'], 'external' => ['powermail' => 'Resources/Private/Partials']],
         'Resources/Private/Solr/' => ['local' => ['Solr/Partials'], 'external' => ['solr' => 'Resources/Private/Partials']],
         'Resources/Private/Form/' => ['local' => ['Form/Partials', 'Form/CaptchaOverride/Partials'], 'external' => ['form' => 'Resources/Private/Frontend/Partials']],

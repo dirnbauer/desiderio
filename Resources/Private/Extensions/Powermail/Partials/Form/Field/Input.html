@@ -4,6 +4,7 @@
 <f:argument name="mail" type="object" optional="{true}" />
 
 <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:render partial="Form/FieldLabel" arguments="{field: field}" />
@@ -12,7 +13,9 @@
         property="{field.marker}"
         placeholder="{field.placeholder}"
         value="{vh:misc.prefillField(field: field, mail: mail)}"
-        class="{inputClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
+        data-slot="input"
+        aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+        class="{inputClass -> f:format.trim()} {errorClass}"
         autocomplete="{vh:string.autocomplete(field: field)}"
         additionalAttributes="{vh:validation.validationDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
         id="powermail_field_{field.marker}" />

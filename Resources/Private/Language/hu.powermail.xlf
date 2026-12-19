@@ -133,5 +133,11 @@
         <target>Adjon meg legfeljebb %s értéket.</target>
       </segment>
     </unit>
+    <unit id="captcha.image.alt">
+      <segment state="final">
+        <source>Image with the characters to type in</source>
+        <target>Kép a beírandó karakterekkel</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

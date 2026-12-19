@@ -1,5 +1,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -9,10 +10,12 @@
 
 <f:section name="Pagination">
     <nav class="solr-pagination" aria-label="{f:translate(key: 'solr.pagination.aria', domain: 'desiderio.labels')}">
+        <f:variable name="pageClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+        <f:variable name="currentClass"><d:atom.controlClass slot="buttonDefault" /></f:variable>
         <ul role="list" class="flex flex-wrap items-center gap-1">
             <f:if condition="{pagination.previousPageNumber}">
                 <li>
-                    <a class="solr-ajaxified inline-flex h-8 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px" href="{s:uri.paginate.resultPage(page: pagination.previousPageNumber)}" rel="prev" aria-label="{f:translate(key: 'solr.pagination.previous', domain: 'desiderio.labels', default: 'Go to previous page')}"><span aria-hidden="true">&laquo;</span></a>
+                    <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{s:uri.paginate.resultPage(page: pagination.previousPageNumber)}" rel="prev" aria-label="{f:translate(key: 'solr.pagination.previous', domain: 'desiderio.labels', default: 'Go to previous page')}"><span aria-hidden="true">&laquo;</span></a>
                 </li>
             </f:if>
 
@@ -23,18 +26,12 @@
             <f:for each="{pagination.allPageNumbers}" as="page">
                 <f:if condition="{page} == {currentPage}">
                     <f:then>
-                        <li><span class="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground" aria-current="page">{page}</span></li>
+                        <li><span class="min-w-8 {currentClass -> f:format.trim()}" aria-current="page">{page}</span></li>
                     </f:then>
                     <f:else>
                         <li>
-                            <f:if condition="{page} > 1">
-                                <f:then>
-                                    <a class="solr-ajaxified inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px" href="{s:uri.paginate.resultPage(page: page)}" aria-label="{f:translate(key: 'solr.pagination.page', domain: 'desiderio.labels', arguments: {page: page}, default: 'Go to page {page}')}">{page}</a>
-                                </f:then>
-                                <f:else>
-                                    <a class="solr-ajaxified inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px" href="{s:uri.paginate.resultPage()}" aria-label="{f:translate(key: 'solr.pagination.page', domain: 'desiderio.labels', arguments: {page: page}, default: 'Go to page {page}')}">{page}</a>
-                                </f:else>
-                            </f:if>
+                            <f:variable name="url" value="{f:if(condition: '{page} > 1', then: '{s:uri.paginate.resultPage(page: page)}', else: '{s:uri.paginate.resultPage()}')}" />
+                            <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{url}" aria-label="{f:translate(key: 'solr.pagination.page', domain: 'desiderio.labels', arguments: {page: page}, default: 'Go to page {page}')}">{page}</a>
                         </li>
                     </f:else>
                 </f:if>
@@ -46,7 +43,7 @@
 
             <f:if condition="{pagination.nextPageNumber}">
                 <li>
-                    <a class="solr-ajaxified inline-flex h-8 items-center justify-center rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:translate-y-px" href="{s:uri.paginate.resultPage(page: pagination.nextPageNumber)}" rel="next" aria-label="{f:translate(key: 'solr.pagination.next', domain: 'desiderio.labels', default: 'Go to next page')}"><span aria-hidden="true">&raquo;</span></a>
+                    <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{s:uri.paginate.resultPage(page: pagination.nextPageNumber)}" rel="next" aria-label="{f:translate(key: 'solr.pagination.next', domain: 'desiderio.labels', default: 'Go to next page')}"><span aria-hidden="true">&raquo;</span></a>
                 </li>
             </f:if>
         </ul>

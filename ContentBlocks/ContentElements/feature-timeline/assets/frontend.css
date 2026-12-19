@@ -88,24 +88,19 @@
     box-shadow: 0 0 0 var(--feature-timeline-dot-clearance) var(--background);
 }
 .feature-timeline__card {
+    display: block;
     position: relative;
     z-index: 1;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
     padding: var(--d-spacing-lg);
-    box-shadow: var(--d-surface-shadow, var(--d-shadow-sm, none));
-    transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
+    overflow: visible;
 }
-/* Offsets count from the padding box, 1px inside the card's border: the
-   chevron's centre lands on the card's outer edge, level with the dot's
-   centre, so both arms end on the border instead of poking into the card. */
+/* The chevron's centre sits on the card's outer edge, level with the dot's
+   centre, so both arms end on the ring instead of poking into the card. */
 .feature-timeline__card::before {
     content: '';
     position: absolute;
-    top: calc(var(--feature-timeline-marker-size) / 2 - 1px);
-    left: calc(var(--feature-timeline-chevron-size) / -2 - 1px);
+    top: calc(var(--feature-timeline-marker-size) / 2);
+    left: calc(var(--feature-timeline-chevron-size) / -2);
     width: var(--feature-timeline-chevron-size);
     height: var(--feature-timeline-chevron-size);
     border-left: 1px solid var(--border);
@@ -117,8 +112,7 @@
 }
 /* Focus-visible ring: keyboard focus on anything inside an item (richtext
    links) rings its card and highlights the step marker. */
-.feature-timeline__item:has(:focus-visible) .feature-timeline__card {
-    border-color: var(--ring);
+.desiderio-section .feature-timeline__item:has(:focus-visible) [data-slot="card"].feature-timeline__card {
     box-shadow: 0 0 0 var(--d-ring-width, 2px) color-mix(in oklab, var(--ring) 50%, transparent);
 }
 .feature-timeline__item:has(:focus-visible) .feature-timeline__card::before {

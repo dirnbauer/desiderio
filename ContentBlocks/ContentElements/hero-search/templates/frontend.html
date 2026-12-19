@@ -20,7 +20,7 @@
             </f:if>
             <form class="hero-search__form" action="{searchFormAction}" method="get" role="search">
                 <label class="sr-only" for="hero-search-input-{data.uid}">{data.placeholder -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}</label>
-                <d:atom.searchInput id="hero-search-input-{data.uid}" placeholder="{data.placeholder -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}" class="hero-search__input"/>
+                <d:atom.input type="search" name="q" id="hero-search-input-{data.uid}" placeholder="{data.placeholder -> dv:fallback(alternative: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.label\', default: \'Search\')}')}" class="hero-search__input" attributes="{enterkeyhint: 'search'}" />
                 <d:atom.button type="submit" size="lg">
                     <d:atom.icon name="search" />
                     <span>{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.search.submit', default: 'Search')}</span>

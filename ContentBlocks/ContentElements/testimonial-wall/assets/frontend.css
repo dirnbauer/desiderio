@@ -8,14 +8,8 @@
 /* The card wears the surface of d:molecule.card (22-modern-base.css): the
    shared radius, a hairline ring and the preset's surface shadow. */
 .testimonial-wall__card {
+    display: block;
     break-inside: avoid;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
     padding: var(--d-spacing-lg);
     margin: 0;
 }
@@ -23,7 +17,9 @@
    a top margin at a column break, so every column starts flush, and no card
    leaves a margin below the wall (a bottom margin survived in some column
    counts and not in others). */
-.testimonial-wall__card + .testimonial-wall__card { margin-block-start: var(--d-spacing-lg); }
+.testimonial-wall__card + .testimonial-wall__card {
+    margin-block-start: var(--d-spacing-lg);
+}
 .testimonial-wall__figure { margin: 0; }
 .testimonial-wall__quote { margin: 0 0 var(--d-spacing-md); font-style: italic; line-height: var(--d-leading-relaxed); }
 /* Typographic quotation marks in the page language (open-quote follows the

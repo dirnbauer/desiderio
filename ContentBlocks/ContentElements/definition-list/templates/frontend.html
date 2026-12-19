@@ -14,10 +14,18 @@
 
         <dl class="definition-list definition-list--{data.shadcn_layout -> dv:fallback(alternative: 'stacked')}">
             <f:for each="{data.items}" as="item">
-                <div class="definition-list__entry"{item -> f:mark.item(collection: 'desiderio_definitionlist_items')}>
+                <f:variable name="entry">
                     <dt class="definition-list__term">{item -> f:render.text(field: 'term')}</dt>
                     <dd class="definition-list__definition">{item -> f:render.text(field: 'definition')}</dd>
-                </div>
+                </f:variable>
+                <f:if condition="{data.shadcn_layout} == 'grid'">
+                    <f:then>
+                        <d:molecule.card class="definition-list__entry" attributes="{item -> f:mark.item(collection: 'desiderio_definitionlist_items', format: 'array')}">{entry -> f:format.raw()}</d:molecule.card>
+                    </f:then>
+                    <f:else>
+                        <div class="definition-list__entry"{item -> f:mark.item(collection: 'desiderio_definitionlist_items')}>{entry -> f:format.raw()}</div>
+                    </f:else>
+                </f:if>
             </f:for>
         </dl>
     </d:layout.container>

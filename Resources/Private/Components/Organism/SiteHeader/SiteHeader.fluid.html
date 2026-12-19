@@ -191,36 +191,45 @@
                             <f:translate extensionName="desiderio" key="search.label">Search</f:translate>
                         </label>
                         <div class="desiderio-header__search-field">
-                            <input
+                            <d:atom.input
+                                type="search"
                                 id="desiderio-header-search"
                                 class="desiderio-header__search-input"
-                                type="search"
                                 name="{site.configuration.settings.desiderio.search.queryParameter -> f:or(alternative: 'q')}"
                                 placeholder="{f:translate(extensionName: 'desiderio', key: 'search.placeholder', default: 'Search')}"
-                                autocomplete="off"
-                                tabindex="-1"
-                                data-d-solr-suggest
-                                data-d-solr-type-label-pages="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.pages', default: 'Pages')}"
-                                data-d-solr-type-label-news="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.news', default: 'News')}"
-                                data-d-solr-type-label-addresses="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.addresses', default: 'Addresses')}"
-                                data-d-solr-type-label-skills="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.skills', default: 'Skills')}"
+                                attributes="{
+                                    autocomplete: 'off',
+                                    tabindex: '-1',
+                                    data-d-solr-suggest: '',
+                                    data-d-solr-type-label-pages: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.pages\', default: \'Pages\')}',
+                                    data-d-solr-type-label-news: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.news\', default: \'News\')}',
+                                    data-d-solr-type-label-addresses: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.addresses\', default: \'Addresses\')}',
+                                    data-d-solr-type-label-skills: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.skills\', default: \'Skills\')}'
+                                }"
                             />
-                            <button class="desiderio-header__search-submit btn btn--ghost btn--icon" type="submit" aria-label="{f:translate(extensionName: 'desiderio', key: 'search.submit', default: 'Search')}" title="{f:translate(extensionName: 'desiderio', key: 'search.submit', default: 'Search')}">
+                            <d:atom.button type="submit" variant="ghost" size="icon" class="desiderio-header__search-submit" attributes="{aria-label: '{f:translate(extensionName: \'desiderio\', key: \'search.submit\', default: \'Search\')}', title: '{f:translate(extensionName: \'desiderio\', key: \'search.submit\', default: \'Search\')}'}">
                                 <d:atom.icon name="search" size="sm"/>
-                            </button>
+                            </d:atom.button>
                         </div>
-                        <button
-                            type="button"
-                            class="desiderio-header__search-trigger btn btn--ghost btn--icon"
-                            data-d-header-search-toggle
-                            aria-expanded="false"
-                            aria-controls="desiderio-header-search"
-                            aria-label="{f:translate(extensionName: 'desiderio', key: 'search.label', default: 'Search')}"
-                            title="{f:translate(extensionName: 'desiderio', key: 'search.label', default: 'Search')}"
-                        >
+                        <d:atom.button type="button" variant="ghost" size="icon" class="desiderio-header__search-trigger" attributes="{data-d-header-search-toggle: '', aria-expanded: 'false', aria-controls: 'desiderio-header-search', aria-label: '{f:translate(extensionName: \'desiderio\', key: \'search.label\', default: \'Search\')}', title: '{f:translate(extensionName: \'desiderio\', key: \'search.label\', default: \'Search\')}'}">
                             <d:atom.icon name="search" size="sm"/>
-                        </button>
+                        </d:atom.button>
                     </form>
+                </f:if>
+
+                <f:if condition="{site.configuration.settings.desiderio.login.pageId}">
+                    <f:variable name="accountLink" value="t3://page?uid={site.configuration.settings.desiderio.login.pageId}"/>
+                    <f:variable name="accountLabel" value="{f:translate(extensionName: 'desiderio', key: 'login.open', default: 'Log in')}"/>
+                    <f:security.ifAuthenticated>
+                        <f:variable name="accountLabel" value="{f:translate(extensionName: 'desiderio', key: 'login.account', default: 'My account')}"/>
+                        <f:variable name="memberLink" value="t3://page?uid={site.configuration.settings.desiderio.login.memberPageId}"/>
+                        <f:if condition="{site.configuration.settings.desiderio.login.memberPageId} && {f:uri.typolink(parameter: memberLink)}">
+                            <f:variable name="accountLink" value="{memberLink}"/>
+                        </f:if>
+                    </f:security.ifAuthenticated>
+                    <d:atom.button variant="ghost" size="icon" typolink="{accountLink}" attributes="{aria-label: accountLabel, title: accountLabel}">
+                        <d:atom.icon name="user" size="sm"/>
+                    </d:atom.button>
                 </f:if>
 
                 <f:if condition="{site.configuration.settings.desiderio.theme.darkModeToggle}">
@@ -313,9 +322,9 @@
                     </f:for>
                 </f:if>
 
-                <button type="button" class="desiderio-header__menu-toggle btn btn--ghost btn--icon" data-d-menu-toggle data-d-menu-target="#desiderio-main-nav" aria-expanded="false" aria-controls="desiderio-main-nav" aria-label="{f:translate(extensionName: 'desiderio', key: 'a11y.menu.toggle', default: 'Toggle menu')}">
+                <d:atom.button type="button" variant="ghost" size="icon" class="desiderio-header__menu-toggle" attributes="{data-d-menu-toggle: '', data-d-menu-target: '#desiderio-main-nav', aria-expanded: 'false', aria-controls: 'desiderio-main-nav', aria-label: '{f:translate(extensionName: \'desiderio\', key: \'a11y.menu.toggle\', default: \'Toggle menu\')}'}">
                     <d:atom.icon name="menu" size="sm"/>
-                </button>
+                </d:atom.button>
             </div>
         </div>
     </d:layout.container>

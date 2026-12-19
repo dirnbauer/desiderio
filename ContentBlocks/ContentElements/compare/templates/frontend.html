@@ -22,7 +22,7 @@
         </f:if>
 
         <div class="compare__grid">
-            <article class="compare__panel">
+            <d:molecule.card tag="article" class="compare__panel">
                 <f:if condition="{data.left_title}">
                     <d:atom.typography tag="h3" variant="h3" class="compare__title">{data -> f:render.text(field: 'left_title')}</d:atom.typography>
                 </f:if>
@@ -43,9 +43,9 @@
                         <d:atom.button typolink="{data.left_button_link}" variant="outline" class="compare__button">{data -> f:render.text(field: 'left_button_text')}</d:atom.button>{data -> f:render.link(field: 'left_button_link')}
                     </d:molecule.actionGroup>
                 </f:if>
-            </article>
+            </d:molecule.card>
 
-            <article class="compare__panel compare__panel--accent">
+            <d:molecule.card tag="article" class="compare__panel compare__panel--accent">
                 <f:if condition="{data.right_badge}">
                     <d:atom.badge variant="default" class="compare__badge">{data -> f:render.text(field: 'right_badge')}</d:atom.badge>
                 </f:if>
@@ -69,7 +69,7 @@
                         <d:atom.button typolink="{data.right_button_link}" variant="default" class="compare__button">{data -> f:render.text(field: 'right_button_text')}</d:atom.button>{data -> f:render.link(field: 'right_button_link')}
                     </d:molecule.actionGroup>
                 </f:if>
-            </article>
+            </d:molecule.card>
         </div>
     </d:layout.container>
 </d:layout.section>

@@ -13,7 +13,7 @@
         </f:if>
         <div class="stat-cards__grid stat-cards__grid--cols-{data.columns -> dv:fallback(alternative: '4')}">
             <f:for each="{data.items}" as="item">
-                <article class="stat-cards__item" data-astro-reveal="slide-up" data-astro-tilt="2"{item -> f:mark.item(collection: 'desiderio_statcards_items')}>
+                <d:molecule.card tag="article" class="stat-cards__item" attributes="{item -> f:mark.item(collection: 'desiderio_statcards_items', format: 'array') -> f:merge(with: {data-astro-reveal: 'slide-up', data-astro-tilt: '2'})}">
                     <dl class="stat-cards__dl">
                         <dt class="stat-cards__label">{item -> f:render.text(field: 'label')}</dt>
                         <dd class="stat-cards__value" data-astro-counter>{item -> f:render.text(field: 'value')}</dd>
@@ -38,7 +38,7 @@
                             {item -> f:render.text(field: 'change')}
                         </p>
                     </f:if>
-                </article>
+                </d:molecule.card>
             </f:for>
         </div>
     </d:layout.container>

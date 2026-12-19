@@ -381,7 +381,7 @@
   line-height: var(--d-powermail-meta-leading);
 }
 
-.d-powermail :where([data-slot="card-content"], [data-slot="field-label"], [data-slot="field-legend"], [data-slot="label"], .d-shadcn-control) {
+.d-powermail :where([data-slot="card-content"], [data-slot="field-label"], [data-slot="field-legend"], [data-slot="label"], [data-slot="button"], .d-shadcn-control) {
   font-size: var(--d-powermail-body-size);
   line-height: var(--d-powermail-body-leading);
 }

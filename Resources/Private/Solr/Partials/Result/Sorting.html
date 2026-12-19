@@ -9,7 +9,8 @@
 
 <f:section name="Sorting">
     <details id="tx-solr-sorting" class="group/sorting relative">
-        <summary class="inline-flex h-10 cursor-pointer list-none items-center justify-center gap-2 rounded-lg bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 focus-visible:bg-secondary/80 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring active:bg-secondary/80 [&::-webkit-details-marker]:hidden">
+        <f:variable name="sortClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+        <summary class="{sortClass -> f:format.trim()} cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <f:translate key="solr.sortBy" domain="desiderio.labels">Sort by</f:translate>
             <span class="transition-transform group-open/sorting:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm" /></span>
         </summary>
@@ -20,21 +21,22 @@
             colour and menu accent like the header's menus.
         </f:comment>
         <div class="d-menu-surface d-menu-popover absolute left-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden p-1 sm:right-0 sm:left-auto">
+            <f:variable name="rowClass" value="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors" />
             <f:for each="{resultSet.sortings}" as="sorting">
                 <f:if condition="{sorting.isResetOption}">
                     <f:then>
-                        <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors {f:if(condition: '{sorting.selected}', then: 'is-current')}" href="{s:uri.sorting.removeSorting()}">{sorting.label}</a>
+                        <d:atom.link variant="unstyled" class="{rowClass} {f:if(condition: '{sorting.selected}', then: 'is-current')}" href="{s:uri.sorting.removeSorting()}">{sorting.label}</d:atom.link>
                     </f:then>
                     <f:else>
                         <f:if condition="{sorting.selected}">
                             <f:then>
-                                <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors is-current font-medium" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.oppositeDirection)}" aria-current="true">
+                                <d:atom.link variant="unstyled" class="{rowClass} is-current font-medium" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.oppositeDirection)}" attributes="{aria-current: 'true'}">
                                     <span>{sorting.label}</span>
                                     <span aria-hidden="true">{f:if(condition: '{sorting.isAscDirection}', then: 'asc', else: 'desc')}</span>
-                                </a>
+                                </d:atom.link>
                             </f:then>
                             <f:else>
-                                <a class="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}">{sorting.label}</a>
+                                <d:atom.link variant="unstyled" class="{rowClass}" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}">{sorting.label}</d:atom.link>
                             </f:else>
                         </f:if>
                     </f:else>

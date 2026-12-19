@@ -20,7 +20,7 @@
 
         <div class="press-mentions__grid">
             <f:for each="{data.mentions}" as="mention">
-                <article class="press-mentions__item"{mention -> f:mark.item(collection: 'desiderio_pressmentions_mentions')}>
+                <d:molecule.card tag="article" class="press-mentions__item" attributes="{mention -> f:mark.item(collection: 'desiderio_pressmentions_mentions', format: 'array')}">
                     <f:if condition="{mention.logo}">
                         <div class="press-mentions__logo">
                             <f:for each="{mention.logo}" as="fileReference">
@@ -44,7 +44,7 @@
                             <span class="sr-only">{mention -> f:render.text(field: 'publication')}</span>
                         </d:atom.link>
                     </f:if>
-                </article>
+                </d:molecule.card>
             </f:for>
         </div>
     </d:layout.container>

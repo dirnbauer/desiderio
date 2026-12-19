@@ -6,26 +6,35 @@
 
 <f:asset.css identifier="d-quote" href="{cb:assetPath()}/frontend.css"/>
 
+<f:variable name="quoteInner">
+    <span class="quote__mark-box" aria-hidden="true"><d:atom.icon name="quote" size="default" class="quote__mark" /></span>
+    <blockquote class="quote__text">
+        <p>{data -> f:render.text(field: 'quote_text')}</p>
+    </blockquote>
+    <f:if condition="{data.author}">
+        <figcaption class="quote__attribution">
+            <span class="quote__author">{data -> f:render.text(field: 'author')}</span>
+            <f:if condition="{data.role}">
+                <span class="quote__role">{data -> f:render.text(field: 'role')}</span>
+            </f:if>
+        </figcaption>
+    </f:if>
+</f:variable>
+
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="quote-section">
     <d:layout.container size="md">
         <f:if condition="{data.header}">
             <d:atom.typography tag="h2" variant="h2" class="quote-section__headline">{data -> f:render.text(field: 'header')}</d:atom.typography>
         </f:if>
 
-        <figure class="quote quote--{data.variant -> dv:fallback(alternative: 'bordered')}">
-            <span class="quote__mark-box" aria-hidden="true"><d:atom.icon name="quote" size="default" class="quote__mark" /></span>
-            <blockquote class="quote__text">
-                <p>{data -> f:render.text(field: 'quote_text')}</p>
-            </blockquote>
-            <f:if condition="{data.author}">
-                <figcaption class="quote__attribution">
-                    <span class="quote__author">{data -> f:render.text(field: 'author')}</span>
-                    <f:if condition="{data.role}">
-                        <span class="quote__role">{data -> f:render.text(field: 'role')}</span>
-                    </f:if>
-                </figcaption>
-            </f:if>
-        </figure>
+        <f:if condition="{data.variant} == 'card'">
+            <f:then>
+                <d:molecule.card tag="figure" class="quote quote--card">{quoteInner -> f:format.raw()}</d:molecule.card>
+            </f:then>
+            <f:else>
+                <figure class="quote quote--{data.variant -> dv:fallback(alternative: 'bordered')}">{quoteInner -> f:format.raw()}</figure>
+            </f:else>
+        </f:if>
     </d:layout.container>
 </d:layout.section>
 

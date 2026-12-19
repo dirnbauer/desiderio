@@ -28,20 +28,9 @@
     height: 100%;
     min-width: 0;
     padding: var(--d-spacing-lg) var(--d-spacing-md);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    transition: border-color var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
 }
 /* Only a partner with a link answers the pointer: the card is that link's
    hit area (see .partner-grid__link::after). */
-@media (hover: hover) and (pointer: fine) {
-    .partner-grid__item:has(.partner-grid__link):hover {
-        border-color: var(--primary);
-        box-shadow: var(--d-shadow-sm);
-    }
-}
 .partner-grid__logo-wrap {
     width: 100%;
     height: 80px;
@@ -59,7 +48,9 @@
    as a column of tall cards. */
 @media (max-width: 640px) {
     .partner-grid__items { gap: var(--d-spacing-sm); }
-    .partner-grid__item { padding: var(--d-spacing-md) var(--d-spacing-sm); }
+    .partner-grid__item {
+        padding: var(--d-spacing-md) var(--d-spacing-sm);
+    }
     .partner-grid__logo-wrap { height: 64px; margin-block-end: var(--d-spacing-xs); }
 }
 /* Logos are full-colour files shown greyscale and muted at rest; pointing

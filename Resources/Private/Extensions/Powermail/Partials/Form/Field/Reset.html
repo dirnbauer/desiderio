@@ -2,9 +2,7 @@
 <f:argument name="field" type="object" />
 <f:argument name="settings" type="array" optional="{true}" />
 
-<f:variable name="buttonOutlineClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
-
 <div data-slot="form-item" class="powermail_fieldwrap_{field.marker} {field.css}">
-    <input type="reset" value="{field.title}" class="powermail_reset {buttonOutlineClass -> f:format.trim()}" />
+    <d:atom.button type="reset" variant="outline" class="powermail_reset">{field.title}</d:atom.button>
 </div>
 </html>

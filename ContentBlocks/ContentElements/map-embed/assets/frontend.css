@@ -37,12 +37,8 @@
 .map-embed__card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    overflow: hidden;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-shadow-lg);
+    gap: 0;
+    padding: 0;
 }
 
 @media (min-width: 768px) {

@@ -5,16 +5,14 @@
 >
 <f:argument name="flashMessageClass" type="string" optional="{true}" default="" />
 
-<f:variable name="defaultFlashMessageClass"><d:atom.controlClass slot="flashDestructive" /></f:variable>
-
 <f:flashMessages queueIdentifier="extbase.flashmessages.tx_powermail_pi1" as="flashMessages">
     <f:for each="{flashMessages}" as="flashMessage">
-        <div class="{f:if(condition: flashMessageClass, then: flashMessageClass, else: defaultFlashMessageClass)}" role="alert">
+        <d:molecule.alert variant="destructive" class="{flashMessageClass}">
             <f:if condition="{flashMessage.title}">
-                <p class="font-medium">{flashMessage.title}</p>
+                <d:molecule.alertTitle>{flashMessage.title}</d:molecule.alertTitle>
             </f:if>
-            <p>{flashMessage.message}</p>
-        </div>
+            <d:molecule.alertDescription>{flashMessage.message}</d:molecule.alertDescription>
+        </d:molecule.alert>
     </f:for>
 </f:flashMessages>
 </html>

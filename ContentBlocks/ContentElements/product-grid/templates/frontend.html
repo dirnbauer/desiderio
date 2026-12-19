@@ -9,7 +9,7 @@
 <f:section name="products">
     <div class="product-grid__items product-grid__items--cols-{data.columns -> dv:fallback(alternative: '3')}">
         <f:for each="{data.products}" as="product">
-            <article class="product-grid__card"{product -> f:mark.item(collection: 'desiderio_productgrid_products')}>
+            <d:molecule.card tag="article" class="product-grid__card" attributes="{product -> f:mark.item(collection: 'desiderio_productgrid_products', format: 'array')}">
                 <f:if condition="{product.image}">
                     <div class="product-grid__media">
                         <f:for each="{product.image}" as="fileReference">
@@ -30,7 +30,7 @@
                         </d:atom.link>
                     </f:if>
                 </div>
-            </article>
+            </d:molecule.card>
         </f:for>
     </div>
 </f:section>

@@ -11,7 +11,7 @@
 <f:form.validationResults>
     <f:if condition="{validationResults.flattenedErrors}">
         <nav class="mb-6 {alertDestructiveClass -> f:format.trim()}" aria-label="{f:translate(key: 'validationerror_container_label', extensionName: 'Powermail')}" role="alert" data-powermail-server-error-summary>
-            <h3 class="mb-2 font-medium text-[var(--d-danger-text)]"><f:translate key="validationerror_title" extensionName="Powermail" /></h3>
+            <d:atom.typography tag="h3" variant="small" class="mb-2"><f:translate key="validationerror_title" extensionName="Powermail" /></d:atom.typography>
             <ol class="list-decimal space-y-1 ps-4">
                 <f:for each="{validationResults.flattenedErrors}" as="errors">
                     <f:for each="{errors}" as="singleError">
@@ -23,9 +23,9 @@
                                 </f:then>
                                 <f:else>
                                     <f:if condition="{singleError.arguments.marker}">
-                                        <a class="underline underline-offset-4" href="#powermail_field_{singleError.arguments.marker}">
+                        <d:atom.link variant="underline" href="#powermail_field_{singleError.arguments.marker}">
                                             <vh:getter.getFieldPropertyFromMarkerAndForm marker="{singleError.arguments.marker}" form="{form}" property="title" />
-                                        </a>
+                        </d:atom.link>
                                         <ul class="mt-1 list-disc space-y-1 ps-4 text-muted-foreground">
                                             <li>
                                                 <f:if condition="{vh:getter.getFieldPropertyFromMarkerAndForm(marker: singleError.arguments.marker, form: form, property: 'mandatory_text')} !== ''">

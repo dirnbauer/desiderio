@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<d:layout.stack gap="lg" class="desiderio-form mt-8 w-full max-w-2xl">
+    <f:if condition="{settings.status_header} || {settings.status_message}">
+        <f:render partial="Message" arguments="{key: 'status', settings: settings}" />
+    </f:if>
+    <p><f:translate domain="felogin.messages" key="username" />: <strong>{user.username}</strong></p>
+
+    <f:comment>The form goes to the page for logged-out visitors: a protected page could not answer it any more.</f:comment>
+    <f:form action="login" pageUid="{f:if(condition: settings.redirectPageLogout, then: settings.redirectPageLogout, else: '')}" target="_top" fieldNamePrefix="">
+        <d:molecule.actionGroup>
+            <d:atom.button type="submit" variant="outline"><f:translate domain="felogin.messages" key="logout" /></d:atom.button>
+        </d:molecule.actionGroup>
+        <f:form.hidden name="logintype" value="logout" />
+        <f:if condition="{noRedirect}"><f:form.hidden name="noredirect" value="1" /></f:if>
+    </f:form>
+</d:layout.stack>
+</html>

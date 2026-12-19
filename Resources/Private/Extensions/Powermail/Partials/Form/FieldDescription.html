@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -12,6 +13,8 @@
     forms on one page that share a marker (email) keep their texts apart.
 </f:comment>
 <f:if condition="{field.description}">
-    <p id="{di:powermail.descriptionId(field: field)}" data-slot="field-description" class="text-xs leading-normal text-muted-foreground">{field.description}</p>
+    <p id="{di:powermail.descriptionId(field: field)}" data-slot="field-description">
+        <d:atom.typography tag="span" variant="muted">{field.description}</d:atom.typography>
+    </p>
 </f:if>
 </html>

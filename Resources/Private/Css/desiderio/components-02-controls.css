@@ -140,7 +140,9 @@
 }
 
 /* ==========================================================================
-   2.1 TYPO3 Form Framework bridge (.desiderio-form)
+   2.1 TYPO3 Form Framework (.desiderio-form)
+   Layout, hints and errors only. The controls take their classes from the
+   registry recipes: Configuration/Yaml/FormControls.yaml, generated.
    ========================================================================== */
 
 .desiderio-form form {
@@ -155,9 +157,12 @@
   margin: 0;
 }
 
-.desiderio-form .form-label,
+.desiderio-form .form-label {
+  column-gap: 0;
+}
+
 .desiderio-form legend {
-  margin: 0;
+  margin: 0 0 var(--d-spacing-xs, 0.5rem);
   color: var(--foreground);
   font-size: var(--d-text-sm, 0.875rem);
   font-weight: 500;
@@ -169,63 +174,9 @@
   margin-inline-start: 0.125rem;
 }
 
-.desiderio-form .form-control,
-.desiderio-form .form-select,
 .desiderio-form textarea {
-  width: 100%;
-  min-height: 2.5rem;
-  border: 1px solid var(--input);
-  border-radius: var(--radius);
-  background: var(--background);
-  color: var(--foreground);
-  padding: 0.625rem 0.75rem;
-  font: inherit;
-  font-size: var(--d-text-sm, 0.875rem);
-  line-height: 1.4;
-  outline: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
-
-.desiderio-form textarea.form-control {
   min-height: 7rem;
   resize: vertical;
-}
-
-.desiderio-form .form-control::placeholder,
-.desiderio-form textarea::placeholder {
-  color: var(--muted-foreground);
-}
-
-.desiderio-form .form-control:focus,
-.desiderio-form .form-select:focus,
-.desiderio-form textarea:focus,
-.desiderio-form .form-control:focus-visible,
-.desiderio-form .form-select:focus-visible,
-.desiderio-form textarea:focus-visible {
-  /* The edge turns to the ring colour, as on every other control: the old
-     24% halo on an unchanged edge was all but invisible (WCAG 2.4.7). */
-  border-color: var(--ring);
-  box-shadow: 0 0 0 var(--d-ring-width, 3px) color-mix(in oklch, var(--ring) 50%, transparent);
-}
-
-.desiderio-form .form-check,
-.desiderio-form .form-check-wrapping-label {
-  display: flex;
-  align-items: center;
-  gap: var(--d-spacing-xs, 0.5rem);
-}
-
-.desiderio-form .form-check-input {
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-  accent-color: var(--foreground);
-}
-
-.desiderio-form .form-check-input:checked {
-  border-color: var(--foreground);
-  background-color: var(--foreground);
-  color: var(--background);
 }
 
 .desiderio-form .actions,
@@ -234,100 +185,6 @@
   flex-wrap: wrap;
   gap: var(--d-spacing-sm, 0.75rem);
   margin: 0;
-}
-
-.desiderio-form .btn,
-.desiderio-form .btn-primary,
-.desiderio-form .btn-outline-primary {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-width: 0;
-  height: var(--d-control-h, 2.25rem);
-  min-height: var(--d-control-h, 2.25rem);
-  border: 1px solid transparent;
-  /* --d-radius-md, never Tailwind's --radius-md: the Tailwind theme vars
-     resolve against :root's --radius, so body[data-radius] overrides can't
-     reach them. The --d-radius-* scale is declared on body and re-cascades. */
-  border-radius: var(--d-radius-md);
-  background-clip: padding-box;
-  padding-inline: var(--d-control-px, 0.75rem);
-  padding-block: 0;
-  font-size: var(--d-control-text, 0.875rem);
-  font-weight: 500;
-  line-height: var(--d-control-leading, 1.25rem);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  outline: none;
-  user-select: none;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease, transform 150ms ease;
-}
-
-.desiderio-form .btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-}
-
-.desiderio-form .btn-primary:hover {
-  background-color: var(--d-primary-hover);
-}
-
-.desiderio-form .btn-primary:active {
-  transform: translateY(1px);
-}
-
-.desiderio-form .btn-outline-primary {
-  border-color: var(--d-input-subtle);
-  background-color: var(--background);
-  color: var(--foreground);
-}
-
-.desiderio-form .btn-outline-primary:hover {
-  background-color: var(--muted);
-  color: var(--foreground);
-}
-
-.desiderio-form .btn:focus-visible,
-.desiderio-form .btn-primary:focus-visible,
-.desiderio-form .btn-outline-primary:focus-visible {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 var(--d-ring-width, 3px) color-mix(in oklch, var(--ring) 50%, transparent);
-}
-
-.desiderio-form .btn:disabled,
-.desiderio-form .btn-primary:disabled,
-.desiderio-form .btn-outline-primary:disabled {
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.desiderio-form .is-invalid .form-control,
-.desiderio-form .is-invalid .form-select,
-.desiderio-form .is-invalid textarea,
-.desiderio-form .form-control[aria-invalid="true"],
-.desiderio-form .form-select[aria-invalid="true"],
-.desiderio-form textarea[aria-invalid="true"],
-.desiderio-form .form-control.is-invalid,
-.desiderio-form .form-select.is-invalid,
-.desiderio-form textarea.is-invalid {
-  border-color: var(--destructive);
-}
-
-.desiderio-form .form-check-input[aria-invalid="true"],
-.desiderio-form .form-check-input.is-invalid,
-.desiderio-form .is-invalid .form-check-input {
-  border-color: var(--destructive);
-  accent-color: var(--destructive);
-}
-
-.desiderio-form .form-check-input[aria-invalid="true"]:checked,
-.desiderio-form .form-check-input.is-invalid:checked,
-.desiderio-form .is-invalid .form-check-input:checked {
-  border-color: var(--destructive);
-  background-color: var(--destructive);
 }
 
 .desiderio-form .invalid-feedback {
@@ -398,66 +255,20 @@
 }
 
 /* ==========================================================================
-   2.2 Powermail shadcn bridge (.d-powermail)
+   2.2 Powermail and EXT:form: one type scale
+   Colours, borders, focus and error states come from the control recipes.
    ========================================================================== */
 
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control) {
-  border-color: var(--input);
-}
-
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control):focus,
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control):focus-visible {
-  border-color: var(--input);
-}
-
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control)[aria-invalid="true"],
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control).border-destructive,
-.d-powermail :where(input.d-shadcn-control, textarea.d-shadcn-control, select.d-shadcn-control).powermail_field_error {
-  border-color: var(--destructive);
-}
-
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control) {
-  accent-color: var(--foreground);
-}
-
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control):checked {
-  border-color: var(--foreground);
-  background-color: var(--foreground);
-  color: var(--background);
-}
-
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control)[aria-invalid="true"],
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control).border-destructive,
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control).powermail_field_error {
-  border-color: var(--destructive);
-}
-
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control)[aria-invalid="true"]:checked,
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control).border-destructive:checked,
-.d-powermail :where(input[type="checkbox"].d-shadcn-control, input[type="radio"].d-shadcn-control).powermail_field_error:checked {
-  border-color: var(--destructive);
-  background-color: var(--destructive);
-}
-
-.d-powermail input[type="checkbox"].d-shadcn-control:checked + svg {
-  color: var(--background);
-}
-
-.d-powermail input[type="radio"].d-shadcn-control:checked + span {
-  background-color: var(--background);
-}
-
-/* === Powermail form polish: step circles, control contrast, type scale ===
-   Scoped to .d-powermail and driven by the shadcn tokens, so everything keeps
-   adapting to light/dark mode and the active preset. */
-.d-powermail {
+.d-powermail,
+.desiderio-form {
   /* +1px on control text (inputs/buttons/selects use --d-control-text, was 14px) */
   --d-control-text: 0.9375rem;
   /* No local --input: the theme's own is the 3:1 field boundary now. The
      24% foreground mix that used to live here measured 2.35:1. */
 }
 /* nudge labels, option text, hints, errors and the card description up ~1px */
-.d-powermail [class*="text-xs"] {
+.d-powermail [class*="text-xs"],
+.desiderio-form [class*="text-xs"] {
   font-size: 0.8125rem;
   line-height: 1.15rem;
 }
@@ -469,8 +280,7 @@
 }
 /* radio + checkbox: a slightly thicker outline for presence (width only, so the
    focus-ring + error-border states are untouched) */
-.d-powermail input[type="radio"].d-shadcn-control,
-.d-powermail input[type="checkbox"].d-shadcn-control {
+:is(.d-powermail, .desiderio-form) input:is([type="radio"], [type="checkbox"]).d-shadcn-control {
   border-width: 1.5px;
 }
 
@@ -569,6 +379,11 @@
 
 .d-powermail :where([class*="powermail_field_error_container_"]):empty {
   display: none;
+}
+
+/* Section text rules colour every paragraph; the message keeps the error colour. */
+.d-powermail .d-powermail-field-error-message {
+  color: inherit;
 }
 
 .d-powermail .powermail-errors-list {

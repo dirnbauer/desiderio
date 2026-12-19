@@ -12,8 +12,6 @@
 <f:argument name="ttContentData" type="array" optional="{true}" />
 
 <f:section name="main">
-    <f:variable name="cardCompactClass"><d:atom.controlClass slot="cardCompact" /></f:variable>
-    <f:variable name="cardHeaderClass"><d:atom.controlClass slot="cardHeaderBordered" /></f:variable>
     <f:variable name="cardTitleClass"><d:atom.controlClass slot="cardTitle" /></f:variable>
     <f:variable name="cardDescriptionClass"><d:atom.controlClass slot="cardDescription" /></f:variable>
     <f:variable name="panelContentClass"><d:atom.controlClass slot="panelContent" /></f:variable>
@@ -21,7 +19,7 @@
     <f:variable name="buttonDefaultClass"><d:atom.controlClass slot="buttonDefault" /></f:variable>
 
     <div class="mt-8 w-full max-w-2xl">
-        <d:molecule.card class="{cardCompactClass -> f:format.trim()} p-4">
+        <d:molecule.card size="sm">
             <d:molecule.cardHeader class="border-b">
                 <h2 data-slot="card-title" class="{cardTitleClass -> f:format.trim()}">
                     <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.confirmation.title" />
@@ -33,7 +31,7 @@
             <d:molecule.cardContent class="{panelContentClass -> f:format.trim()}">
                 {powermail_all -> f:format.raw()}
             </d:molecule.cardContent>
-            <d:molecule.cardFooter class="mt-6 flex flex-wrap gap-2">
+            <d:molecule.cardFooter class="flex-wrap gap-2">
                 <f:form
                     action="form"
                     section="c{ttContentData.uid}"
@@ -44,6 +42,7 @@
                     <f:render section="HiddenFields" arguments="{_all}" />
                     <f:form.submit
                         value="{f:translate(key: 'confirmation_prev', extensionName: 'Powermail')}"
+                        data-slot="button" data-variant="outline" data-size="default"
                         additionalAttributes="{data-powermail-form-ajax: 'confirmation'}"
                         class="{buttonOutlineClass -> f:format.trim()}" />
                 </f:form>
@@ -59,6 +58,7 @@
                     <f:render section="HiddenFields" arguments="{_all}" />
                     <f:form.submit
                         value="{f:translate(key: 'confirmation_submit', extensionName: 'Powermail')}"
+                        data-slot="button" data-variant="default" data-size="default"
                         additionalAttributes="{data-powermail-form-ajax: 'submit'}"
                         class="{buttonDefaultClass -> f:format.trim()}" />
                 </f:form>

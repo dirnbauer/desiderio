@@ -12,16 +12,12 @@
     min-width: 0;
     flex-direction: column;
     height: 100%;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
     padding: var(--d-spacing-lg);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
+    gap: 0;
+    overflow: visible;
 }
-.compare__panel--accent {
+.desiderio-section [data-slot="card"].compare__panel--accent,
+.desiderio-section [data-slot="card"].compare__panel--accent:has(a[href]):hover {
     box-shadow:
         0 0 0 2px var(--primary),
         var(--d-surface-shadow, 0 0 transparent),

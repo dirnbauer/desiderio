@@ -133,5 +133,11 @@
         <target>请输入不大于 %s 的值。</target>
       </segment>
     </unit>
+    <unit id="captcha.image.alt">
+      <segment state="final">
+        <source>Image with the characters to type in</source>
+        <target>需要输入的字符图片</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

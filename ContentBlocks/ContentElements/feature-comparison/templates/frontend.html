@@ -14,34 +14,34 @@
         </f:if>
 
         <d:molecule.card class="feature-comparison__table">
-            <table class="feature-comparison__grid">
-                <thead>
-                    <tr class="feature-comparison__head">
-                        <th scope="col" class="feature-comparison__feature-col">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature', default: 'Feature')}</th>
-                        <th scope="col" class="feature-comparison__check-col"><f:if condition="{data.left_title}"><f:then>{data -> f:render.text(field: 'left_title')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.free" default="Free"/></f:else></f:if></th>
-                        <th scope="col" class="feature-comparison__check-col"><f:if condition="{data.right_title}"><f:then>{data -> f:render.text(field: 'right_title')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.pro" default="Pro"/></f:else></f:if></th>
-                    </tr>
-                </thead>
+            <d:molecule.table class="feature-comparison__grid">
+                <d:molecule.tableHeader>
+                    <d:molecule.tableRow class="feature-comparison__head">
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-comparison__feature-col">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:feature', default: 'Feature')}</d:molecule.tableCell>
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-comparison__check-col"><f:if condition="{data.left_title}"><f:then>{data -> f:render.text(field: 'left_title')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.free" default="Free"/></f:else></f:if></d:molecule.tableCell>
+                        <d:molecule.tableCell header="{true}" scope="col" class="feature-comparison__check-col"><f:if condition="{data.right_title}"><f:then>{data -> f:render.text(field: 'right_title')}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:plan.pro" default="Pro"/></f:else></f:if></d:molecule.tableCell>
+                    </d:molecule.tableRow>
+                </d:molecule.tableHeader>
                 <tbody>
                     <f:for each="{data.items}" as="item">
-                        <tr class="feature-comparison__row"{item -> f:mark.item(collection: 'desiderio_featurecomparison_items')}>
-                            <th scope="row" class="feature-comparison__feature-col">{item -> f:render.text(field: 'feature')}</th>
-                            <td class="feature-comparison__check-col">
+                        <d:molecule.tableRow class="feature-comparison__row" attributes="{item -> f:mark.item(collection: 'desiderio_featurecomparison_items', format: 'array')}">
+                            <d:molecule.tableCell header="{true}" scope="row" class="feature-comparison__feature-col">{item -> f:render.text(field: 'feature')}</d:molecule.tableCell>
+                            <d:molecule.tableCell class="feature-comparison__check-col">
                                 <f:if condition="{item.left_supported}">
-                                    <f:then><span class="feature-comparison__yes"><d:atom.icon name="check" size="sm"/><span class="feature-comparison__sr">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:included', default: 'Included')}</span></span></f:then>
-                                    <f:else><span class="feature-comparison__no"><span aria-hidden="true">&#8212;</span><span class="feature-comparison__sr">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:not_included', default: 'Not included')}</span></span></f:else>
+                                    <f:then><span class="feature-comparison__yes"><d:atom.icon name="check" size="sm"/><span class="sr-only">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:included', default: 'Included')}</span></span></f:then>
+                                    <f:else><span class="feature-comparison__no"><span aria-hidden="true">&#8212;</span><span class="sr-only">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:not_included', default: 'Not included')}</span></span></f:else>
                                 </f:if>
-                            </td>
-                            <td class="feature-comparison__check-col">
+                            </d:molecule.tableCell>
+                            <d:molecule.tableCell class="feature-comparison__check-col">
                                 <f:if condition="{item.right_supported}">
-                                    <f:then><span class="feature-comparison__yes"><d:atom.icon name="check" size="sm"/><span class="feature-comparison__sr">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:included', default: 'Included')}</span></span></f:then>
-                                    <f:else><span class="feature-comparison__no"><span aria-hidden="true">&#8212;</span><span class="feature-comparison__sr">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:not_included', default: 'Not included')}</span></span></f:else>
+                                    <f:then><span class="feature-comparison__yes"><d:atom.icon name="check" size="sm"/><span class="sr-only">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:included', default: 'Included')}</span></span></f:then>
+                                    <f:else><span class="feature-comparison__no"><span aria-hidden="true">&#8212;</span><span class="sr-only">{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:not_included', default: 'Not included')}</span></span></f:else>
                                 </f:if>
-                            </td>
-                        </tr>
+                            </d:molecule.tableCell>
+                        </d:molecule.tableRow>
                     </f:for>
                 </tbody>
-            </table>
+            </d:molecule.table>
         </d:molecule.card>
     </d:layout.container>
 </d:layout.section>

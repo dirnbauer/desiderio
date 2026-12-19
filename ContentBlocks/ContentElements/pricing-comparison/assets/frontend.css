@@ -6,19 +6,9 @@
     .pricing-comparison__table tbody tr:hover { background-color: color-mix(in oklab, var(--muted) 40%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .pricing-comparison__table tbody tr { transition: none; } }
-/* Shared header-cell chrome (was Tailwind utilities on the raw <th> nodes). */
-.pricing-comparison__feature-col,
-.pricing-comparison__plan-col,
-.pricing-comparison__feature-name {
-    height: 2.5rem;
-    padding-inline: var(--d-spacing-xs);
-    vertical-align: middle;
-    font-weight: var(--d-weight-medium);
-    color: var(--foreground);
-}
-.pricing-comparison__feature-col { min-width: 12rem; text-align: left; color: var(--foreground); }
+.pricing-comparison__feature-col { min-width: 12rem; white-space: normal; }
 .pricing-comparison__plan-col { min-width: 7rem; text-align: center; }
-.pricing-comparison__feature-name { white-space: normal; text-align: left; color: var(--foreground); }
+.pricing-comparison__feature-name { white-space: normal; }
 .pricing-comparison__cell { text-align: center; font-variant-numeric: tabular-nums; }
 .pricing-comparison__plan-name { display: block; font-weight: var(--d-weight-bold); font-size: var(--d-text-base); }
 .pricing-comparison__plan-price { display: block; font-size: var(--d-text-sm); color: var(--muted-foreground); font-weight: var(--d-weight-normal); margin-block-start: var(--d-spacing-2xs); padding-block-start: var(--d-spacing-2xs); border-block-start: 1px solid var(--border); font-variant-numeric: tabular-nums; }

@@ -24,7 +24,7 @@
         <f:if condition="{data.testimonials} || {f:editMode(then: 1)}">
             <div class="testimonial-wall__masonry" role="list">
                 <f:for each="{data.testimonials}" as="item">
-                    <div class="testimonial-wall__card" role="listitem"{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials')}>
+                    <d:molecule.card class="testimonial-wall__card" attributes="{item -> f:mark.item(collection: 'desiderio_testimonialwall_testimonials', format: 'array') -> f:merge(with: {role: 'listitem'})}">
                     <figure class="testimonial-wall__figure">
                         <blockquote class="testimonial-wall__quote">
                             <p>{item -> f:render.text(field: 'quote')}</p>
@@ -43,7 +43,7 @@
                             </span>
                         </figcaption>
                     </figure>
-                    </div>
+                    </d:molecule.card>
                 </f:for>
             </div>
         </f:if>

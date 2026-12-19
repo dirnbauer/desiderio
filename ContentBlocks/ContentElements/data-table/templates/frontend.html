@@ -42,7 +42,7 @@
                     <f:for each="{data.rows}" as="row">
                         <d:molecule.tableRow attributes="{row -> f:mark.item(collection: 'desiderio_datatable_rows', format: 'array')}">
                             <f:if condition="{row.row_label}">
-                                <th scope="row" data-slot="table-cell" class="data-table__row-head">{row -> f:render.text(field: 'row_label')}</th>
+                                <d:molecule.tableCell header="{true}" scope="row">{row -> f:render.text(field: 'row_label')}</d:molecule.tableCell>
                             </f:if>
                             <f:for each="{row.cells}" as="cell" iteration="cellIter">
                                 <f:variable name="columnIndex" value="{cellIter.index + 1}" />

@@ -31,6 +31,10 @@ belongs in ``Classes/Seeding/``.
           English demo posts. A blog keeps "Blog – Classic" or "Blog – Modern"
           when it has one and gets Blog – Classic otherwise; ``--layout=classic``
           or ``--layout=modern`` chooses. No-op when ``t3g/blog`` is not loaded.
+    *   - ``desiderio:login:seed-pages``
+        - Create a login page, a page for members only, a user folder and the
+          user group "Members" with EXT:felogin. ``--demo-user=<name>`` adds a
+          user, ``--behind=<page-uid>`` places the login page in the menu.
     *   - ``desiderio:news:seed-taxonomy``
         - Assign default category/tag relations to visible News records that
           have none. No-op when ``georgringer/news`` is not loaded.
@@ -56,6 +60,7 @@ belongs in ``Classes/Seeding/``.
     vendor/bin/typo3 desiderio:styleguide:seed --parent=<page-uid>
     vendor/bin/typo3 desiderio:starter:seed
     vendor/bin/typo3 desiderio:blog:seed-pages --root=<blog-root-uid> [--layout=classic|modern]
+    vendor/bin/typo3 desiderio:login:seed-pages --parent=<page-uid> [--demo-user=<name>]
     vendor/bin/typo3 desiderio:news:seed-taxonomy --storage-pid=<news-storage-pid>
     vendor/bin/typo3 desiderio:theme:sync-translations [--dry-run]
 
@@ -195,7 +200,7 @@ would throw, plus static checks the parser cannot do:
         - Every ``f:render partial="…"`` resolves inside the partial roots that
           apply to the template's context.
     *   - ``deprecated-constructs``
-        - ``{namespace}``, ``f:widget.*``, ``f:be.*``, ``f:security.*`` and
+        - ``{namespace}``, ``f:widget.*``, ``f:be.*`` and
           ``f:base`` must not appear.
     *   - ``component-arguments``
         - Every attribute at a component call site is declared with

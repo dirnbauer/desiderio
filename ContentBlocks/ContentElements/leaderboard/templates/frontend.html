@@ -7,7 +7,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="leaderboard-section">
     <d:layout.container size="md">
-        <div class="leaderboard">
+        <d:molecule.card class="leaderboard">
             <f:if condition="{data.header} || {data.description}">
                 <div class="leaderboard__header">
                     <f:if condition="{data.header}">
@@ -54,7 +54,7 @@
                     </li>
                 </f:for>
             </ol>
-        </div>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 

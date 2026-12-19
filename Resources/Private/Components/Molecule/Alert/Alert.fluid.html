@@ -1,5 +1,13 @@
 <f:argument name="variant" type="string" optional="{true}" default="default" />
 <f:argument name="class" type="string" optional="{true}" default="" />
+<f:comment>`role="status"` announces politely; the default interrupts, as shadcn's alert does.</f:comment>
+<f:argument name="role" type="string" optional="{true}" default="alert" />
+<f:comment>
+    `attributes` carries what a control needs beyond the shadcn contract
+    (aria-*, data-* hooks read by the shared runtime). Keys are
+    template-authored, values are escaped.
+</f:comment>
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
 
 <f:variable name="base" value="group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4" />
 
@@ -10,6 +18,6 @@
     </f:switch>
 </f:variable>
 
-<div role="alert" data-slot="alert" class="{base} {variantClass -> f:format.trim()} {class}">
+<div role="{role}" data-slot="alert" class="{base} {variantClass -> f:format.trim()} {class}"<f:for each="{attributes}" as="attributeValue" key="attributeName"> {attributeName}="{attributeValue}"</f:for>>
     <f:slot />
 </div>

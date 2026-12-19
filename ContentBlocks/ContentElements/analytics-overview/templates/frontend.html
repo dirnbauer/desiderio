@@ -8,7 +8,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="analytics-overview">
     <d:layout.container>
-        <div class="analytics-overview__card">
+        <d:molecule.card class="analytics-overview__card">
             <div class="analytics-overview__header">
                 <f:if condition="{data.header}">
                     <d:atom.typography tag="h2" variant="h3" class="analytics-overview__title">{data -> f:render.text(field: 'header')}</d:atom.typography>
@@ -51,7 +51,7 @@
                     <div class="d-richtext">{data -> f:render.text(field: 'summary')}</div>
                 </div>
             </f:if>
-        </div>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 

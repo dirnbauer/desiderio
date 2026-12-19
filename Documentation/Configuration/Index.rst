@@ -14,6 +14,7 @@ sets. Edit the values in :guilabel:`Site Management > Settings`.
 
     PageTemplates
     Extensions
+    Languages
     IconFonts
     VisualEditor
     RichTextEditor

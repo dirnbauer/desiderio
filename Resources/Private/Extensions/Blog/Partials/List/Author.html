@@ -9,6 +9,9 @@
 <f:argument name="author" type="T3G\AgencyPack\Blog\Domain\Model\Author" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
 
+<f:variable name="actionLink"><d:atom.controlClass slot="linkAction" /></f:variable>
+<f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
+
 <f:comment>
     One author on the "all authors" page. The name link stretches over the
     card, so the whole card leads to the author's posts; "All posts" stays a
@@ -17,7 +20,7 @@
 </f:comment>
 <f:variable name="authorLang" value="{di:blog.contentLanguage(record: author)}" />
 <div class="h-full" data-blog-author="{author.uid}">
-<d:molecule.card class="relative h-full border-border bg-card transition-colors hover:border-primary/40">
+<d:molecule.card class="relative h-full">
     <d:molecule.cardContent class="flex h-full flex-col gap-4">
         <div class="flex items-center gap-3">
             <f:variable name="avatarsize" value="{settings.authors.avatar.provider.size as integer}" />
@@ -26,7 +29,7 @@
             <d:atom.avatar src="{di:blog.authorAvatar(author: author, size: avatarsize)}" fallback="{author.name -> f:format.case(mode: 'upper') -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}" alt="" size="xl" class="size-14 border border-border bg-muted" />
             <div class="flex min-w-0 flex-col gap-1">
                 <d:atom.typography tag="h2" variant="large" class="text-foreground" attributes="{itemprop: 'name'}">
-                    <blogvh:link.author author="{author}" class="!no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40 after:absolute after:inset-0 after:content-['']" />
+                    <blogvh:link.author author="{author}" class="{titleLink -> f:format.trim()} after:absolute after:inset-0 after:content-['']" />
                 </d:atom.typography>
                 <f:if condition="{author.title}">
                     <p class="text-sm text-muted-foreground" lang="{authorLang}">{author.title}</p>
@@ -39,7 +42,7 @@
             </p>
         </f:if>
         <p class="mt-auto">
-            <blogvh:link.author author="{author}" class="relative z-10 inline-flex items-center gap-1 text-sm font-medium text-link !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40">
+            <blogvh:link.author author="{author}" class="{actionLink -> f:format.trim()} relative z-10">
                 <span><f:translate key="blog.allPosts" extensionName="desiderio" default="All posts"/><span class="sr-only">: {author.name}</span></span>
                 <d:atom.icon name="arrow-right" size="xs"/>
             </blogvh:link.author>

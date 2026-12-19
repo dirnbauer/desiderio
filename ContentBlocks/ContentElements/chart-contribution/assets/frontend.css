@@ -2,18 +2,11 @@
     margin: 0;
 }
 .chart-contribution__card {
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) + 4px);
-    background: var(--card);
-    color: var(--card-foreground);
     padding: var(--d-spacing-lg);
     display: flex;
     flex-direction: column;
     gap: var(--d-flow-grid);
     max-width: 100%;
-    overflow: hidden;
-    /* Same lift as the other chart cards on the page. */
-    box-shadow: var(--d-shadow-sm);
 }
 .chart-contribution__head {
     display: flex;

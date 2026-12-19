@@ -24,7 +24,7 @@
 
         <div class="category-cards__grid category-cards__grid--cols-{data.columns -> dv:fallback(alternative: '3')}">
             <f:for each="{data.items}" as="item">
-                <article class="category-cards__card"{item -> f:mark.item(collection: 'desiderio_categorycards_items')}>
+                <d:molecule.card tag="article" class="category-cards__card" attributes="{item -> f:mark.item(collection: 'desiderio_categorycards_items', format: 'array')}">
                     <div class="category-cards__header">
                         <d:atom.typography tag="h3" variant="h3" class="category-cards__title">{item -> f:render.text(field: 'title')}</d:atom.typography>
                         <f:if condition="{item.count}">
@@ -42,7 +42,7 @@
                             <span class="category-cards__link-arrow" aria-hidden="true">&rarr;</span>
                         </d:atom.link>
                     </f:if>
-                </article>
+                </d:molecule.card>
             </f:for>
         </div>
     </d:layout.container>

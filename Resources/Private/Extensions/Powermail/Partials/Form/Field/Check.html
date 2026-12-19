@@ -12,6 +12,7 @@
 <f:variable name="checkboxInputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
 <f:variable name="checkboxIconClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
 <f:variable name="optionTextClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.fieldSet class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:if condition="{field.css} != 'nolabel'">
@@ -22,7 +23,7 @@
     <div data-slot="checkbox-group" class="grid gap-3">
         <f:for each="{field.modifiedSettings}" as="setting" iteration="index">
             <div>
-                <d:molecule.optionLabel for="powermail_field_{field.marker}_{index.cycle}" class="{vh:validation.errorClass(field: field, class: 'text-destructive')}">
+                <d:molecule.optionLabel for="powermail_field_{field.marker}_{index.cycle}">
                     <d:molecule.checkboxControl>
                         <f:form.checkbox
                             property="{field.marker}"
@@ -31,8 +32,9 @@
                             checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
                             id="powermail_field_{field.marker}_{index.cycle}"
                             additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
-                            class="{checkboxInputClass -> f:format.trim()}" />
-                        <di:icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
+                            aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+                            class="{checkboxInputClass -> f:format.trim()} {errorClass}" />
+                        <d:atom.icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
                     </d:molecule.checkboxControl>
                     <span data-slot="label" class="{optionTextClass -> f:format.trim()}">
                         <vh:string.escapeLabels>{setting.label}</vh:string.escapeLabels>

@@ -85,14 +85,10 @@
 }
 
 /* ── card (shadcn Card surface) ─────────────────────────────────────
-   Testimonial on a card: bg-card, border, rounded, subtle shadow. */
+   Testimonial on a card: molecule.card draws the surface. */
 .quote--card {
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--d-radius-xl);
+    display: block;
     padding: var(--d-spacing-xl);
-    box-shadow: var(--d-surface-shadow, var(--shadow-sm));
 }
 .quote--card .quote__mark {
     display: block;

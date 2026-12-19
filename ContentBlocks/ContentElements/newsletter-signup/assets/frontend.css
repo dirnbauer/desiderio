@@ -19,7 +19,7 @@
     .newsletter-signup__body { grid-template-columns: minmax(0, 1fr); }
 }
 .newsletter-signup__form-card,
-.newsletter-signup__points {
+.newsletter-signup__points-card {
     height: 100%;
 }
 /* Fields delegate to the shared Form Framework bridge (.desiderio-form,
@@ -29,19 +29,14 @@
     display: contents;
 }
 .newsletter-signup__privacy { font-size: var(--d-text-xs); color: var(--muted-foreground); margin-block-start: var(--d-spacing-2xs); }
-.newsletter-signup__points {
-    display: flex;
-    flex-direction: column;
+.newsletter-signup__points-card {
     justify-content: center;
-    gap: 0;
-    margin: 0;
     padding: var(--d-spacing-lg);
+}
+.newsletter-signup__points {
+    margin: 0;
+    padding: 0;
     list-style: none;
-    border: 0;
-    border-radius: var(--d-radius-xl);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent), var(--d-surface-shadow);
 }
 .newsletter-signup__point {
     display: flex;

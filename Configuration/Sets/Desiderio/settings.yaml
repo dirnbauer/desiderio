@@ -21,6 +21,9 @@ desiderio:
     enabled: true
     targetPageId: ''
     queryParameter: q
+  login:
+    pageId: ''
+    memberPageId: ''
   seo:
     defaultDescription: ''
     defaultRobots: index,follow

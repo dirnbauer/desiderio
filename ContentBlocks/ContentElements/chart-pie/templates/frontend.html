@@ -46,7 +46,7 @@
              data-show-legend="{f:if(condition: data.show_legend, then: 'true', else: 'false')}"
              data-palette="{palette}"
              data-chart-id="chart-pie-{data.uid}">
-            <div class="chart-pie__card">
+            <d:molecule.card class="chart-pie__card">
                 <f:if condition="{data.header} || {data.description}">
                     <figcaption class="chart-pie__header">
                         <f:if condition="{data.header}">
@@ -125,7 +125,7 @@
                         </tr>
                     </tfoot>
                 </table>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

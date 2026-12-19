@@ -10,7 +10,7 @@
 <f:section name="content">
     <f:if condition="{categories}">
         <f:then>
-            <f:render section="categoryTree" arguments="{categories: categories, overwriteDemand: overwriteDemand}" />
+            <f:render section="categoryTree" arguments="{categories: categories, settings: settings, overwriteDemand: overwriteDemand}" />
         </f:then>
         <f:else>
             <d:molecule.alert>
@@ -25,23 +25,12 @@
         <f:for each="{categories}" as="category">
             {n:category.count(categoryUid: category.item.uid) -> f:variable(name: 'categoryUsageCount')}
             <li>
-                <f:link.page title="{category.item.title}" pageUid="{settings.listPid}" additionalParams="{tx_news_pi1: {overwriteDemand: {categories: category.item.uid}}}" class="inline-flex items-center gap-2 !no-underline">
-                    <d:atom.badge variant="outline" class="h-7">
-                        <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Category"/></span>
-                        <span>{category.item.title}</span>
-                    </d:atom.badge>
-                    <f:if condition="{categoryUsageCount}">
-                        <d:atom.badge variant="secondary">
-                            <f:translate key="news.entries.count" extensionName="desiderio" arguments="{count: categoryUsageCount}">
-                                {categoryUsageCount} entries
-                            </f:translate>
-                        </d:atom.badge>
-                    </f:if>
-                </f:link.page>
+                <f:variable name="categoryUrl" value="{f:uri.page(pageUid: settings.listPid, additionalParams: {tx_news_pi1: {overwriteDemand: {categories: category.item.uid}}})}"/>
+                <f:render partial="General/FilterLink" arguments="{href: categoryUrl, title: category.item.title, icon: 'Category', count: categoryUsageCount}"/>
 
                 <f:if condition="{category.children}">
                     <div class="ml-4 mt-2 border-l border-border pl-4">
-                        <f:render section="categoryTree" arguments="{categories: category.children, overwriteDemand: overwriteDemand}" />
+                        <f:render section="categoryTree" arguments="{categories: category.children, settings: settings, overwriteDemand: overwriteDemand}" />
                     </div>
                 </f:if>
             </li>

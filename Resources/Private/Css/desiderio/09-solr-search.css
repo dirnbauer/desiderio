@@ -65,10 +65,8 @@
     flex: 0 0 auto;
 }
 
-.d-solr-command,
 .d-solr-status-card,
-.d-solr-active-facets,
-.d-solr-result-card {
+.d-solr-active-facets {
     color: var(--card-foreground);
     background: var(--card);
     border: 1px solid var(--border);
@@ -78,6 +76,8 @@
 
 .d-solr-command {
     padding: 0.5rem;
+    /* Suggestions extend past the shared card's bounds. */
+    overflow: visible;
 }
 
 .d-solr-command form {
@@ -93,7 +93,8 @@
     color: var(--foreground);
     background: var(--background);
     border: 1px solid var(--border);
-    border-radius: min(calc(var(--radius) * 2.2), 20px);
+    /* Concentric with the button atom inside the 0.25rem padding. */
+    border-radius: calc(var(--radius) * 0.8 + 0.25rem);
 }
 
 @supports (color: color-mix(in oklch, black, white)) {
@@ -137,37 +138,6 @@
     box-shadow: none;
 }
 
-.d-solr-command__submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    min-height: 2rem;
-    padding-inline: 0.875rem;
-    color: var(--primary-foreground);
-    background: var(--primary);
-    border: 1px solid transparent;
-    border-radius: min(calc(var(--radius) * 1.8), 16px);
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1;
-    cursor: pointer;
-    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-}
-
-.d-solr-command__submit:hover {
-    /* The theme's hovered primary: shadcn's 80% fade where the label has
-       room, a darker (lighter in dark mode) fill in the presets that tune
-       their primary to 4.55:1 against its label. */
-    background: var(--d-primary-hover);
-}
-
-.d-solr-command__submit:active {
-    transform: translateY(1px);
-}
-
-.d-solr-command__submit:focus-visible,
-.d-solr-per-page__select:focus-visible,
 #tx-solr-sorting summary:focus-visible {
     border-color: var(--ring);
     outline: none;
@@ -200,9 +170,7 @@
 }
 
 .d-solr-active-facets__badge,
-.d-solr-active-facets__clear,
-.d-solr-result-card__type,
-.d-solr-result-card__sponsored {
+.d-solr-active-facets__clear {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -217,15 +185,13 @@
     white-space: nowrap;
 }
 
-.d-solr-active-facets__badge,
-.d-solr-result-card__type {
+.d-solr-active-facets__badge {
     color: var(--foreground);
     background: var(--background);
     border: 1px solid var(--border);
 }
 
-.d-solr-active-facets__clear,
-.d-solr-result-card__sponsored {
+.d-solr-active-facets__clear {
     color: var(--secondary-foreground);
     background: var(--secondary);
     border: 1px solid transparent;
@@ -273,12 +239,8 @@
 }
 
 .d-solr-result-card.results-elevated {
-    border-color: var(--primary);
+    border: 1px solid var(--primary);
     box-shadow: var(--shadow-md);
-}
-
-.d-solr-result-card__sponsored {
-    margin-block-end: 0.75rem;
 }
 
 .d-solr-result-card__header {
@@ -323,7 +285,6 @@
     min-width: 0;
     display: grid;
     gap: 0.75rem;
-    margin-block-start: 1rem;
     color: var(--muted-foreground);
     font-size: 0.875rem;
 }
@@ -360,14 +321,6 @@
     font-weight: 500;
 }
 
-.d-solr-per-page__select-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-}
-
-.d-solr-per-page__select,
 #tx-solr-sorting summary {
     min-height: 2rem;
     color: var(--foreground);
@@ -378,27 +331,8 @@
 }
 
 .d-solr-per-page__select {
-    min-width: 4.25rem;
-    padding-inline: 0.75rem 2rem;
-    appearance: none;
-    -webkit-appearance: none;
+    min-width: 4.5rem;
     cursor: pointer;
-}
-
-.d-solr-per-page__select::-ms-expand {
-    display: none;
-}
-
-.d-solr-per-page__chevron {
-    position: absolute;
-    inset-inline-end: 0.75rem;
-    top: 50%;
-    width: 1rem;
-    height: 1rem;
-    color: var(--muted-foreground);
-    opacity: 0.8;
-    pointer-events: none;
-    transform: translateY(-50%);
 }
 
 .d-solr-create__sidebar .d-solr-suggest--facet {
@@ -464,7 +398,6 @@
         width: 100%;
     }
 
-    .d-solr-per-page__select-wrap,
     .d-solr-per-page__select {
         width: 100%;
     }

@@ -1,0 +1,49 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:variable name="checkboxClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+<f:variable name="checkClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+<f:variable name="optionTextClass"><d:atom.controlClass slot="optionText" /></f:variable>
+
+<d:layout.stack gap="lg" class="desiderio-form mt-8 w-full max-w-2xl">
+    <f:flashMessages />
+    <f:comment>The page introduces the form. The welcome text shows when an editor wrote one into the plugin.</f:comment>
+    <f:if condition="{messageKey} != 'welcome' || {settings.welcome_header} || {settings.welcome_message}">
+        <f:render partial="Message" arguments="{key: messageKey, settings: settings}" />
+    </f:if>
+
+    <f:form target="_top" fieldNamePrefix="" action="login" requestToken="{requestToken}" spellcheck="false">
+        <d:molecule.fieldGroup>
+            <f:render partial="Field" arguments="{name: 'user', id: 'tx-felogin-input-username', autocomplete: 'username', label: '{f:translate(domain: \'felogin.messages\', key: \'username\')}'}" />
+            <f:render partial="Field" arguments="{name: 'pass', id: 'tx-felogin-input-password', type: 'password', autocomplete: 'current-password', label: '{f:translate(domain: \'felogin.messages\', key: \'password\')}'}" />
+
+            <f:if condition="{permaloginStatus} > -1">
+                <f:form.hidden name="permalogin" value="0" additionalAttributes="{f:if(condition: '{permaloginStatus} == 1', then: '{disabled: \'disabled\'}', else: '{}')}" />
+                <d:molecule.optionLabel for="permalogin">
+                    <d:molecule.checkboxControl>
+                        <f:form.checkbox name="permalogin" id="permalogin" value="1" checked="{f:if(condition: '{permaloginStatus} == 1', then: 1, else: 0)}" class="{checkboxClass -> f:format.trim()}" />
+                        <d:atom.icon name="check" size="sm" class="{checkClass -> f:format.trim()}" />
+                    </d:molecule.checkboxControl>
+                    <span data-slot="label" class="{optionTextClass -> f:format.trim()}"><f:translate domain="felogin.messages" key="permalogin" /></span>
+                </d:molecule.optionLabel>
+            </f:if>
+
+            <d:molecule.actionGroup>
+                <d:atom.button type="submit"><f:translate domain="felogin.messages" key="login" /></d:atom.button>
+                <f:if condition="{settings.showForgotPassword}">
+                    <d:atom.button variant="link" href="{f:uri.action(action: 'recovery', controller: 'PasswordRecovery')}"><f:render partial="RenderLabelOrMessage" arguments="{key: 'forgot_header', settings: settings}" /></d:atom.button>
+                </f:if>
+            </d:molecule.actionGroup>
+        </d:molecule.fieldGroup>
+
+        <f:form.hidden name="logintype" value="login" />
+        <f:if condition="{redirectURL}"><f:form.hidden name="redirect_url" value="{redirectURL}" /></f:if>
+        <f:if condition="{referer}"><f:form.hidden name="referer" value="{referer}" /></f:if>
+        <f:if condition="{redirectReferrer}"><f:form.hidden name="redirectReferrer" value="off" /></f:if>
+        <f:if condition="{noRedirect}"><f:form.hidden name="noredirect" value="1" /></f:if>
+    </f:form>
+</d:layout.stack>
+</html>

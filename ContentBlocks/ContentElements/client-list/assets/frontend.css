@@ -20,14 +20,8 @@
     display: grid;
     min-width: 0;
     grid-template-rows: auto 1fr;
-    overflow: hidden;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
+    gap: 0;
+    padding: 0;
 }
 .client-list__media,
 .client-list__logo {
@@ -93,17 +87,8 @@ a.client-list__name:focus-visible { outline: none; }
         filter: none;
         opacity: 1;
     }
-    .client-list__item:has(a.client-list__name):hover {
-        box-shadow:
-            0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),
-            var(--d-shadow-md),
-            inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    }
-    .client-list__item:hover a.client-list__name { color: var(--d-link, var(--primary)); }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .client-list__item:has(a.client-list__name):hover { transform: translateY(-2px); }
+    .client-list__item:hover a.client-list__name { color: var(--d-link, var(--primary)); }
 }
 
 /* Heading-to-teaser rhythm: consistent gap inside the intro block. */

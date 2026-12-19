@@ -28,12 +28,7 @@
                  data-astro-carousel
                  data-astro-carousel-labels="{prevLabel}|{nextLabel}|{dotLabel}">
                 <f:for each="{data.reviews}" as="review" iteration="iter">
-                    <div class="review-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}"
-                             data-astro-carousel-slide
-                             role="group"
-                             aria-roledescription="{slideLabel}"
-                             aria-label="{iter.cycle} / {iter.total}"
-                             aria-hidden="{f:if(condition: iter.isFirst, then: 'false', else: 'true')}"{review -> f:mark.item(collection: 'desiderio_reviewcarousel_reviews')}>
+                    <d:molecule.card class="review-carousel__slide{f:if(condition: iter.isFirst, then: ' hero-carousel__slide--active')}" attributes="{review -> f:mark.item(collection: 'desiderio_reviewcarousel_reviews', format: 'array') -> f:merge(with: {data-astro-carousel-slide: '', role: 'group', aria-roledescription: slideLabel, aria-label: '{iter.cycle} / {iter.total}', aria-hidden: '{f:if(condition: iter.isFirst, then: \'false\', else: \'true\')}'})}">
                         <div class="review-carousel__stars" aria-hidden="true">
                             <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5}" as="star">
                                 <d:atom.icon name="star" size="sm" class="review-carousel__star {f:if(condition: '{star} <= {review.rating}', then: 'review-carousel__star--filled')}" />
@@ -57,7 +52,7 @@
                                 </f:if>
                             </div>
                         </div>
-                    </div>
+                    </d:molecule.card>
                 </f:for>
                 <p class="sr-only" aria-live="polite" data-astro-carousel-status data-astro-status-pattern="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:carousel.status')}"></p>
             </div>

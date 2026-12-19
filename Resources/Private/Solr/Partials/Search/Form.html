@@ -1,6 +1,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -13,7 +13,7 @@
 <f:argument name="resultSet" type="object" optional="true"/>
 
 <f:section name="Form">
-    <div class="tx-solr-search-form d-solr-command" data-shadcn-pattern="command-palette" data-slot="card">
+    <d:molecule.card class="tx-solr-search-form d-solr-command" attributes="{data-shadcn-pattern: 'command-palette'}">
         <s:searchForm id="tx-solr-search-form-pi-results" additionalFilters="{additionalFilters}" suggestHeader="{f:translate(key: 'solr.suggest.header', domain: 'desiderio.labels', default: 'Top Results')}">
             <f:for each="{existingParameters}" key="name" as="value">
                 <f:form.hidden name="{pluginNamespace}{name}" value="{value}" />
@@ -21,15 +21,24 @@
 
             <div class="d-solr-command__bar">
                 <span class="d-solr-command__icon" aria-hidden="true">
-                    <di:icon name="search" size="sm" />
+                    <d:atom.icon name="search" size="sm" />
                 </span>
-                <input type="search" class="tx-solr-q js-solr-q d-solr-command__input" data-slot="input" data-d-solr-suggest data-d-solr-type-label-pages="{f:translate(key: 'solr.contentType.pages', domain: 'desiderio.labels', default: 'Pages')}" data-d-solr-type-label-news="{f:translate(key: 'solr.contentType.news', domain: 'desiderio.labels', default: 'News')}" data-d-solr-type-label-addresses="{f:translate(key: 'solr.contentType.addresses', domain: 'desiderio.labels', default: 'Addresses')}" name="{pluginNamespace}[q]" value="{q}" maxlength="50" autocomplete="off" aria-label="{f:translate(key: 'solr.search.label', domain: 'desiderio.labels', default: 'Search')}" />
-                <button class="tx-solr-submit d-solr-command__submit" data-slot="button" type="submit">
+                <f:comment>The shared suggest controller reads its labels from the data attributes.</f:comment>
+                <d:atom.input type="search" name="{pluginNamespace}[q]" value="{q}" class="tx-solr-q js-solr-q d-solr-command__input" attributes="{
+                    maxlength: 50,
+                    autocomplete: 'off',
+                    aria-label: '{f:translate(key: \'solr.search.label\', domain: \'desiderio.labels\', default: \'Search\')}',
+                    data-d-solr-suggest: '',
+                    data-d-solr-type-label-pages: '{f:translate(key: \'solr.contentType.pages\', domain: \'desiderio.labels\', default: \'Pages\')}',
+                    data-d-solr-type-label-news: '{f:translate(key: \'solr.contentType.news\', domain: \'desiderio.labels\', default: \'News\')}',
+                    data-d-solr-type-label-addresses: '{f:translate(key: \'solr.contentType.addresses\', domain: \'desiderio.labels\', default: \'Addresses\')}'
+                }" />
+                <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">
                     <f:translate key="solr.search.submit" domain="desiderio.labels">Search</f:translate>
-                </button>
+                </d:atom.button>
             </div>
         </s:searchForm>
-    </div>
+    </d:molecule.card>
 </f:section>
 
 </html>

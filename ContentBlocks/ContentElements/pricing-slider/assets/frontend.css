@@ -3,14 +3,10 @@
 .pricing-slider__headline { margin-block-start: var(--d-spacing-xs); }
 .pricing-slider__description { color: var(--muted-foreground); max-width: 40rem; margin-inline: auto; }
 .pricing-slider__body {
+    display: block;
     max-width: 48rem;
     margin-inline: auto;
     padding: var(--d-spacing-xl);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 1.5);
-    background: var(--card);
-    /* The elevation of d:molecule.card, so the estimator reads as one. */
-    box-shadow: var(--d-surface-shadow);
 }
 
 /* Slider: one step per tier, the tier volumes as tick labels under it. */

@@ -18,7 +18,7 @@
         <f:comment>Without a single picture there is nothing to browse: no empty figure, no focusable thumbnail region, no scroll controls. That covers a gallery without items and items whose file is missing.</f:comment>
         <f:if condition="{dv:anyWith(entries: data.items, property: 'image')}">
             <div class="gallery__browser" data-d-gallery>
-                <figure class="gallery__featured">
+                <d:molecule.card tag="figure" class="gallery__featured">
                     <f:if condition="{data.items}">
                         <f:variable name="featured" value="{f:first(value: data.items)}" />
                         <f:for each="{featured.image}" as="fileReference">
@@ -43,7 +43,7 @@
                             </f:if>
                         </f:for>
                     </figcaption>
-                </figure>
+                </d:molecule.card>
 
                 <f:comment>The thumbnails' widths follow the column count (two columns are 490px wide at 1280px) and the phone strip (42% of the screen).</f:comment>
                 <f:switch expression="{data.columns -> dv:fallback(alternative: '3')}">

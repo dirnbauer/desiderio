@@ -8,7 +8,14 @@
    on the same line however long a description runs. The plan surface takes
    the card radius and elevation of d:molecule.card. */
 .pricing-toggle__item { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; }
-.pricing-toggle__plan { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; min-width: 0; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: var(--d-spacing-lg); background: var(--card); color: var(--card-foreground); box-shadow: var(--d-surface-shadow); }
+.pricing-toggle__plan {
+    grid-row: span 5;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-width: 0;
+    padding: var(--d-spacing-lg);
+}
 .pricing-toggle__title { grid-row: 1; }
 .pricing-toggle__prices { grid-row: 2; }
 .pricing-toggle__plan-desc { grid-row: 3; }

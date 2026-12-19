@@ -56,7 +56,6 @@ final class TemplateLinter
         '/(?<!\\\\)\{namespace\s/' => 'The {namespace} declaration is deprecated; declare ViewHelper namespaces with xmlns: attributes on the root tag',
         '/(?:<\/?|\{|->\s*)f:widget\./' => 'f:widget.* ViewHelpers were removed with TYPO3 v12; use pagination partials or components',
         '/(?:<\/?|\{|->\s*)f:be\./' => 'f:be.* ViewHelpers are backend-only and removed in TYPO3 v13; use core:* or plain markup',
-        '/(?:<\/?|\{|->\s*)f:security\./' => 'f:security.* ViewHelpers are deprecated; use the request/user objects or conditions',
         '/(?:<\/?|\{|->\s*)f:base(?![A-Za-z])/' => 'f:base was removed with TYPO3 v12; set the base tag in page TypoScript',
     ];
 

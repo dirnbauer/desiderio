@@ -13,14 +13,8 @@
     display: flex;
     min-width: 0;
     flex-direction: column;
-    overflow: hidden;
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
+    gap: 0;
+    padding: 0;
 }
 .case-study-grid__media { aspect-ratio: 16/10; overflow: hidden; }
 .case-study-grid__image { width: 100%; height: 100%; object-fit: cover; transition: transform var(--d-motion) var(--d-ease); }
@@ -36,20 +30,18 @@
 .case-study-grid__summary a { position: relative; z-index: 1; }
 .case-study-grid__card:has(ve-editable-text, ve-editable-rich-text) .case-study-grid__link::after { content: none; }
 .case-study-grid__link:focus-visible { outline: none; }
-.case-study-grid__card:has(.case-study-grid__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.case-study-grid__card:has(.case-study-grid__link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
 
 @media (hover: hover) and (pointer: fine) {
-    .case-study-grid__card:has(.case-study-grid__link):hover {
-        box-shadow:
-            0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),
-            var(--d-shadow-md),
-            inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    }
+
     .case-study-grid__card:hover .case-study-grid__link { text-decoration: underline; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .case-study-grid__card:has(.case-study-grid__link):hover { transform: translateY(-2px); }
+
     .case-study-grid__card:hover .case-study-grid__image { transform: scale(1.03); }
     .case-study-grid__card:hover .case-study-grid__link-arrow { transform: translateX(0.25rem); }
 }

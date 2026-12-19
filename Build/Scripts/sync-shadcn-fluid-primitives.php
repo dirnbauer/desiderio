@@ -452,6 +452,7 @@ function renderTargets(array $recipes, string $style, string $preset, string $sc
     $localHeader = renderLocalGeneratedHeader($style, $preset, $scriptRelativePath);
 
     return [
+        'Configuration/Yaml/FormControls.yaml' => renderFormControls($recipes, $style, $preset, $scriptRelativePath),
         'Resources/Private/Components/Atom/Badge/Badge.fluid.html' => renderBadge($recipes['badge'], $header),
         'Resources/Private/Components/Atom/Button/Button.fluid.html' => renderButton($recipes['button'], $header),
         'Resources/Private/Components/Atom/Input/Input.fluid.html' => renderInput($recipes['input'], $header),
@@ -660,39 +661,36 @@ function renderButton(array $recipe, string $header): string
         . '</html>' . "\n";
 }
 
+/**
+ * The arguments every form control shares. `id` connects it to its label.
+ */
+function renderControlArguments(): string
+{
+    return '<f:argument name="id" type="string" optional="{true}" default="" />' . "\n"
+        . '<f:argument name="disabled" type="bool" optional="{true}" default="{false}" />' . "\n"
+        . '<f:argument name="required" type="bool" optional="{true}" default="{false}" />' . "\n"
+        . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n"
+        . renderAttributesArgument() . "\n";
+}
+
+function controlAttributes(): string
+{
+    return '<f:if condition="{id}"> id="{id}"</f:if>'
+        . '<f:if condition="{name}"> name="{name}"</f:if>'
+        . '<f:if condition="{disabled}"> disabled="disabled"</f:if>'
+        . '<f:if condition="{required}"> required="required"</f:if>'
+        . extraAttributes();
+}
+
 function renderInput(string $class, string $header): string
 {
     return $header
         . '<f:argument name="type" type="string" optional="{true}" default="text" />' . "\n"
-        . '<f:argument name="name" type="string" optional="{true}" />' . "\n"
+        . '<f:argument name="name" type="string" optional="{true}" default="" />' . "\n"
         . '<f:argument name="placeholder" type="string" optional="{true}" />' . "\n"
         . '<f:argument name="value" type="string" optional="{true}" />' . "\n"
-        . '<f:argument name="disabled" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="required" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n\n"
-        . sprintf('<f:variable name="inputClass" value="%s {class}" />', attr($class)) . "\n\n"
-        . '<f:if condition="{disabled}">' . "\n"
-        . '    <f:then>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <input type="{type}" name="{name}" placeholder="{placeholder}" value="{value}" disabled="disabled" required="required" data-slot="input" class="{inputClass}" />' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <input type="{type}" name="{name}" placeholder="{placeholder}" value="{value}" disabled="disabled" data-slot="input" class="{inputClass}" />' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:then>' . "\n"
-        . '    <f:else>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <input type="{type}" name="{name}" placeholder="{placeholder}" value="{value}" required="required" data-slot="input" class="{inputClass}" />' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <input type="{type}" name="{name}" placeholder="{placeholder}" value="{value}" data-slot="input" class="{inputClass}" />' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:else>' . "\n"
-        . '</f:if>' . "\n";
+        . renderControlArguments()
+        . sprintf('<input type="{type}" placeholder="{placeholder}" value="{value}" data-slot="input" class="%s {class}"%s />', attr($class), controlAttributes()) . "\n";
 }
 
 function renderLabel(string $class, string $header): string
@@ -713,34 +711,10 @@ function renderSelect(array $recipe, string $header): string
 
     return '<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers" data-namespace-typo3-fluid="true">' . "\n"
         . $header
-        . '<f:argument name="name" type="string" optional="{true}" />' . "\n"
-        . '<f:argument name="disabled" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="required" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n\n"
-        . sprintf('<f:variable name="selectClass" value="%s {class}" />', attr($class)) . "\n\n"
+        . '<f:argument name="name" type="string" optional="{true}" default="" />' . "\n"
+        . renderControlArguments()
         . sprintf('<span data-slot="native-select" class="%s">', attr($wrapperClass)) . "\n"
-        . '<f:if condition="{disabled}">' . "\n"
-        . '    <f:then>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <select name="{name}" disabled="disabled" required="required" data-slot="select-trigger" data-size="default" class="{selectClass}"><f:slot /></select>' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <select name="{name}" disabled="disabled" data-slot="select-trigger" data-size="default" class="{selectClass}"><f:slot /></select>' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:then>' . "\n"
-        . '    <f:else>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <select name="{name}" required="required" data-slot="select-trigger" data-size="default" class="{selectClass}"><f:slot /></select>' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <select name="{name}" data-slot="select-trigger" data-size="default" class="{selectClass}"><f:slot /></select>' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:else>' . "\n"
-        . '</f:if>' . "\n"
+        . sprintf('    <select data-slot="select-trigger" data-size="default" class="%s {class}"%s><f:slot /></select>', attr($class), controlAttributes()) . "\n"
         . sprintf('    <di:icon name="chevron-down" size="sm" class="%s" />', attr($iconClass)) . "\n"
         . '</span>' . "\n"
         . '</html>' . "\n";
@@ -749,35 +723,11 @@ function renderSelect(array $recipe, string $header): string
 function renderTextarea(string $class, string $header): string
 {
     return $header
-        . '<f:argument name="name" type="string" optional="{true}" />' . "\n"
+        . '<f:argument name="name" type="string" optional="{true}" default="" />' . "\n"
         . '<f:argument name="placeholder" type="string" optional="{true}" />' . "\n"
         . '<f:argument name="rows" type="integer" optional="{true}" default="4" />' . "\n"
-        . '<f:argument name="disabled" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="required" type="bool" optional="{true}" default="{false}" />' . "\n"
-        . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n\n"
-        . sprintf('<f:variable name="textareaClass" value="%s {class}" />', attr($class)) . "\n\n"
-        . '<f:if condition="{disabled}">' . "\n"
-        . '    <f:then>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <textarea name="{name}" placeholder="{placeholder}" rows="{rows}" disabled="disabled" required="required" data-slot="textarea" class="{textareaClass}"><f:slot /></textarea>' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <textarea name="{name}" placeholder="{placeholder}" rows="{rows}" disabled="disabled" data-slot="textarea" class="{textareaClass}"><f:slot /></textarea>' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:then>' . "\n"
-        . '    <f:else>' . "\n"
-        . '        <f:if condition="{required}">' . "\n"
-        . '            <f:then>' . "\n"
-        . '                <textarea name="{name}" placeholder="{placeholder}" rows="{rows}" required="required" data-slot="textarea" class="{textareaClass}"><f:slot /></textarea>' . "\n"
-        . '            </f:then>' . "\n"
-        . '            <f:else>' . "\n"
-        . '                <textarea name="{name}" placeholder="{placeholder}" rows="{rows}" data-slot="textarea" class="{textareaClass}"><f:slot /></textarea>' . "\n"
-        . '            </f:else>' . "\n"
-        . '        </f:if>' . "\n"
-        . '    </f:else>' . "\n"
-        . '</f:if>' . "\n";
+        . renderControlArguments()
+        . sprintf('<textarea placeholder="{placeholder}" rows="{rows}" data-slot="textarea" class="%s {class}"%s><f:slot /></textarea>', attr($class), controlAttributes()) . "\n";
 }
 
 /**
@@ -835,6 +785,11 @@ function composeControlClassMap(array $recipes): array
         'fileInput' => normalizeClass($input . ' h-auto min-h-24 cursor-pointer items-center border-dashed bg-muted/30 px-3 py-3 text-muted-foreground hover:bg-muted/50'),
         'flashDestructive' => 'rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-[var(--d-danger-text)]',
         'input' => $input,
+        // Headline and "read more" links. d:atom.link renders them; plugin link
+        // ViewHelpers that must own the anchor take the class from here.
+        'linkAction' => 'inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-link !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40',
+        'linkRow' => 'flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm !no-underline outline-none transition-colors hover:bg-muted hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40',
+        'linkTitle' => 'rounded-md text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40',
         'optionLabel' => normalizeClass($fieldHorizontal . ' cursor-pointer items-center gap-3'),
         'optionText' => normalizeClass($recipes['label'] . ' min-w-0 text-foreground'),
         'panel' => 'rounded-md border border-border bg-muted/30 p-3 text-sm text-muted-foreground',
@@ -874,6 +829,81 @@ function renderControlClassSwitch(array $classes, string $header): string
 function renderControlClass(array $recipes, string $header): string
 {
     return renderControlClassSwitch(composeControlClassMap($recipes), $header);
+}
+
+/**
+ * EXT:form reads the classes of its controls from the prototype configuration.
+ * The recipes go there, so the core partials keep the markup and the binding.
+ * Core's own class names stay in front as hooks for the content elements' layout.
+ */
+function renderFormControls(array $recipes, string $style, string $preset, string $scriptRelativePath): string
+{
+    $classes = composeControlClassMap($recipes);
+    $label = 'form-label ' . $classes['fieldLabel'];
+    $control = static fn(string $hook, string $slot, array $attributes): array => [
+        'elementClassAttribute' => $hook . ' ' . $classes[$slot],
+        'labelClassAttribute' => $label,
+        'fluidAdditionalAttributes' => $attributes,
+    ];
+    $input = $control('form-control', 'input', ['data-slot' => 'input']);
+    $select = $control('form-select', 'select', ['data-slot' => 'native-select', 'data-size' => 'default']);
+    $file = $control('form-control', 'fileInput', ['data-slot' => 'input']);
+
+    $elements = [];
+    foreach (['Text', 'Email', 'Telephone', 'Url', 'Number', 'Password', 'Date', 'DatePicker'] as $type) {
+        $elements[$type]['properties'] = $input;
+    }
+    $elements['AdvancedPassword']['properties'] = $input + ['confirmationClassAttribute' => $input['elementClassAttribute']];
+    $elements['Textarea']['properties'] = $control('form-control', 'textarea', ['data-slot' => 'textarea']);
+    $elements['SingleSelect']['properties'] = $select;
+    $elements['CountrySelect']['properties'] = $select;
+    $elements['MultiSelect']['properties'] = $control('form-select', 'select', ['data-slot' => 'native-select']);
+    $elements['FileUpload']['properties'] = $file;
+    $elements['ImageUpload']['properties'] = $file;
+    $elements['Form']['renderingOptions'] = [
+        // Checkbox, MultiCheckbox and RadioButton: the tick and the dot are
+        // markup of the control molecules, so these three have a partial.
+        'partialRootPaths' => [1777100145 => 'EXT:desiderio/Resources/Private/Extensions/Form/Partials/'],
+        'formNavigation' => [
+            'btnPreviousClassAttribute' => 'btn-outline-primary ' . $classes['buttonOutline'],
+            'btnNextClassAttribute' => 'btn-primary ' . $classes['buttonDefault'],
+            'btnSubmitClassAttribute' => 'btn-primary ' . $classes['buttonDefault'],
+        ],
+    ];
+
+    return sprintf("# Generated by %s.\n# shadcn preset: %s | style: %s\n", $scriptRelativePath, $preset, $style)
+        . "# The control recipes of d:atom.controlClass for EXT:form. Do not edit by hand.\n"
+        . renderYaml(['TYPO3' => ['CMS' => ['Form' => ['prototypes' => ['standard' => ['formElementsDefinition' => $elements]]]]]]);
+}
+
+/**
+ * A minimal YAML writer for nested maps of strings. A map that occurs again is
+ * written once and referenced afterwards (&anchor, *alias).
+ */
+function renderYaml(array $data, int $level = 0): string
+{
+    static $anchors = [];
+    $yaml = '';
+    foreach ($data as $key => $value) {
+        $yaml .= str_repeat('  ', $level) . $key . ':';
+        if (!is_array($value)) {
+            $yaml .= " '" . str_replace("'", "''", $value) . "'\n";
+            continue;
+        }
+        $anchor = $key === 'properties' ? array_search($value, $anchors, true) : false;
+        if ($anchor !== false) {
+            $yaml .= ' *' . $anchor . "\n";
+            continue;
+        }
+        if ($key === 'properties') {
+            $name = 'control' . (count($anchors) + 1);
+            $anchors[$name] = $value;
+            $yaml .= ' &' . $name;
+        }
+        $yaml .= "\n" . renderYaml($value, $level + 1);
+    }
+
+    return $yaml;
 }
 
 function renderField(array $recipes, string $header): string
@@ -1004,7 +1034,10 @@ function renderCardContent(array $recipe, string $header): string
 
 function renderAccordionItem(array $recipe, string $header): string
 {
-    return $header
+    return '<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"' . "\n"
+        . '      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"' . "\n"
+        . '      data-namespace-typo3-fluid="true">' . "\n"
+        . $header
         . '<f:argument name="trigger" type="string" />' . "\n"
         . '<f:argument name="open" type="bool" optional="{true}" default="{false}" />' . "\n"
         . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n\n"
@@ -1023,7 +1056,7 @@ function renderAccordionItem(array $recipe, string $header): string
         . '        data-d-accordion-trigger' . "\n"
         . '    >' . "\n"
         . '        <span>{trigger}</span>' . "\n"
-        . '        <svg data-slot="accordion-trigger-icon" class="pointer-events-none shrink-0 transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' . "\n"
+        . '        <span data-slot="accordion-trigger-icon" class="pointer-events-none shrink-0 transition-transform duration-200 group-aria-expanded/accordion-trigger:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm" /></span>' . "\n"
         . '    </button>' . "\n"
         . '    <div' . "\n"
         . '        data-state="{f:if(condition: open, then: \'open\', else: \'closed\')}"' . "\n"
@@ -1036,7 +1069,8 @@ function renderAccordionItem(array $recipe, string $header): string
         . '            <f:slot />' . "\n"
         . '        </div>' . "\n"
         . '    </div>' . "\n"
-        . '</div>' . "\n";
+        . '</div>' . "\n"
+        . '</html>' . "\n";
 }
 
 function renderCard(array $recipe, string $header): string

@@ -609,7 +609,7 @@ foreach ($displayIds as $id) {
 $cards = '';
 foreach ($rows as $row) {
     $badge = $row['isDefault']
-        ? "\n                            <span class=\"badge badge--secondary preset-card__flag\">" . label('card.default', 'Shipped default') . '</span>'
+        ? "\n                            <d:atom.badge variant=\"secondary\" class=\"preset-card__flag\">" . label('card.default', 'Shipped default') . '</d:atom.badge>'
         : '';
 
     $cards .= sprintf(
@@ -630,10 +630,10 @@ foreach ($rows as $row) {
                         </div>
 
                         <div class="preset-card__sample">
-                            <button type="button" class="btn btn--default btn--sm" tabindex="-1" aria-hidden="true">%12$s</button>
-                            <button type="button" class="btn btn--outline btn--sm" tabindex="-1" aria-hidden="true">%13$s</button>
-                            <span class="badge badge--default">%14$s</span>
-                            <span class="badge badge--secondary">%15$s</span>
+                            <d:atom.button size="sm" attributes="{tabindex: '-1', aria-hidden: 'true'}">%12$s</d:atom.button>
+                            <d:atom.button variant="outline" size="sm" attributes="{tabindex: '-1', aria-hidden: 'true'}">%13$s</d:atom.button>
+                            <d:atom.badge>%14$s</d:atom.badge>
+                            <d:atom.badge variant="secondary">%15$s</d:atom.badge>
                         </div>
 
                         <dl class="preset-card__facts">
@@ -682,10 +682,10 @@ foreach ($rows as $row) {
         <<<'HTML'
 
                                 <d:molecule.tableRow>
-                                    <th scope="row" data-slot="table-head" class="p-2 text-left align-middle font-medium whitespace-nowrap text-foreground preset-matrix__name">
+                                    <d:molecule.tableCell header="{true}" scope="row" class="preset-matrix__name">
                                         <span class="preset-matrix__dot" data-shadcn-preset-sample="%1$s"></span>
                                         %2$s
-                                    </th>
+                                    </d:molecule.tableCell>
                                     <d:molecule.tableCell><code>%1$s</code></d:molecule.tableCell>
                                     <d:molecule.tableCell>%3$s</d:molecule.tableCell>
                                     <d:molecule.tableCell>%4$s</d:molecule.tableCell>
@@ -767,7 +767,6 @@ $text = [
 ];
 
 // shadcn/ui's TableHead classes, as d:molecule.tableCell renders a header cell.
-$headClass = 'h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground';
 
 // The two menu controls of the create page. The selects offer exactly the
 // looks the site settings offer; "preset" is left out because it is not a
@@ -804,10 +803,10 @@ $partial = <<<HTML
     <d:layout.container>
         <header class="preset-overview__head">
             <p class="preset-overview__eyebrow">{$text['eyebrow']}</p>
-            <h2 class="typography typography--h2">{$text['title']}</h2>
-            <p class="typography typography--lead preset-overview__lead">
+            <d:atom.typography tag="h2" variant="h2">{$text['title']}</d:atom.typography>
+            <d:atom.typography variant="lead" class="preset-overview__lead">
                 {$text['lead']}
-            </p>
+            </d:atom.typography>
         </header>
 
         <div class="preset-grid">{$cards}
@@ -818,18 +817,15 @@ $partial = <<<HTML
 <d:layout.section spacing="lg" class="preset-matrix-section">
     <d:layout.container>
         <header class="preset-matrix__head">
-            <h2 id="preset-matrix-title" class="typography typography--h2">{$text['matrixTitle']}</h2>
-            <p class="typography typography--lead preset-overview__lead">
+            <d:atom.typography tag="h2" variant="h2" attributes="{id: 'preset-matrix-title'}">{$text['matrixTitle']}</d:atom.typography>
+            <d:atom.typography variant="lead" class="preset-overview__lead">
                 {$text['matrixLead']}
-            </p>
+            </d:atom.typography>
         </header>
 
         <f:comment>
             shadcn/ui's Table inside a Card, as the classic Table element renders
-            it. Header cells need a scope, which d:molecule.tableCell has no
-            argument for, so they carry the same data-slot and classes by hand
-            (the data-table and feature-matrix elements do the same). The
-            region scrolls the table on narrow screens and takes keyboard focus
+            it. The region scrolls the table on narrow screens and takes keyboard focus
             for it, like the data-table element's region.
         </f:comment>
         <d:molecule.card>
@@ -841,18 +837,18 @@ $partial = <<<HTML
                     </caption>
                     <d:molecule.tableHeader>
                         <d:molecule.tableRow>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colPreset']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colKey']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colHeadings']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colBody']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colCode']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colCorners']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colControls']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colRing']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colElevation']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colIcons']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colMenu']}</th>
-                            <th scope="col" data-slot="table-head" class="{$headClass}">{$text['colMenuAccent']}</th>
+                            <d:molecule.tableCell header="{true}">{$text['colPreset']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colKey']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colHeadings']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colBody']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colCode']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colCorners']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colControls']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colRing']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colElevation']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colIcons']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colMenu']}</d:molecule.tableCell>
+                            <d:molecule.tableCell header="{true}">{$text['colMenuAccent']}</d:molecule.tableCell>
                         </d:molecule.tableRow>
                     </d:molecule.tableHeader>
                     <tbody data-slot="table-body" class="[&_tr:last-child]:border-0">{$matrixRows}
@@ -862,19 +858,19 @@ $partial = <<<HTML
             </d:molecule.cardContent>
         </d:molecule.card>
 
-        <p class="typography typography--muted preset-note">
+        <d:atom.typography variant="muted" class="preset-note">
             <f:format.raw>{$text['note']}</f:format.raw>
-        </p>
+        </d:atom.typography>
     </d:layout.container>
 </d:layout.section>
 
 <d:layout.section background="muted" spacing="lg" class="menu-lab-section">
     <d:layout.container>
         <header class="preset-matrix__head">
-            <h2 id="menu-lab-title" class="typography typography--h2">{$text['labTitle']}</h2>
-            <p class="typography typography--lead preset-overview__lead">
+            <d:atom.typography tag="h2" variant="h2" attributes="{id: 'menu-lab-title'}">{$text['labTitle']}</d:atom.typography>
+            <d:atom.typography variant="lead" class="preset-overview__lead">
                 {$text['labLead']}
-            </p>
+            </d:atom.typography>
         </header>
 
         <f:comment>
@@ -899,7 +895,7 @@ $partial = <<<HTML
                     </select>
                     <span class="menu-lab__control-icon" aria-hidden="true"><d:atom.icon name="sparkles" size="sm"/></span>
                 </label>
-                <button type="button" class="btn btn--outline btn--sm menu-lab__reset" data-d-menu-lab-reset disabled>{$text['labReset']}</button>
+                <d:atom.button variant="outline" size="sm" class="menu-lab__reset" disabled="{true}" attributes="{data-d-menu-lab-reset: ''}">{$text['labReset']}</d:atom.button>
             </div>
 
             <div class="menu-lab__stage" role="img" aria-label="{$text['labStage']}">
@@ -933,9 +929,9 @@ $partial = <<<HTML
             </dl>
         </div>
 
-        <p class="typography typography--muted preset-note">
+        <d:atom.typography variant="muted" class="preset-note">
             <f:format.raw>{$text['labNote']}</f:format.raw>
-        </p>
+        </d:atom.typography>
     </d:layout.container>
 </d:layout.section>
 

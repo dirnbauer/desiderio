@@ -34,24 +34,26 @@
                         <nav class="grid gap-3 sm:grid-cols-2" aria-label="{f:translate(extensionName: 'desiderio', key: 'news.prevNext.aria', default: 'Previous and next article')}">
                             <f:if condition="{paginated.prev}">
                                 <d:molecule.card size="sm" class="group/prev relative px-4 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/40">
-                                    <f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1" pageUid="{settings.detailPid}" arguments="{news: paginated.prev}" class="block text-inherit !no-underline after:absolute after:inset-0 focus-visible:outline-none">
+                                    <d:atom.link href="{f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1', pageUid: settings.detailPid, arguments: {news: paginated.prev})}"
+                                                 variant="unstyled" class="block text-inherit !no-underline after:absolute after:inset-0 focus-visible:outline-none">
                                         <span class="flex items-center gap-2 text-xs font-medium uppercase tracking-normal">
                                             <d:atom.icon name="chevron-left" size="xs"/>
                                             <f:translate key="paginate_previous" />
                                         </span>
                                         <span class="mt-1 block font-medium text-foreground group-hover/prev:text-link">{paginated.prev.title}</span>
-                                    </f:link.action>
+                                    </d:atom.link>
                                 </d:molecule.card>
                             </f:if>
                             <f:if condition="{paginated.next}">
                                 <d:molecule.card size="sm" class="group/next relative px-4 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/40 sm:text-right">
-                                    <f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1" pageUid="{settings.detailPid}" arguments="{news: paginated.next}" class="block text-inherit !no-underline after:absolute after:inset-0 focus-visible:outline-none">
+                                    <d:atom.link href="{f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1', pageUid: settings.detailPid, arguments: {news: paginated.next})}"
+                                                 variant="unstyled" class="block text-inherit !no-underline after:absolute after:inset-0 focus-visible:outline-none">
                                         <span class="flex items-center gap-2 text-xs font-medium uppercase tracking-normal sm:justify-end">
                                             <f:translate key="paginate_next" />
                                             <d:atom.icon name="chevron-right" size="xs"/>
                                         </span>
                                         <span class="mt-1 block font-medium text-foreground group-hover/next:text-link">{paginated.next.title}</span>
-                                    </f:link.action>
+                                    </d:atom.link>
                                 </d:molecule.card>
                             </f:if>
                         </nav>
@@ -108,7 +110,7 @@
                 </div>
             </n:renderMedia>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <d:molecule.actionGroup>
                 <f:if condition="{settings.backPid}">
                     <d:atom.button href="{f:uri.page(pageUid: settings.backPid)}" variant="outline">
                         <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-left" size="xs"/></span>
@@ -121,23 +123,20 @@
                         <f:render partial="Detail/Shariff" arguments="{newsItem: newsItem, settings: settings}" />
                     </n:extensionLoaded>
                 </f:if>
-            </div>
+            </d:molecule.actionGroup>
 
             <f:if condition="{newsItem.allRelatedSorted} || {newsItem.relatedFiles} || {newsItem.relatedLinks}">
                 <aside class="news-related-wrap grid gap-4 md:grid-cols-3">
                     <f:if condition="{newsItem.allRelatedSorted}">
                         <d:molecule.card class="news-related news-related-news">
-                            <d:molecule.cardHeader>
-                                <div class="flex items-center gap-2">
-                                    <d:atom.icon name="book-open" size="sm"/>
-                                    <span data-slot="card-title" class="cn-font-heading text-sm font-medium"><f:translate key="related-news" /></span>
-                                </div>
-                            </d:molecule.cardHeader>
+                            <f:variable name="relatedTitle" value="{f:translate(key: 'related-news')}"/>
+                            <f:render partial="General/CardHeader" arguments="{icon: 'book-open', title: relatedTitle}"/>
                             <d:molecule.cardContent>
                                 <ul role="list" class="divide-y divide-border text-sm">
                                     <f:for each="{newsItem.allRelatedSorted}" as="related">
                                         <li class="grid gap-1 py-2">
-                                            <f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1" pageUid="{settings.detailPid}" arguments="{news: related}" title="{related.title}" class="font-medium text-foreground !no-underline underline-offset-4 hover:text-link hover:underline">{related.title}</f:link.action>
+                                            <d:atom.link href="{f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1', pageUid: settings.detailPid, arguments: {news: related})}"
+                                                         title="{related.title}" class="font-medium !no-underline">{related.title}</d:atom.link>
                                             <span class="text-muted-foreground"><f:format.date format="{f:translate(key: 'dateFormat')}">{related.datetime}</f:format.date></span>
                                         </li>
                                     </f:for>
@@ -148,19 +147,15 @@
 
                     <f:if condition="{newsItem.relatedFiles}">
                         <d:molecule.card class="news-related news-related-files">
-                            <d:molecule.cardHeader>
-                                <div class="flex items-center gap-2">
-                                    <d:atom.icon name="file" size="sm"/>
-                                    <span data-slot="card-title" class="cn-font-heading text-sm font-medium"><f:translate key="related-files" /></span>
-                                </div>
-                            </d:molecule.cardHeader>
+                            <f:variable name="relatedTitle" value="{f:translate(key: 'related-files')}"/>
+                            <f:render partial="General/CardHeader" arguments="{icon: 'file', title: relatedTitle}"/>
                             <d:molecule.cardContent>
                                 <ul role="list" class="divide-y divide-border text-sm">
                                     <f:for each="{newsItem.relatedFiles}" as="relatedFile">
                                         <li class="grid gap-1 py-2">
-                                            <a href="{relatedFile.originalResource.publicUrl -> f:format.htmlspecialchars()}" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground underline-offset-4 hover:text-link hover:underline">
+                                            <d:atom.link href="{relatedFile.originalResource.publicUrl}" external="{true}" class="font-medium">
                                                 {f:if(condition: relatedFile.originalResource.title, then: relatedFile.originalResource.title, else: relatedFile.originalResource.name)}
-                                            </a>
+                                            </d:atom.link>
                                             <span class="text-muted-foreground">{relatedFile.originalResource.size -> f:format.bytes()}</span>
                                         </li>
                                     </f:for>
@@ -171,17 +166,15 @@
 
                     <f:if condition="{newsItem.relatedLinks}">
                         <d:molecule.card class="news-related news-related-links">
-                            <d:molecule.cardHeader>
-                                <div class="flex items-center gap-2">
-                                    <d:atom.icon name="globe" size="sm"/>
-                                    <span data-slot="card-title" class="cn-font-heading text-sm font-medium"><f:translate key="related-links" /></span>
-                                </div>
-                            </d:molecule.cardHeader>
+                            <f:variable name="relatedTitle" value="{f:translate(key: 'related-links')}"/>
+                            <f:render partial="General/CardHeader" arguments="{icon: 'globe', title: relatedTitle}"/>
                             <d:molecule.cardContent>
                                 <ul role="list" class="divide-y divide-border text-sm">
                                     <f:for each="{newsItem.relatedLinks}" as="relatedLink">
                                         <li class="grid gap-1 py-2">
-                                            <f:link.typolink parameter="{relatedLink.uri}" title="{relatedLink.title}" target="{n:targetLink(link: relatedLink.uri)}" class="font-medium text-foreground underline-offset-4 hover:text-link hover:underline">{f:if(condition: relatedLink.title, then: relatedLink.title, else: relatedLink.uri)}</f:link.typolink>
+                                            <d:atom.link typolink="{relatedLink.uri}" title="{relatedLink.title}" target="{n:targetLink(link: relatedLink.uri)}" class="font-medium">
+                                                {f:if(condition: relatedLink.title, then: relatedLink.title, else: relatedLink.uri)}
+                                            </d:atom.link>
                                             <f:if condition="{relatedLink.description}"><span class="text-muted-foreground">{relatedLink.description}</span></f:if>
                                         </li>
                                     </f:for>

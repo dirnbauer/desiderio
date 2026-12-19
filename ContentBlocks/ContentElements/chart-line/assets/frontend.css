@@ -2,13 +2,8 @@
     margin: 0;
 }
 .chart-line__card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--card-foreground);
-    /* Same lift as the area, bar and pie chart cards next to it. */
-    box-shadow: var(--d-shadow-sm);
-    overflow: hidden;
+    display: block;
+    padding: 0;
 }
 .chart-line__header {
     padding: var(--d-spacing-lg) var(--d-spacing-lg) 0;

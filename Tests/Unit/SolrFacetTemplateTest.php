@@ -20,6 +20,24 @@ final class SolrFacetTemplateTest extends TestCase
     private const string ROOT = __DIR__ . '/../..';
 
     #[Test]
+    public function solrOwnsTheQueryAndDocumentMetadataWhileComponentsOwnPresentation(): void
+    {
+        $partials = self::ROOT . '/Resources/Private/Solr/Partials/';
+        $form = (string)file_get_contents($partials . 'Search/Form.html');
+        foreach (['<s:searchForm', 'name="{pluginNamespace}[q]"', 'data-d-solr-suggest', '<d:atom.input type="search"', '<d:atom.button type="submit"'] as $hook) {
+            self::assertStringContainsString($hook, $form);
+        }
+        $result = (string)file_get_contents($partials . 'Result/Document.html');
+        foreach (['<d:molecule.card tag="article"', 'data-document-id: document.id', 's:uri.result.addSearchWordList', '<di:searchSnippet', '<d:atom.badge'] as $hook) {
+            self::assertStringContainsString($hook, $result);
+        }
+        $pagination = (string)file_get_contents($partials . 'Result/Pagination.html');
+        foreach (['slot="buttonOutline"', 'aria-current="page"', 'rel="prev"', 'rel="next"', 's:uri.paginate.resultPage()', 'solr-ajaxified'] as $hook) {
+            self::assertStringContainsString($hook, $pagination);
+        }
+    }
+
+    #[Test]
     public function selectedOptionRemovesAndUnselectedOptionAddsTheFacetItem(): void
     {
         $checkbox = (string)file_get_contents(self::ROOT . '/Resources/Private/Solr/Partials/Facets/Checkbox.html');
@@ -117,5 +135,14 @@ final class SolrFacetTemplateTest extends TestCase
                 self::assertStringContainsString('<unit id="' . $unit . '">', $xliff, $file . '.xlf is missing ' . $unit);
             }
         }
+    }
+
+    public function testIndexTypeLabelsAreAnExtensionPointOfTheSharedResultCard(): void
+    {
+        $partials = __DIR__ . '/../../Resources/Private/Solr/Partials/Result/';
+        $card = (string)file_get_contents($partials . 'Document.html');
+        self::assertStringContainsString('<f:render partial="Result/TypeLabel" arguments="{type: document.type}"/>', $card);
+        self::assertStringNotContainsString('<f:switch', $card);
+        self::assertStringContainsString('<f:defaultCase>{type}</f:defaultCase>', (string)file_get_contents($partials . 'TypeLabel.html'));
     }
 }

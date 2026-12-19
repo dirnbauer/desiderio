@@ -44,7 +44,7 @@
     align-items: flex-end;
     margin: 0;
 }
-.waitlist-signup__form .actions .btn {
+.waitlist-signup__form .actions .btn-primary {
     min-height: 2.625rem;
     min-width: 7.5rem;
     white-space: nowrap;
@@ -77,7 +77,7 @@
        to take the full width, or the button keeps its label width. */
     .waitlist-signup__form .actions,
     .waitlist-signup__form .form-navigation,
-    .waitlist-signup__form .actions .btn {
+    .waitlist-signup__form .actions .btn-primary {
         width: 100%;
     }
     .waitlist-signup__form .form-element-email,

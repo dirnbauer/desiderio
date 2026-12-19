@@ -1,0 +1,13 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="key" type="string" />
+<f:argument name="settings" type="array" />
+
+<d:molecule.alert variant="{f:if(condition: '{key} == \'error\'', then: 'destructive', else: 'default')}">
+    <d:molecule.alertTitle><f:render partial="RenderLabelOrMessage" arguments="{key: '{key}_header', settings: settings}" /></d:molecule.alertTitle>
+    <d:molecule.alertDescription><f:render partial="RenderLabelOrMessage" arguments="{key: '{key}_message', settings: settings}" /></d:molecule.alertDescription>
+</d:molecule.alert>
+</html>

@@ -65,7 +65,7 @@
              data-orientation="{orientation}"
              data-show-grid="{f:if(condition: data.show_grid, then: 'true', else: 'false')}"
              data-chart-id="chart-bar-{data.uid}">
-            <div class="chart-bar__card">
+            <d:molecule.card class="chart-bar__card">
                 <f:if condition="{data.header} || {data.description}">
                     <figcaption class="chart-bar__header">
                         <f:if condition="{data.header}">
@@ -140,7 +140,7 @@
                         </tfoot>
                     </f:if>
                 </table>
-            </div>
+            </d:molecule.card>
         </figure>
     </d:layout.container>
 </d:layout.section>

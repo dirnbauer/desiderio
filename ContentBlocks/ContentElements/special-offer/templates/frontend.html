@@ -7,7 +7,7 @@
 
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="special-offer">
     <d:layout.container size="md">
-        <div class="special-offer__banner">
+        <d:molecule.card class="special-offer__banner">
             <f:if condition="{data.eyebrow}">
                 <span class="special-offer__eyebrow">{data -> f:render.text(field: 'eyebrow')}</span>
             </f:if>
@@ -44,7 +44,7 @@
             <f:if condition="{data.button_text} && {data.button_link.url}">
                 <d:atom.button typolink="{data.button_link}" size="lg" class="special-offer__button">{data -> f:render.text(field: 'button_text')}</d:atom.button>{data -> f:render.link(field: 'button_link')}
             </f:if>
-        </div>
+        </d:molecule.card>
     </d:layout.container>
 </d:layout.section>
 </html>

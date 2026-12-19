@@ -5,6 +5,8 @@
     data-namespace-typo3-fluid="true"
 >
 
+<f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
+
 <f:variable name="name" value="authors" />
 <f:variable name="icon"><d:atom.icon name="user" size="xs"/></f:variable>
 <f:variable name="prefix"><f:translate extensionName="Blog" key="meta.authors.author" /></f:variable>
@@ -26,7 +28,7 @@
 
 <f:section name="ProfileLink">
     <f:if condition="{author.detailsPage} || {settings.authorUid}">
-        <f:then><blogvh:link.author rel="author" author="{author}" class="rounded-sm text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40"><span itemprop="name">{content}</span></blogvh:link.author></f:then>
+        <f:then><blogvh:link.author rel="author" author="{author}" class="{titleLink -> f:format.trim()}"><span itemprop="name">{content}</span></blogvh:link.author></f:then>
         <f:else><span itemprop="name" class="text-foreground">{content}</span></f:else>
     </f:if>
 </f:section>

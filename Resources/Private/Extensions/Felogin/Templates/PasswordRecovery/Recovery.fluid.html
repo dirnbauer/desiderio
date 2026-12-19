@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<d:layout.stack gap="lg" class="desiderio-form mt-8 w-full max-w-2xl">
+    <f:render partial="ValidationErrors" />
+    <d:atom.typography tag="h3" variant="h4"><f:render partial="RenderLabelOrMessage" arguments="{key: 'forgot_header', settings: settings}" /></d:atom.typography>
+    <p><f:render partial="RenderLabelOrMessage" arguments="{key: 'forgot_reset_message', settings: settings}" /></p>
+
+    <f:form action="recovery" method="post">
+        <d:molecule.fieldGroup>
+            <f:render partial="Field" arguments="{name: 'userIdentifier', id: 'tx-felogin-input-data', autocomplete: 'username', label: '{f:translate(domain: \'felogin.messages\', key: \'enter_your_data\')}'}" />
+            <d:molecule.actionGroup>
+                <d:atom.button type="submit"><f:translate domain="felogin.messages" key="reset_password" /></d:atom.button>
+                <d:atom.button variant="link" href="{f:uri.action(action: 'login', controller: 'Login')}"><f:translate domain="felogin.messages" key="forgot_header_backToLogin" /></d:atom.button>
+            </d:molecule.actionGroup>
+        </d:molecule.fieldGroup>
+    </f:form>
+</d:layout.stack>
+</html>

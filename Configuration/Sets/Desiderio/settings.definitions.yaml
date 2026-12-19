@@ -27,6 +27,9 @@ categories:
   desiderio.search:
     label: 'Search'
     parent: desiderio
+  desiderio.login:
+    label: 'Login'
+    parent: desiderio
   desiderio.seo:
     label: 'SEO'
     parent: desiderio
@@ -213,6 +216,21 @@ settings:
     type: string
     default: q
     category: desiderio.search
+
+  # --------------------------------------------------------------- Login
+  desiderio.login.pageId:
+    label: 'Login page ID'
+    description: 'Page with the login form for website users. When set, the header shows a person icon that leads there. Empty shows no icon.'
+    type: string
+    default: ''
+    category: desiderio.login
+
+  desiderio.login.memberPageId:
+    label: 'Member page ID'
+    description: 'Where the person icon leads after logging in. Empty, or a page the user may not open, falls back to the login page.'
+    type: string
+    default: ''
+    category: desiderio.login
 
   # --------------------------------------------------------------- SEO
   desiderio.seo.defaultDescription:

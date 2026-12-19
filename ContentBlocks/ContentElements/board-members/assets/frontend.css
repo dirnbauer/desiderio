@@ -12,11 +12,8 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow: hidden;
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    gap: 0;
+    padding: 0;
 }
 
 .board-members__image-wrapper { overflow: hidden; margin: 0; }

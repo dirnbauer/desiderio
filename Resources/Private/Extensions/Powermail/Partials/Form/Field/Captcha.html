@@ -6,17 +6,20 @@
 <f:variable name="panelClass"><d:atom.controlClass slot="panel" /></f:variable>
 <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
 <f:variable name="captchaImageClass"><d:atom.controlClass slot="captchaImage" /></f:variable>
+<f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
-<d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css} space-y-2">
+<d:molecule.field role="" class="powermail_fieldwrap_{field.marker} {field.css}">
     <f:render partial="Form/FieldLabel" arguments="{field: field}" />
     <div class="{panelClass -> f:format.trim()}">
         <f:form.textfield
             property="{field.marker}"
             value=""
-            class="{inputClass -> f:format.trim()} {vh:validation.errorClass(field: field, class: 'border-destructive ring-1 ring-destructive/20')}"
+            data-slot="input"
+            aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+            class="{inputClass -> f:format.trim()} {errorClass}"
             additionalAttributes="{vh:validation.captchaDataAttribute(field: field) -> di:powermail.describedBy(field: field)}"
             id="powermail_field_{field.marker}" />
-        <vh:validation.captcha field="{field}" alt="captcha" class="{captchaImageClass -> f:format.trim()}" id="powermail_captchaimage" />
+        <vh:validation.captcha field="{field}" alt="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:captcha.image.alt', default: 'Image with the characters to type in')}" class="{captchaImageClass -> f:format.trim()}" id="powermail_captchaimage" />
     </div>
     <f:render partial="Form/FieldDescription" arguments="{field: field}" />
     <f:render partial="Misc/FieldError" arguments="{field: field, settings: settings}" />

@@ -4,8 +4,7 @@
        1,100px box with the close button stranded at the far edge. */
     max-width: 48rem;
     padding: var(--d-spacing-md) var(--d-spacing-lg);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--card); box-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 6%, transparent);
+    box-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 6%, transparent);
 }
 .notification--info { border-left: 4px solid var(--d-info); }
 .notification--success { border-left: 4px solid var(--d-success); }

@@ -24,21 +24,15 @@
     min-width: 0;
     text-align: center;
     padding: var(--d-spacing-lg);
-    border-radius: calc(var(--radius, 0.625rem) * 1.5);
-    background: var(--card);
-    color: var(--card-foreground);
-    box-shadow:
-        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
-        var(--d-surface-shadow, 0 0 transparent),
-        inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--d-spacing-xs);
-    transition: transform var(--d-motion) var(--d-ease), box-shadow var(--d-motion) var(--d-ease);
 }
 @media (max-width: 480px) {
-    .rating-display__card { padding: var(--d-spacing-md); }
+    .rating-display__card {
+        padding: var(--d-spacing-md);
+    }
 }
 .rating-display__logo {
     width: min(11rem, 100%);
@@ -91,17 +85,8 @@
         filter: none;
         opacity: 1;
     }
-    .rating-display__card:has(.rating-display__link):hover {
-        box-shadow:
-            0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),
-            var(--d-shadow-md),
-            inset 0 1px 0 color-mix(in oklch, var(--card-foreground) 5%, transparent);
-    }
-    .rating-display__card:hover .rating-display__link { text-decoration: underline; }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .rating-display__card:has(.rating-display__link):hover { transform: translateY(-2px); }
+    .rating-display__card:hover .rating-display__link { text-decoration: underline; }
 }
 
 /* Heading-to-teaser rhythm: consistent gap inside the intro block. */

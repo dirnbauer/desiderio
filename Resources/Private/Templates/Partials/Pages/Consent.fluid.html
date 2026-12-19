@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
 
@@ -14,16 +15,16 @@
             </p>
             <div class="desiderio-consent__actions">
                 <f:if condition="{site.configuration.settings.desiderio.consent.privacyPageId}">
-                    <f:link.page pageUid="{site.configuration.settings.desiderio.consent.privacyPageId}" class="desiderio-consent__link">
+                    <d:atom.button variant="link" typolink="t3://page?uid={site.configuration.settings.desiderio.consent.privacyPageId}">
                         <f:translate extensionName="desiderio" key="consent.privacy">Privacy</f:translate>
-                    </f:link.page>
+                    </d:atom.button>
                 </f:if>
-                <button type="button" class="desiderio-consent__button desiderio-consent__button--secondary" data-d-consent-decline>
-                    <f:translate extensionName="desiderio" key="consent.decline">Decline</f:translate>
-                </button>
-                <button type="button" class="desiderio-consent__button desiderio-consent__button--primary" data-d-consent-accept>
+                <d:atom.button variant="outline" attributes="{data-d-consent-decline: ''}">
+                    <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:consent.decline">Decline</f:translate>
+                </d:atom.button>
+                <d:atom.button attributes="{data-d-consent-accept: ''}">
                     <f:translate extensionName="desiderio" key="consent.accept">Accept</f:translate>
-                </button>
+                </d:atom.button>
             </div>
         </div>
     </section>

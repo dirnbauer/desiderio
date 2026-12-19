@@ -2809,5 +2809,23 @@
         <target>Olvasóoldal: a szöveg, a megjegyzések, a lépések és a kód egy szélességen, egy bal szélen állnak; a táblázatok és a hero teljes szélességűek maradnak. Dokumentációhoz és útmutatókhoz.</target>
       </segment>
     </unit>
+    <unit id="item.caution">
+      <segment state="final">
+        <source>Caution</source>
+        <target>Figyelem</target>
+      </segment>
+    </unit>
+    <unit id="item.no_trend">
+      <segment state="final">
+        <source>No trend</source>
+        <target>Nincs trend</target>
+      </segment>
+    </unit>
+    <unit id="item.positive">
+      <segment state="final">
+        <source>Positive</source>
+        <target>Pozitív</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

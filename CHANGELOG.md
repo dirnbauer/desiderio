@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.43.1] — 2026-12-19
+
+### Fixed
+
+- The picture credits of the European Civilization Atlas carry the Copernicus WorldDEM™-90 liability sentence next to its notice, as the licence asks.
+
 ## [4.43.0] — 2026-12-19
 
 ### Added

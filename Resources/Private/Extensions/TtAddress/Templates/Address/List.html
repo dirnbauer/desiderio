@@ -1,0 +1,57 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default"/>
+
+<f:comment>
+    The plugin's display modes. The map mode of EXT:tt_address loads its tiles
+    from another server; here it shows the list, whose addresses link to a map.
+</f:comment>
+<f:section name="main">
+    <f:if condition="{addresses -> f:count()}">
+        <f:then>
+            <f:switch expression="{settings.displayMode}">
+                <f:case value="single">
+                    <d:layout.stack gap="xl">
+                        <f:for each="{addresses}" as="address">
+                            <f:render partial="Full" arguments="{address: address, settings: settings, embedded: true}"/>
+                        </f:for>
+                    </d:layout.stack>
+                </f:case>
+                <f:defaultCase><f:render section="list" arguments="{_all}"/></f:defaultCase>
+            </f:switch>
+        </f:then>
+        <f:else>
+            <d:molecule.alert role="status">
+                <d:molecule.alertDescription><f:translate key="list.empty" domain="desiderio.addresses"/></d:molecule.alertDescription>
+            </d:molecule.alert>
+            <f:render partial="BackLink" arguments="{settings: settings}"/>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="list">
+    <f:if condition="{settings.hidePagination}">
+        <f:then><f:variable name="items" value="{addresses}"/></f:then>
+        <f:else><f:variable name="items" value="{pagination.paginator.paginatedItems}"/></f:else>
+    </f:if>
+    <d:layout.stack gap="lg">
+        <p class="text-sm text-muted-foreground"><f:translate key="list.count" domain="desiderio.addresses" arguments="{count: '{addresses -> f:count()}'}"/></p>
+        <f:if condition="!{settings.hidePagination} && {settings.paginate.insertAbove}">
+            <f:render partial="Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}"/>
+        </f:if>
+        <ul role="list" class="grid gap-4 md:grid-cols-2">
+            <f:for each="{items}" as="address">
+                <li class="min-w-0"><f:render partial="ListItem" arguments="{address: address, settings: settings}"/></li>
+            </f:for>
+        </ul>
+        <f:if condition="!{settings.hidePagination} && {settings.paginate.insertBelow}">
+            <f:render partial="Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}"/>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+
+</html>

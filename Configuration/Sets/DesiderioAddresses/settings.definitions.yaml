@@ -1,0 +1,13 @@
+settings:
+  desiderio.addresses.searchPage:
+    label: 'Address search page'
+    description: 'Page with the search plugin for addresses, by uid or by path (for example /addresses/search). The detail page links back to it, and the set webconsulting/desiderio-solr-records turns its search into the address search. A path holds in every copy of the site, a uid does not.'
+    type: string
+    default: ''
+    category: desiderio.search
+  desiderio.addresses.detailPage:
+    label: 'Address detail page'
+    description: 'Page with the address plugin of EXT:tt_address, by uid or by path. Search results link to it. Empty: addresses are not indexed.'
+    type: string
+    default: ''
+    category: desiderio.search

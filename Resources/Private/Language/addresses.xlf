@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="desiderio-addresses">
+    <unit id="tab.profile">
+      <segment>
+        <source>Profile</source>
+      </segment>
+    </unit>
+    <unit id="field.industry">
+      <segment>
+        <source>Industry</source>
+      </segment>
+    </unit>
+    <unit id="field.industry.description">
+      <segment>
+        <source>One category. Shown on the detail page and offered as a search filter.</source>
+      </segment>
+    </unit>
+    <unit id="field.services">
+      <segment>
+        <source>Services</source>
+      </segment>
+    </unit>
+    <unit id="field.services.description">
+      <segment>
+        <source>One or more categories. Visitors filter the search by them.</source>
+      </segment>
+    </unit>
+    <unit id="field.languages">
+      <segment>
+        <source>Languages spoken</source>
+      </segment>
+    </unit>
+    <unit id="field.languages.description">
+      <segment>
+        <source>The languages in which visitors can get advice.</source>
+      </segment>
+    </unit>
+    <unit id="field.companySize">
+      <segment>
+        <source>Company size</source>
+      </segment>
+    </unit>
+    <unit id="companySize.none">
+      <segment>
+        <source>Not specified</source>
+      </segment>
+    </unit>
+    <unit id="companySize.micro">
+      <segment>
+        <source>1 to 9 employees</source>
+      </segment>
+    </unit>
+    <unit id="companySize.small">
+      <segment>
+        <source>10 to 49 employees</source>
+      </segment>
+    </unit>
+    <unit id="companySize.medium">
+      <segment>
+        <source>50 to 249 employees</source>
+      </segment>
+    </unit>
+    <unit id="companySize.large">
+      <segment>
+        <source>250 employees or more</source>
+      </segment>
+    </unit>
+    <unit id="field.openingHours">
+      <segment>
+        <source>Opening hours</source>
+      </segment>
+    </unit>
+    <unit id="field.openingHours.description">
+      <segment>
+        <source>One rule per line in the schema.org notation, for example "Mo-Fr 09:00-12:00,13:00-17:00" or "Sa 10:00-14:00". Days: Mo, Tu, We, Th, Fr, Sa, Su. The page shows the day names in the visitor's language.</source>
+      </segment>
+    </unit>
+    <unit id="contact">
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="details">
+      <segment>
+        <source>Details</source>
+      </segment>
+    </unit>
+    <unit id="addressLabel">
+      <segment>
+        <source>Address</source>
+      </segment>
+    </unit>
+    <unit id="phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="mobile">
+      <segment>
+        <source>Mobile</source>
+      </segment>
+    </unit>
+    <unit id="fax">
+      <segment>
+        <source>Fax</source>
+      </segment>
+    </unit>
+    <unit id="email">
+      <segment>
+        <source>E-mail</source>
+      </segment>
+    </unit>
+    <unit id="website">
+      <segment>
+        <source>Website</source>
+      </segment>
+    </unit>
+    <unit id="building">
+      <segment>
+        <source>Building</source>
+      </segment>
+    </unit>
+    <unit id="room">
+      <segment>
+        <source>Room</source>
+      </segment>
+    </unit>
+    <unit id="map">
+      <segment>
+        <source>Show on OpenStreetMap</source>
+      </segment>
+    </unit>
+    <unit id="byAppointment">
+      <segment>
+        <source>By appointment</source>
+      </segment>
+    </unit>
+    <unit id="openingHours.days">
+      <segment>
+        <source>Day</source>
+      </segment>
+    </unit>
+    <unit id="openingHours.times">
+      <segment>
+        <source>Time</source>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment>
+        <source>Back to the address search</source>
+      </segment>
+    </unit>
+    <unit id="open">
+      <segment>
+        <source>Open the profile of {name}</source>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment>
+        <source>No address to show here.</source>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment>
+        <source>{count, plural, one {# address} other {# addresses}}</source>
+      </segment>
+    </unit>
+    <unit id="notFound">
+      <segment>
+        <source>This address is not available.</source>
+      </segment>
+    </unit>
+    <unit id="social">
+      <segment>
+        <source>Social networks</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

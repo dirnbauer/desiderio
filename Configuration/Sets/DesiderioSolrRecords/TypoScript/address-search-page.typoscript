@@ -1,0 +1,51 @@
+# The address search, on its own page: all addresses before anyone types, the
+# address filters only, sorted by name until the visitor picks another order.
+[traverse(page, "slug") == "{$desiderio.addresses.searchPage}" || traverse(page, "uid") == "{$desiderio.addresses.searchPage}"]
+# The content type stays configured, because a set of the site may extend it
+# (manualSortOrder, labels). With one type left it has one option and is not shown.
+lib.desiderioSolr.typeFacet < plugin.tx_solr.search.faceting.facets.type
+plugin.tx_solr.search {
+  initializeWithEmptyQuery = 1
+  showResultsOfInitialEmptyQuery = 1
+  lastSearches = 0
+  frequentSearches = 0
+
+  query {
+    allowEmptyQuery = 1
+    filter.desiderioAddresses = type:tt_address
+    queryFields = title^30.0, keywords^10.0, content^4.0
+    sortBy = sortTitle asc
+  }
+
+  faceting.facets >
+  faceting.facets {
+    type < lib.desiderioSolr.typeFacet
+    addressIndustry < lib.desiderioSolr.facets.addressIndustry
+    addressServices < lib.desiderioSolr.facets.addressServices
+    country < lib.desiderioSolr.facets.country
+    city < lib.desiderioSolr.facets.city
+    addressLanguages < lib.desiderioSolr.facets.addressLanguages
+    addressSize < lib.desiderioSolr.facets.addressSize
+    addressOpen < lib.desiderioSolr.facets.addressOpen
+  }
+
+  sorting.options >
+  sorting.options {
+    relevance {
+      field = relevance
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.relevance
+    }
+    title {
+      field = sortTitle
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.name
+    }
+    city {
+      field = sortCity_stringS
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.city
+    }
+  }
+}
+[END]

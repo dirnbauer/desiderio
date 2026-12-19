@@ -1063,6 +1063,9 @@ document.addEventListener('DOMContentLoaded', () => {
     pages: input.dataset.dSolrTypeLabelPages || 'Pages',
     tx_news_domain_model_news: input.dataset.dSolrTypeLabelNews || 'News',
     tt_address: input.dataset.dSolrTypeLabelAddresses || 'Addresses',
+    tx_sfeventmgt_domain_model_event: input.dataset.dSolrTypeLabelEvents || 'Events',
+    tx_jobapplications_domain_model_posting: input.dataset.dSolrTypeLabelJobs || 'Jobs',
+    tx_dpnglossary_domain_model_term: input.dataset.dSolrTypeLabelGlossary || 'Glossary',
     tx_skillflow_skill: input.dataset.dSolrTypeLabelSkills || 'Skills',
     // Skillflow indexes the skill records of nr_llm under their own table.
     tx_nrllm_skill: input.dataset.dSolrTypeLabelSkills || 'Skills',

@@ -1,0 +1,180 @@
+# Events of EXT:sf_event_mgt.
+
+plugin.tx_solr.index.queue.events = 1
+plugin.tx_solr.index.queue.events {
+  type = tx_sfeventmgt_domain_model_event
+  additionalWhereClause = fe_group IN ('', '0')
+
+  fields {
+    title = title
+    abstract = teaser
+
+    content = SOLR_CONTENT
+    content.cObject = COA
+    content.cObject {
+      10 = TEXT
+      10.field = teaser
+      10.noTrimWrap = || |
+      20 = TEXT
+      20.field = description
+      20.noTrimWrap = || |
+      30 = TEXT
+      30.field = program
+    }
+
+    keywords = SOLR_RELATION
+    keywords {
+      localField = category
+      multiValue = 1
+    }
+
+    # The branches of the category tree, each with a facet of its own. `parent`
+    # is the title of the branch in the default language.
+    eventRegion_stringM = USER
+    eventRegion_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->categories
+      table = tx_sfeventmgt_domain_model_event
+      localField = category
+      parent = Region
+    }
+    eventTopic_stringM < .eventRegion_stringM
+    eventTopic_stringM.parent = Topic
+    eventFormat_stringM < .eventRegion_stringM
+    eventFormat_stringM.parent = Format
+    eventAttendance_stringM < .eventRegion_stringM
+    eventAttendance_stringM.parent = Attendance
+    category_stringM < .eventRegion_stringM
+    category_stringM.parent >
+    category_stringM.notBelow = Region, Topic, Format, Attendance
+
+    eventStart_dateS = TEXT
+    eventStart_dateS {
+      field = startdate
+      date = Y-m-d\TH:i:s\Z
+      if.isTrue.field = startdate
+    }
+    eventEnd_dateS < .eventStart_dateS
+    eventEnd_dateS.field = enddate
+    eventEnd_dateS.if.isTrue.field = enddate
+    eventMonth_stringS = TEXT
+    eventMonth_stringS {
+      field = startdate
+      date = Y-m
+      if.isTrue.field = startdate
+    }
+
+    eventLocation_stringS = SOLR_RELATION
+    eventLocation_stringS.localField = location
+    country_stringM = USER
+    country_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->countryCodes
+      10 = SOLR_RELATION
+      10.localField = location
+      10.foreignLabelField = country
+    }
+    city_stringM = SOLR_RELATION
+    city_stringM {
+      localField = location
+      foreignLabelField = city
+      multiValue = 1
+    }
+
+    eventPrice_stringM = USER
+    eventPrice_stringM.userFunc = Webconsulting\Desiderio\Solr\IndexField->eventPrice
+
+    facts_stringM = USER
+    facts_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = TEXT
+      10.field = startdate
+      10.formattedDate = LONGDATE
+      10.if.isTrue.field = startdate
+      20 = SOLR_RELATION
+      20.localField = location
+      30 = SOLR_RELATION
+      30.localField = location
+      30.foreignLabelField = city
+      40 = USER
+      40.userFunc = Webconsulting\Desiderio\Solr\IndexField->countryNames
+      40.10 = SOLR_RELATION
+      40.10.localField = location
+      40.10.foreignLabelField = country
+    }
+
+    url = USER
+    url {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->recordUrl
+      page = {$desiderio.solrRecords.eventDetailPage}
+      additionalParams = &tx_sfeventmgt_pieventdetail[controller]=Event&tx_sfeventmgt_pieventdetail[action]=detail&tx_sfeventmgt_pieventdetail[event]={field:uid}
+    }
+  }
+}
+plugin.tx_solr.logging.indexing.queue.events = 1
+
+plugin.tx_solr.search.faceting.facets {
+  country < lib.desiderioSolr.facets.country
+  country.requirements.type {
+    facet = type
+    values = tt_address, tx_sfeventmgt_domain_model_event, tx_jobapplications_domain_model_posting
+  }
+  city < lib.desiderioSolr.facets.city
+  city.requirements < .country.requirements
+
+  # One facet per branch of the category tree. The category facet of the site
+  # search keeps the categories outside these branches.
+  eventRegion {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.region
+    field = eventRegion_stringM
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = count
+    requirements.type {
+      facet = type
+      values = tx_sfeventmgt_domain_model_event
+    }
+  }
+  eventTopic < .eventRegion
+  eventTopic.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.topic
+  eventTopic.field = eventTopic_stringM
+  eventFormat < .eventRegion
+  eventFormat.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.format
+  eventFormat.field = eventFormat_stringM
+  eventAttendance < .eventRegion
+  eventAttendance.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.attendance
+  eventAttendance.field = eventAttendance_stringM
+
+  eventMonth {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.month
+    field = eventMonth_stringS
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = alpha
+    requirements.type {
+      facet = type
+      values = tx_sfeventmgt_domain_model_event
+    }
+    renderingInstruction = USER
+    renderingInstruction.userFunc = Webconsulting\Desiderio\Solr\FacetLabel->month
+  }
+
+  eventPrice {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.price
+    field = eventPrice_stringM
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    manualSortOrder = free, paid, earlyBird
+    requirements.type {
+      facet = type
+      values = tx_sfeventmgt_domain_model_event
+    }
+    renderingInstruction = TEXT
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.price.{field:optionValue}
+    renderingInstruction.data.insertData = 1
+  }
+}

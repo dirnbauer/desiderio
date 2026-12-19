@@ -1,0 +1,21 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="settings" type="array" optional="true"/>
+
+<f:comment>The way back: the search page (site setting desiderio.addresses.searchPage), by uid or path.</f:comment>
+<f:variable name="searchPage" value="{di:pageUid(page: settings.searchPage)}"/>
+<f:if condition="{searchPage}">
+    <d:molecule.actionGroup>
+        <d:atom.button href="{f:uri.page(pageUid: searchPage)}" variant="outline">
+            <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-left" size="xs"/></span>
+            <span><f:translate key="back" domain="desiderio.addresses"/></span>
+        </d:atom.button>
+    </d:molecule.actionGroup>
+</f:if>
+
+</html>

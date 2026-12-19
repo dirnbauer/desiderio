@@ -8,7 +8,59 @@
 # search found nothing. Repeat desiderio-solr's values after the import.
 plugin.tx_solr.index.queue.pages {
   allowedPageTypes = 1,7,137,138
-  additionalWhereClause = (doktype IN(1,137,138) OR (doktype=7 AND mount_pid_ol=0)) AND no_search = 0
+  # Public pages only: no page for a login group, and no page directly below
+  # one that passes its login groups on (extendToSubpages). For deeper levels
+  # EXT:solr's own access filter keeps the results from other visitors.
+  additionalWhereClause = (doktype IN(1,137,138) OR (doktype=7 AND mount_pid_ol=0)) AND no_search = 0 AND fe_group IN ('', '0') AND pid NOT IN (SELECT protected.uid FROM pages protected WHERE protected.extendToSubpages = 1 AND protected.fe_group NOT IN ('', '0'))
+
+  # Blog posts (doktype 137) carry categories, tags and authors. Other pages may
+  # have categories; their publish date is no date a visitor sees.
+  fields {
+    category_stringM = SOLR_RELATION
+    category_stringM {
+      localField = categories
+      multiValue = 1
+    }
+    tags_stringM = SOLR_RELATION
+    tags_stringM {
+      localField = tags
+      multiValue = 1
+    }
+    author_stringM = SOLR_RELATION
+    author_stringM {
+      localField = authors
+      multiValue = 1
+    }
+    year_stringS = TEXT
+    year_stringS {
+      field = publish_date
+      date = Y
+      if {
+        value = 137
+        equals.field = doktype
+      }
+    }
+
+    # The short facts a result shows above its text.
+    facts_stringM = USER
+    facts_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = TEXT
+      10 {
+        field = publish_date
+        formattedDate = LONGDATE
+        if {
+          value = 137
+          equals.field = doktype
+        }
+      }
+      20 = SOLR_RELATION
+      20 {
+        localField = authors
+        multiValue = 1
+      }
+    }
+  }
 }
 
 # Keep EverythingOn's Solr features enabled without dumping raw debug output into the frontend response.
@@ -36,6 +88,31 @@ plugin.tx_solr.logging.indexing.queue {
 plugin.tx_solr.index.queue.news.fields {
   rootline.data = siteSettings:news.pages.detail // site:rootPageId
   url.default.typolink.parameter.data = siteSettings:news.pages.detail // site:rootPageId
+
+  # The example configuration of EXT:solr copies the author's e-mail address
+  # into every document. Nothing searches or shows it.
+  authorEmail_stringS >
+
+  author_stringM = SOLR_MULTIVALUE
+  author_stringM.field = author
+  year_stringS = TEXT
+  year_stringS {
+    field = datetime
+    date = Y
+    if.isTrue.field = datetime
+  }
+  facts_stringM = USER
+  facts_stringM {
+    userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+    10 = TEXT
+    10 {
+      field = datetime
+      formattedDate = LONGDATE
+      if.isTrue.field = datetime
+    }
+    20 = TEXT
+    20.field = author
+  }
 }
 
 # The sites of one installation share their Solr cores. Facet options are
@@ -46,7 +123,9 @@ plugin.tx_solr.index.queue.news.fields {
 # to the values this site's results actually have.
 plugin.tx_solr.search.faceting {
   minimumCount = 1
-  keepAllFacetsOnSelection = 1
+  # Each filter keeps its own other options (keepAllOptionsOnSelection) and
+  # counts within the choices made in the other filters.
+  keepAllFacetsOnSelection = 0
 
   facets {
     type {
@@ -61,7 +140,7 @@ plugin.tx_solr.search.faceting {
       # own — which is what makes a checkbox group behave as visitors expect.
       operator = OR
       keepAllOptionsOnSelection = 1
-      manualSortOrder = pages,tx_news_domain_model_news,tx_nrllm_skill
+      manualSortOrder = pages,tx_news_domain_model_news,tx_nrllm_skill,tt_address,tx_sfeventmgt_domain_model_event,tx_jobapplications_domain_model_posting,tx_dpnglossary_domain_model_term
       renderingInstruction = CASE
       renderingInstruction {
         key.field = optionValue
@@ -83,6 +162,18 @@ plugin.tx_solr.search.faceting {
 
         # Older skillflow versions indexed their own table.
         tx_skillflow_skill < .tx_nrllm_skill
+
+        tt_address = TEXT
+        tt_address.data = LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.addresses
+
+        tx_sfeventmgt_domain_model_event = TEXT
+        tx_sfeventmgt_domain_model_event.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:contentType.events
+
+        tx_jobapplications_domain_model_posting = TEXT
+        tx_jobapplications_domain_model_posting.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:contentType.jobs
+
+        tx_dpnglossary_domain_model_term = TEXT
+        tx_dpnglossary_domain_model_term.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:contentType.glossary
       }
     }
 
@@ -102,7 +193,53 @@ plugin.tx_solr.search.faceting {
       keepAllOptionsOnSelection = 1
       sortBy = count
     }
+
+    # Tags of news and blog posts.
+    tag {
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.tag
+      field = tags_stringM
+      partialName = Options
+      minimumCount = 1
+      operator = OR
+      keepAllOptionsOnSelection = 1
+      sortBy = count
+    }
+
+    # Authors of news and blog posts, by the name shown with the article.
+    author {
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.author
+      field = author_stringM
+      partialName = Options
+      minimumCount = 1
+      operator = OR
+      keepAllOptionsOnSelection = 1
+      sortBy = count
+    }
+
+    # Year of a news record or blog post, the latest first.
+    year {
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.year
+      field = year_stringS
+      partialName = Options
+      minimumCount = 1
+      operator = OR
+      keepAllOptionsOnSelection = 1
+      sortBy = alpha
+      sortDirection = DESC
+    }
   }
+}
+
+# EXT:solr names its sortings in English only.
+plugin.tx_solr.search.sorting.options {
+  relevance.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.relevance
+  title.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.title
+  type.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.type
+  author.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.author
+  created.label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:sort.created
 }
 
 # Frequent searches (EverythingOn turns them on): a short list of the terms

@@ -1,0 +1,25 @@
+settings:
+  desiderio.solrRecords.excludedPages:
+    label: 'Pages without a search result'
+    description: 'Paths of public pages that make no sense as a result, comma-separated without spaces: a detail page without a record, a form that needs one, a profile.'
+    type: string
+    default: ''
+    category: desiderio.search
+  desiderio.solrRecords.eventDetailPage:
+    label: 'Event detail page'
+    description: 'Page with the event detail plugin of EXT:sf_event_mgt, by uid or by path (for example /events/detail). Search results link to it. Empty: events are not indexed.'
+    type: string
+    default: ''
+    category: desiderio.search
+  desiderio.solrRecords.glossaryPage:
+    label: 'Glossary page'
+    description: 'Page with the glossary plugin of EXT:dpn_glossary, by uid or by path. Empty: glossary terms are not indexed.'
+    type: string
+    default: ''
+    category: desiderio.search
+  desiderio.solrRecords.jobDetailPage:
+    label: 'Job detail page'
+    description: 'Page with the detail plugin of EXT:jobapplications, by uid or by path. Empty: jobs are not indexed.'
+    type: string
+    default: ''
+    category: desiderio.search

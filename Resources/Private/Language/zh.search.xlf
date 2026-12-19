@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="desiderio-search">
+    <unit id="contentType.events">
+      <segment state="final">
+        <source>Events</source>
+        <target>活动</target>
+      </segment>
+    </unit>
+    <unit id="contentType.glossary">
+      <segment state="final">
+        <source>Glossary terms</source>
+        <target>术语</target>
+      </segment>
+    </unit>
+    <unit id="contentType.jobs">
+      <segment state="final">
+        <source>Jobs</source>
+        <target>职位</target>
+      </segment>
+    </unit>
+    <unit id="facet.tag">
+      <segment state="final">
+        <source>Tag</source>
+        <target>标签</target>
+      </segment>
+    </unit>
+    <unit id="facet.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>作者</target>
+      </segment>
+    </unit>
+    <unit id="facet.year">
+      <segment state="final">
+        <source>Year</source>
+        <target>年份</target>
+      </segment>
+    </unit>
+    <unit id="facet.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>国家/地区</target>
+      </segment>
+    </unit>
+    <unit id="facet.city">
+      <segment state="final">
+        <source>City</source>
+        <target>城市</target>
+      </segment>
+    </unit>
+    <unit id="facet.region">
+      <segment state="final">
+        <source>Region</source>
+        <target>地区</target>
+      </segment>
+    </unit>
+    <unit id="facet.topic">
+      <segment state="final">
+        <source>Topic</source>
+        <target>主题</target>
+      </segment>
+    </unit>
+    <unit id="facet.format">
+      <segment state="final">
+        <source>Format</source>
+        <target>形式</target>
+      </segment>
+    </unit>
+    <unit id="facet.attendance">
+      <segment state="final">
+        <source>Attendance</source>
+        <target>参加方式</target>
+      </segment>
+    </unit>
+    <unit id="facet.month">
+      <segment state="final">
+        <source>Month</source>
+        <target>月份</target>
+      </segment>
+    </unit>
+    <unit id="facet.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>价格</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.free">
+      <segment state="final">
+        <source>Free of charge</source>
+        <target>免费</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.earlyBird">
+      <segment state="final">
+        <source>Early bird available</source>
+        <target>可享早鸟价</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.paid">
+      <segment state="final">
+        <source>Paid</source>
+        <target>收费</target>
+      </segment>
+    </unit>
+    <unit id="facet.letter">
+      <segment state="final">
+        <source>First letter</source>
+        <target>首字母</target>
+      </segment>
+    </unit>
+    <unit id="facet.subject">
+      <segment state="final">
+        <source>Subject</source>
+        <target>主题</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType">
+      <segment state="final">
+        <source>Kind of term</source>
+        <target>术语类型</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.definition">
+      <segment state="final">
+        <source>Definition</source>
+        <target>定义</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.abbreviation">
+      <segment state="final">
+        <source>Abbreviation</source>
+        <target>缩写</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.acronym">
+      <segment state="final">
+        <source>Acronym</source>
+        <target>首字母缩略词</target>
+      </segment>
+    </unit>
+    <unit id="facet.employer">
+      <segment state="final">
+        <source>Employer</source>
+        <target>雇主</target>
+      </segment>
+    </unit>
+    <unit id="facet.division">
+      <segment state="final">
+        <source>Department</source>
+        <target>部门</target>
+      </segment>
+    </unit>
+    <unit id="facet.careerLevel">
+      <segment state="final">
+        <source>Career level</source>
+        <target>职业级别</target>
+      </segment>
+    </unit>
+    <unit id="facet.contract">
+      <segment state="final">
+        <source>Contract</source>
+        <target>合同类型</target>
+      </segment>
+    </unit>
+    <unit id="facet.workingTime">
+      <segment state="final">
+        <source>Working time</source>
+        <target>工作时间</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.fulltime">
+      <segment state="final">
+        <source>Full-time</source>
+        <target>全职</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.parttime">
+      <segment state="final">
+        <source>Part-time</source>
+        <target>兼职</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.contractor">
+      <segment state="final">
+        <source>Contractor</source>
+        <target>合同工</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.temporary">
+      <segment state="final">
+        <source>Temporary</source>
+        <target>临时</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.intern">
+      <segment state="final">
+        <source>Internship</source>
+        <target>实习</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.volunteer">
+      <segment state="final">
+        <source>Volunteer</source>
+        <target>志愿</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.perdiem">
+      <segment state="final">
+        <source>Daily basis</source>
+        <target>按日计薪</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.other">
+      <segment state="final">
+        <source>Other</source>
+        <target>其他</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote">
+      <segment state="final">
+        <source>Place of work</source>
+        <target>工作地点</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote.0">
+      <segment state="final">
+        <source>On site</source>
+        <target>现场办公</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote.1">
+      <segment state="final">
+        <source>Remote possible</source>
+        <target>可远程办公</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours">
+      <segment state="final">
+        <source>Opening hours</source>
+        <target>营业时间</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.saturday">
+      <segment state="final">
+        <source>Open on Saturday</source>
+        <target>周六营业</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.sunday">
+      <segment state="final">
+        <source>Open on Sunday</source>
+        <target>周日营业</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.evening">
+      <segment state="final">
+        <source>Open in the evening</source>
+        <target>晚间营业</target>
+      </segment>
+    </unit>
+    <unit id="sort.relevance">
+      <segment state="final">
+        <source>Best match</source>
+        <target>最佳匹配</target>
+      </segment>
+    </unit>
+    <unit id="sort.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>标题</target>
+      </segment>
+    </unit>
+    <unit id="sort.name">
+      <segment state="final">
+        <source>Name</source>
+        <target>名称</target>
+      </segment>
+    </unit>
+    <unit id="sort.type">
+      <segment state="final">
+        <source>Content type</source>
+        <target>内容类型</target>
+      </segment>
+    </unit>
+    <unit id="sort.city">
+      <segment state="final">
+        <source>City</source>
+        <target>城市</target>
+      </segment>
+    </unit>
+    <unit id="sort.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>国家/地区</target>
+      </segment>
+    </unit>
+    <unit id="sort.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>作者</target>
+      </segment>
+    </unit>
+    <unit id="sort.created">
+      <segment state="final">
+        <source>Creation date</source>
+        <target>创建日期</target>
+      </segment>
+    </unit>
+    <unit id="sort.ascending">
+      <segment state="final">
+        <source>ascending</source>
+        <target>升序</target>
+      </segment>
+    </unit>
+    <unit id="sort.descending">
+      <segment state="final">
+        <source>descending</source>
+        <target>降序</target>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters">
+      <segment state="final">
+        <source>No entry matches these filters.</source>
+        <target>没有符合这些筛选条件的条目。</target>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters.hint">
+      <segment state="final">
+        <source>Remove a filter to see more.</source>
+        <target>请移除一个筛选条件以查看更多内容。</target>
+      </segment>
+    </unit>
+    <unit id="perPage.apply">
+      <segment state="final">
+        <source>Apply</source>
+        <target>应用</target>
+      </segment>
+    </unit>
+    <unit id="remote.yes">
+      <segment state="final">
+        <source>Remote possible</source>
+        <target>可远程办公</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

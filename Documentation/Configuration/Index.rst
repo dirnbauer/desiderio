@@ -20,6 +20,7 @@ sets. Edit the values in :guilabel:`Site Management > Settings`.
     Members
     Downloads
     Events
+    Addresses
     IconFonts
     VisualEditor
     RichTextEditor

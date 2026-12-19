@@ -1,0 +1,180 @@
+# Job postings of EXT:jobapplications.
+
+plugin.tx_solr.index.queue.jobs = 1
+plugin.tx_solr.index.queue.jobs {
+  type = tx_jobapplications_domain_model_posting
+  # No posting whose closing date has passed at the time of indexing.
+  additionalWhereClause = (valid_through IS NULL OR valid_through >= CURRENT_DATE)
+
+  fields {
+    title = title
+
+    content = SOLR_CONTENT
+    content.cObject = COA
+    content.cObject {
+      10 = TEXT
+      10.field = job_description
+      10.noTrimWrap = || |
+      20 = TEXT
+      20.field = role_description
+      20.noTrimWrap = || |
+      30 = TEXT
+      30.field = skill_requirements
+      30.noTrimWrap = || |
+      40 = TEXT
+      40.field = benefits
+      40.noTrimWrap = || |
+      50 = TEXT
+      50.field = company_description
+    }
+
+    keywords = SOLR_MULTIVALUE
+    keywords {
+      stdWrap.cObject = COA
+      stdWrap.cObject {
+        10 = TEXT
+        10.field = division
+        10.noTrimWrap = ||,|
+        20 = TEXT
+        20.field = career_level
+        20.noTrimWrap = ||,|
+        30 = TEXT
+        30.field = tx_desiderio_employer
+      }
+      separator = ,
+    }
+    category_stringM = SOLR_RELATION
+    category_stringM {
+      localField = categories
+      multiValue = 1
+    }
+
+    # The employer is a field of Desiderio (Configuration/TCA/Overrides).
+    jobEmployer_stringS = tx_desiderio_employer
+    jobDivision_stringS = division
+    jobCareerLevel_stringS = career_level
+    country_stringM = USER
+    country_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->countryCodes
+      10 = SOLR_RELATION
+      10 {
+        localField = locations
+        foreignLabelField = address_country
+        multiValue = 1
+      }
+    }
+    city_stringM = SOLR_RELATION
+    city_stringM {
+      localField = locations
+      foreignLabelField = address_city
+      multiValue = 1
+      removeDuplicateValues = 1
+    }
+
+    jobEmployment_stringM = SOLR_MULTIVALUE
+    jobEmployment_stringM {
+      field = employment_type
+      separator = ,
+    }
+    jobRemote_stringS = homeoffice
+
+    facts_stringM = USER
+    facts_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = TEXT
+      10.field = tx_desiderio_employer
+      20 = SOLR_RELATION
+      20 {
+        localField = locations
+        foreignLabelField = address_city
+        multiValue = 1
+      }
+      30 = USER
+      30.userFunc = Webconsulting\Desiderio\Solr\IndexField->labels
+      30.field = employment_type
+      30.label = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.employment.
+      40 = TEXT
+      40.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:remote.yes
+      40.if.isTrue.field = homeoffice
+    }
+
+    url = USER
+    url {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->recordUrl
+      page = {$desiderio.solrRecords.jobDetailPage}
+      additionalParams = &tx_jobapplications_detailview[controller]=Posting&tx_jobapplications_detailview[action]=show&tx_jobapplications_detailview[posting]={field:uid}
+    }
+  }
+}
+plugin.tx_solr.logging.indexing.queue.jobs = 1
+
+plugin.tx_solr.search.faceting.facets {
+  country < lib.desiderioSolr.facets.country
+  country.requirements.type {
+    facet = type
+    values = tt_address, tx_sfeventmgt_domain_model_event, tx_jobapplications_domain_model_posting
+  }
+  city < lib.desiderioSolr.facets.city
+  city.requirements < .country.requirements
+
+  jobEmployer {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.employer
+    field = jobEmployer_stringS
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = count
+    requirements.type {
+      facet = type
+      values = tx_jobapplications_domain_model_posting
+    }
+  }
+
+  jobDivision < .jobEmployer
+  jobDivision {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.division
+    field = jobDivision_stringS
+  }
+
+  jobCareerLevel < .jobEmployer
+  jobCareerLevel {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.careerLevel
+    field = jobCareerLevel_stringS
+  }
+
+  # One field of the extension holds working time and kind of contract.
+  jobWorkingTime {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.workingTime
+    field = jobEmployment_stringM
+    allowedValues = fulltime, parttime
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    manualSortOrder = fulltime, parttime
+    requirements.type {
+      facet = type
+      values = tx_jobapplications_domain_model_posting
+    }
+    renderingInstruction = TEXT
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.employment.{field:optionValue}
+    renderingInstruction.data.insertData = 1
+  }
+
+  jobContract < .jobWorkingTime
+  jobContract {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.contract
+    allowedValues = contractor, temporary, intern, volunteer, perdiem, other
+    manualSortOrder = contractor, temporary, intern, volunteer, perdiem, other
+  }
+
+  jobRemote < .jobWorkingTime
+  jobRemote {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.remote
+    field = jobRemote_stringS
+    allowedValues >
+    manualSortOrder = 1, 0
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.remote.{field:optionValue}
+  }
+}

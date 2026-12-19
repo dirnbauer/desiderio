@@ -5,7 +5,15 @@
         <div class="d-solr-create__grid{f:if(condition: extraContentPlain, else: ' d-solr-create__grid--single')}">
             <f:if condition="{extraContentPlain}">
                 <aside class="d-solr-create__sidebar" aria-label="{f:translate(key: 'solr.filters', domain: 'desiderio.labels', default: 'Search filters')}">
-                    <f:format.raw>{extraContent}</f:format.raw>
+                    <f:comment>
+                        Closed below 900px, so that the results are not pushed down
+                        by every filter; beside the results it is always open
+                        (09-solr-search.css).
+                    </f:comment>
+                    <details class="d-solr-filters">
+                        <summary class="d-solr-filters__summary"><f:translate key="solr.filters" domain="desiderio.labels" default="Search filters"/></summary>
+                        <div class="d-solr-filters__body"><f:format.raw>{extraContent}</f:format.raw></div>
+                    </details>
                 </aside>
             </f:if>
             <div class="d-solr-create__main">

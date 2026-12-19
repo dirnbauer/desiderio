@@ -5,7 +5,10 @@ config.index_enable = 1
 
 plugin.tx_solr.index.queue.pages {
   allowedPageTypes = 1,7,137,138
-  additionalWhereClause = (doktype IN(1,137,138) OR (doktype=7 AND mount_pid_ol=0)) AND no_search = 0
+  # Public pages only: no page for a login group, and no page directly below
+  # one that passes its login groups on (extendToSubpages). For deeper levels
+  # EXT:solr's own access filter keeps the results from other visitors.
+  additionalWhereClause = (doktype IN(1,137,138) OR (doktype=7 AND mount_pid_ol=0)) AND no_search = 0 AND fe_group IN ('', '0') AND pid NOT IN (SELECT protected.uid FROM pages protected WHERE protected.extendToSubpages = 1 AND protected.fe_group NOT IN ('', '0'))
 }
 
 tx_solr_suggest = PAGE

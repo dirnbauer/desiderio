@@ -206,7 +206,13 @@ final class SearchSnippetViewHelper extends AbstractRequestAwareViewHelper
         }
 
         return '/(' . implode('|', array_map(
-            static fn(string $term): string => preg_quote($term, '/'),
+            static function (string $term): string {
+                $pattern = preg_quote($term, '/');
+                // "AI" is not a match in "main". Chinese has no spaces, so its short words stay free.
+                return mb_strlen($term, 'UTF-8') < 4 && preg_match('/\p{Han}/u', $term) !== 1
+                    ? '(?<![\p{L}\p{N}])' . $pattern . '(?![\p{L}\p{N}])'
+                    : $pattern;
+            },
             $terms
         )) . ')/iu';
     }

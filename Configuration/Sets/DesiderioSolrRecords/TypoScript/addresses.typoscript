@@ -1,0 +1,157 @@
+# Addresses of EXT:tt_address with the fields of Desiderio.
+
+plugin.tx_solr.index.queue.addresses = 1
+plugin.tx_solr.index.queue.addresses {
+  type = tt_address
+  # Public records only: an address for a login group never gets into the index.
+  additionalWhereClause = fe_group IN ('', '0')
+
+  fields {
+    title = name
+
+    # The text of the result. E-mail addresses and telephone numbers are on the
+    # detail page only.
+    content = SOLR_CONTENT
+    content.cObject = TEXT
+    content.cObject.field = description
+
+    # The words a visitor may type, with country and languages by name.
+    keywords = USER
+    keywords {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->addressKeywords
+      10 = SOLR_RELATION
+      10.localField = tx_desiderio_industry
+      20 = SOLR_RELATION
+      20.localField = tx_desiderio_services
+      20.multiValue = 1
+    }
+
+    position_stringS = position
+    company_stringS = company
+
+    country_stringM = USER
+    country_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->countryCodes
+      10 = TEXT
+      10.field = country
+    }
+    city_stringM = city
+    sortCity_stringS = city
+
+    addressIndustry_stringS = SOLR_RELATION
+    addressIndustry_stringS.localField = tx_desiderio_industry
+
+    addressServices_stringM = SOLR_RELATION
+    addressServices_stringM {
+      localField = tx_desiderio_services
+      multiValue = 1
+    }
+
+    addressLanguages_stringM = SOLR_MULTIVALUE
+    addressLanguages_stringM {
+      field = tx_desiderio_languages
+      separator = ,
+    }
+
+    addressSize_stringS = tx_desiderio_company_size
+
+    addressOpen_stringM = USER
+    addressOpen_stringM.userFunc = Webconsulting\Desiderio\Solr\IndexField->openingHours
+
+    facts_stringM = USER
+    facts_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = TEXT
+      10.field = position
+      20 = TEXT
+      20.field = company
+      30 = TEXT
+      30.field = city
+      40 = USER
+      40.userFunc = Webconsulting\Desiderio\Solr\IndexField->countryNames
+      40.10 = TEXT
+      40.10.field = country
+      50 = SOLR_RELATION
+      50.localField = tx_desiderio_industry
+    }
+
+    url = USER
+    url {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->recordUrl
+      page = {$desiderio.addresses.detailPage}
+      additionalParams = &tx_ttaddress_listview[controller]=Address&tx_ttaddress_listview[action]=show&tx_ttaddress_listview[address]={field:uid}
+    }
+  }
+}
+plugin.tx_solr.logging.indexing.queue.addresses = 1
+
+lib.desiderioSolr.facets {
+  addressIndustry {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/addresses.xlf:field.industry
+    field = addressIndustry_stringS
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = count
+  }
+
+  addressServices < .addressIndustry
+  addressServices {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/addresses.xlf:field.services
+    field = addressServices_stringM
+  }
+
+  addressLanguages < .addressIndustry
+  addressLanguages {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/addresses.xlf:field.languages
+    field = addressLanguages_stringM
+    renderingInstruction = USER
+    renderingInstruction.userFunc = Webconsulting\Desiderio\Solr\FacetLabel->language
+  }
+
+  addressSize < .addressIndustry
+  addressSize {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/addresses.xlf:field.companySize
+    field = addressSize_stringS
+    manualSortOrder = micro, small, medium, large
+    renderingInstruction = TEXT
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/addresses.xlf:companySize.{field:optionValue}
+    renderingInstruction.data.insertData = 1
+  }
+
+  addressOpen < .addressIndustry
+  addressOpen {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.openingHours
+    field = addressOpen_stringM
+    manualSortOrder = saturday, sunday, evening
+    renderingInstruction = TEXT
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.openingHours.{field:optionValue}
+    renderingInstruction.data.insertData = 1
+  }
+}
+
+# The site search: the filters of an address follow the content type "Addresses".
+plugin.tx_solr.search.faceting.facets {
+  country < lib.desiderioSolr.facets.country
+  country.requirements.type {
+    facet = type
+    values = tt_address, tx_sfeventmgt_domain_model_event, tx_jobapplications_domain_model_posting
+  }
+  city < lib.desiderioSolr.facets.city
+  city.requirements < .country.requirements
+
+  addressIndustry < lib.desiderioSolr.facets.addressIndustry
+  addressIndustry.requirements.type {
+    facet = type
+    values = tt_address
+  }
+  addressServices < lib.desiderioSolr.facets.addressServices
+  addressServices.requirements < .addressIndustry.requirements
+  addressLanguages < lib.desiderioSolr.facets.addressLanguages
+  addressLanguages.requirements < .addressIndustry.requirements
+  addressSize < lib.desiderioSolr.facets.addressSize
+  addressSize.requirements < .addressIndustry.requirements
+  addressOpen < lib.desiderioSolr.facets.addressOpen
+  addressOpen.requirements < .addressIndustry.requirements
+}

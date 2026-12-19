@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="desiderio-addresses">
+    <unit id="tab.profile">
+      <segment state="final">
+        <source>Profile</source>
+        <target>概况</target>
+      </segment>
+    </unit>
+    <unit id="field.industry">
+      <segment state="final">
+        <source>Industry</source>
+        <target>行业</target>
+      </segment>
+    </unit>
+    <unit id="field.industry.description">
+      <segment state="final">
+        <source>One category. Shown on the detail page and offered as a search filter.</source>
+        <target>选择一个分类。显示在详情页上，并用作搜索筛选条件。</target>
+      </segment>
+    </unit>
+    <unit id="field.services">
+      <segment state="final">
+        <source>Services</source>
+        <target>服务</target>
+      </segment>
+    </unit>
+    <unit id="field.services.description">
+      <segment state="final">
+        <source>One or more categories. Visitors filter the search by them.</source>
+        <target>可选择一个或多个分类。访客可据此筛选搜索结果。</target>
+      </segment>
+    </unit>
+    <unit id="field.languages">
+      <segment state="final">
+        <source>Languages spoken</source>
+        <target>服务语言</target>
+      </segment>
+    </unit>
+    <unit id="field.languages.description">
+      <segment state="final">
+        <source>The languages in which visitors can get advice.</source>
+        <target>可提供咨询的语言。</target>
+      </segment>
+    </unit>
+    <unit id="field.companySize">
+      <segment state="final">
+        <source>Company size</source>
+        <target>公司规模</target>
+      </segment>
+    </unit>
+    <unit id="companySize.none">
+      <segment state="final">
+        <source>Not specified</source>
+        <target>未填写</target>
+      </segment>
+    </unit>
+    <unit id="companySize.micro">
+      <segment state="final">
+        <source>1 to 9 employees</source>
+        <target>1–9 名员工</target>
+      </segment>
+    </unit>
+    <unit id="companySize.small">
+      <segment state="final">
+        <source>10 to 49 employees</source>
+        <target>10–49 名员工</target>
+      </segment>
+    </unit>
+    <unit id="companySize.medium">
+      <segment state="final">
+        <source>50 to 249 employees</source>
+        <target>50–249 名员工</target>
+      </segment>
+    </unit>
+    <unit id="companySize.large">
+      <segment state="final">
+        <source>250 employees or more</source>
+        <target>250 名及以上员工</target>
+      </segment>
+    </unit>
+    <unit id="field.openingHours">
+      <segment state="final">
+        <source>Opening hours</source>
+        <target>营业时间</target>
+      </segment>
+    </unit>
+    <unit id="field.openingHours.description">
+      <segment state="final">
+        <source>One rule per line in the schema.org notation, for example "Mo-Fr 09:00-12:00,13:00-17:00" or "Sa 10:00-14:00". Days: Mo, Tu, We, Th, Fr, Sa, Su. The page shows the day names in the visitor's language.</source>
+        <target>每行一条规则，采用 schema.org 写法，例如“Mo-Fr 09:00-12:00,13:00-17:00”或“Sa 10:00-14:00”。星期写作：Mo、Tu、We、Th、Fr、Sa、Su。页面会以访客的语言显示星期名称。</target>
+      </segment>
+    </unit>
+    <unit id="contact">
+      <segment state="final">
+        <source>Contact</source>
+        <target>联系方式</target>
+      </segment>
+    </unit>
+    <unit id="details">
+      <segment state="final">
+        <source>Details</source>
+        <target>详细信息</target>
+      </segment>
+    </unit>
+    <unit id="addressLabel">
+      <segment state="final">
+        <source>Address</source>
+        <target>地址</target>
+      </segment>
+    </unit>
+    <unit id="phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="mobile">
+      <segment state="final">
+        <source>Mobile</source>
+        <target>手机</target>
+      </segment>
+    </unit>
+    <unit id="fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>传真</target>
+      </segment>
+    </unit>
+    <unit id="email">
+      <segment state="final">
+        <source>E-mail</source>
+        <target>电子邮件</target>
+      </segment>
+    </unit>
+    <unit id="website">
+      <segment state="final">
+        <source>Website</source>
+        <target>网站</target>
+      </segment>
+    </unit>
+    <unit id="building">
+      <segment state="final">
+        <source>Building</source>
+        <target>楼栋</target>
+      </segment>
+    </unit>
+    <unit id="room">
+      <segment state="final">
+        <source>Room</source>
+        <target>房间</target>
+      </segment>
+    </unit>
+    <unit id="map">
+      <segment state="final">
+        <source>Show on OpenStreetMap</source>
+        <target>在 OpenStreetMap 上查看</target>
+      </segment>
+    </unit>
+    <unit id="byAppointment">
+      <segment state="final">
+        <source>By appointment</source>
+        <target>需预约</target>
+      </segment>
+    </unit>
+    <unit id="openingHours.days">
+      <segment state="final">
+        <source>Day</source>
+        <target>星期</target>
+      </segment>
+    </unit>
+    <unit id="openingHours.times">
+      <segment state="final">
+        <source>Time</source>
+        <target>时间</target>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment state="final">
+        <source>Back to the address search</source>
+        <target>返回地址搜索</target>
+      </segment>
+    </unit>
+    <unit id="open">
+      <segment state="final">
+        <source>Open the profile of {name}</source>
+        <target>打开 {name} 的资料</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No address to show here.</source>
+        <target>此处没有可显示的地址。</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {# address} other {# addresses}}</source>
+        <target>{count, plural, other {# 个地址}}</target>
+      </segment>
+    </unit>
+    <unit id="notFound">
+      <segment state="final">
+        <source>This address is not available.</source>
+        <target>该地址不可用。</target>
+      </segment>
+    </unit>
+    <unit id="social">
+      <segment state="final">
+        <source>Social networks</source>
+        <target>社交网络</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

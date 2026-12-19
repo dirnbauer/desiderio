@@ -1,0 +1,18 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:comment>
+    The short facts of a result (place, date, author …). An index queue
+    configuration decides which: it fills the field facts_stringM.
+</f:comment>
+<f:argument name="document" type="object"/>
+
+<f:if condition="{document.facts_stringM}">
+    <ul role="list" class="d-solr-result-card__facts">
+        <f:for each="{document.facts_stringM}" as="fact"><li>{fact}</li></f:for>
+    </ul>
+</f:if>
+
+</html>

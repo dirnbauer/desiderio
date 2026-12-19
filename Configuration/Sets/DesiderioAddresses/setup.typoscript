@@ -1,0 +1,31 @@
+plugin.tx_ttaddress {
+  view {
+    templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/TtAddress/Templates/
+    partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/TtAddress/Partials/
+    layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/TtAddress/Layouts/
+  }
+
+  settings {
+    # The partial BackLink resolves it: a uid or a path.
+    searchPage = {$desiderio.addresses.searchPage}
+
+    # A detail page shows only addresses of the folders its plugin names, not
+    # every address record of the installation.
+    detail.checkPidOfAddressRecord = 1
+
+    paginate.itemsPerPage = 12
+
+    structuredData.enabled = {$desiderio.seo.structuredDataEnabled}
+
+    # "name" is also set for a record without a person.
+    seo.pageTitle.properties = name
+  }
+}
+
+# The plugin shows its record instead of the page title: the name of the
+# address is the h1 (registry in the Desiderio set, page.typoscript).
+lib.pageHeadingOwnedByContent.120 = TEXT
+lib.pageHeadingOwnedByContent.120 {
+  value = 1
+  if.isTrue.data = GP:tx_ttaddress_listview|address
+}

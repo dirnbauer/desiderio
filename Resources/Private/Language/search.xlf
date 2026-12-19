@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="desiderio-search">
+    <unit id="contentType.events">
+      <segment>
+        <source>Events</source>
+      </segment>
+    </unit>
+    <unit id="contentType.glossary">
+      <segment>
+        <source>Glossary terms</source>
+      </segment>
+    </unit>
+    <unit id="contentType.jobs">
+      <segment>
+        <source>Jobs</source>
+      </segment>
+    </unit>
+    <unit id="facet.tag">
+      <segment>
+        <source>Tag</source>
+      </segment>
+    </unit>
+    <unit id="facet.author">
+      <segment>
+        <source>Author</source>
+      </segment>
+    </unit>
+    <unit id="facet.year">
+      <segment>
+        <source>Year</source>
+      </segment>
+    </unit>
+    <unit id="facet.country">
+      <segment>
+        <source>Country</source>
+      </segment>
+    </unit>
+    <unit id="facet.city">
+      <segment>
+        <source>City</source>
+      </segment>
+    </unit>
+    <unit id="facet.region">
+      <segment>
+        <source>Region</source>
+      </segment>
+    </unit>
+    <unit id="facet.topic">
+      <segment>
+        <source>Topic</source>
+      </segment>
+    </unit>
+    <unit id="facet.format">
+      <segment>
+        <source>Format</source>
+      </segment>
+    </unit>
+    <unit id="facet.attendance">
+      <segment>
+        <source>Attendance</source>
+      </segment>
+    </unit>
+    <unit id="facet.month">
+      <segment>
+        <source>Month</source>
+      </segment>
+    </unit>
+    <unit id="facet.price">
+      <segment>
+        <source>Price</source>
+      </segment>
+    </unit>
+    <unit id="facet.price.free">
+      <segment>
+        <source>Free of charge</source>
+      </segment>
+    </unit>
+    <unit id="facet.price.earlyBird">
+      <segment>
+        <source>Early bird available</source>
+      </segment>
+    </unit>
+    <unit id="facet.price.paid">
+      <segment>
+        <source>Paid</source>
+      </segment>
+    </unit>
+    <unit id="facet.letter">
+      <segment>
+        <source>First letter</source>
+      </segment>
+    </unit>
+    <unit id="facet.subject">
+      <segment>
+        <source>Subject</source>
+      </segment>
+    </unit>
+    <unit id="facet.termType">
+      <segment>
+        <source>Kind of term</source>
+      </segment>
+    </unit>
+    <unit id="facet.termType.definition">
+      <segment>
+        <source>Definition</source>
+      </segment>
+    </unit>
+    <unit id="facet.termType.abbreviation">
+      <segment>
+        <source>Abbreviation</source>
+      </segment>
+    </unit>
+    <unit id="facet.termType.acronym">
+      <segment>
+        <source>Acronym</source>
+      </segment>
+    </unit>
+    <unit id="facet.employer">
+      <segment>
+        <source>Employer</source>
+      </segment>
+    </unit>
+    <unit id="facet.division">
+      <segment>
+        <source>Department</source>
+      </segment>
+    </unit>
+    <unit id="facet.careerLevel">
+      <segment>
+        <source>Career level</source>
+      </segment>
+    </unit>
+    <unit id="facet.contract">
+      <segment>
+        <source>Contract</source>
+      </segment>
+    </unit>
+    <unit id="facet.workingTime">
+      <segment>
+        <source>Working time</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.fulltime">
+      <segment>
+        <source>Full-time</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.parttime">
+      <segment>
+        <source>Part-time</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.contractor">
+      <segment>
+        <source>Contractor</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.temporary">
+      <segment>
+        <source>Temporary</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.intern">
+      <segment>
+        <source>Internship</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.volunteer">
+      <segment>
+        <source>Volunteer</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.perdiem">
+      <segment>
+        <source>Daily basis</source>
+      </segment>
+    </unit>
+    <unit id="facet.employment.other">
+      <segment>
+        <source>Other</source>
+      </segment>
+    </unit>
+    <unit id="facet.remote">
+      <segment>
+        <source>Place of work</source>
+      </segment>
+    </unit>
+    <unit id="facet.remote.0">
+      <segment>
+        <source>On site</source>
+      </segment>
+    </unit>
+    <unit id="facet.remote.1">
+      <segment>
+        <source>Remote possible</source>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours">
+      <segment>
+        <source>Opening hours</source>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.saturday">
+      <segment>
+        <source>Open on Saturday</source>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.sunday">
+      <segment>
+        <source>Open on Sunday</source>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.evening">
+      <segment>
+        <source>Open in the evening</source>
+      </segment>
+    </unit>
+    <unit id="sort.relevance">
+      <segment>
+        <source>Best match</source>
+      </segment>
+    </unit>
+    <unit id="sort.title">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="sort.name">
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="sort.type">
+      <segment>
+        <source>Content type</source>
+      </segment>
+    </unit>
+    <unit id="sort.city">
+      <segment>
+        <source>City</source>
+      </segment>
+    </unit>
+    <unit id="sort.country">
+      <segment>
+        <source>Country</source>
+      </segment>
+    </unit>
+    <unit id="sort.author">
+      <segment>
+        <source>Author</source>
+      </segment>
+    </unit>
+    <unit id="sort.created">
+      <segment>
+        <source>Creation date</source>
+      </segment>
+    </unit>
+    <unit id="sort.ascending">
+      <segment>
+        <source>ascending</source>
+      </segment>
+    </unit>
+    <unit id="sort.descending">
+      <segment>
+        <source>descending</source>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters">
+      <segment>
+        <source>No entry matches these filters.</source>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters.hint">
+      <segment>
+        <source>Remove a filter to see more.</source>
+      </segment>
+    </unit>
+    <unit id="perPage.apply">
+      <segment>
+        <source>Apply</source>
+      </segment>
+    </unit>
+    <unit id="remote.yes">
+      <segment>
+        <source>Remote possible</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

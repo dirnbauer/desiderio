@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="de">
+  <file id="desiderio-addresses">
+    <unit id="tab.profile">
+      <segment state="final">
+        <source>Profile</source>
+        <target>Profil</target>
+      </segment>
+    </unit>
+    <unit id="field.industry">
+      <segment state="final">
+        <source>Industry</source>
+        <target>Branche</target>
+      </segment>
+    </unit>
+    <unit id="field.industry.description">
+      <segment state="final">
+        <source>One category. Shown on the detail page and offered as a search filter.</source>
+        <target>Eine Kategorie. Sie steht auf der Detailseite und dient in der Suche als Filter.</target>
+      </segment>
+    </unit>
+    <unit id="field.services">
+      <segment state="final">
+        <source>Services</source>
+        <target>Leistungen</target>
+      </segment>
+    </unit>
+    <unit id="field.services.description">
+      <segment state="final">
+        <source>One or more categories. Visitors filter the search by them.</source>
+        <target>Eine oder mehrere Kategorien. Besucherinnen und Besucher filtern die Suche danach.</target>
+      </segment>
+    </unit>
+    <unit id="field.languages">
+      <segment state="final">
+        <source>Languages spoken</source>
+        <target>Gesprochene Sprachen</target>
+      </segment>
+    </unit>
+    <unit id="field.languages.description">
+      <segment state="final">
+        <source>The languages in which visitors can get advice.</source>
+        <target>Die Sprachen, in denen beraten wird.</target>
+      </segment>
+    </unit>
+    <unit id="field.companySize">
+      <segment state="final">
+        <source>Company size</source>
+        <target>Unternehmensgröße</target>
+      </segment>
+    </unit>
+    <unit id="companySize.none">
+      <segment state="final">
+        <source>Not specified</source>
+        <target>Keine Angabe</target>
+      </segment>
+    </unit>
+    <unit id="companySize.micro">
+      <segment state="final">
+        <source>1 to 9 employees</source>
+        <target>1 bis 9 Beschäftigte</target>
+      </segment>
+    </unit>
+    <unit id="companySize.small">
+      <segment state="final">
+        <source>10 to 49 employees</source>
+        <target>10 bis 49 Beschäftigte</target>
+      </segment>
+    </unit>
+    <unit id="companySize.medium">
+      <segment state="final">
+        <source>50 to 249 employees</source>
+        <target>50 bis 249 Beschäftigte</target>
+      </segment>
+    </unit>
+    <unit id="companySize.large">
+      <segment state="final">
+        <source>250 employees or more</source>
+        <target>Ab 250 Beschäftigte</target>
+      </segment>
+    </unit>
+    <unit id="field.openingHours">
+      <segment state="final">
+        <source>Opening hours</source>
+        <target>Öffnungszeiten</target>
+      </segment>
+    </unit>
+    <unit id="field.openingHours.description">
+      <segment state="final">
+        <source>One rule per line in the schema.org notation, for example "Mo-Fr 09:00-12:00,13:00-17:00" or "Sa 10:00-14:00". Days: Mo, Tu, We, Th, Fr, Sa, Su. The page shows the day names in the visitor's language.</source>
+        <target>Eine Regel pro Zeile in der Schreibweise von schema.org, zum Beispiel „Mo-Fr 09:00-12:00,13:00-17:00“ oder „Sa 10:00-14:00“. Tage: Mo, Tu, We, Th, Fr, Sa, Su. Die Seite zeigt die Wochentage in der Sprache der Besucherin oder des Besuchers.</target>
+      </segment>
+    </unit>
+    <unit id="contact">
+      <segment state="final">
+        <source>Contact</source>
+        <target>Kontakt</target>
+      </segment>
+    </unit>
+    <unit id="details">
+      <segment state="final">
+        <source>Details</source>
+        <target>Angaben</target>
+      </segment>
+    </unit>
+    <unit id="addressLabel">
+      <segment state="final">
+        <source>Address</source>
+        <target>Adresse</target>
+      </segment>
+    </unit>
+    <unit id="phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="mobile">
+      <segment state="final">
+        <source>Mobile</source>
+        <target>Mobil</target>
+      </segment>
+    </unit>
+    <unit id="fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>Fax</target>
+      </segment>
+    </unit>
+    <unit id="email">
+      <segment state="final">
+        <source>E-mail</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="website">
+      <segment state="final">
+        <source>Website</source>
+        <target>Website</target>
+      </segment>
+    </unit>
+    <unit id="building">
+      <segment state="final">
+        <source>Building</source>
+        <target>Gebäude</target>
+      </segment>
+    </unit>
+    <unit id="room">
+      <segment state="final">
+        <source>Room</source>
+        <target>Raum</target>
+      </segment>
+    </unit>
+    <unit id="map">
+      <segment state="final">
+        <source>Show on OpenStreetMap</source>
+        <target>Auf OpenStreetMap ansehen</target>
+      </segment>
+    </unit>
+    <unit id="byAppointment">
+      <segment state="final">
+        <source>By appointment</source>
+        <target>Nach Vereinbarung</target>
+      </segment>
+    </unit>
+    <unit id="openingHours.days">
+      <segment state="final">
+        <source>Day</source>
+        <target>Tag</target>
+      </segment>
+    </unit>
+    <unit id="openingHours.times">
+      <segment state="final">
+        <source>Time</source>
+        <target>Uhrzeit</target>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment state="final">
+        <source>Back to the address search</source>
+        <target>Zurück zur Adresssuche</target>
+      </segment>
+    </unit>
+    <unit id="open">
+      <segment state="final">
+        <source>Open the profile of {name}</source>
+        <target>Profil von {name} öffnen</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No address to show here.</source>
+        <target>Hier gibt es keine Adresse anzuzeigen.</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {# address} other {# addresses}}</source>
+        <target>{count, plural, one {# Adresse} other {# Adressen}}</target>
+      </segment>
+    </unit>
+    <unit id="notFound">
+      <segment state="final">
+        <source>This address is not available.</source>
+        <target>Diese Adresse ist nicht verfügbar.</target>
+      </segment>
+    </unit>
+    <unit id="social">
+      <segment state="final">
+        <source>Social networks</source>
+        <target>Soziale Netzwerke</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

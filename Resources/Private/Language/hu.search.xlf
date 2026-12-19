@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="desiderio-search">
+    <unit id="contentType.events">
+      <segment state="final">
+        <source>Events</source>
+        <target>Rendezvények</target>
+      </segment>
+    </unit>
+    <unit id="contentType.glossary">
+      <segment state="final">
+        <source>Glossary terms</source>
+        <target>Szójegyzék</target>
+      </segment>
+    </unit>
+    <unit id="contentType.jobs">
+      <segment state="final">
+        <source>Jobs</source>
+        <target>Állások</target>
+      </segment>
+    </unit>
+    <unit id="facet.tag">
+      <segment state="final">
+        <source>Tag</source>
+        <target>Címke</target>
+      </segment>
+    </unit>
+    <unit id="facet.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>Szerző</target>
+      </segment>
+    </unit>
+    <unit id="facet.year">
+      <segment state="final">
+        <source>Year</source>
+        <target>Év</target>
+      </segment>
+    </unit>
+    <unit id="facet.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>Ország</target>
+      </segment>
+    </unit>
+    <unit id="facet.city">
+      <segment state="final">
+        <source>City</source>
+        <target>Település</target>
+      </segment>
+    </unit>
+    <unit id="facet.region">
+      <segment state="final">
+        <source>Region</source>
+        <target>Régió</target>
+      </segment>
+    </unit>
+    <unit id="facet.topic">
+      <segment state="final">
+        <source>Topic</source>
+        <target>Téma</target>
+      </segment>
+    </unit>
+    <unit id="facet.format">
+      <segment state="final">
+        <source>Format</source>
+        <target>Forma</target>
+      </segment>
+    </unit>
+    <unit id="facet.attendance">
+      <segment state="final">
+        <source>Attendance</source>
+        <target>Részvétel</target>
+      </segment>
+    </unit>
+    <unit id="facet.month">
+      <segment state="final">
+        <source>Month</source>
+        <target>Hónap</target>
+      </segment>
+    </unit>
+    <unit id="facet.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>Ár</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.free">
+      <segment state="final">
+        <source>Free of charge</source>
+        <target>Ingyenes</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.earlyBird">
+      <segment state="final">
+        <source>Early bird available</source>
+        <target>Korai jelentkezési ár</target>
+      </segment>
+    </unit>
+    <unit id="facet.price.paid">
+      <segment state="final">
+        <source>Paid</source>
+        <target>Fizetős</target>
+      </segment>
+    </unit>
+    <unit id="facet.letter">
+      <segment state="final">
+        <source>First letter</source>
+        <target>Kezdőbetű</target>
+      </segment>
+    </unit>
+    <unit id="facet.subject">
+      <segment state="final">
+        <source>Subject</source>
+        <target>Téma</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType">
+      <segment state="final">
+        <source>Kind of term</source>
+        <target>A kifejezés típusa</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.definition">
+      <segment state="final">
+        <source>Definition</source>
+        <target>Meghatározás</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.abbreviation">
+      <segment state="final">
+        <source>Abbreviation</source>
+        <target>Rövidítés</target>
+      </segment>
+    </unit>
+    <unit id="facet.termType.acronym">
+      <segment state="final">
+        <source>Acronym</source>
+        <target>Betűszó</target>
+      </segment>
+    </unit>
+    <unit id="facet.employer">
+      <segment state="final">
+        <source>Employer</source>
+        <target>Munkáltató</target>
+      </segment>
+    </unit>
+    <unit id="facet.division">
+      <segment state="final">
+        <source>Department</source>
+        <target>Részleg</target>
+      </segment>
+    </unit>
+    <unit id="facet.careerLevel">
+      <segment state="final">
+        <source>Career level</source>
+        <target>Karrierszint</target>
+      </segment>
+    </unit>
+    <unit id="facet.contract">
+      <segment state="final">
+        <source>Contract</source>
+        <target>Szerződés típusa</target>
+      </segment>
+    </unit>
+    <unit id="facet.workingTime">
+      <segment state="final">
+        <source>Working time</source>
+        <target>Munkaidő</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.fulltime">
+      <segment state="final">
+        <source>Full-time</source>
+        <target>Teljes munkaidő</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.parttime">
+      <segment state="final">
+        <source>Part-time</source>
+        <target>Részmunkaidő</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.contractor">
+      <segment state="final">
+        <source>Contractor</source>
+        <target>Vállalkozói megbízás</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.temporary">
+      <segment state="final">
+        <source>Temporary</source>
+        <target>Határozott idejű</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.intern">
+      <segment state="final">
+        <source>Internship</source>
+        <target>Gyakornoki</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.volunteer">
+      <segment state="final">
+        <source>Volunteer</source>
+        <target>Önkéntes</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.perdiem">
+      <segment state="final">
+        <source>Daily basis</source>
+        <target>Napi megbízás</target>
+      </segment>
+    </unit>
+    <unit id="facet.employment.other">
+      <segment state="final">
+        <source>Other</source>
+        <target>Egyéb</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote">
+      <segment state="final">
+        <source>Place of work</source>
+        <target>Munkavégzés helye</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote.0">
+      <segment state="final">
+        <source>On site</source>
+        <target>Helyszíni munka</target>
+      </segment>
+    </unit>
+    <unit id="facet.remote.1">
+      <segment state="final">
+        <source>Remote possible</source>
+        <target>Távmunka lehetséges</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours">
+      <segment state="final">
+        <source>Opening hours</source>
+        <target>Nyitvatartás</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.saturday">
+      <segment state="final">
+        <source>Open on Saturday</source>
+        <target>Szombaton nyitva</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.sunday">
+      <segment state="final">
+        <source>Open on Sunday</source>
+        <target>Vasárnap nyitva</target>
+      </segment>
+    </unit>
+    <unit id="facet.openingHours.evening">
+      <segment state="final">
+        <source>Open in the evening</source>
+        <target>Este nyitva</target>
+      </segment>
+    </unit>
+    <unit id="sort.relevance">
+      <segment state="final">
+        <source>Best match</source>
+        <target>Legjobb találat</target>
+      </segment>
+    </unit>
+    <unit id="sort.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Cím</target>
+      </segment>
+    </unit>
+    <unit id="sort.name">
+      <segment state="final">
+        <source>Name</source>
+        <target>Név</target>
+      </segment>
+    </unit>
+    <unit id="sort.type">
+      <segment state="final">
+        <source>Content type</source>
+        <target>Tartalomtípus</target>
+      </segment>
+    </unit>
+    <unit id="sort.city">
+      <segment state="final">
+        <source>City</source>
+        <target>Település</target>
+      </segment>
+    </unit>
+    <unit id="sort.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>Ország</target>
+      </segment>
+    </unit>
+    <unit id="sort.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>Szerző</target>
+      </segment>
+    </unit>
+    <unit id="sort.created">
+      <segment state="final">
+        <source>Creation date</source>
+        <target>Létrehozás dátuma</target>
+      </segment>
+    </unit>
+    <unit id="sort.ascending">
+      <segment state="final">
+        <source>ascending</source>
+        <target>növekvő</target>
+      </segment>
+    </unit>
+    <unit id="sort.descending">
+      <segment state="final">
+        <source>descending</source>
+        <target>csökkenő</target>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters">
+      <segment state="final">
+        <source>No entry matches these filters.</source>
+        <target>Egyetlen bejegyzés sem felel meg ezeknek a szűrőknek.</target>
+      </segment>
+    </unit>
+    <unit id="noResultsForFilters.hint">
+      <segment state="final">
+        <source>Remove a filter to see more.</source>
+        <target>Vegyen le egy szűrőt, hogy többet lásson.</target>
+      </segment>
+    </unit>
+    <unit id="perPage.apply">
+      <segment state="final">
+        <source>Apply</source>
+        <target>Alkalmaz</target>
+      </segment>
+    </unit>
+    <unit id="remote.yes">
+      <segment state="final">
+        <source>Remote possible</source>
+        <target>Távmunka lehetséges</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

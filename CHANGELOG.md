@@ -8,6 +8,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Addresses: templates for `friendsoftypo3/tt-address` (set
+  `webconsulting/desiderio-addresses`) with a search, an A to Z list, a detail
+  page with opening hours and schema.org data, and five fields to filter by.
+- Search: the set `webconsulting/desiderio-solr-records` indexes addresses,
+  events, jobs and glossary terms. The filters follow the chosen content type,
+  and results show the facts that matter for their type.
 - Events: templates for `derhansen/sf_event_mgt` (set
   `webconsulting/desiderio-events`) with list, filters, calendar, search,
   detail page, registration, member page, mails and schema.org `Event` data.
@@ -30,6 +36,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Search: a request that is too long for an address goes to Solr as POST.
+  Before, many filters ended in an error.
+- Search results mark terms of up to three letters as whole words only: "AI" no
+  longer lights up in "main".
+- The search field of the results page keeps its icon and its line on phones.
 - `desiderio:login:seed-pages` sends members back to the protected page they
   asked for. A second run corrects login elements that still hold the old
   redirect settings.

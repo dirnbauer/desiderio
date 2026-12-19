@@ -39,6 +39,7 @@
         </header>
 
         <div class="d-solr-result-card__body">
+            <f:render partial="Result/Facts" arguments="{document: document}"/>
             <p class="result-content d-solr-result-card__content">
                 <di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/>
             </p>

@@ -1,0 +1,57 @@
+# Records of other extensions in the search: addresses (EXT:tt_address),
+# events (EXT:sf_event_mgt), glossary terms (EXT:dpn_glossary) and jobs
+# (EXT:jobapplications). A type is indexed when its extension is installed
+# and the site names its detail page (settings.definitions.yaml); without the
+# page there is nothing a result could link to.
+#
+# The facets of a type show in the site search as soon as the visitor has
+# picked that type; country, city and category serve every type that has them.
+# A facet with a single option is left out by Partials/Result/Facets.html.
+
+lib.desiderioSolr.facets {
+  country {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.country
+    field = country_stringM
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = count
+    renderingInstruction = USER
+    renderingInstruction.userFunc = Webconsulting\Desiderio\Solr\FacetLabel->country
+  }
+
+  city {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.city
+    field = city_stringM
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = count
+  }
+}
+
+# desiderio.addresses.* belongs to the set webconsulting/desiderio-addresses.
+# Without that set the name of the constant stays in place; that is no page.
+["{$desiderio.addresses.detailPage}" != "" && !like("{$desiderio.addresses.detailPage}", "*desiderio.addresses*") && extensionLoaded("tt_address")]
+@import './TypoScript/addresses.typoscript'
+[END]
+["{$desiderio.solrRecords.eventDetailPage}" != "" && extensionLoaded("sf_event_mgt")]
+@import './TypoScript/events.typoscript'
+[END]
+["{$desiderio.solrRecords.glossaryPage}" != "" && extensionLoaded("dpn_glossary")]
+@import './TypoScript/glossary.typoscript'
+[END]
+["{$desiderio.solrRecords.jobDetailPage}" != "" && extensionLoaded("jobapplications")]
+@import './TypoScript/jobs.typoscript'
+[END]
+
+["{$desiderio.solrRecords.excludedPages}" != ""]
+plugin.tx_solr.index.queue.pages.additionalWhereClause := appendString( AND NOT FIND_IN_SET(slug, '{$desiderio.solrRecords.excludedPages}'))
+[END]
+
+# Last, because it clears the facets of the other types on its page.
+["{$desiderio.addresses.detailPage}" != "" && !like("{$desiderio.addresses.detailPage}", "*desiderio.addresses*") && extensionLoaded("tt_address")]
+@import './TypoScript/address-search-page.typoscript'
+[END]

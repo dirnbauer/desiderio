@@ -39,6 +39,45 @@
     box-shadow: var(--shadow-lg);
 }
 
+.d-solr-filters__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.d-solr-filters__summary::-webkit-details-marker {
+    display: none;
+}
+
+.d-solr-filters__summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.25rem;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.d-solr-filters[open] > .d-solr-filters__summary::after {
+    transform: rotate(225deg);
+}
+
+.d-solr-filters__summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+.d-solr-filters[open] > .d-solr-filters__body {
+    padding-block-start: 0.75rem;
+}
+
 .d-solr-create__main,
 .d-solr-search,
 #tx-solr-search-functions {
@@ -289,6 +328,22 @@
     font-size: 0.875rem;
 }
 
+.d-solr-result-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    color: var(--foreground);
+    list-style: none;
+}
+
+.d-solr-result-card__facts li:not(:last-child)::after {
+    content: "·";
+    margin-inline-start: 0.5rem;
+    color: var(--muted-foreground);
+}
+
 .d-solr-result-card__content {
     line-height: 1.65;
 }
@@ -375,6 +430,27 @@
     .d-solr-create__sidebar {
         position: sticky;
         top: 5rem;
+        /* More filters than fit the window scroll inside the sidebar. */
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+    }
+
+    /* Beside the results the filters need no button. A browser without
+       ::details-content keeps the button and opens them on request. */
+    @supports selector(::details-content) {
+        .d-solr-filters::details-content {
+            content-visibility: visible;
+            display: block;
+            height: auto;
+        }
+
+        .d-solr-filters__summary {
+            display: none;
+        }
+
+        .d-solr-filters[open] > .d-solr-filters__body {
+            padding-block-start: 0;
+        }
     }
 }
 
@@ -383,19 +459,9 @@
         padding-inline: 0.75rem;
     }
 
-    .d-solr-command__bar,
     .d-solr-per-page {
         align-items: stretch;
         flex-direction: column;
-    }
-
-    .d-solr-command__icon {
-        display: none;
-    }
-
-    .d-solr-command__input,
-    .d-solr-command__submit {
-        width: 100%;
     }
 
     .d-solr-per-page__select {

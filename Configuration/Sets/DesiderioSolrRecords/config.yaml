@@ -1,0 +1,7 @@
+name: webconsulting/desiderio-solr-records
+label: "Desiderio Solr: addresses, events, glossary and jobs"
+hidden: true
+dependencies:
+  - webconsulting/solr-defaults
+optionalDependencies:
+  - webconsulting/desiderio-addresses

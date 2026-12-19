@@ -1,0 +1,84 @@
+# Terms of EXT:dpn_glossary.
+
+plugin.tx_solr.index.queue.glossary = 1
+plugin.tx_solr.index.queue.glossary {
+  type = tx_dpnglossary_domain_model_term
+
+  fields {
+    title = name
+    abstract = tooltiptext
+
+    content = SOLR_CONTENT
+    content.cObject = COA
+    content.cObject {
+      10 = TEXT
+      10.field = tooltiptext
+      10.noTrimWrap = || |
+      20 = SOLR_RELATION
+      20.localField = descriptions
+      20.foreignLabelField = text
+      20.singleValueGlue = | |
+    }
+
+    # A visitor who types a synonym finds the term.
+    keywords = SOLR_RELATION
+    keywords {
+      localField = synonyms
+      multiValue = 1
+    }
+
+    termLetter_stringS = USER
+    termLetter_stringS {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->firstLetter
+      field = name
+    }
+    termType_stringS = TEXT
+    termType_stringS {
+      field = term_type
+      ifEmpty = definition
+    }
+
+    facts_stringM = USER
+    facts_stringM {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = USER
+      10.userFunc = Webconsulting\Desiderio\Solr\IndexField->labels
+      10.field = term_type
+      10.label = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.termType.
+    }
+
+    url = USER
+    url {
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->recordUrl
+      page = {$desiderio.solrRecords.glossaryPage}
+      additionalParams = &tx_dpnglossary_glossary[controller]=Term&tx_dpnglossary_glossary[action]=show&tx_dpnglossary_glossary[term]={field:uid}
+    }
+  }
+}
+plugin.tx_solr.logging.indexing.queue.glossary = 1
+
+plugin.tx_solr.search.faceting.facets {
+  termLetter {
+    label = TEXT
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.letter
+    field = termLetter_stringS
+    partialName = Options
+    operator = OR
+    keepAllOptionsOnSelection = 1
+    sortBy = alpha
+    requirements.type {
+      facet = type
+      values = tx_dpnglossary_domain_model_term
+    }
+  }
+
+  termType < .termLetter
+  termType {
+    label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.termType
+    field = termType_stringS
+    manualSortOrder = definition, abbreviation, acronym
+    renderingInstruction = TEXT
+    renderingInstruction.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.termType.{field:optionValue}
+    renderingInstruction.data.insertData = 1
+  }
+}

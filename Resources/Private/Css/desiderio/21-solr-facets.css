@@ -35,6 +35,17 @@
     display: none;
 }
 
+/* Without JavaScript nothing can open the rest of a long list: show it all. */
+@media (scripting: none) {
+    .d-facet-group__options .tx-solr-facet-hidden {
+        display: block;
+    }
+
+    .d-facet-group__options .tx-solr-facet-show-all {
+        display: none;
+    }
+}
+
 .d-facet-group__toggle {
     display: inline-flex;
     align-items: center;

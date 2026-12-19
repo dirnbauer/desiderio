@@ -1,0 +1,7 @@
+name: webconsulting/desiderio-addresses
+label: "Desiderio Address Templates"
+hidden: true
+dependencies:
+  - friendsoftypo3/tt-address
+optionalDependencies:
+  - webconsulting/desiderio

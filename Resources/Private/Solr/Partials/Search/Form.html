@@ -24,14 +24,17 @@
                     <d:atom.icon name="search" size="sm" />
                 </span>
                 <f:comment>The shared suggest controller reads its labels from the data attributes.</f:comment>
-                <d:atom.input type="search" name="{pluginNamespace}[q]" value="{q}" class="tx-solr-q js-solr-q d-solr-command__input" attributes="{
+                <d:atom.input type="search" name="{pluginNamespace}[q]" value="{q}" placeholder="{f:translate(key: 'search.placeholder', extensionName: 'desiderio', default: 'Search')}" class="tx-solr-q js-solr-q d-solr-command__input" attributes="{
                     maxlength: 50,
                     autocomplete: 'off',
                     aria-label: '{f:translate(key: \'solr.search.label\', domain: \'desiderio.labels\', default: \'Search\')}',
                     data-d-solr-suggest: '',
                     data-d-solr-type-label-pages: '{f:translate(key: \'solr.contentType.pages\', domain: \'desiderio.labels\', default: \'Pages\')}',
                     data-d-solr-type-label-news: '{f:translate(key: \'solr.contentType.news\', domain: \'desiderio.labels\', default: \'News\')}',
-                    data-d-solr-type-label-addresses: '{f:translate(key: \'solr.contentType.addresses\', domain: \'desiderio.labels\', default: \'Addresses\')}'
+                    data-d-solr-type-label-addresses: '{f:translate(key: \'solr.contentType.addresses\', domain: \'desiderio.labels\', default: \'Addresses\')}',
+                    data-d-solr-type-label-events: '{f:translate(key: \'contentType.events\', domain: \'desiderio.search\', default: \'Events\')}',
+                    data-d-solr-type-label-jobs: '{f:translate(key: \'contentType.jobs\', domain: \'desiderio.search\', default: \'Jobs\')}',
+                    data-d-solr-type-label-glossary: '{f:translate(key: \'contentType.glossary\', domain: \'desiderio.search\', default: \'Glossary\')}'
                 }" />
                 <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">
                     <f:translate key="solr.search.submit" domain="desiderio.labels">Search</f:translate>

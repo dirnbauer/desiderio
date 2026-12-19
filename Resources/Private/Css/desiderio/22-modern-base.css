@@ -631,7 +631,9 @@ body[data-section-seam="none"] {
 .desiderio-section:has(+ .desiderio-section.frame-space-before-joined),
 .desiderio-section:has(+ a[id] + .desiderio-section.frame-space-before-joined),
 .desiderio-section:has(+ a[id] + a[id] + .desiderio-section.frame-space-before-joined) {
-    padding-block-end: 0;
+    /* One pixel, because a section clips its overflow: a card that ends here
+       draws its outline as a ring outside its box. */
+    padding-block-end: 1px;
 }
 
 /* ------------------------------------------------------------------ */

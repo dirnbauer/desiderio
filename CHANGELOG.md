@@ -6,6 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.44.1] — 2026-12-19
+
+### Fixed
+
+- Demo content, fixtures and the showcase state the current numbers: 66
+  components, 19 of them atoms.
+- A code block or card keeps its bottom outline when the next section joins
+  it (`space_before_class = joined`).
+
 ## [4.44.0] — 2026-12-19
 
 ### Added

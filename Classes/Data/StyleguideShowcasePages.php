@@ -495,28 +495,28 @@ final class StyleguideShowcasePages
                 ShowcaseBlocks::block('desiderio_herosaas', [
                     'badge_text' => 'For developers',
                     'header' => 'How Desiderio is built',
-                    'subheadline' => 'Every element is a TYPO3 Content Block whose template combines typed Fluid components. 244 elements share 67 components and one set of design tokens, so one theme and one audit cover them all. The source is on GitHub.',
+                    'subheadline' => 'Every element is a TYPO3 Content Block whose template combines typed Fluid components. 244 elements share 66 components and one set of design tokens, so one theme and one audit cover them all. The source is on GitHub.',
                     'primary_button_text' => 'Read the source',
                     'primary_button_link' => ShowcaseBlocks::REPO_URL,
                     'secondary_button_text' => 'See every element',
                     'secondary_button_link' => '{{page:content-types}}',
-                    'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-bcb44df4.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 67 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-bcb44df4.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 66 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_contentgrid', [
                     'header' => 'Components, themes and quality checks',
                     'columns' => '3',
                     'items' => [
-                        ['title' => 'Fluid 5.3 components', 'content' => '67 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
+                        ['title' => 'Fluid 5.3 components', 'content' => '66 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
                         ['title' => 'Runtime theme engine', 'content' => '15 presets of OKLCH design tokens switch per site or per page tree, without a rebuild. A contrast solver meets WCAG 2.2 in light and dark mode.', 'link' => '{{page:themes}}'],
                         ['title' => 'Measured quality', 'content' => 'PHPStan level 8, unit and functional tests on PHP 8.4 and 8.5, and a template audit. CI fails when the generated CSS no longer matches the templates.', 'link' => 'https://github.com/dirnbauer/desiderio/actions/workflows/ci.yml'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_featurecards', [
                     'eyebrow' => 'Architecture',
-                    'header' => 'Built from 67 typed components',
+                    'header' => 'Built from 66 typed components',
                     'subheadline' => 'All 244 content elements use shared Fluid components. Each can add the HTML and CSS its layout needs.',
                     'items' => [
-                        ['title' => '20 atoms', 'description' => 'Images use the crop you set in TYPO3. File links respect storage settings. Typolinks keep the title, target and parameters you enter.'],
+                        ['title' => '19 atoms', 'description' => 'Images use the crop you set in TYPO3. File links respect storage settings. Typolinks keep the title, target and parameters you enter.'],
                         ['title' => '39 molecules', 'description' => 'Cards, accordions, tabs, tables, alerts and form fields, built from atoms. Your own elements can use them too.'],
                         ['title' => '4 layouts', 'description' => 'Editors set the space before and after each section. The layout sets the padding. Shared spacing tokens keep text, cards and buttons in step.'],
                         ['title' => '4 organisms', 'description' => 'Site header, footer, breadcrumb and page header. Page templates only arrange organisms and content areas.'],
@@ -561,7 +561,7 @@ final class StyleguideShowcasePages
                     'header' => 'Fluid and Content Blocks',
                     'columns' => '2',
                     'items' => [
-                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 67 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
+                        ['title' => 'Fluid 5 — thank you, Simon Praetorius', 'content' => 'All 66 Desiderio components are built on Fluid 5. Simon Praetorius turned Fluid into a component-based template engine with typed arguments, which catch errors at render time.', 'link' => 'https://github.com/s2b'],
                         ['title' => 'Content Blocks — thank you, Nikita Hovratov', 'content' => 'All 244 Desiderio elements are Content Blocks. Nikita Hovratov made it possible to define an element in one schema file, with database columns and a backend preview created from it.', 'link' => 'https://github.com/nhovratov'],
                     ],
                 ]),

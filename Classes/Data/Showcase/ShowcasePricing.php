@@ -92,7 +92,7 @@ final class ShowcasePricing
                 'period' => 'forever, GPL-2.0',
                 'for' => 'For anyone trying Desiderio, and teams that support themselves.',
                 'features' => [
-                    'All 244 content elements, 67 components and 15 theme presets',
+                    'All 244 content elements, 66 components and 15 theme presets',
                     'Astryx and all our other extensions, every release the day it ships',
                     'Unlimited sites, commercial use included',
                     'Every bug and security fix, for everyone',

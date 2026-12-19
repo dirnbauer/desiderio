@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="term" type="object"/>
+<f:comment>The name, marked with its own language where the term says so.</f:comment>
+<f:if condition="{term.termLang}">
+    <f:then><span lang="{term.termLang}">{term.name}</span></f:then>
+    <f:else>{term.name}</f:else>
+</f:if>
+</html>

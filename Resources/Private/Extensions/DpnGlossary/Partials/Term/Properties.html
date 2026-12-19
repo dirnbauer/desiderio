@@ -1,0 +1,43 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="term" type="Featdd\DpnGlossary\Domain\Model\Term"/>
+<f:argument name="settings" type="array" optional="true"/>
+
+<article class="max-w-3xl">
+    <d:layout.stack gap="xl">
+        <header class="flex flex-col gap-4">
+            <f:if condition="{term.termType} == 'abbreviation' || {term.termType} == 'acronym'">
+                <d:atom.badge variant="secondary"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:type.{term.termType}"/></d:atom.badge>
+            </f:if>
+            <d:atom.typography tag="h1" variant="h1" class="text-balance break-words"><f:render partial="Term/Name" arguments="{term: term}"/></d:atom.typography>
+            <d:atom.typography variant="lead" class="text-pretty leading-8">{term.tooltiptext}</d:atom.typography>
+            <f:if condition="{term.synonyms -> f:count()}">
+                <dl class="flex flex-wrap items-center gap-2 text-sm">
+                    <dt class="text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.synonyms"/></dt>
+                    <f:for each="{term.synonyms}" as="synonym">
+                        <dd><d:atom.badge variant="outline" class="h-auto min-h-5 max-w-full whitespace-normal">{synonym.name}</d:atom.badge></dd>
+                    </f:for>
+                </dl>
+            </f:if>
+        </header>
+        <f:for each="{term.descriptions}" as="description">
+            <section class="flex flex-col gap-3">
+                <d:atom.typography tag="h2" variant="h3">{description.meaning}</d:atom.typography>
+                <div class="ce-fsc__richtext"><f:format.html>{description.text}</f:format.html></div>
+            </section>
+        </f:for>
+        <f:if condition="{term.media -> f:count()}">
+            <div class="grid gap-4 sm:grid-cols-2">
+                <f:for each="{term.media}" as="media">
+                    <f:media file="{media}" alt="{media.originalResource.alternative}" title="{media.originalResource.title}" width="700" class="h-auto w-full rounded-xl" loading="lazy"/>
+                </f:for>
+            </div>
+        </f:if>
+    </d:layout.stack>
+</article>
+
+</html>

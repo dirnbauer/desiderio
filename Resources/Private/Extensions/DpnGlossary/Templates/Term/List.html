@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default"/>
+
+<f:section name="Main">
+    <f:variable name="visibleTerms" value="{f:if(condition: '{listmode} == \'pagination\'', then: paginator.paginatedItems, else: terms)}"/>
+    <f:variable name="groups" value="{dv:glossary.letterGroups(items: visibleTerms)}"/>
+    <d:layout.stack gap="xl">
+        <f:switch expression="{listmode}">
+            <f:case value="character">
+                <f:render partial="Term/Letters" arguments="{groups: groups}"/>
+            </f:case>
+            <f:case value="pagination">
+                <f:render partial="Utilities/Paginator" arguments="{pagination: pagination}"/>
+            </f:case>
+        </f:switch>
+        <f:if condition="!{terms -> f:count()}">
+            <f:render partial="Term/Empty"/>
+        </f:if>
+        <f:for each="{groups}" as="group">
+            <f:if condition="{group.items}">
+                <section id="{group.anchor}" class="grid scroll-mt-24 gap-4 border-t border-border pt-6 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-8" aria-labelledby="{group.anchor}-heading">
+                    <d:atom.typography tag="h2" variant="h2" attributes="{id: '{group.anchor}-heading'}">{group.letter}</d:atom.typography>
+                    <f:render partial="Term/List" arguments="{terms: group.items, settings: settings}"/>
+                </section>
+            </f:if>
+        </f:for>
+    </d:layout.stack>
+    <f:if condition="{settings.structuredData.enabled}">
+        <f:render partial="Term/StructuredDataSet" arguments="{groups: groups, settings: settings}"/>
+    </f:if>
+</f:section>
+
+</html>

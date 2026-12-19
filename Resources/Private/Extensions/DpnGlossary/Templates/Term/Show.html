@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default"/>
+
+<f:section name="Main">
+    <f:render partial="Term/Properties" arguments="{term: term, settings: settings}"/>
+    <d:molecule.actionGroup class="mt-10">
+        <d:atom.button href="{f:uri.action(action: 'list', controller: 'Term', extensionName: 'DpnGlossary', pluginName: 'Glossary', pageUid: settings.detailPage)}" variant="outline">
+            <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-left" size="xs"/></span>
+            <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.back"/></span>
+        </d:atom.button>
+    </d:molecule.actionGroup>
+    <f:if condition="{settings.structuredData.enabled}">
+        <f:render partial="Term/StructuredData" arguments="{term: term, settings: settings}"/>
+    </f:if>
+</f:section>
+
+</html>

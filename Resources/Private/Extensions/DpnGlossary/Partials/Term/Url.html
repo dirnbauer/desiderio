@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>The address of a term: its page in the glossary, or the target of a term in "Link" mode. Empty without dpn-glossary.glossaryPage.</f:comment>
+<f:argument name="term" type="object"/>
+<f:argument name="settings" type="array" optional="true"/>
+<f:argument name="absolute" type="bool" optional="true" default="{false}"/>
+<f:if condition="{term.termMode} == 'link'">
+    <f:then><f:uri.typolink parameter="{term.termLink}" absolute="{absolute}"/></f:then>
+    <f:else if="{settings.detailPage}"><f:uri.action action="show" controller="Term" extensionName="DpnGlossary" pluginName="Glossary" pageUid="{settings.detailPage}" arguments="{term: term}" absolute="{absolute}"/></f:else>
+</f:if>
+</html>

@@ -1,0 +1,42 @@
+/* ------------------------------------------------------------------ */
+/*  Glossary: explanation of a term in running text (EXT:dpn_glossary)  */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Placement and the focus ring; the colours are utilities in
+ * Extensions/DpnGlossary/Templates/Term/Link.html. The explanation is a
+ * native popover. It opens below the term, above it when there is no room,
+ * and moves sideways to stay inside the window. A browser without anchor
+ * positioning shows it in the middle of the window, as it does by default.
+ */
+.d-glossary-popover {
+    margin: auto;
+}
+
+@supports (position-area: block-end) {
+    .d-glossary-popover {
+        inset: auto;
+        margin: 0.375rem 1rem;
+        position-area: block-end span-all;
+        position-try-fallbacks: flip-block;
+        justify-self: anchor-center;
+    }
+}
+
+/* In a card that is one large link, the term stays above that link. */
+.d-glossary-term {
+    position: relative;
+    z-index: 2;
+}
+
+/* The element frame underlines and colours links; a term keeps the text's. */
+.d-glossary-term__button {
+    display: inline;
+    color: inherit;
+    font: inherit;
+}
+
+.d-glossary-term__button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}

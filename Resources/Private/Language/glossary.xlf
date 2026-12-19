@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="EXT:desiderio/Resources/Private/Language/glossary.xlf" original="EXT:desiderio/Resources/Private/Language/glossary.xlf">
+    <unit id="letters.aria">
+      <segment>
+        <source>Terms by letter</source>
+      </segment>
+    </unit>
+    <unit id="letters.jump">
+      <segment>
+        <source>{letter}: {count, plural, one {one term} other {# terms}}</source>
+      </segment>
+    </unit>
+    <unit id="letters.empty">
+      <segment>
+        <source>{letter}: no terms</source>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment>
+        <source>The glossary has no terms yet.</source>
+      </segment>
+    </unit>
+    <unit id="term.more">
+      <segment>
+        <source>More about {term}</source>
+      </segment>
+    </unit>
+    <unit id="term.back">
+      <segment>
+        <source>All terms</source>
+      </segment>
+    </unit>
+    <unit id="term.synonyms">
+      <segment>
+        <source>Synonyms and other forms</source>
+      </segment>
+    </unit>
+    <unit id="type.abbreviation">
+      <segment>
+        <source>Abbreviation</source>
+      </segment>
+    </unit>
+    <unit id="type.acronym">
+      <segment>
+        <source>Acronym</source>
+      </segment>
+    </unit>
+    <unit id="linkHandler.label">
+      <segment>
+        <source>Glossary term</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,14 @@
+# Links to a glossary term in the link browser (rich text and link fields).
+TCEMAIN.linkHandler.glossary {
+  handler = TYPO3\CMS\Backend\LinkHandler\RecordLinkHandler
+  label = LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:linkHandler.label
+  configuration {
+    table = tx_dpnglossary_domain_model_term
+    storagePid = {$dpn-glossary.storagePidList}
+  }
+  scanAfter = page
+}
+
+# This switch works through a class of Fluid Styled Content's layout, which
+# Desiderio does not use. The switch in the page properties works.
+TCEFORM.tt_content.tx_dpnglossary_disable_parser.disabled = 1

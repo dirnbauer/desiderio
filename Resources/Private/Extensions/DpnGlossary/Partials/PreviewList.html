@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="terms" type="mixed" optional="true"/>
+<f:argument name="settings" type="array" optional="true"/>
+
+<f:if condition="{terms -> f:count()}">
+    <f:then>
+        <ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <f:for each="{terms}" as="term">
+                <li class="flex min-w-0">
+                    <d:molecule.card class="w-full">
+                        <d:molecule.cardHeader>
+                            <d:atom.typography variant="large" class="min-w-0 break-words text-base text-card-foreground"><f:render partial="Term/Name" arguments="{term: term}"/></d:atom.typography>
+                            <d:atom.typography variant="muted" class="leading-6">{term.tooltiptext}</d:atom.typography>
+                        </d:molecule.cardHeader>
+                        <f:variable name="termUrl" value="{f:render(partial: 'Term/Url', arguments: {term: term, settings: settings}) -> f:format.trim()}"/>
+                        <f:if condition="{termUrl}">
+                            <d:molecule.cardContent class="mt-auto">
+                                <d:atom.link href="{termUrl}" variant="action" class="min-h-6">
+                                    <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.more" arguments="{term: term.name}"/></span>
+                                    <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
+                                </d:atom.link>
+                            </d:molecule.cardContent>
+                        </f:if>
+                    </d:molecule.card>
+                </li>
+            </f:for>
+        </ul>
+    </f:then>
+    <f:else>
+        <f:render partial="Term/Empty"/>
+    </f:else>
+</f:if>
+
+</html>

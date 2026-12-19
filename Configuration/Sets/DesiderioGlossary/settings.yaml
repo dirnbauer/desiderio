@@ -1,0 +1,18 @@
+# Defaults for EXT:dpn_glossary (settings "Glossary" in the site settings).
+# The extension's own stylesheet belongs to its tooltip, which opens on hover
+# only. Desiderio renders its own markup.
+dpn-glossary.addStylesheet: false
+# All terms on one page, grouped by letter, with an A to Z bar above.
+dpn-glossary.listmode: character
+# Terms in running text: the first occurrence per page, synonyms included.
+dpn-glossary.maxReplacementPerPage: 1
+dpn-glossary.maxReplacementPerPageRespectSynonyms: true
+# A synonym opens the explanation of its term; the term itself is tried first.
+dpn-glossary.useTermForSynonymParsingDataWrap: true
+dpn-glossary.priorisedSynonymParsing: false
+# Only text that sits directly in these tags is searched, and never below a
+# heading, link, control, code sample, navigation, header or footer.
+dpn-glossary.parsingTags: 'p,li,dd'
+dpn-glossary.forbiddenParentTags: 'a,script,button,label,legend,summary,h1,h2,h3,h4,h5,h6,nav,header,footer,figcaption,code,pre,kbd,samp,blockquote,form,dialog,template,svg'
+# typo3-search-exclude marks what EXT:solr skips, d-glossary is the glossary itself.
+dpn-glossary.forbiddenParentClasses: 'tx_dpn_glossary_exclude,typo3-search-exclude,d-glossary'

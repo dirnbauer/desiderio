@@ -1,0 +1,30 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="groups" type="array"/>
+
+<f:comment>The A to Z bar. A letter without terms stays visible but is disabled.</f:comment>
+<nav aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:letters.aria')}">
+    <ul role="list" class="flex flex-wrap gap-1.5">
+        <f:for each="{groups}" as="group">
+            <li>
+                <f:if condition="{group.items}">
+                    <f:then>
+                        <f:variable name="count" value="{group.items -> f:count()}"/>
+                        <f:variable name="label"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:letters.jump" arguments="{letter: group.letter, count: count}"/></f:variable>
+                        <d:atom.button href="#{group.anchor}" variant="outline" size="icon-lg" class="w-auto min-w-9 px-2" attributes="{aria-label: label}">{group.letter}</d:atom.button>
+                    </f:then>
+                    <f:else>
+                        <f:variable name="label"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:letters.empty" arguments="{letter: group.letter}"/></f:variable>
+                        <d:atom.button variant="ghost" size="icon-lg" disabled="{true}" class="w-auto min-w-9 px-2" attributes="{aria-label: label}">{group.letter}</d:atom.button>
+                    </f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</nav>
+
+</html>

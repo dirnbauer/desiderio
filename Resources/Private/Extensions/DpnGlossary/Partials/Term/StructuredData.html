@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:argument name="term" type="Featdd\DpnGlossary\Domain\Model\Term"/>
+<f:argument name="settings" type="array" optional="true"/>
+
+<f:comment>schema.org DefinedTerm: name, short definition, synonyms and address as shown on the page. f:format.json escapes "<", so no text can end the script.</f:comment>
+<f:variable name="termUrl" value="{f:render(partial: 'Term/Url', arguments: {term: term, settings: settings, absolute: 1}) -> f:format.trim()}"/>
+<f:variable name="setUrl"><f:uri.page pageUid="{settings.detailPage}" absolute="1"/></f:variable>
+<f:variable name="setName"><f:cObject typoscriptObjectPath="lib.desiderioGlossaryName"/></f:variable>
+<script type="application/ld+json"><f:format.raw>
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  "@id": <f:format.json value="{termUrl}"/>,
+  "url": <f:format.json value="{termUrl}"/>,
+  "name": <f:format.json value="{term.name}"/>,
+  "description": <f:format.json value="{term.tooltiptext}"/><f:if condition="{term.synonyms -> f:count()}">,
+  "alternateName": [<f:for each="{term.synonyms}" as="synonym" iteration="iterator"><f:if condition="!{iterator.isFirst}">, </f:if><f:format.json value="{synonym.name}"/></f:for>]</f:if>,
+  "inDefinedTermSet": {
+    "@type": "DefinedTermSet",
+    "@id": <f:format.json value="{setUrl}"/>,
+    "url": <f:format.json value="{setUrl}"/>,
+    "name": <f:format.json value="{setName}"/>
+  }
+}
+</f:format.raw></script>
+
+</html>

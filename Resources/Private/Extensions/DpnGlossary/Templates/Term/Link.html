@@ -1,0 +1,23 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    A term in running text (settings.termWraps): a button that opens the short
+    explanation. The browser's popover does the work, without a script: click,
+    tap, Enter and Space open it, Escape or a click outside closes it, a screen
+    reader announces "expanded" and reads on into the explanation. Only phrasing
+    elements, as it sits inside a paragraph; no whitespace around the term, or a
+    gap would show before the next comma.
+</f:comment>
+<f:variable name="popoverId" value="glossary-term-{data.uid}"/>
+<f:spaceless><span class="d-glossary-term">
+<d:atom.button variant="unstyled" class="d-glossary-term__button cursor-help rounded-sm text-left underline decoration-dotted decoration-from-font underline-offset-4 hover:text-link" attributes="{popovertarget: popoverId}">{data.parsing_name}</d:atom.button>
+<span popover="auto" id="{popoverId}" role="note" class="d-glossary-popover typo3-search-exclude w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-popover p-4 text-left text-sm font-normal text-popover-foreground shadow-md">
+<span class="flex flex-col items-start gap-2">
+<strong<f:if condition="{data.term_lang}"> lang="{data.term_lang}"</f:if>>{data.name}</strong>
+<span class="leading-6">{data.tooltiptext}</span>
+<f:if condition="{url}"><d:atom.link href="{url}" variant="action" class="min-h-6"><span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.more" arguments="{term: data.name}"/></span></d:atom.link></f:if>
+</span></span></span></f:spaceless>
+</html>

@@ -1,0 +1,86 @@
+plugin.tx_dpnglossary {
+  view {
+    templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/DpnGlossary/Templates/
+    partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/DpnGlossary/Partials/
+    layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/DpnGlossary/Layouts/
+  }
+
+  settings {
+    # Read the terms from the database for every page that is built. The
+    # extension's own cache does not know workspaces, so a preview would show
+    # the live terms. Pages themselves stay cached as usual.
+    useCachingFramework = 0
+
+    structuredData.enabled = {$desiderio.seo.structuredDataEnabled}
+
+    # How a term in running text is rendered, for all term types alike:
+    # Templates/Term/Link.html.
+    termWraps >
+    termWraps = FLUIDTEMPLATE
+    termWraps {
+      templateName = Link
+      templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/DpnGlossary/Templates/Term/
+      stdWrap.trim = 1
+      variables.url = TEXT
+      variables.url.typolink {
+        parameter = {$dpn-glossary.glossaryPage}
+        parameter.override.field = term_link
+        parameter.override.if {
+          value = link
+          equals.field = term_mode
+        }
+        additionalParams = &tx_dpnglossary_glossary[controller]=Term&tx_dpnglossary_glossary[action]=show&tx_dpnglossary_glossary[term]={field:uid}
+        additionalParams.insertData = 1
+        additionalParams.if {
+          value = link
+          equals.field = term_mode
+          negate = 1
+        }
+        returnLast = url
+      }
+    }
+  }
+}
+
+# Terms are linked only on the pages listed in dpn-glossary.parsingPids. The
+# extension reads an empty list as "every page"; here it means "no page", and
+# 0 means "every page". The Visual Editor never gets parsed HTML, or the
+# explanation would be saved into the text. Without a storage folder the
+# parser does not query the terms at all.
+[not (0 in [{$dpn-glossary.parsingPids}] or (page["uid"] ?? 0) in [{$dpn-glossary.parsingPids}]) or (request.getQueryParams()["editMode"] ?? "off") != "off"]
+  plugin.tx_dpnglossary.persistence.storagePid =
+  plugin.tx_dpnglossary.settings.disableParser = 1
+[global]
+
+# Chinese and Japanese put no space around a word: any multi-byte character may
+# touch a term there. In other languages this would match inside words.
+[(siteLanguage("locale")?.getLanguageCode() ?? "") in ["zh", "ja"]]
+  plugin.tx_dpnglossary.settings.parsingSpecialWrapCharacters = [\x80-\xff]
+[global]
+
+# The term page renders its own h1.
+lib.pageHeadingOwnedByContent.37 = TEXT
+lib.pageHeadingOwnedByContent.37 {
+  value = 1
+  if.isTrue.data = GP:tx_dpnglossary_glossary|term
+}
+
+# On the term page the breadcrumb ends with the term.
+lib.fluidPage.dataProcessing.370 = Featdd\DpnGlossary\DataProcessing\AddTermToMenuProcessor
+lib.fluidPage.dataProcessing.370.menus = breadcrumb
+
+# Name of the DefinedTermSet in the structured data: the title of the page.
+lib.desiderioGlossaryName = TEXT
+lib.desiderioGlossaryName.data = page:title
+lib.desiderioGlossaryLanguage = TEXT
+lib.desiderioGlossaryLanguage.data = siteLanguage:locale:languageCode
+
+# Links between terms: t3://record?identifier=glossary&uid=123, set in the
+# link browser (page.tsconfig of this set).
+config.recordLinks.glossary {
+  typolink {
+    parameter = {$dpn-glossary.glossaryPage}
+    additionalParams.data = field:uid
+    additionalParams.wrap = &tx_dpnglossary_glossary[controller]=Term&tx_dpnglossary_glossary[action]=show&tx_dpnglossary_glossary[term]=|
+  }
+}

@@ -1,0 +1,31 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="pagination" type="object"/>
+<f:argument name="paginator" type="object" optional="true"/>
+
+<f:comment>List mode "pagination": one page per letter. Same bar as Term/Letters, with links to pages.</f:comment>
+<nav aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:letters.aria')}">
+    <ul role="list" class="flex flex-wrap gap-1.5">
+        <f:for each="{pagination.characters}" as="character">
+            <li>
+                <f:if condition="{character.isCurrent}">
+                    <f:then>
+                        <d:atom.button href="{f:uri.action(action: 'list', controller: 'Term', arguments: {currentCharacter: character.character})}" size="icon-lg" attributes="{aria-current: 'page'}">{character.character}</d:atom.button>
+                    </f:then>
+                    <f:else if="{character.isEmpty}">
+                        <d:atom.button variant="ghost" size="icon-lg" disabled="{true}">{character.character}</d:atom.button>
+                    </f:else>
+                    <f:else>
+                        <d:atom.button href="{f:uri.action(action: 'list', controller: 'Term', arguments: {currentCharacter: character.character})}" variant="outline" size="icon-lg">{character.character}</d:atom.button>
+                    </f:else>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</nav>
+
+</html>

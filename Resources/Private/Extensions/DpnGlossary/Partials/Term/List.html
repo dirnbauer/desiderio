@@ -1,0 +1,32 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="terms" type="mixed" optional="true"/>
+<f:argument name="settings" type="array" optional="true"/>
+
+<f:if condition="{terms -> f:count()}">
+    <f:then>
+        <dl class="-mb-6 gap-x-10 sm:columns-2">
+            <f:for each="{terms}" as="term">
+                <div class="break-inside-avoid pb-6">
+                    <dt class="break-words font-medium">
+                        <f:variable name="termUrl" value="{f:render(partial: 'Term/Url', arguments: {term: term, settings: settings}) -> f:format.trim()}"/>
+                        <f:if condition="{termUrl}">
+                            <f:then><d:atom.link href="{termUrl}"><f:render partial="Term/Name" arguments="{term: term}"/></d:atom.link></f:then>
+                            <f:else><f:render partial="Term/Name" arguments="{term: term}"/></f:else>
+                        </f:if>
+                    </dt>
+                    <dd class="mt-1 text-sm leading-6 text-muted-foreground">{term.tooltiptext}</dd>
+                </div>
+            </f:for>
+        </dl>
+    </f:then>
+    <f:else>
+        <f:render partial="Term/Empty"/>
+    </f:else>
+</f:if>
+
+</html>

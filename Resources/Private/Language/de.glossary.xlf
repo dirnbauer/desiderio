@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="EXT:desiderio/Resources/Private/Language/glossary.xlf" original="EXT:desiderio/Resources/Private/Language/glossary.xlf">
+    <unit id="letters.aria">
+      <segment state="final">
+        <source>Terms by letter</source>
+        <target>Begriffe nach Anfangsbuchstaben</target>
+      </segment>
+    </unit>
+    <unit id="letters.jump">
+      <segment state="final">
+        <source>{letter}: {count, plural, one {one term} other {# terms}}</source>
+        <target>{letter}: {count, plural, one {ein Begriff} other {# Begriffe}}</target>
+      </segment>
+    </unit>
+    <unit id="letters.empty">
+      <segment state="final">
+        <source>{letter}: no terms</source>
+        <target>{letter}: keine Begriffe</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>The glossary has no terms yet.</source>
+        <target>Das Glossar enthält noch keine Begriffe.</target>
+      </segment>
+    </unit>
+    <unit id="term.more">
+      <segment state="final">
+        <source>More about {term}</source>
+        <target>Mehr zu {term}</target>
+      </segment>
+    </unit>
+    <unit id="term.back">
+      <segment state="final">
+        <source>All terms</source>
+        <target>Alle Begriffe</target>
+      </segment>
+    </unit>
+    <unit id="term.synonyms">
+      <segment state="final">
+        <source>Synonyms and other forms</source>
+        <target>Synonyme und andere Formen</target>
+      </segment>
+    </unit>
+    <unit id="type.abbreviation">
+      <segment state="final">
+        <source>Abbreviation</source>
+        <target>Abkürzung</target>
+      </segment>
+    </unit>
+    <unit id="type.acronym">
+      <segment state="final">
+        <source>Acronym</source>
+        <target>Akronym</target>
+      </segment>
+    </unit>
+    <unit id="linkHandler.label">
+      <segment state="final">
+        <source>Glossary term</source>
+        <target>Glossarbegriff</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

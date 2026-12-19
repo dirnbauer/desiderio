@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="zh">
+  <file id="EXT:desiderio/Resources/Private/Language/glossary.xlf" original="EXT:desiderio/Resources/Private/Language/glossary.xlf">
+    <unit id="letters.aria">
+      <segment state="final">
+        <source>Terms by letter</source>
+        <target>按首字母浏览术语</target>
+      </segment>
+    </unit>
+    <unit id="letters.jump">
+      <segment state="final">
+        <source>{letter}: {count, plural, one {one term} other {# terms}}</source>
+        <target>{letter}：{count, plural, other {# 个术语}}</target>
+      </segment>
+    </unit>
+    <unit id="letters.empty">
+      <segment state="final">
+        <source>{letter}: no terms</source>
+        <target>{letter}：没有术语</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>The glossary has no terms yet.</source>
+        <target>术语表中还没有术语。</target>
+      </segment>
+    </unit>
+    <unit id="term.more">
+      <segment state="final">
+        <source>More about {term}</source>
+        <target>详细了解：{term}</target>
+      </segment>
+    </unit>
+    <unit id="term.back">
+      <segment state="final">
+        <source>All terms</source>
+        <target>全部术语</target>
+      </segment>
+    </unit>
+    <unit id="term.synonyms">
+      <segment state="final">
+        <source>Synonyms and other forms</source>
+        <target>同义词与其他写法</target>
+      </segment>
+    </unit>
+    <unit id="type.abbreviation">
+      <segment state="final">
+        <source>Abbreviation</source>
+        <target>缩写</target>
+      </segment>
+    </unit>
+    <unit id="type.acronym">
+      <segment state="final">
+        <source>Acronym</source>
+        <target>首字母缩略词</target>
+      </segment>
+    </unit>
+    <unit id="linkHandler.label">
+      <segment state="final">
+        <source>Glossary term</source>
+        <target>术语表条目</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

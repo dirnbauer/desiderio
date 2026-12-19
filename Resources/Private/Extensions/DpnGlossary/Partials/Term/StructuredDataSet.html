@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:argument name="groups" type="array"/>
+<f:argument name="settings" type="array" optional="true"/>
+
+<f:comment>schema.org DefinedTermSet with the terms this page lists. f:format.json escapes "<", so no text can end the script.</f:comment>
+<f:variable name="setUrl"><f:uri.page pageUid="{settings.detailPage}" absolute="1"/></f:variable>
+<f:variable name="setName"><f:cObject typoscriptObjectPath="lib.desiderioGlossaryName"/></f:variable>
+<f:variable name="setLanguage"><f:cObject typoscriptObjectPath="lib.desiderioGlossaryLanguage"/></f:variable>
+<script type="application/ld+json"><f:format.raw>
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": <f:format.json value="{setUrl}"/>,
+  "url": <f:format.json value="{setUrl}"/>,
+  "name": <f:format.json value="{setName}"/>,
+  "inLanguage": <f:format.json value="{setLanguage}"/>,
+  "hasDefinedTerm": [<f:variable name="separator" value=""/><f:for each="{groups}" as="group"><f:for each="{group.items}" as="term"><f:variable name="termUrl" value="{f:render(partial: 'Term/Url', arguments: {term: term, settings: settings, absolute: 1}) -> f:format.trim()}"/>{separator}
+    {"@type": "DefinedTerm", "@id": <f:format.json value="{termUrl}"/>, "url": <f:format.json value="{termUrl}"/>, "name": <f:format.json value="{term.name}"/>, "description": <f:format.json value="{term.tooltiptext}"/>}<f:variable name="separator" value=","/></f:for></f:for>
+  ]
+}
+</f:format.raw></script>
+
+</html>

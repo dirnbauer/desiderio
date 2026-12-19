@@ -8,9 +8,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Glossary: templates for `featdd/dpn-glossary` (set
+  `webconsulting/desiderio-glossary`) with an A to Z list, term page and
+  previews, explanations in running text that work with mouse, touch and
+  keyboard, and schema.org `DefinedTerm` data.
 - Jobs: templates for `itx/jobapplications` (set `webconsulting/desiderio-jobs`),
   the fields "Employer" and "Employer website" on a job, and schema.org
   `JobPosting` data on its detail page.
+
+### Fixed
+
+- Text of a record in `.prose` (news, blog, comments, addresses, events) keeps
+  the space between its paragraphs and the markers of its lists.
 
 ## [4.44.1] — 2026-12-19
 

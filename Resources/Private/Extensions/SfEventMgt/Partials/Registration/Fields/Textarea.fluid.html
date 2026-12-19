@@ -1,0 +1,21 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="field" type="object" />
+<f:argument name="settings" type="array" />
+<f:variable name="required" value="{e:registration.isRequiredField(settings: settings, registrationField: field, then: 1, else: 0)}" />
+<f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(registrationField: field, class: \'1\')}', then: 1, else: 0)}" />
+<f:variable name="errorId" value="event-field-{field.uid}-error" />
+<f:variable name="aria" value="{}" />
+<f:if condition="{invalid}"><f:variable name="aria" value="{invalid: 'true', describedby: '{errorId}'}" /></f:if>
+
+<f:variable name="inputClass"><d:atom.controlClass slot="textarea" /></f:variable>
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="event-field-{field.uid}" mandatory="{required}">{field.title}</d:molecule.fieldLabel>
+    <f:form.textarea id="event-field-{field.uid}" property="fields.{field.uid}" value="{e:registration.field.prefillField(registrationField: field)}" placeholder="{field.placeholder}" rows="4" required="{required}" aria="{aria}" data-slot="textarea" class="{inputClass -> f:format.trim()}" />
+    <f:render partial="FormErrors" arguments="{field: 'registration.fields.{field.uid}', id: errorId}" />
+</d:molecule.field>
+</html>

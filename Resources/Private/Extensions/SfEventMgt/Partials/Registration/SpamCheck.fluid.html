@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="spamSettings" type="array" />
+<f:argument name="event" type="object" />
+<f:comment>
+    Honeypot and challenge/response of the extension, field for field as it
+    ships them: the checks read these names. Only the frame around them and
+    the error text are Desiderio's.
+</f:comment>
+<f:if condition="{spamSettings.enabled} == 1">
+    <f:if condition="{spamSettings.checks.honeypot.enabled} == 1">
+        <f:if condition="{spamSettings.checks.honeypot.configuration.renderAsHiddenField} == 1">
+            <f:then><f:form.hidden property="hp{event.uid}" /></f:then>
+            <f:else><f:form.textfield property="hp{event.uid}" autocomplete="off" additionalAttributes="{aria-hidden: 'true'}" tabindex="-1" style="display:none !important" /></f:else>
+        </f:if>
+    </f:if>
+    <f:if condition="{spamSettings.checks.challengeResponse.enabled} == 1">
+        <f:asset.script identifier="sfeventmgt-cr-spamcheck" src="EXT:sf_event_mgt/Resources/Public/JavaScript/cr-spamcheck.js" />
+        <f:variable name="challenge" value="{spamSettings.checks.challengeResponse.configuration.prefix}{event.spamCheckChallenge}{spamSettings.checks.challengeResponse.configuration.postfix}" />
+        <f:form.hidden id="js-cr-challenge" property="cr-response" additionalAttributes="{data-challenge: challenge}" />
+    </f:if>
+    <f:render partial="FormErrors" arguments="{field: 'registration.spamCheck', id: 'event-spam-error'}" />
+</f:if>
+</html>

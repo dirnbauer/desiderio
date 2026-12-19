@@ -1,0 +1,91 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="icon" type="string" />
+<f:argument name="fact" type="string" description="date, place, price, size, deadline or organiser: the section below and the label facts.<fact>" />
+<f:argument name="event" type="object" />
+<f:argument name="short" type="bool" optional="{true}" default="{false}" description="One line only, for the box beside the registration form" />
+<f:comment>One line of a dl: icon, term, value.</f:comment>
+<div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+    <span class="row-span-2 mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
+    <dt class="text-muted-foreground"><f:translate domain="desiderio.events" key="facts.{fact}" /></dt>
+    <dd class="min-w-0 font-medium break-words text-foreground"><f:render section="{fact}{f:if(condition: short, then: 'Short')}" arguments="{event: event}" /></dd>
+</div>
+
+<f:section name="date">
+    <f:render partial="Event/DateRange" arguments="{event: event}" />
+    <span class="mt-0.5 block font-normal text-muted-foreground">
+        <f:if condition="{event.enddate}">
+            <f:then><f:translate domain="desiderio.events" key="date.hours" arguments="{start: event.startdate, end: event.enddate}" /></f:then>
+            <f:else><f:translate domain="desiderio.events" key="date.start" arguments="{start: event.startdate}" /></f:else>
+        </f:if>
+    </span>
+</f:section>
+
+<f:section name="dateShort">
+    <f:render partial="Event/DateRange" arguments="{event: event}" />
+</f:section>
+
+<f:section name="place">
+    {event.location.title}
+    <span class="mt-0.5 block font-normal text-muted-foreground">
+        <f:if condition="{event.room}">{event.room}<br /></f:if>
+        <f:if condition="{event.location.address}">{event.location.address -> f:format.nl2br()}<br /></f:if>
+        {event.location.zip} {event.location.city}<br />{event.location.country}
+        <f:if condition="{event.location.latitude} && {event.location.longitude}">
+            <br /><f:link.external uri="https://www.openstreetmap.org/?mlat={event.location.latitude}&mlon={event.location.longitude}#map=15/{event.location.latitude}/{event.location.longitude}" rel="noreferrer"><f:translate domain="desiderio.events" key="map" /></f:link.external>
+        </f:if>
+    </span>
+</f:section>
+
+<f:section name="placeShort">
+    {event.location.title}<br />{event.location.city}, {event.location.country}
+</f:section>
+
+<f:section name="price">
+    <f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
+    <f:if condition="{event.activePriceOptions -> f:count()}">
+        <f:then>
+            <ul role="list" class="grid gap-2">
+                <f:for each="{event.activePriceOptions}" as="priceOption">
+                    <li>
+                        <span class="flex items-baseline justify-between gap-3"><span>{priceOption.title}</span><span class="whitespace-nowrap">{dv:event.price(amount: priceOption.price, currency: currency)}</span></span>
+                        <span class="block text-xs font-normal text-muted-foreground">
+                            <f:if condition="{priceOption.description}">{priceOption.description -> f:format.stripTags()} </f:if>
+                            <f:if condition="{priceOption.validUntil}"><dv:event.cacheUntil date="{priceOption.validUntil}" /><f:translate domain="desiderio.events" key="price.validUntil" arguments="{start: priceOption.validUntil}" /></f:if>
+                        </span>
+                    </li>
+                </f:for>
+            </ul>
+        </f:then>
+        <f:else><f:render partial="Event/Price" arguments="{event: event}" /></f:else>
+    </f:if>
+    <f:if condition="{event.currentPrice} > 0 && {event.taxRate} > 0"><span class="mt-1 block text-xs font-normal text-muted-foreground"><f:translate domain="desiderio.events" key="price.tax" arguments="{rate: event.taxRate}" /></span></f:if>
+</f:section>
+
+<f:section name="priceShort">
+    <f:render partial="Event/Price" arguments="{event: event}" />
+</f:section>
+
+<f:section name="size">
+    <f:translate domain="desiderio.events" key="facts.participants" arguments="{count: event.maxParticipants}" />
+</f:section>
+
+<f:section name="deadline">
+    <f:translate domain="desiderio.events" key="date.day" arguments="{start: event.registrationDeadline}" />
+</f:section>
+
+<f:section name="organiser">
+    <f:if condition="{event.organisator.link}">
+        <f:then><f:link.typolink parameter="{event.organisator.link}">{event.organisator.name}</f:link.typolink></f:then>
+        <f:else>{event.organisator.name}</f:else>
+    </f:if>
+    <span class="mt-0.5 block font-normal text-muted-foreground">
+        <f:if condition="{event.organisator.email}"><f:link.email email="{event.organisator.email}" /></f:if>
+        <f:if condition="{event.organisator.phone}"><br />{event.organisator.phone}</f:if>
+    </span>
+</f:section>
+</html>

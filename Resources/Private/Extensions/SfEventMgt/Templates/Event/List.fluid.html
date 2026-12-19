@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <d:layout.stack gap="lg">
+        <f:render partial="Event/CategoryFilter" arguments="{categories: categories, selected: overwriteDemand.category}" />
+
+        <p class="text-sm text-muted-foreground" role="status"><f:translate domain="desiderio.events" key="list.count" arguments="{count: '{events -> f:count()}'}" /></p>
+
+        <f:if condition="{events -> f:count()}">
+            <f:then>
+                <f:variable name="visibleEvents" value="{f:if(condition: pagination, then: pagination.paginator.paginatedItems, else: events)}" />
+                <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <f:for each="{visibleEvents}" as="event">
+                        <f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
+                    </f:for>
+                </ul>
+                <f:if condition="{pagination}">
+                    <f:render partial="Event/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
+                </f:if>
+            </f:then>
+            <f:else>
+                <d:molecule.alert role="status">
+                    <d:atom.icon name="calendar" size="sm" />
+                    <d:molecule.alertDescription>
+                        <p><f:translate domain="desiderio.events" key="list.empty" /></p>
+                        <f:if condition="{overwriteDemand}">
+                            <p><f:link.action action="list" controller="Event"><f:translate domain="desiderio.events" key="list.showAll" /></f:link.action></p>
+                        </f:if>
+                    </d:molecule.alertDescription>
+                </d:molecule.alert>
+            </f:else>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+</html>

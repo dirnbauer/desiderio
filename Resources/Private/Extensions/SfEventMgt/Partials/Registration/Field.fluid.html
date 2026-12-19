@@ -1,0 +1,38 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="name" type="string" description="Property of the registration" />
+<f:argument name="settings" type="array" />
+<f:argument name="type" type="string" optional="{true}" default="text" />
+<f:argument name="autocomplete" type="string" optional="{true}" default="" />
+<f:argument name="hint" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+
+<f:variable name="required" value="{e:registration.isRequiredField(settings: settings, fieldname: name, then: 1, else: 0)}" />
+<f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(fieldname: name, class: \'1\')}', then: 1, else: 0)}" />
+<f:variable name="describedBy" value="{f:if(condition: hint, then: 'event-{name}-hint ')}{f:if(condition: invalid, then: 'event-{name}-error')}" />
+<f:variable name="aria" value="{}" />
+<f:if condition="{invalid}">
+    <f:then><f:variable name="aria" value="{invalid: 'true', describedby: '{describedBy -> f:format.trim()}'}" /></f:then>
+    <f:else if="{hint}"><f:variable name="aria" value="{describedby: 'event-{name}-hint'}" /></f:else>
+</f:if>
+
+<d:molecule.field role="" class="{class}">
+    <d:molecule.fieldLabel for="event-{name}" mandatory="{required}"><f:translate domain="desiderio.events" key="field.{name}" /></d:molecule.fieldLabel>
+    <f:if condition="{type} == 'textarea'">
+        <f:then>
+            <f:variable name="inputClass"><d:atom.controlClass slot="textarea" /></f:variable>
+            <f:form.textarea id="event-{name}" property="{name}" rows="4" required="{required}" data-slot="textarea" aria="{aria}" class="{inputClass -> f:format.trim()}" />
+        </f:then>
+        <f:else>
+            <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+            <f:form.textfield id="event-{name}" property="{name}" type="{type}" required="{required}" autocomplete="{autocomplete}" data-slot="input" aria="{aria}" class="{inputClass -> f:format.trim()}" value="{e:prefill(fieldname: name, prefillSettings: settings.registration.prefillFields)}" />
+        </f:else>
+    </f:if>
+    <f:if condition="{hint}"><p id="event-{name}-hint" class="text-xs text-muted-foreground">{hint}</p></f:if>
+    <f:render partial="FormErrors" arguments="{field: 'registration.{name}', id: 'event-{name}-error'}" />
+</d:molecule.field>
+</html>

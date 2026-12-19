@@ -1,0 +1,34 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:argument name="settings" type="array" />
+<f:comment>
+    One badge with the fact that decides whether a visitor can still come.
+    "Cancelled" is a category (settings.categories.cancelled), the rest comes
+    from the registration settings of the event.
+</f:comment>
+<dv:event.hasCategory event="{event}" slug="{settings.categories.cancelled}">
+    <f:then><d:atom.badge variant="destructive"><f:translate domain="desiderio.events" key="status.cancelled" /></d:atom.badge></f:then>
+    <f:else>
+        <f:if condition="{event.isEnded}">
+            <f:then><d:atom.badge variant="outline"><f:translate domain="desiderio.events" key="status.ended" /></d:atom.badge></f:then>
+            <f:else if="!{event.enableRegistration}"><d:atom.badge variant="outline"><f:translate domain="desiderio.events" key="status.noRegistration" /></d:atom.badge></f:else>
+            <f:else if="{event.maxParticipants} > 0 && {event.freePlaces} <= 0">
+                <d:atom.badge variant="outline">
+                    <f:if condition="{event.enableWaitlist}">
+                        <f:then><f:translate domain="desiderio.events" key="status.waitlist" /></f:then>
+                        <f:else><f:translate domain="desiderio.events" key="status.full" /></f:else>
+                    </f:if>
+                </d:atom.badge>
+            </f:else>
+            <f:else if="!{event.registrationPossible}"><d:atom.badge variant="outline"><f:translate domain="desiderio.events" key="status.registrationClosed" /></d:atom.badge></f:else>
+            <f:else if="{event.maxParticipants} > 0"><d:atom.badge variant="secondary"><f:translate domain="desiderio.events" key="status.places" arguments="{count: event.freePlaces}" /></d:atom.badge></f:else>
+            <f:else><d:atom.badge variant="secondary"><f:translate domain="desiderio.events" key="status.open" /></d:atom.badge></f:else>
+        </f:if>
+    </f:else>
+</dv:event.hasCategory>
+</html>

@@ -1,0 +1,100 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <f:variable name="monthLabel" value="{f:translate(domain: 'desiderio.events', key: 'date.month', arguments: {start: firstDayOfMonth})}" />
+    <f:variable name="shownYear" value="{firstDayOfMonth -> f:format.date(format: 'Y')}" />
+    <f:variable name="shownMonth" value="{firstDayOfMonth -> f:format.date(format: 'n')}" />
+
+    <d:layout.stack gap="lg">
+        <nav class="flex flex-col gap-4" aria-label="{f:translate(domain: 'desiderio.events', key: 'calendar.aria')}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-calendar-month'}">{monthLabel}</d:atom.typography>
+                <ul role="list" class="flex flex-wrap gap-2">
+                    <li><f:render section="Step" arguments="{config: previousMonthConfig, icon: 'chevron-left', rel: 'prev nofollow', before: 1}" /></li>
+                    <li><f:render section="Step" arguments="{config: nextMonthConfig, icon: 'chevron-right', rel: 'next nofollow', before: 0}" /></li>
+                </ul>
+            </div>
+            <ul role="list" class="flex flex-wrap gap-1.5">
+                <f:for each="{0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12}" as="month">
+                    <li>
+                        <f:variable name="monthDate" value="{f:format.date(date: '{shownYear}-{month}-1', format: 'U')}" />
+                        <f:variable name="monthAria" value="{f:translate(domain: 'desiderio.events', key: 'date.month', arguments: {start: '{monthDate}'})}" />
+                        <f:variable name="href" value="{f:uri.action(action: 'calendar', controller: 'Event', arguments: {overwriteDemand: {month: month, year: shownYear}})}" />
+                        <f:if condition="{month} == {shownMonth}">
+                            <f:then><d:atom.button href="{href}" size="sm" attributes="{rel: 'nofollow', aria-current: 'true', aria-label: monthAria}"><f:translate domain="desiderio.events" key="date.month.short" arguments="{start: '{monthDate}'}" /></d:atom.button></f:then>
+                            <f:else><d:atom.button href="{href}" size="sm" variant="outline" attributes="{rel: 'nofollow', aria-label: monthAria}"><f:translate domain="desiderio.events" key="date.month.short" arguments="{start: '{monthDate}'}" /></d:atom.button></f:else>
+                        </f:if>
+                    </li>
+                </f:for>
+            </ul>
+        </nav>
+
+        <f:if condition="{events -> f:count()}">
+            <f:then>
+                <ul role="list" class="flex flex-col gap-3 md:hidden" aria-labelledby="event-calendar-month">
+                    <f:for each="{events}" as="event">
+                        <li class="rounded-xl border border-border p-4 text-sm">
+                            <p class="text-muted-foreground"><f:render partial="Event/DateRange" arguments="{event: event}" /></p>
+                            <p class="mt-1 text-base font-medium"><f:render section="EventLink" arguments="{event: event, settings: settings}" /></p>
+                            <f:if condition="{event.location}"><p class="mt-1 text-muted-foreground"><f:translate domain="desiderio.events" key="place" arguments="{city: event.location.city, country: event.location.country}" /></p></f:if>
+                        </li>
+                    </f:for>
+                </ul>
+            </f:then>
+            <f:else>
+                <d:molecule.alert role="status">
+                    <d:atom.icon name="calendar" size="sm" />
+                    <d:molecule.alertDescription><f:translate domain="desiderio.events" key="calendar.empty" /></d:molecule.alertDescription>
+                </d:molecule.alert>
+            </f:else>
+        </f:if>
+
+        <div class="hidden md:block">
+            <d:molecule.table class="table-fixed border-separate border-spacing-0" attributes="{aria-labelledby: 'event-calendar-month'}">
+                <thead>
+                    <tr>
+                        <f:if condition="{settings.calendar.showWeekNumber}">
+                            <th scope="col" class="w-10 border-b border-border p-2 text-start text-xs font-medium text-muted-foreground"><span aria-hidden="true"><f:translate domain="desiderio.events" key="calendar.week.short" /></span><span class="sr-only"><f:translate domain="desiderio.events" key="calendar.week" /></span></th>
+                        </f:if>
+                        <f:for each="{weeks}" as="week" iteration="weekIteration">
+                            <f:if condition="{weekIteration.isFirst}">
+                                <f:for each="{week}" as="weekday">
+                                    <th scope="col" class="border-b border-border p-2 text-start text-xs font-medium text-muted-foreground"><span aria-hidden="true"><f:translate domain="desiderio.events" key="date.weekday.short" arguments="{start: weekday.timestamp}" /></span><span class="sr-only"><f:translate domain="desiderio.events" key="date.weekday" arguments="{start: weekday.timestamp}" /></span></th>
+                                </f:for>
+                            </f:if>
+                        </f:for>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{weeks}" as="week">
+                        <tr>
+                            <f:if condition="{settings.calendar.showWeekNumber}">
+                                <th scope="row" class="border-b border-border p-2 text-start align-top text-xs font-normal text-muted-foreground">{week.0.weekNumber}</th>
+                            </f:if>
+                            <f:for each="{week}" as="day">
+                                <f:render partial="Event/CalendarDayItem" arguments="{day: day, settings: settings}" />
+                            </f:for>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </d:molecule.table>
+        </div>
+    </d:layout.stack>
+</f:section>
+
+<f:section name="Step">
+    <d:atom.button href="{f:uri.action(action: 'calendar', controller: 'Event', arguments: {overwriteDemand: {month: config.month, year: config.year}})}" variant="outline" size="sm" attributes="{rel: rel}">
+        <f:if condition="{before}"><span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="{icon}" size="xs" /></span></f:if>
+        <span><f:translate domain="desiderio.events" key="date.month" arguments="{start: config.date}" /></span>
+        <f:if condition="!{before}"><span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="{icon}" size="xs" /></span></f:if>
+    </d:atom.button>
+</f:section>
+
+<f:section name="EventLink">
+    <f:link.action action="detail" controller="Event" pluginName="Pieventdetail" pageUid="{settings.detailPid}" arguments="{event: event}">{event.title}</f:link.action>
+</f:section>
+</html>

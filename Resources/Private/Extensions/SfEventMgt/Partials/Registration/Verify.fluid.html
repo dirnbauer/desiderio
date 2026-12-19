@@ -1,0 +1,26 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="step" type="string" description="confirm or cancel" />
+<f:argument name="action" type="string" />
+<f:argument name="event" type="object" />
+<f:argument name="registration" type="object" />
+<f:argument name="hmac" type="string" />
+<f:argument name="settings" type="array" />
+<f:comment>The question before a registration is confirmed or cancelled.</f:comment>
+<f:variable name="heading"><f:translate domain="desiderio.events" key="verify.{step}.heading" /></f:variable>
+<f:page.title>{heading}</f:page.title>
+<d:layout.stack gap="lg" class="max-w-2xl">
+    <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{heading}</d:atom.typography>
+    <p><f:translate domain="desiderio.events" key="verify.{step}.text" arguments="{title: event.title}" /></p>
+    <f:render partial="Registration/Summary" arguments="{event: event, registration: registration}" />
+    <d:molecule.actionGroup>
+        <d:atom.button href="{f:uri.action(action: action, controller: 'Event', pluginName: 'Pieventregistration', pageUid: settings.registrationPid, arguments: {reguid: registration.uid, hmac: hmac})}" variant="{f:if(condition: '{step} == \'cancel\'', then: 'destructive', else: 'default')}" attributes="{rel: 'nofollow'}"><f:translate domain="desiderio.events" key="verify.{step}.submit" /></d:atom.button>
+        <f:if condition="{settings.detailPid}">
+            <d:atom.button href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" variant="ghost"><f:translate domain="desiderio.events" key="back.event" /></d:atom.button>
+        </f:if>
+    </d:molecule.actionGroup>
+</d:layout.stack>
+</html>

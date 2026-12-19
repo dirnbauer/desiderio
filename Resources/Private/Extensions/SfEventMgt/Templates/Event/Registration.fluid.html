@@ -1,0 +1,238 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <f:page.title>{f:translate(domain: 'desiderio.events', key: 'registration.heading', arguments: {title: event.title})}</f:page.title>
+    <f:variable name="waitlist" value="{f:if(condition: '{event.enableWaitlist} && {event.maxParticipants} > 0 && {event.freePlaces} <= 0', then: 1, else: 0)}" />
+
+    <d:layout.stack gap="xl">
+        <d:atom.typography tag="h1" variant="h1" class="max-w-4xl text-balance leading-tight"><f:translate domain="desiderio.events" key="registration.heading" arguments="{title: event.title}" /></d:atom.typography>
+
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+            <aside class="lg:order-2" aria-label="{f:translate(domain: 'desiderio.events', key: 'facts.heading')}">
+                <f:render partial="Event/Summary" arguments="{event: event, settings: settings}" />
+            </aside>
+
+            <div class="min-w-0">
+                <f:if condition="{event.registrationPossible}">
+                    <f:then><f:render section="Form" arguments="{_all}" /></f:then>
+                    <f:else>
+                        <d:molecule.alert role="status">
+                            <d:atom.icon name="info" size="sm" />
+                            <d:molecule.alertDescription><f:translate domain="desiderio.events" key="registration.closed" /></d:molecule.alertDescription>
+                        </d:molecule.alert>
+                    </f:else>
+                </f:if>
+            </div>
+        </div>
+    </d:layout.stack>
+</f:section>
+
+<f:section name="Form">
+    <d:layout.stack gap="lg" class="desiderio-form w-full max-w-2xl">
+        <f:flashMessages />
+        <f:if condition="{waitlist}">
+            <d:molecule.alert role="note">
+                <d:atom.icon name="info" size="sm" />
+                <d:molecule.alertTitle><f:translate domain="desiderio.events" key="registration.waitlist.title" /></d:molecule.alertTitle>
+                <d:molecule.alertDescription><f:translate domain="desiderio.events" key="registration.waitlist.text" /></d:molecule.alertDescription>
+            </d:molecule.alert>
+        </f:if>
+        <f:form.validationResults for="registration">
+            <f:if condition="{validationResults.flattenedErrors}">
+                <d:molecule.alert variant="destructive">
+                    <d:atom.icon name="alert-circle" size="sm" />
+                    <d:molecule.alertTitle><f:translate domain="desiderio.events" key="registration.errors" arguments="{count: '{validationResults.flattenedErrors -> f:count()}'}" /></d:molecule.alertTitle>
+                </d:molecule.alert>
+            </f:if>
+        </f:form.validationResults>
+
+        <p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="registration.requiredHint" /></p>
+
+        <f:comment>The name "registration" is what the script of the extension looks for (no double submit).</f:comment>
+        <f:form object="{registration}" name="registration" action="saveRegistration" arguments="{event: event}" enctype="multipart/form-data">
+            <f:asset.script identifier="sfeventmgt-prevent-double-submit" src="EXT:sf_event_mgt/Resources/Public/JavaScript/prevent-double-submit.js" />
+            <f:render partial="Registration/SpamCheck" arguments="{spamSettings: settings.registration.spamCheck, event: event}" />
+
+            <d:molecule.fieldGroup>
+                <d:molecule.fieldSet>
+                    <d:molecule.fieldLegend class="text-base!"><f:translate domain="desiderio.events" key="registration.person" /></d:molecule.fieldLegend>
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <f:variable name="shownFields" value="{settings.registration.formFields -> f:split(separator: ',')}" />
+                        <f:variable name="requiredFields" value="{settings.registration.requiredFields -> f:split(separator: ',')}" />
+                        <f:variable name="allFields" value="{0: 'firstname', 1: 'lastname', 2: 'email', 3: 'company', 4: 'title', 5: 'gender', 6: 'address', 7: 'zip', 8: 'city', 9: 'country', 10: 'phone', 11: 'dateOfBirth'}" />
+                        <f:for each="{shownFields}" as="shownField">
+                            <f:render section="Field" arguments="{name: '{shownField -> f:format.trim()}', settings: settings}" />
+                        </f:for>
+                        <f:comment>Required fields that the site setting does not list.</f:comment>
+                        <f:for each="{allFields}" as="anyField">
+                            <f:if condition="!{f:contains(value: anyField, subject: '{shownFields -> f:format.json()}')}">
+                                <e:registration.isRequiredField settings="{settings}" fieldname="{anyField}">
+                                    <f:render section="Field" arguments="{name: anyField, settings: settings}" />
+                                </e:registration.isRequiredField>
+                            </f:if>
+                        </f:for>
+                    </div>
+                </d:molecule.fieldSet>
+                <f:if condition="{event.maxRegistrationsPerUser} > 1 || {event.activePriceOptions -> f:count()} || {event.enablePayment}">
+                    <f:render section="Participation" arguments="{_all}" />
+                </f:if>
+
+                <f:for each="{event.registrationFields}" as="field">
+                    <f:render partial="Registration/Fields/{field.partialName}" arguments="{field: field, settings: settings}" />
+                </f:for>
+
+                <f:if condition="{f:contains(value: 'notes', subject: '{shownFields -> f:format.json()}')}">
+                    <f:render partial="Registration/Field" arguments="{name: 'notes', type: 'textarea', settings: settings}" />
+                </f:if>
+                <f:render section="Terms" arguments="{settings: settings}" />
+
+                <f:if condition="{settings.registration.captcha.enabled}">
+                    <f:render partial="Registration/Captcha/{settings.registration.captcha.type -> f:format.case(mode: 'capital')}" arguments="{_all}" />
+                </f:if>
+
+                <d:molecule.actionGroup>
+                    <d:atom.button type="submit" attributes="{id: 'registration-submit'}">
+                        <f:if condition="{waitlist}">
+                            <f:then><f:translate domain="desiderio.events" key="registration.submit.waitlist" /></f:then>
+                            <f:else><f:translate domain="desiderio.events" key="registration.submit" /></f:else>
+                        </f:if>
+                    </d:atom.button>
+                    <f:if condition="{settings.detailPid}">
+                        <d:atom.button variant="ghost" href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}"><f:translate domain="desiderio.events" key="back.event" /></d:atom.button>
+                    </f:if>
+                </d:molecule.actionGroup>
+            </d:molecule.fieldGroup>
+        </f:form>
+    </d:layout.stack>
+</f:section>
+
+<f:section name="Field">
+    <f:switch expression="{name}">
+        <f:case value="firstname"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'given-name'}" /></f:case>
+        <f:case value="lastname"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'family-name'}" /></f:case>
+        <f:case value="email"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, type: 'email', autocomplete: 'email'}" /></f:case>
+        <f:case value="company"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'organization'}" /></f:case>
+        <f:case value="title"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'honorific-prefix'}" /></f:case>
+        <f:case value="address"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'street-address', class: 'sm:col-span-2'}" /></f:case>
+        <f:case value="zip"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'postal-code'}" /></f:case>
+        <f:case value="city"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'address-level2'}" /></f:case>
+        <f:case value="country"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'country-name'}" /></f:case>
+        <f:case value="phone"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, type: 'tel', autocomplete: 'tel'}" /></f:case>
+        <f:case value="dateOfBirth"><f:render partial="Registration/Field" arguments="{name: name, settings: settings, autocomplete: 'bday', hint: '{f:translate(domain: \'desiderio.events\', key: \'registration.dateOfBirth.hint\')}'}" /></f:case>
+        <f:case value="gender"><f:render section="Gender" arguments="{settings: settings}" /></f:case>
+    </f:switch>
+</f:section>
+
+<f:section name="Gender">
+    <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
+    <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
+    <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+    <d:molecule.fieldSet class="sm:col-span-2">
+        <d:molecule.fieldLegend mandatory="{e:registration.isRequiredField(settings: settings, fieldname: 'gender', then: 1, else: 0)}"><f:translate domain="desiderio.events" key="field.gender" /></d:molecule.fieldLegend>
+        <div data-slot="radio-group" class="flex flex-wrap gap-x-6 gap-y-3">
+            <f:for each="{notset: '', female: 'f', male: 'm', various: 'v'}" as="value" key="label">
+                <div>
+                    <d:molecule.optionLabel for="event-gender-{label}">
+                        <d:molecule.radioControl>
+                            <f:form.radio id="event-gender-{label}" property="gender" value="{value}" class="{inputClass -> f:format.trim()}" />
+                            <span class="{markClass -> f:format.trim()}"></span>
+                        </d:molecule.radioControl>
+                        <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate domain="desiderio.events" key="field.gender.{label}" /></span>
+                    </d:molecule.optionLabel>
+                </div>
+            </f:for>
+        </div>
+        <f:render partial="FormErrors" arguments="{field: 'registration.gender', id: 'event-gender-error'}" />
+    </d:molecule.fieldSet>
+</f:section>
+
+<f:section name="Participation">
+    <f:variable name="selectClass"><d:atom.controlClass slot="selectNative" /></f:variable>
+    <f:variable name="selectIconClass"><d:atom.controlClass slot="selectIcon" /></f:variable>
+    <f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
+    <d:molecule.fieldSet>
+        <d:molecule.fieldLegend class="text-base!"><f:translate domain="desiderio.events" key="registration.participation" /></d:molecule.fieldLegend>
+        <f:if condition="{event.maxRegistrationsPerUser} > 1">
+            <d:molecule.field role="">
+                <d:molecule.fieldLabel for="event-amount"><f:translate domain="desiderio.events" key="registration.amount" /></d:molecule.fieldLabel>
+                <d:molecule.selectNative>
+                    <f:form.select id="event-amount" property="amountOfRegistrations" options="{e:event.simultaneousRegistrations(event: event)}" data-slot="native-select" class="{selectClass -> f:format.trim()}" aria="{describedby: 'event-amount-hint'}" />
+                    <d:atom.icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
+                </d:molecule.selectNative>
+                <p id="event-amount-hint" class="text-xs text-muted-foreground"><f:translate domain="desiderio.events" key="registration.amount.hint" arguments="{count: event.maxRegistrationsPerUser}" /></p>
+            </d:molecule.field>
+        </f:if>
+        <f:if condition="{event.activePriceOptions -> f:count()}">
+            <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
+            <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
+            <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+            <f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(fieldname: \'priceOption\', class: \'1\')}', then: 1, else: 0)}" />
+            <f:variable name="aria" value="{}" />
+            <f:if condition="{invalid}"><f:variable name="aria" value="{invalid: 'true', describedby: 'event-priceOption-error'}" /></f:if>
+            <d:molecule.fieldSet>
+                <d:molecule.fieldLegend mandatory="1"><f:translate domain="desiderio.events" key="registration.price" /></d:molecule.fieldLegend>
+                <div data-slot="radio-group" class="grid gap-2">
+                    <f:for each="{event.activePriceOptions}" as="priceOption">
+                        <div class="rounded-md border border-border p-3">
+                            <d:molecule.optionLabel for="event-price-{priceOption.uid}">
+                                <d:molecule.radioControl>
+                                    <f:form.radio id="event-price-{priceOption.uid}" property="priceOption" value="{priceOption.uid}" required="{true}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
+                                    <span class="{markClass -> f:format.trim()}"></span>
+                                </d:molecule.radioControl>
+                                <span data-slot="label" class="{textClass -> f:format.trim()} w-full flex-wrap justify-between leading-snug">
+                                    <span>
+                                        <span class="block font-medium">{priceOption.title}</span>
+                                        <span class="block text-muted-foreground">
+                                            <f:if condition="{priceOption.description}">{priceOption.description -> f:format.stripTags()} </f:if>
+                                            <f:if condition="{priceOption.validUntil}"><f:translate domain="desiderio.events" key="price.validUntil" arguments="{start: priceOption.validUntil}" /></f:if>
+                                        </span>
+                                    </span>
+                                    <span class="font-medium">{dv:event.price(amount: priceOption.price, currency: currency)}</span>
+                                </span>
+                            </d:molecule.optionLabel>
+                        </div>
+                    </f:for>
+                </div>
+                <f:render partial="FormErrors" arguments="{field: 'registration.priceOption', id: 'event-priceOption-error'}" />
+            </d:molecule.fieldSet>
+        </f:if>
+        <f:if condition="{event.enablePayment}">
+            <d:molecule.field role="">
+                <d:molecule.fieldLabel for="event-payment"><f:translate domain="desiderio.events" key="field.paymentmethod" /></d:molecule.fieldLabel>
+                <d:molecule.selectNative>
+                    <f:form.select id="event-payment" property="paymentmethod" options="{paymentMethods}" data-slot="native-select" class="{selectClass -> f:format.trim()}" />
+                    <d:atom.icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
+                </d:molecule.selectNative>
+            </d:molecule.field>
+        </f:if>
+    </d:molecule.fieldSet>
+</f:section>
+
+<f:section name="Terms">
+    <f:variable name="required" value="{e:registration.isRequiredField(settings: settings, fieldname: 'accepttc', then: 1, else: 0)}" />
+    <f:if condition="{required} || {settings.registration.linkTermsAndConditions}">
+        <f:variable name="inputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+        <f:variable name="markClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+        <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+        <d:molecule.field role="">
+            <d:molecule.optionLabel for="event-accepttc">
+                <d:molecule.checkboxControl>
+                    <f:form.checkbox id="event-accepttc" property="accepttc" value="1" required="{required}" class="{inputClass -> f:format.trim()}" />
+                    <d:atom.icon name="check" size="sm" class="{markClass -> f:format.trim()}" />
+                </d:molecule.checkboxControl>
+                <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate domain="desiderio.events" key="registration.terms" /><f:if condition="{required}"><span class="text-destructive" aria-hidden="true">*</span></f:if></span>
+            </d:molecule.optionLabel>
+            <f:if condition="{settings.registration.linkTermsAndConditions}">
+                <p class="text-xs"><f:link.typolink parameter="{settings.registration.linkTermsAndConditions}"><f:translate domain="desiderio.events" key="registration.terms.read" /></f:link.typolink></p>
+            </f:if>
+            <f:render partial="FormErrors" arguments="{field: 'registration.accepttc', id: 'event-accepttc-error'}" />
+        </d:molecule.field>
+    </f:if>
+</f:section>
+</html>

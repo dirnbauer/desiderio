@@ -1,0 +1,21 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:argument name="settings" type="array" />
+<f:comment>The event in short, beside the registration form and the answers to it.</f:comment>
+<d:molecule.card>
+    <d:molecule.cardContent>
+        <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
+        <dl class="grid gap-4">
+            <f:render partial="Event/Fact" arguments="{icon: 'calendar', fact: 'date', event: event, short: 1}" />
+            <f:if condition="{event.location}">
+                <f:render partial="Event/Fact" arguments="{icon: 'map-pin', fact: 'place', event: event, short: 1}" />
+            </f:if>
+            <f:render partial="Event/Fact" arguments="{icon: 'tag', fact: 'price', event: event, short: 1}" />
+        </dl>
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

@@ -1,0 +1,53 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+    <d:layout.stack gap="lg">
+        <search>
+            <f:form name="searchDemand" object="{searchDemand}" class="desiderio-form">
+                <div class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_12rem_12rem_auto]">
+                    <d:molecule.field role="" class="sm:col-span-2 lg:col-span-1">
+                        <d:molecule.fieldLabel for="event-search"><f:translate domain="desiderio.events" key="search.term" /></d:molecule.fieldLabel>
+                        <f:form.textfield property="search" id="event-search" type="search" data-slot="input" class="{inputClass -> f:format.trim()}" />
+                    </d:molecule.field>
+                    <d:molecule.field role="">
+                        <d:molecule.fieldLabel for="event-search-start"><f:translate domain="desiderio.events" key="search.from" /></d:molecule.fieldLabel>
+                        <f:form.textfield property="startDate" id="event-search-start" type="date" data-slot="input" class="{inputClass -> f:format.trim()}" value="{searchDemand.startDate -> f:format.date(format: '{settings.search.dateFormat}')}" additionalAttributes="{aria-describedby: 'event-search-start-error'}" />
+                        <f:render partial="FormErrors" arguments="{field: 'searchDemand.startDate', id: 'event-search-start-error'}" />
+                    </d:molecule.field>
+                    <d:molecule.field role="">
+                        <d:molecule.fieldLabel for="event-search-end"><f:translate domain="desiderio.events" key="search.to" /></d:molecule.fieldLabel>
+                        <f:form.textfield property="endDate" id="event-search-end" type="date" data-slot="input" class="{inputClass -> f:format.trim()}" value="{searchDemand.endDate -> f:format.date(format: '{settings.search.dateFormat}')}" additionalAttributes="{aria-describedby: 'event-search-end-error'}" />
+                        <f:render partial="FormErrors" arguments="{field: 'searchDemand.endDate', id: 'event-search-end-error'}" />
+                    </d:molecule.field>
+                    <d:atom.button type="submit" class="sm:col-span-2 lg:col-span-1">
+                        <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="search" size="sm" /></span>
+                        <span><f:translate domain="desiderio.events" key="search.submit" /></span>
+                    </d:atom.button>
+                </div>
+            </f:form>
+        </search>
+
+        <p class="text-sm text-muted-foreground" role="status"><f:translate domain="desiderio.events" key="list.count" arguments="{count: '{events -> f:count()}'}" /></p>
+        <f:if condition="{events -> f:count()}">
+            <f:then>
+                <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <f:for each="{events}" as="event">
+                        <f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
+                    </f:for>
+                </ul>
+            </f:then>
+            <f:else>
+                <d:molecule.alert role="status">
+                    <d:atom.icon name="search" size="sm" />
+                    <d:molecule.alertDescription><f:translate domain="desiderio.events" key="search.empty" /></d:molecule.alertDescription>
+                </d:molecule.alert>
+            </f:else>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+</html>

@@ -1,0 +1,54 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:argument name="settings" type="array" />
+
+<f:switch expression="{settings.listHeadingLevel}">
+    <f:case value="3"><f:variable name="headingTag" value="h3" /></f:case>
+    <f:case value="4"><f:variable name="headingTag" value="h4" /></f:case>
+    <f:defaultCase><f:variable name="headingTag" value="h2" /></f:defaultCase>
+</f:switch>
+<f:variable name="detailUrl" value="{f:uri.action(action: 'detail', controller: 'Event', extensionName: 'SfEventMgt', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" />
+
+<d:molecule.card tag="li" class="h-full min-w-0 transition-colors hover:border-primary/40">
+    <f:if condition="{event.firstListViewImage}">
+        <d:atom.image image="{event.firstListViewImage}" alt="" width="900" class="aspect-[16/9] w-full object-cover" />
+    </f:if>
+    <d:molecule.cardContent class="flex h-full flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-1.5">
+            <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
+            <f:if condition="{event.topEvent}">
+                <d:atom.badge>
+                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs" /></span>
+                    <span><f:translate domain="desiderio.events" key="topEvent" /></span>
+                </d:atom.badge>
+            </f:if>
+        </div>
+        <div class="flex flex-col gap-2">
+            <d:atom.typography tag="{headingTag}" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
+                <d:atom.link href="{detailUrl}" variant="title">{event.title}</d:atom.link>
+            </d:atom.typography>
+            <p class="line-clamp-3 text-sm leading-6 text-muted-foreground">{event.teaser}</p>
+        </div>
+        <ul role="list" class="mt-auto flex flex-col gap-1.5 text-sm">
+            <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="calendar" size="sm" /></span>
+                <time datetime="{event.startdate -> f:format.date(format: 'Y-m-d')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></time>
+            </li>
+            <f:if condition="{event.location}">
+                <li class="flex items-start gap-2">
+                    <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="map-pin" size="sm" /></span>
+                    <span><f:translate domain="desiderio.events" key="place" arguments="{city: event.location.city, country: event.location.country}" /></span>
+                </li>
+            </f:if>
+            <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="tag" size="sm" /></span>
+                <span><f:render partial="Event/Price" arguments="{event: event}" /></span>
+            </li>
+        </ul>
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

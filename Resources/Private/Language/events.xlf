@@ -1,0 +1,930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="EXT:desiderio/Resources/Private/Language/events.xlf" original="EXT:desiderio/Resources/Private/Language/events.xlf">
+    <unit id="date.day">
+      <segment>
+        <source>{start, date,MMMM d, y}</source>
+      </segment>
+    </unit>
+    <unit id="date.range.month">
+      <segment>
+        <source>{start, date,MMMM d}–{end, date,d, y}</source>
+      </segment>
+    </unit>
+    <unit id="date.range.year">
+      <segment>
+        <source>{start, date,MMMM d} – {end, date,MMMM d, y}</source>
+      </segment>
+    </unit>
+    <unit id="date.range">
+      <segment>
+        <source>{start, date,MMMM d, y} – {end, date,MMMM d, y}</source>
+      </segment>
+    </unit>
+    <unit id="date.hours">
+      <segment>
+        <source>Starts at {start, date,h:mm a}, ends at {end, date,h:mm a}, local time at the venue</source>
+      </segment>
+    </unit>
+    <unit id="date.start">
+      <segment>
+        <source>Starts at {start, date,h:mm a}, local time at the venue</source>
+      </segment>
+    </unit>
+    <unit id="date.month">
+      <segment>
+        <source>{start, date,MMMM y}</source>
+      </segment>
+    </unit>
+    <unit id="date.month.short">
+      <segment>
+        <source>{start, date,LLL}</source>
+      </segment>
+    </unit>
+    <unit id="date.weekday">
+      <segment>
+        <source>{start, date,EEEE}</source>
+      </segment>
+    </unit>
+    <unit id="date.weekday.short">
+      <segment>
+        <source>{start, date,EEE}</source>
+      </segment>
+    </unit>
+    <unit id="place">
+      <segment>
+        <source>{city}, {country}</source>
+      </segment>
+    </unit>
+    <unit id="price.free">
+      <segment>
+        <source>Free of charge</source>
+      </segment>
+    </unit>
+    <unit id="price.from">
+      <segment>
+        <source>from {price}</source>
+      </segment>
+    </unit>
+    <unit id="price.each">
+      <segment>
+        <source>per person</source>
+      </segment>
+    </unit>
+    <unit id="price.validUntil">
+      <segment>
+        <source>Valid until {start, date,MMMM d, y}.</source>
+      </segment>
+    </unit>
+    <unit id="price.tax">
+      <segment>
+        <source>Prices include {rate} % tax.</source>
+      </segment>
+    </unit>
+    <unit id="status.cancelled">
+      <segment>
+        <source>Cancelled</source>
+      </segment>
+    </unit>
+    <unit id="status.ended">
+      <segment>
+        <source>Ended</source>
+      </segment>
+    </unit>
+    <unit id="status.noRegistration">
+      <segment>
+        <source>No registration needed</source>
+      </segment>
+    </unit>
+    <unit id="status.full">
+      <segment>
+        <source>Fully booked</source>
+      </segment>
+    </unit>
+    <unit id="status.waitlist">
+      <segment>
+        <source>Fully booked, waiting list open</source>
+      </segment>
+    </unit>
+    <unit id="status.registrationClosed">
+      <segment>
+        <source>Registration closed</source>
+      </segment>
+    </unit>
+    <unit id="status.places">
+      <segment>
+        <source>{count, plural, one {# place left} other {# places left}}</source>
+      </segment>
+    </unit>
+    <unit id="status.open">
+      <segment>
+        <source>Registration open</source>
+      </segment>
+    </unit>
+    <unit id="topEvent">
+      <segment>
+        <source>Highlight</source>
+      </segment>
+    </unit>
+    <unit id="filter.aria">
+      <segment>
+        <source>Filter the events</source>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment>
+        <source>All</source>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment>
+        <source>{count, plural, =0 {No events} one {# event} other {# events}}</source>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment>
+        <source>No event matches this choice.</source>
+      </segment>
+    </unit>
+    <unit id="list.showAll">
+      <segment>
+        <source>Show all events</source>
+      </segment>
+    </unit>
+    <unit id="calendar.aria">
+      <segment>
+        <source>Choose a month</source>
+      </segment>
+    </unit>
+    <unit id="calendar.empty">
+      <segment>
+        <source>There is no event in this month.</source>
+      </segment>
+    </unit>
+    <unit id="calendar.week">
+      <segment>
+        <source>Calendar week</source>
+      </segment>
+    </unit>
+    <unit id="calendar.week.short">
+      <segment>
+        <source>CW</source>
+      </segment>
+    </unit>
+    <unit id="search.term">
+      <segment>
+        <source>Search term</source>
+      </segment>
+    </unit>
+    <unit id="search.from">
+      <segment>
+        <source>From</source>
+      </segment>
+    </unit>
+    <unit id="search.to">
+      <segment>
+        <source>To</source>
+      </segment>
+    </unit>
+    <unit id="search.submit">
+      <segment>
+        <source>Search</source>
+      </segment>
+    </unit>
+    <unit id="search.empty">
+      <segment>
+        <source>No event matches your search.</source>
+      </segment>
+    </unit>
+    <unit id="facts.heading">
+      <segment>
+        <source>At a glance</source>
+      </segment>
+    </unit>
+    <unit id="facts.date">
+      <segment>
+        <source>Date</source>
+      </segment>
+    </unit>
+    <unit id="facts.place">
+      <segment>
+        <source>Venue</source>
+      </segment>
+    </unit>
+    <unit id="facts.price">
+      <segment>
+        <source>Price</source>
+      </segment>
+    </unit>
+    <unit id="facts.size">
+      <segment>
+        <source>Size</source>
+      </segment>
+    </unit>
+    <unit id="facts.participants">
+      <segment>
+        <source>{count, plural, one {# participant} other {up to {count, number} participants}}</source>
+      </segment>
+    </unit>
+    <unit id="facts.deadline">
+      <segment>
+        <source>Register by</source>
+      </segment>
+    </unit>
+    <unit id="facts.organiser">
+      <segment>
+        <source>Organiser</source>
+      </segment>
+    </unit>
+    <unit id="map">
+      <segment>
+        <source>Show on OpenStreetMap</source>
+      </segment>
+    </unit>
+    <unit id="register">
+      <segment>
+        <source>Register</source>
+      </segment>
+    </unit>
+    <unit id="register.waitlist">
+      <segment>
+        <source>Join the waiting list</source>
+      </segment>
+    </unit>
+    <unit id="ical">
+      <segment>
+        <source>Add to calendar (.ics)</source>
+      </segment>
+    </unit>
+    <unit id="about.heading">
+      <segment>
+        <source>About the event</source>
+      </segment>
+    </unit>
+    <unit id="programme.heading">
+      <segment>
+        <source>Programme</source>
+      </segment>
+    </unit>
+    <unit id="speakers.heading">
+      <segment>
+        <source>Speakers</source>
+      </segment>
+    </unit>
+    <unit id="files.heading">
+      <segment>
+        <source>Files</source>
+      </segment>
+    </unit>
+    <unit id="related.heading">
+      <segment>
+        <source>Related events</source>
+      </segment>
+    </unit>
+    <unit id="back.list">
+      <segment>
+        <source>All events</source>
+      </segment>
+    </unit>
+    <unit id="back.event">
+      <segment>
+        <source>Back to the event</source>
+      </segment>
+    </unit>
+    <unit id="noEvent">
+      <segment>
+        <source>No event is selected. Open an event from the list first.</source>
+      </segment>
+    </unit>
+    <unit id="registration.heading">
+      <segment>
+        <source>Register: {title}</source>
+      </segment>
+    </unit>
+    <unit id="registration.closed">
+      <segment>
+        <source>Registration for this event is not open.</source>
+      </segment>
+    </unit>
+    <unit id="registration.waitlist.title">
+      <segment>
+        <source>The event is fully booked</source>
+      </segment>
+    </unit>
+    <unit id="registration.waitlist.text">
+      <segment>
+        <source>With this form you join the waiting list.</source>
+      </segment>
+    </unit>
+    <unit id="registration.errors">
+      <segment>
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+      </segment>
+    </unit>
+    <unit id="registration.requiredHint">
+      <segment>
+        <source>Fields marked with * are required.</source>
+      </segment>
+    </unit>
+    <unit id="registration.person">
+      <segment>
+        <source>Your details</source>
+      </segment>
+    </unit>
+    <unit id="registration.participation">
+      <segment>
+        <source>Participation</source>
+      </segment>
+    </unit>
+    <unit id="registration.amount">
+      <segment>
+        <source>Number of participants</source>
+      </segment>
+    </unit>
+    <unit id="registration.amount.hint">
+      <segment>
+        <source>You can register up to {count} people under your name.</source>
+      </segment>
+    </unit>
+    <unit id="registration.price">
+      <segment>
+        <source>Ticket</source>
+      </segment>
+    </unit>
+    <unit id="registration.dateOfBirth.hint">
+      <segment>
+        <source>Format: 31.12.1990</source>
+      </segment>
+    </unit>
+    <unit id="registration.terms">
+      <segment>
+        <source>I accept the terms and conditions.</source>
+      </segment>
+    </unit>
+    <unit id="registration.terms.read">
+      <segment>
+        <source>Read the terms and conditions</source>
+      </segment>
+    </unit>
+    <unit id="registration.submit">
+      <segment>
+        <source>Send registration</source>
+      </segment>
+    </unit>
+    <unit id="registration.submit.waitlist">
+      <segment>
+        <source>Join the waiting list</source>
+      </segment>
+    </unit>
+    <unit id="result.saved.mail">
+      <segment>
+        <source>Please open the link in the e-mail we have sent you. Your place is only confirmed after that.</source>
+      </segment>
+    </unit>
+    <unit id="result.saved.noMail">
+      <segment>
+        <source>This website does not send e-mails. The organiser confirms the registration.</source>
+      </segment>
+    </unit>
+    <unit id="result.confirmed.mail">
+      <segment>
+        <source>We have sent you an e-mail with all details.</source>
+      </segment>
+    </unit>
+    <unit id="result.confirmed.noMail">
+      <segment>
+        <source>This website does not send e-mails. Here are the details of your registration.</source>
+      </segment>
+    </unit>
+    <unit id="summary.event">
+      <segment>
+        <source>Event</source>
+      </segment>
+    </unit>
+    <unit id="summary.name">
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="summary.state">
+      <segment>
+        <source>Status</source>
+      </segment>
+    </unit>
+    <unit id="state.confirmed">
+      <segment>
+        <source>Confirmed</source>
+      </segment>
+    </unit>
+    <unit id="state.unconfirmed">
+      <segment>
+        <source>Not confirmed yet</source>
+      </segment>
+    </unit>
+    <unit id="state.waitlist">
+      <segment>
+        <source>Waiting list</source>
+      </segment>
+    </unit>
+    <unit id="cancel">
+      <segment>
+        <source>Cancel registration</source>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.heading">
+      <segment>
+        <source>Confirm your registration?</source>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.text">
+      <segment>
+        <source>One click confirms your registration for “{title}”.</source>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.submit">
+      <segment>
+        <source>Confirm registration</source>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.heading">
+      <segment>
+        <source>Cancel your registration?</source>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.text">
+      <segment>
+        <source>Your place for “{title}” will be given to someone else. You cannot undo this step.</source>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.submit">
+      <segment>
+        <source>Cancel registration</source>
+      </segment>
+    </unit>
+    <unit id="registrations.count">
+      <segment>
+        <source>{count, plural, =0 {No registrations} one {# registration} other {# registrations}}</source>
+      </segment>
+    </unit>
+    <unit id="registrations.empty">
+      <segment>
+        <source>You have not registered for an event yet.</source>
+      </segment>
+    </unit>
+    <unit id="registrations.event">
+      <segment>
+        <source>Open event</source>
+      </segment>
+    </unit>
+    <unit id="registrations.back">
+      <segment>
+        <source>All my registrations</source>
+      </segment>
+    </unit>
+    <unit id="mail.greeting">
+      <segment>
+        <source>Hello {firstname} {lastname},</source>
+      </segment>
+    </unit>
+    <unit id="mail.regards">
+      <segment>
+        <source>Kind regards</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment>
+        <source>Please confirm your registration by {until, date,MMMM d, y, h:mm a}. After that it expires.</source>
+      </segment>
+    </unit>
+    <unit id="mail.cancel.text">
+      <segment>
+        <source>If you cannot attend:</source>
+      </segment>
+    </unit>
+    <unit id="mail.new.subject">
+      <segment>
+        <source>Please confirm your registration: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.new.text">
+      <segment>
+        <source>We have received your registration.</source>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistNew.subject">
+      <segment>
+        <source>Please confirm your place on the waiting list: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistNew.text">
+      <segment>
+        <source>The event is fully booked. We have put you on the waiting list.</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirmed.subject">
+      <segment>
+        <source>Your registration is confirmed: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.confirmed.text">
+      <segment>
+        <source>Your registration is confirmed. We look forward to seeing you.</source>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistConfirmed.subject">
+      <segment>
+        <source>You are on the waiting list: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistConfirmed.text">
+      <segment>
+        <source>Your place on the waiting list is confirmed. We will write to you as soon as a place is free.</source>
+      </segment>
+    </unit>
+    <unit id="mail.cancelled.subject">
+      <segment>
+        <source>Your registration is cancelled: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.cancelled.text">
+      <segment>
+        <source>We have cancelled your registration as you asked.</source>
+      </segment>
+    </unit>
+    <unit id="mail.moveUp.subject">
+      <segment>
+        <source>A place is free for you: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.moveUp.text">
+      <segment>
+        <source>You have moved up from the waiting list and now have a place.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.new.subject">
+      <segment>
+        <source>New registration, not confirmed yet: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.new.text">
+      <segment>
+        <source>Someone has registered. The registration still has to be confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistNew.subject">
+      <segment>
+        <source>New entry on the waiting list, not confirmed yet: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistNew.text">
+      <segment>
+        <source>Someone has joined the waiting list. The entry still has to be confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.confirmed.subject">
+      <segment>
+        <source>Registration confirmed: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.confirmed.text">
+      <segment>
+        <source>A registration was confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistConfirmed.subject">
+      <segment>
+        <source>Waiting list entry confirmed: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistConfirmed.text">
+      <segment>
+        <source>An entry on the waiting list was confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.cancelled.subject">
+      <segment>
+        <source>Registration cancelled: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.cancelled.text">
+      <segment>
+        <source>A registration was cancelled.</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.moveUp.subject">
+      <segment>
+        <source>Moved up from the waiting list: {title}</source>
+      </segment>
+    </unit>
+    <unit id="mail.admin.moveUp.text">
+      <segment>
+        <source>A registration has moved up from the waiting list.</source>
+      </segment>
+    </unit>
+    <unit id="field.firstname">
+      <segment>
+        <source>First name</source>
+      </segment>
+    </unit>
+    <unit id="field.lastname">
+      <segment>
+        <source>Last name</source>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment>
+        <source>E-mail</source>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment>
+        <source>Organisation</source>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment>
+        <source>Title</source>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment>
+        <source>Salutation</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.notset">
+      <segment>
+        <source>Not specified</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.female">
+      <segment>
+        <source>Ms</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.male">
+      <segment>
+        <source>Mr</source>
+      </segment>
+    </unit>
+    <unit id="field.gender.various">
+      <segment>
+        <source>Mx</source>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment>
+        <source>Address</source>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment>
+        <source>Postcode</source>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment>
+        <source>City</source>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment>
+        <source>Country</source>
+      </segment>
+    </unit>
+    <unit id="field.phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment>
+        <source>Date of birth</source>
+      </segment>
+    </unit>
+    <unit id="field.notes">
+      <segment>
+        <source>Message to the organiser</source>
+      </segment>
+    </unit>
+    <unit id="field.paymentmethod">
+      <segment>
+        <source>Payment method</source>
+      </segment>
+    </unit>
+    <unit id="error.1221560910">
+      <segment>
+        <source>Please fill in this field.</source>
+      </segment>
+    </unit>
+    <unit id="error.1221560718">
+      <segment>
+        <source>Please fill in this field.</source>
+      </segment>
+    </unit>
+    <unit id="error.1347992400">
+      <segment>
+        <source>Please choose an option.</source>
+      </segment>
+    </unit>
+    <unit id="error.1347992453">
+      <segment>
+        <source>Please choose an option.</source>
+      </segment>
+    </unit>
+    <unit id="error.1221559976">
+      <segment>
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+      </segment>
+    </unit>
+    <unit id="error.1773493263">
+      <segment>
+        <source>This text is too long.</source>
+      </segment>
+    </unit>
+    <unit id="error.1727776820">
+      <segment>
+        <source>This ticket is not available.</source>
+      </segment>
+    </unit>
+    <unit id="error.1578855253">
+      <segment>
+        <source>The form was classified as spam. Please try again.</source>
+      </segment>
+    </unit>
+    <unit id="error.1631943016">
+      <segment>
+        <source>Please solve the captcha.</source>
+      </segment>
+    </unit>
+    <unit id="error.1631940277">
+      <segment>
+        <source>Please solve the captcha.</source>
+      </segment>
+    </unit>
+    <unit id="registrationResult.title.successful">
+      <segment>
+        <source>Registration received</source>
+      </segment>
+    </unit>
+    <unit id="registrationWaitlistResult.title.successful">
+      <segment>
+        <source>You are on the waiting list</source>
+      </segment>
+    </unit>
+    <unit id="registrationResult.title.failed">
+      <segment>
+        <source>Registration not possible</source>
+      </segment>
+    </unit>
+    <unit id="confirmRegistration.title.successful">
+      <segment>
+        <source>Registration confirmed</source>
+      </segment>
+    </unit>
+    <unit id="confirmRegistrationWaitlist.title.successful">
+      <segment>
+        <source>You are on the waiting list</source>
+      </segment>
+    </unit>
+    <unit id="confirmRegistration.title.failed">
+      <segment>
+        <source>Registration not confirmed</source>
+      </segment>
+    </unit>
+    <unit id="cancelRegistration.title.successful">
+      <segment>
+        <source>Registration cancelled</source>
+      </segment>
+    </unit>
+    <unit id="cancelRegistration.title.failed">
+      <segment>
+        <source>Registration not cancelled</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationsuccessful">
+      <segment>
+        <source>We have received your registration.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationwaitlistsuccessful">
+      <segment>
+        <source>We have put you on the waiting list.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationsuccessfulwrongeventhmac">
+      <segment>
+        <source>This link is not valid.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedeventexpired">
+      <segment>
+        <source>The event has already started.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedeventended">
+      <segment>
+        <source>The event is over.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfaileddeadlineexpired">
+      <segment>
+        <source>The registration deadline has passed.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailednotenabled">
+      <segment>
+        <source>This event takes no registrations.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedmaxparticipants">
+      <segment>
+        <source>The event is fully booked.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailednotenoughfreeplaces">
+      <segment>
+        <source>There are fewer places left than you asked for.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedmaxamountregistrationsexceeded">
+      <segment>
+        <source>You cannot register that many people at once.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedemailnotunique">
+      <segment>
+        <source>This e-mail address is already registered for the event.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_successful">
+      <segment>
+        <source>Your place is confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_waitlist_successful">
+      <segment>
+        <source>Your place on the waiting list is confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_wrong_hmac">
+      <segment>
+        <source>This link is not valid.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_registration_not_found">
+      <segment>
+        <source>We cannot find this registration.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_registration_event_not_found">
+      <segment>
+        <source>We cannot find the event.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_confirmation_until_expired">
+      <segment>
+        <source>The confirmation link has expired. Please register again.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_already_confirmed">
+      <segment>
+        <source>This registration is already confirmed.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_successful">
+      <segment>
+        <source>We have cancelled your registration.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_wrong_hmac">
+      <segment>
+        <source>This link is not valid.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_event_not_found">
+      <segment>
+        <source>We cannot find the event.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_registration_not_found_or_cancelled">
+      <segment>
+        <source>We cannot find this registration. It may already be cancelled.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_cancel_disabled">
+      <segment>
+        <source>You cannot cancel this event online. Please contact the organiser.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_deadline_expired">
+      <segment>
+        <source>The deadline for cancelling has passed.</source>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_event_started">
+      <segment>
+        <source>The event has already started.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

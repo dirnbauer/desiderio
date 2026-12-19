@@ -1,0 +1,85 @@
+plugin.tx_sfeventmgt {
+  view {
+    templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/SfEventMgt/Templates/
+    partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/SfEventMgt/Partials/
+    layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/SfEventMgt/Layouts/
+  }
+
+  settings {
+    # Heading level of the event titles (h2 to h4, partial Event/ListItem).
+    listHeadingLevel = {$desiderio.events.listHeadingLevel}
+
+    # Slugs of the categories that carry what the event record has no field for.
+    categories {
+      cancelled = {$desiderio.events.categories.cancelled}
+      hybrid = {$desiderio.events.categories.hybrid}
+      online = {$desiderio.events.categories.online}
+    }
+
+    registration {
+      # Fields of the form in their order. Required fields show in any case.
+      formFields = {$desiderio.events.registrationFields}
+    }
+
+    # The detail and the registration page opened without an event.
+    event.errorHandling = showStandaloneTemplate,EXT:desiderio/Resources/Private/Extensions/SfEventMgt/Templates/Event/EventNotFound.fluid.html,200
+
+    # Links in mails open a page with a button. Mail scanners that follow links
+    # then neither confirm nor cancel anything.
+    confirmation.additionalVerificationStep = 1
+    cancellation.additionalVerificationStep = 1
+
+    structuredData.enabled = {$desiderio.seo.structuredDataEnabled}
+
+    # Subjects in the language of the registration (events.xlf). The subjects
+    # are Fluid strings; the extension allows f:translate in them.
+    notification {
+      registrationNew {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.new.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.new.subject', arguments: {title: event.title})}
+      }
+      registrationWaitlistNew {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.waitlistNew.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.waitlistNew.subject', arguments: {title: event.title})}
+      }
+      registrationConfirmed {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.confirmed.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.confirmed.subject', arguments: {title: event.title})}
+      }
+      registrationWaitlistConfirmed {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.waitlistConfirmed.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.waitlistConfirmed.subject', arguments: {title: event.title})}
+      }
+      registrationCancelled {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.cancelled.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.cancelled.subject', arguments: {title: event.title})}
+      }
+      registrationWaitlistMoveUp {
+        userSubject = {f:translate(domain: 'desiderio.events', key: 'mail.moveUp.subject', arguments: {title: event.title})}
+        adminSubject = {f:translate(domain: 'desiderio.events', key: 'mail.admin.moveUp.subject', arguments: {title: event.title})}
+      }
+    }
+  }
+}
+
+# EXT:sf_event_mgt_contentelements lets editors put content elements into an
+# event. It ships no site set, so its rendering object is defined here.
+[extensionLoaded("sf_event_mgt_contentelements")]
+plugin.tx_sfeventmgt.settings.contentElements = 1
+lib.tx_sfeventmgt {
+  contentElementRendering = RECORDS
+  contentElementRendering {
+    tables = tt_content
+    source.current = 1
+    dontCheckPid = 1
+  }
+}
+[global]
+
+# An event, its registration form and every answer to the form bring their own
+# h1; the page title steps aside.
+lib.pageHeadingOwnedByContent.31 = TEXT
+lib.pageHeadingOwnedByContent.31 {
+  value = 1
+  if.isTrue.data = GP:tx_sfeventmgt_pieventdetail|event // GP:tx_sfeventmgt_pieventregistration|event // GP:tx_sfeventmgt_pieventregistration|action // GP:tx_sfeventmgt_piuserreg|registration
+}

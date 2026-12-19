@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="event" type="object" />
+<f:argument name="languageKey" type="string" optional="{true}" description="Language of a mail, when it is not the language of the request" />
+<f:comment>
+    "9–11 March 2027" in the notation of each language: one label per case,
+    with the dates as ICU arguments.
+</f:comment>
+<f:if condition="!{event.enddate} || {event.endsSameDay}">
+    <f:then>
+        <f:translate domain="desiderio.events" key="date.day" languageKey="{languageKey}" arguments="{start: event.startdate}" />
+    </f:then>
+    <f:else>
+        <f:variable name="rangeKey" value="date.range" />
+        <f:if condition="{event.startdate -> f:format.date(format: 'Ym')} == {event.enddate -> f:format.date(format: 'Ym')}">
+            <f:then><f:variable name="rangeKey" value="date.range.month" /></f:then>
+            <f:else if="{event.startdate -> f:format.date(format: 'Y')} == {event.enddate -> f:format.date(format: 'Y')}"><f:variable name="rangeKey" value="date.range.year" /></f:else>
+        </f:if>
+        <f:translate domain="desiderio.events" key="{rangeKey}" languageKey="{languageKey}" arguments="{start: event.startdate, end: event.enddate}" />
+    </f:else>
+</f:if>
+</html>

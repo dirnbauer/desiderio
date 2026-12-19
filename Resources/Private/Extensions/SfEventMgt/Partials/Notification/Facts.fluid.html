@@ -1,0 +1,23 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:argument name="registration" type="object" />
+<f:comment>
+    The registration as a table, in the language of the registration. Mail
+    programs get plain HTML without colours, so the reader's own light or dark
+    setting decides.
+</f:comment>
+<f:variable name="l" value="{registration.language}" />
+<f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
+<table role="presentation" cellpadding="6" cellspacing="0" border="0">
+    <tr><td valign="top"><f:translate domain="desiderio.events" key="summary.event" languageKey="{l}" /></td><td><strong>{event.title}</strong></td></tr>
+    <tr><td valign="top"><f:translate domain="desiderio.events" key="facts.date" languageKey="{l}" /></td><td><f:render partial="Event/DateRange" arguments="{event: event, languageKey: l}" /></td></tr>
+    <f:if condition="{event.location}"><tr><td valign="top"><f:translate domain="desiderio.events" key="facts.place" languageKey="{l}" /></td><td>{event.location.title}, {event.location.address}, {event.location.zip} {event.location.city}, {event.location.country}</td></tr></f:if>
+    <tr><td valign="top"><f:translate domain="desiderio.events" key="summary.name" languageKey="{l}" /></td><td>{registration.firstname} {registration.lastname}</td></tr>
+    <f:if condition="{registration.amountOfRegistrations} > 1"><tr><td valign="top"><f:translate domain="desiderio.events" key="registration.amount" languageKey="{l}" /></td><td>{registration.amountOfRegistrations}</td></tr></f:if>
+    <f:if condition="{registration.price} > 0"><tr><td valign="top"><f:translate domain="desiderio.events" key="facts.price" languageKey="{l}" /></td><td><f:if condition="{registration.priceOption}">{registration.priceOption.title}: </f:if><dv:event.price amount="{registration.price}" currency="{currency}" /></td></tr></f:if>
+</table>
+</html>

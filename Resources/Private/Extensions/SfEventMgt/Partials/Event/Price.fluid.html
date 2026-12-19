@@ -1,0 +1,14 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:comment>The price in one line: "Free of charge", "€890" or, with several price options, "from €490".</f:comment>
+<f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
+<f:if condition="{event.currentPrice} == 0">
+    <f:then><f:translate domain="desiderio.events" key="price.free" /></f:then>
+    <f:else if="{event.activePriceOptions -> f:count()} > 1"><f:translate domain="desiderio.events" key="price.from" arguments="{price: '{dv:event.price(amount: event.currentPrice, currency: currency)}'}" /></f:else>
+    <f:else><dv:event.price amount="{event.currentPrice}" currency="{currency}" /></f:else>
+</f:if>
+</html>

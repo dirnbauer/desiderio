@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="pagination" type="object" optional="{true}" />
+<f:argument name="paginator" type="object" optional="{true}" />
+<f:comment>Page links keep the chosen filters: Molecule/Pagination adds the query string.</f:comment>
+<d:molecule.pagination
+    pages="{pagination.allPageNumbers}"
+    currentPage="{paginator.currentPageNumber}"
+    firstPage="{pagination.firstPageNumber}"
+    lastPage="{pagination.lastPageNumber}"
+    previousPage="{pagination.previousPageNumber}"
+    nextPage="{pagination.nextPageNumber}"
+    hasLessPages="{pagination.hasLessPages}"
+    hasMorePages="{pagination.hasMorePages}"
+/>
+</html>

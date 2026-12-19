@@ -1,0 +1,12 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="registration" type="object" />
+<f:if condition="{registration.waitlist}">
+    <f:then><d:atom.badge variant="outline"><f:translate domain="desiderio.events" key="state.waitlist" /></d:atom.badge></f:then>
+    <f:else if="{registration.confirmed}"><d:atom.badge variant="secondary"><f:translate domain="desiderio.events" key="state.confirmed" /></d:atom.badge></f:else>
+    <f:else><d:atom.badge variant="outline"><f:translate domain="desiderio.events" key="state.unconfirmed" /></d:atom.badge></f:else>
+</f:if>
+</html>

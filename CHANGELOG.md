@@ -8,6 +8,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Events: templates for `derhansen/sf_event_mgt` (set
+  `webconsulting/desiderio-events`) with list, filters, calendar, search,
+  detail page, registration, member page, mails and schema.org `Event` data.
 - Glossary: templates for `featdd/dpn-glossary` (set
   `webconsulting/desiderio-glossary`) with an A to Z list, term page and
   previews, explanations in running text that work with mouse, touch and

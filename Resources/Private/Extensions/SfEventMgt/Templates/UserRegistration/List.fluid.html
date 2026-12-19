@@ -1,0 +1,29 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <d:layout.stack gap="lg">
+        <p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="registrations.count" arguments="{count: '{registrations -> f:count()}'}" /></p>
+        <f:if condition="{registrations -> f:count()}">
+            <f:then>
+                <ul role="list" class="grid gap-4">
+                    <f:for each="{registrations}" as="registration">
+                        <f:if condition="{registration.event}">
+                            <f:render partial="UserRegistration/ListItem" arguments="{registration: registration, settings: settings}" />
+                        </f:if>
+                    </f:for>
+                </ul>
+            </f:then>
+            <f:else>
+                <d:molecule.alert role="status">
+                    <d:atom.icon name="calendar" size="sm" />
+                    <d:molecule.alertDescription><f:translate domain="desiderio.events" key="registrations.empty" /></d:molecule.alertDescription>
+                </d:molecule.alert>
+            </f:else>
+        </f:if>
+    </d:layout.stack>
+</f:section>
+</html>

@@ -1,0 +1,5 @@
+name: webconsulting/desiderio-events
+label: "Desiderio Event Templates"
+hidden: true
+dependencies:
+  - derhansen/sf_event_mgt

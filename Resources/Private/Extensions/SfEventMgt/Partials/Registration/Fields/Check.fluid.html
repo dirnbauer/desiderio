@@ -1,0 +1,33 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="field" type="object" />
+<f:argument name="settings" type="array" />
+<f:variable name="required" value="{e:registration.isRequiredField(settings: settings, registrationField: field, then: 1, else: 0)}" />
+<f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(registrationField: field, class: \'1\')}', then: 1, else: 0)}" />
+<f:variable name="errorId" value="event-field-{field.uid}-error" />
+<f:variable name="aria" value="{}" />
+<f:if condition="{invalid}"><f:variable name="aria" value="{invalid: 'true', describedby: '{errorId}'}" /></f:if>
+
+<f:variable name="inputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+<f:variable name="markClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+<f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<d:molecule.fieldSet>
+    <d:molecule.fieldLegend mandatory="{required}">{field.title}</d:molecule.fieldLegend>
+    <div data-slot="checkbox-group" class="grid gap-3">
+        <f:for each="{field.settingsForOption}" as="option" iteration="i">
+            <d:molecule.optionLabel for="event-field-{field.uid}-{i.cycle}">
+                <d:molecule.checkboxControl>
+                    <f:form.checkbox id="event-field-{field.uid}-{i.cycle}" property="fields.{field.uid}.{i.cycle}" value="{option.value}" checked="{e:registration.field.prefillMultiValueField(registrationField: field, currentValue: option.value)}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
+                    <d:atom.icon name="check" size="sm" class="{markClass -> f:format.trim()}" />
+                </d:molecule.checkboxControl>
+                <span data-slot="label" class="{textClass -> f:format.trim()}">{option.label}</span>
+            </d:molecule.optionLabel>
+        </f:for>
+    </div>
+    <f:render partial="FormErrors" arguments="{field: 'registration.fields.{field.uid}', id: errorId}" />
+</d:molecule.fieldSet>
+</html>

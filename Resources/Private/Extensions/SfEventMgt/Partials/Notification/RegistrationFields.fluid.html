@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="registration" type="object" />
+<f:comment>Answers to the fields an editor added to the form. Value type 1 is a list (checkboxes).</f:comment>
+<f:if condition="{registration.fieldValues -> f:count()}">
+    <table role="presentation" cellpadding="6" cellspacing="0" border="0">
+        <f:for each="{registration.fieldValues}" as="fieldValue">
+            <f:if condition="{fieldValue.field}">
+                <tr>
+                    <td valign="top">{fieldValue.field.title}</td>
+                    <td>
+                        <f:if condition="{fieldValue.valueType} == 1">
+                            <f:then><f:for each="{fieldValue.value}" as="value">{value}<br /></f:for></f:then>
+                            <f:else>{fieldValue.value}</f:else>
+                        </f:if>
+                    </td>
+                </tr>
+            </f:if>
+        </f:for>
+    </table>
+</f:if>
+</html>

@@ -1,0 +1,18 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="registration" type="object" />
+<f:argument name="event" type="object" />
+<f:argument name="settings" type="array" />
+<d:molecule.actionGroup>
+    <f:if condition="{settings.detailPid}">
+        <d:atom.button variant="outline" size="sm" href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}"><f:translate domain="desiderio.events" key="registrations.event" /></d:atom.button>
+    </f:if>
+    <f:if condition="{event.cancellationPossible} && {settings.registrationPid} && !{registration.mainRegistration}">
+        <d:atom.button variant="ghost" size="sm" attributes="{rel: 'nofollow'}" href="{f:uri.action(action: 'verifyCancelRegistration', controller: 'Event', pluginName: 'Pieventregistration', pageUid: settings.registrationPid, arguments: {reguid: registration.uid, hmac: '{e:registration.hmac(registration: registration)}'})}"><f:translate domain="desiderio.events" key="cancel" /></d:atom.button>
+    </f:if>
+</d:molecule.actionGroup>
+</html>

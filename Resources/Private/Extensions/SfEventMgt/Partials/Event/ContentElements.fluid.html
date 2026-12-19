@@ -1,0 +1,18 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:ece="http://typo3.org/ns/Derhansen/SfEventMgtContentelements/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="event" type="object" />
+<f:comment>
+    Content elements inside the event (EXT:sf_event_mgt_contentelements). The
+    partial only renders when that extension is installed, see
+    settings.contentElements in the site set.
+</f:comment>
+<f:variable name="contentElementUids" value="{ece:eventContentElements(event: event)}" />
+<f:if condition="{contentElementUids}">
+    <div class="event-content-elements min-w-0">
+        <f:cObject typoscriptObjectPath="lib.tx_sfeventmgt.contentElementRendering">{contentElementUids}</f:cObject>
+    </div>
+</f:if>
+</html>

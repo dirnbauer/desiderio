@@ -1,0 +1,23 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="day" type="array" />
+<f:argument name="settings" type="array" />
+<td class="h-24 border-b border-border p-2 align-top {f:if(condition: day.isCurrentMonth, else: 'bg-muted/40')}">
+    <f:if condition="{day.isCurrentDay}">
+        <f:then><d:atom.badge attributes="{aria-current: 'date'}">{day.day}</d:atom.badge></f:then>
+        <f:else><span class="text-xs text-muted-foreground">{day.day}</span></f:else>
+    </f:if>
+    <f:if condition="{day.events}">
+        <ul role="list" class="mt-1 flex flex-col gap-1">
+            <f:for each="{day.events}" as="event">
+                <li>
+                    <d:atom.link variant="title" href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" class="block bg-secondary px-2 py-1 text-xs leading-snug font-medium break-words">{event.title}</d:atom.link>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+</td>
+</html>

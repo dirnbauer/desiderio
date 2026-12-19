@@ -1,0 +1,65 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="titleKey" type="string" optional="{true}" default="" />
+<f:argument name="messageKey" type="string" optional="{true}" default="" />
+<f:argument name="failed" type="bool" optional="{true}" default="{false}" />
+<f:argument name="event" type="mixed" optional="{true}" />
+<f:argument name="registration" type="mixed" optional="{true}" />
+<f:argument name="settings" type="array" />
+<f:argument name="step" type="string" description="saved, confirmed or cancelled" />
+
+<f:comment>
+    Answer to the form, to the confirmation link and to the cancellation link.
+    The sentence about the mail only shows when the site can send one
+    (settings.notification.senderEmail): without a sender the extension sends
+    nothing.
+</f:comment>
+<f:variable name="shownEvent" value="{f:if(condition: event, then: event, else: registration.event)}" />
+<f:variable name="sendsMail" value="{f:if(condition: '{settings.notification.senderEmail} && !{settings.notification.disabled}', then: 1, else: 0)}" />
+<f:variable name="heading"><f:translate domain="desiderio.events" key="{titleKey}" default="{f:translate(domain: 'sf_event_mgt.messages', key: titleKey)}" /></f:variable>
+<f:page.title>{heading}</f:page.title>
+
+<d:layout.stack gap="lg" class="max-w-2xl">
+    <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{heading}</d:atom.typography>
+    <d:molecule.alert role="{f:if(condition: failed, then: 'alert', else: 'status')}" variant="{f:if(condition: failed, then: 'destructive', else: 'default')}">
+        <d:atom.icon name="{f:if(condition: failed, then: 'alert-circle', else: 'check-circle')}" size="sm" />
+        <d:molecule.alertTitle><f:translate domain="desiderio.events" key="{messageKey}" default="{f:translate(domain: 'sf_event_mgt.messages', key: messageKey)}" /></d:molecule.alertTitle>
+        <f:if condition="!{failed}">
+            <d:molecule.alertDescription>
+                <f:if condition="{step} == 'saved'">
+                    <f:if condition="{sendsMail}">
+                        <f:then><f:translate domain="desiderio.events" key="result.saved.mail" /></f:then>
+                        <f:else><f:translate domain="desiderio.events" key="result.saved.noMail" /></f:else>
+                    </f:if>
+                </f:if>
+                <f:if condition="{step} == 'confirmed'">
+                    <f:if condition="{sendsMail}">
+                        <f:then><f:translate domain="desiderio.events" key="result.confirmed.mail" /></f:then>
+                        <f:else><f:translate domain="desiderio.events" key="result.confirmed.noMail" /></f:else>
+                    </f:if>
+                </f:if>
+            </d:molecule.alertDescription>
+        </f:if>
+    </d:molecule.alert>
+
+    <f:if condition="{registration} && {shownEvent} && !{failed}">
+        <f:render partial="Registration/Summary" arguments="{event: shownEvent, registration: registration}" />
+    </f:if>
+
+    <d:molecule.actionGroup>
+        <f:if condition="{shownEvent} && {settings.detailPid}">
+            <d:atom.button href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: shownEvent})}" variant="outline"><f:translate domain="desiderio.events" key="back.event" /></d:atom.button>
+        </f:if>
+        <f:if condition="{settings.listPid}">
+            <d:atom.button href="{f:uri.page(pageUid: settings.listPid)}" variant="outline"><f:translate domain="desiderio.events" key="back.list" /></d:atom.button>
+        </f:if>
+        <f:if condition="{step} != 'cancelled' && !{failed} && {registration} && {shownEvent.cancellationPossible}">
+            <d:atom.button href="{f:uri.action(action: 'verifyCancelRegistration', controller: 'Event', pluginName: 'Pieventregistration', pageUid: settings.registrationPid, arguments: {reguid: registration.uid, hmac: '{e:registration.hmac(registration: registration)}'})}" variant="ghost" attributes="{rel: 'nofollow'}"><f:translate domain="desiderio.events" key="cancel" /></d:atom.button>
+        </f:if>
+    </d:molecule.actionGroup>
+</d:layout.stack>
+</html>

@@ -1,0 +1,35 @@
+categories:
+  desiderio.events:
+    label: 'Events'
+    parent: desiderio
+settings:
+  desiderio.events.listHeadingLevel:
+    label: 'Heading level of event titles in lists'
+    description: 'The heading level (2 to 4) of each event title in the list, the search and the list of registrations. 2 fits a list that follows the page title directly.'
+    type: int
+    default: 2
+    category: desiderio.events
+  desiderio.events.registrationFields:
+    label: 'Fields of the registration form'
+    description: 'Comma list, in the order of the form. First name, last name, e-mail and every field the plugin marks as required are always shown. Available: firstname, lastname, email, company, title, gender, address, zip, city, country, phone, dateOfBirth, notes.'
+    type: string
+    default: 'firstname,lastname,email,company,phone,notes'
+    category: desiderio.events
+  desiderio.events.categories.cancelled:
+    label: 'Category for cancelled events'
+    description: 'Slug of the category. An event in this category is shown as cancelled, also in the structured data.'
+    type: string
+    default: 'cancelled'
+    category: desiderio.events
+  desiderio.events.categories.hybrid:
+    label: 'Category for hybrid events'
+    description: 'Slug of the category for events on site and online. Sets the attendance mode in the structured data.'
+    type: string
+    default: 'hybrid'
+    category: desiderio.events
+  desiderio.events.categories.online:
+    label: 'Category for online events'
+    description: 'Slug of the category for events that only take place online. Sets the attendance mode in the structured data.'
+    type: string
+    default: 'online'
+    category: desiderio.events

@@ -1,0 +1,1115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="hu">
+  <file id="EXT:desiderio/Resources/Private/Language/events.xlf" original="EXT:desiderio/Resources/Private/Language/events.xlf">
+    <unit id="date.day">
+      <segment state="final">
+        <source>{start, date,MMMM d, y}</source>
+        <target>{start, date,y. MMMM d.}</target>
+      </segment>
+    </unit>
+    <unit id="date.range.month">
+      <segment state="final">
+        <source>{start, date,MMMM d}–{end, date,d, y}</source>
+        <target>{start, date,y. MMMM d}–{end, date,d.}</target>
+      </segment>
+    </unit>
+    <unit id="date.range.year">
+      <segment state="final">
+        <source>{start, date,MMMM d} – {end, date,MMMM d, y}</source>
+        <target>{start, date,y. MMMM d.} – {end, date,MMMM d.}</target>
+      </segment>
+    </unit>
+    <unit id="date.range">
+      <segment state="final">
+        <source>{start, date,MMMM d, y} – {end, date,MMMM d, y}</source>
+        <target>{start, date,y. MMMM d.} – {end, date,y. MMMM d.}</target>
+      </segment>
+    </unit>
+    <unit id="date.hours">
+      <segment state="final">
+        <source>Starts at {start, date,h:mm a}, ends at {end, date,h:mm a}, local time at the venue</source>
+        <target>Kezdés: {start, date,H:mm}, befejezés: {end, date,H:mm}, helyi idő szerint</target>
+      </segment>
+    </unit>
+    <unit id="date.start">
+      <segment state="final">
+        <source>Starts at {start, date,h:mm a}, local time at the venue</source>
+        <target>Kezdés: {start, date,H:mm}, helyi idő szerint</target>
+      </segment>
+    </unit>
+    <unit id="date.month">
+      <segment state="final">
+        <source>{start, date,MMMM y}</source>
+        <target>{start, date,y. MMMM}</target>
+      </segment>
+    </unit>
+    <unit id="date.month.short">
+      <segment state="final">
+        <source>{start, date,LLL}</source>
+        <target>{start, date,LLL}</target>
+      </segment>
+    </unit>
+    <unit id="date.weekday">
+      <segment state="final">
+        <source>{start, date,EEEE}</source>
+        <target>{start, date,EEEE}</target>
+      </segment>
+    </unit>
+    <unit id="date.weekday.short">
+      <segment state="final">
+        <source>{start, date,EEE}</source>
+        <target>{start, date,EEE}</target>
+      </segment>
+    </unit>
+    <unit id="place">
+      <segment state="final">
+        <source>{city}, {country}</source>
+        <target>{city}, {country}</target>
+      </segment>
+    </unit>
+    <unit id="price.free">
+      <segment state="final">
+        <source>Free of charge</source>
+        <target>Ingyenes</target>
+      </segment>
+    </unit>
+    <unit id="price.from">
+      <segment state="final">
+        <source>from {price}</source>
+        <target>{price}-tól</target>
+      </segment>
+    </unit>
+    <unit id="price.each">
+      <segment state="final">
+        <source>per person</source>
+        <target>fejenként</target>
+      </segment>
+    </unit>
+    <unit id="price.validUntil">
+      <segment state="final">
+        <source>Valid until {start, date,MMMM d, y}.</source>
+        <target>Érvényes: {start, date,y. MMMM d.}</target>
+      </segment>
+    </unit>
+    <unit id="price.tax">
+      <segment state="final">
+        <source>Prices include {rate} % tax.</source>
+        <target>Az árak {rate}% adót tartalmaznak.</target>
+      </segment>
+    </unit>
+    <unit id="status.cancelled">
+      <segment state="final">
+        <source>Cancelled</source>
+        <target>Elmarad</target>
+      </segment>
+    </unit>
+    <unit id="status.ended">
+      <segment state="final">
+        <source>Ended</source>
+        <target>Véget ért</target>
+      </segment>
+    </unit>
+    <unit id="status.noRegistration">
+      <segment state="final">
+        <source>No registration needed</source>
+        <target>Regisztráció nélkül</target>
+      </segment>
+    </unit>
+    <unit id="status.full">
+      <segment state="final">
+        <source>Fully booked</source>
+        <target>Betelt</target>
+      </segment>
+    </unit>
+    <unit id="status.waitlist">
+      <segment state="final">
+        <source>Fully booked, waiting list open</source>
+        <target>Betelt, várólista nyitva</target>
+      </segment>
+    </unit>
+    <unit id="status.registrationClosed">
+      <segment state="final">
+        <source>Registration closed</source>
+        <target>A regisztráció lezárult</target>
+      </segment>
+    </unit>
+    <unit id="status.places">
+      <segment state="final">
+        <source>{count, plural, one {# place left} other {# places left}}</source>
+        <target>Még {count} szabad hely</target>
+      </segment>
+    </unit>
+    <unit id="status.open">
+      <segment state="final">
+        <source>Registration open</source>
+        <target>Regisztráció nyitva</target>
+      </segment>
+    </unit>
+    <unit id="topEvent">
+      <segment state="final">
+        <source>Highlight</source>
+        <target>Kiemelt</target>
+      </segment>
+    </unit>
+    <unit id="filter.aria">
+      <segment state="final">
+        <source>Filter the events</source>
+        <target>Rendezvények szűrése</target>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment state="final">
+        <source>All</source>
+        <target>Összes</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, =0 {No events} one {# event} other {# events}}</source>
+        <target>{count, plural, =0 {Nincs rendezvény} other {# rendezvény}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>No event matches this choice.</source>
+        <target>Ehhez a választáshoz nincs rendezvény.</target>
+      </segment>
+    </unit>
+    <unit id="list.showAll">
+      <segment state="final">
+        <source>Show all events</source>
+        <target>Az összes rendezvény megjelenítése</target>
+      </segment>
+    </unit>
+    <unit id="calendar.aria">
+      <segment state="final">
+        <source>Choose a month</source>
+        <target>Hónap kiválasztása</target>
+      </segment>
+    </unit>
+    <unit id="calendar.empty">
+      <segment state="final">
+        <source>There is no event in this month.</source>
+        <target>Ebben a hónapban nincs rendezvény.</target>
+      </segment>
+    </unit>
+    <unit id="calendar.week">
+      <segment state="final">
+        <source>Calendar week</source>
+        <target>Naptári hét</target>
+      </segment>
+    </unit>
+    <unit id="calendar.week.short">
+      <segment state="final">
+        <source>CW</source>
+        <target>Hét</target>
+      </segment>
+    </unit>
+    <unit id="search.term">
+      <segment state="final">
+        <source>Search term</source>
+        <target>Keresőszó</target>
+      </segment>
+    </unit>
+    <unit id="search.from">
+      <segment state="final">
+        <source>From</source>
+        <target>Ettől</target>
+      </segment>
+    </unit>
+    <unit id="search.to">
+      <segment state="final">
+        <source>To</source>
+        <target>Eddig</target>
+      </segment>
+    </unit>
+    <unit id="search.submit">
+      <segment state="final">
+        <source>Search</source>
+        <target>Keresés</target>
+      </segment>
+    </unit>
+    <unit id="search.empty">
+      <segment state="final">
+        <source>No event matches your search.</source>
+        <target>A keresésnek egyetlen rendezvény sem felel meg.</target>
+      </segment>
+    </unit>
+    <unit id="facts.heading">
+      <segment state="final">
+        <source>At a glance</source>
+        <target>Áttekintés</target>
+      </segment>
+    </unit>
+    <unit id="facts.date">
+      <segment state="final">
+        <source>Date</source>
+        <target>Dátum</target>
+      </segment>
+    </unit>
+    <unit id="facts.place">
+      <segment state="final">
+        <source>Venue</source>
+        <target>Helyszín</target>
+      </segment>
+    </unit>
+    <unit id="facts.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>Ár</target>
+      </segment>
+    </unit>
+    <unit id="facts.size">
+      <segment state="final">
+        <source>Size</source>
+        <target>Méret</target>
+      </segment>
+    </unit>
+    <unit id="facts.participants">
+      <segment state="final">
+        <source>{count, plural, one {# participant} other {up to {count, number} participants}}</source>
+        <target>legfeljebb {count, number} résztvevő</target>
+      </segment>
+    </unit>
+    <unit id="facts.deadline">
+      <segment state="final">
+        <source>Register by</source>
+        <target>Regisztráció eddig</target>
+      </segment>
+    </unit>
+    <unit id="facts.organiser">
+      <segment state="final">
+        <source>Organiser</source>
+        <target>Szervező</target>
+      </segment>
+    </unit>
+    <unit id="map">
+      <segment state="final">
+        <source>Show on OpenStreetMap</source>
+        <target>Megnyitás az OpenStreetMapen</target>
+      </segment>
+    </unit>
+    <unit id="register">
+      <segment state="final">
+        <source>Register</source>
+        <target>Regisztráció</target>
+      </segment>
+    </unit>
+    <unit id="register.waitlist">
+      <segment state="final">
+        <source>Join the waiting list</source>
+        <target>Feliratkozás a várólistára</target>
+      </segment>
+    </unit>
+    <unit id="ical">
+      <segment state="final">
+        <source>Add to calendar (.ics)</source>
+        <target>Naptárba (.ics)</target>
+      </segment>
+    </unit>
+    <unit id="about.heading">
+      <segment state="final">
+        <source>About the event</source>
+        <target>A rendezvényről</target>
+      </segment>
+    </unit>
+    <unit id="programme.heading">
+      <segment state="final">
+        <source>Programme</source>
+        <target>Program</target>
+      </segment>
+    </unit>
+    <unit id="speakers.heading">
+      <segment state="final">
+        <source>Speakers</source>
+        <target>Előadók</target>
+      </segment>
+    </unit>
+    <unit id="files.heading">
+      <segment state="final">
+        <source>Files</source>
+        <target>Fájlok</target>
+      </segment>
+    </unit>
+    <unit id="related.heading">
+      <segment state="final">
+        <source>Related events</source>
+        <target>Kapcsolódó rendezvények</target>
+      </segment>
+    </unit>
+    <unit id="back.list">
+      <segment state="final">
+        <source>All events</source>
+        <target>Összes rendezvény</target>
+      </segment>
+    </unit>
+    <unit id="back.event">
+      <segment state="final">
+        <source>Back to the event</source>
+        <target>Vissza a rendezvényhez</target>
+      </segment>
+    </unit>
+    <unit id="noEvent">
+      <segment state="final">
+        <source>No event is selected. Open an event from the list first.</source>
+        <target>Nincs kiválasztott rendezvény. Nyisson meg egyet a listából.</target>
+      </segment>
+    </unit>
+    <unit id="registration.heading">
+      <segment state="final">
+        <source>Register: {title}</source>
+        <target>Regisztráció: {title}</target>
+      </segment>
+    </unit>
+    <unit id="registration.closed">
+      <segment state="final">
+        <source>Registration for this event is not open.</source>
+        <target>Erre a rendezvényre most nem lehet regisztrálni.</target>
+      </segment>
+    </unit>
+    <unit id="registration.waitlist.title">
+      <segment state="final">
+        <source>The event is fully booked</source>
+        <target>A rendezvény betelt</target>
+      </segment>
+    </unit>
+    <unit id="registration.waitlist.text">
+      <segment state="final">
+        <source>With this form you join the waiting list.</source>
+        <target>Ezzel az űrlappal a várólistára kerül.</target>
+      </segment>
+    </unit>
+    <unit id="registration.errors">
+      <segment state="final">
+        <source>{count, plural, one {Please check one field.} other {Please check # fields.}}</source>
+        <target>Kérjük, ellenőrizzen {count} mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="registration.requiredHint">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>A *-gal jelölt mezők kitöltése kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="registration.person">
+      <segment state="final">
+        <source>Your details</source>
+        <target>Az Ön adatai</target>
+      </segment>
+    </unit>
+    <unit id="registration.participation">
+      <segment state="final">
+        <source>Participation</source>
+        <target>Részvétel</target>
+      </segment>
+    </unit>
+    <unit id="registration.amount">
+      <segment state="final">
+        <source>Number of participants</source>
+        <target>Résztvevők száma</target>
+      </segment>
+    </unit>
+    <unit id="registration.amount.hint">
+      <segment state="final">
+        <source>You can register up to {count} people under your name.</source>
+        <target>A saját nevén legfeljebb {count} főt regisztrálhat.</target>
+      </segment>
+    </unit>
+    <unit id="registration.price">
+      <segment state="final">
+        <source>Ticket</source>
+        <target>Jegy</target>
+      </segment>
+    </unit>
+    <unit id="registration.dateOfBirth.hint">
+      <segment state="final">
+        <source>Format: 31.12.1990</source>
+        <target>Formátum: 31.12.1990</target>
+      </segment>
+    </unit>
+    <unit id="registration.terms">
+      <segment state="final">
+        <source>I accept the terms and conditions.</source>
+        <target>Elfogadom a részvételi feltételeket.</target>
+      </segment>
+    </unit>
+    <unit id="registration.terms.read">
+      <segment state="final">
+        <source>Read the terms and conditions</source>
+        <target>Részvételi feltételek megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="registration.submit">
+      <segment state="final">
+        <source>Send registration</source>
+        <target>Regisztráció elküldése</target>
+      </segment>
+    </unit>
+    <unit id="registration.submit.waitlist">
+      <segment state="final">
+        <source>Join the waiting list</source>
+        <target>Feliratkozás a várólistára</target>
+      </segment>
+    </unit>
+    <unit id="result.saved.mail">
+      <segment state="final">
+        <source>Please open the link in the e-mail we have sent you. Your place is only confirmed after that.</source>
+        <target>Kérjük, nyissa meg az e-mailben küldött hivatkozást. Helye csak ezután végleges.</target>
+      </segment>
+    </unit>
+    <unit id="result.saved.noMail">
+      <segment state="final">
+        <source>This website does not send e-mails. The organiser confirms the registration.</source>
+        <target>Ez a webhely nem küld e-mailt. A regisztrációt a szervező erősíti meg.</target>
+      </segment>
+    </unit>
+    <unit id="result.confirmed.mail">
+      <segment state="final">
+        <source>We have sent you an e-mail with all details.</source>
+        <target>Minden adatot elküldtünk Önnek e-mailben.</target>
+      </segment>
+    </unit>
+    <unit id="result.confirmed.noMail">
+      <segment state="final">
+        <source>This website does not send e-mails. Here are the details of your registration.</source>
+        <target>Ez a webhely nem küld e-mailt. Regisztrációjának adatai itt láthatók.</target>
+      </segment>
+    </unit>
+    <unit id="summary.event">
+      <segment state="final">
+        <source>Event</source>
+        <target>Rendezvény</target>
+      </segment>
+    </unit>
+    <unit id="summary.name">
+      <segment state="final">
+        <source>Name</source>
+        <target>Név</target>
+      </segment>
+    </unit>
+    <unit id="summary.state">
+      <segment state="final">
+        <source>Status</source>
+        <target>Állapot</target>
+      </segment>
+    </unit>
+    <unit id="state.confirmed">
+      <segment state="final">
+        <source>Confirmed</source>
+        <target>Megerősítve</target>
+      </segment>
+    </unit>
+    <unit id="state.unconfirmed">
+      <segment state="final">
+        <source>Not confirmed yet</source>
+        <target>Még nincs megerősítve</target>
+      </segment>
+    </unit>
+    <unit id="state.waitlist">
+      <segment state="final">
+        <source>Waiting list</source>
+        <target>Várólista</target>
+      </segment>
+    </unit>
+    <unit id="cancel">
+      <segment state="final">
+        <source>Cancel registration</source>
+        <target>Regisztráció lemondása</target>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.heading">
+      <segment state="final">
+        <source>Confirm your registration?</source>
+        <target>Megerősíti a regisztrációt?</target>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.text">
+      <segment state="final">
+        <source>One click confirms your registration for “{title}”.</source>
+        <target>Egy kattintással megerősíti a regisztrációját: „{title}”.</target>
+      </segment>
+    </unit>
+    <unit id="verify.confirm.submit">
+      <segment state="final">
+        <source>Confirm registration</source>
+        <target>Regisztráció megerősítése</target>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.heading">
+      <segment state="final">
+        <source>Cancel your registration?</source>
+        <target>Lemondja a regisztrációt?</target>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.text">
+      <segment state="final">
+        <source>Your place for “{title}” will be given to someone else. You cannot undo this step.</source>
+        <target>„{title}”: a helyét másnak adjuk. Ez a lépés nem vonható vissza.</target>
+      </segment>
+    </unit>
+    <unit id="verify.cancel.submit">
+      <segment state="final">
+        <source>Cancel registration</source>
+        <target>Regisztráció lemondása</target>
+      </segment>
+    </unit>
+    <unit id="registrations.count">
+      <segment state="final">
+        <source>{count, plural, =0 {No registrations} one {# registration} other {# registrations}}</source>
+        <target>{count, plural, =0 {Nincs regisztráció} other {# regisztráció}}</target>
+      </segment>
+    </unit>
+    <unit id="registrations.empty">
+      <segment state="final">
+        <source>You have not registered for an event yet.</source>
+        <target>Még nem regisztrált egyetlen rendezvényre sem.</target>
+      </segment>
+    </unit>
+    <unit id="registrations.event">
+      <segment state="final">
+        <source>Open event</source>
+        <target>Rendezvény megnyitása</target>
+      </segment>
+    </unit>
+    <unit id="registrations.back">
+      <segment state="final">
+        <source>All my registrations</source>
+        <target>Összes regisztrációm</target>
+      </segment>
+    </unit>
+    <unit id="mail.greeting">
+      <segment state="final">
+        <source>Hello {firstname} {lastname},</source>
+        <target>Tisztelt {lastname} {firstname}!</target>
+      </segment>
+    </unit>
+    <unit id="mail.regards">
+      <segment state="final">
+        <source>Kind regards</source>
+        <target>Üdvözlettel</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirm.text">
+      <segment state="final">
+        <source>Please confirm your registration by {until, date,MMMM d, y, h:mm a}. After that it expires.</source>
+        <target>Kérjük, erősítse meg a regisztrációját eddig: {until, date,y. MMMM d. H:mm}. Ezután érvényét veszti.</target>
+      </segment>
+    </unit>
+    <unit id="mail.cancel.text">
+      <segment state="final">
+        <source>If you cannot attend:</source>
+        <target>Ha nem tud részt venni:</target>
+      </segment>
+    </unit>
+    <unit id="mail.new.subject">
+      <segment state="final">
+        <source>Please confirm your registration: {title}</source>
+        <target>Kérjük, erősítse meg regisztrációját: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.new.text">
+      <segment state="final">
+        <source>We have received your registration.</source>
+        <target>Megkaptuk a regisztrációját.</target>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistNew.subject">
+      <segment state="final">
+        <source>Please confirm your place on the waiting list: {title}</source>
+        <target>Kérjük, erősítse meg várólistás helyét: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistNew.text">
+      <segment state="final">
+        <source>The event is fully booked. We have put you on the waiting list.</source>
+        <target>A rendezvény betelt. Felvettük Önt a várólistára.</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirmed.subject">
+      <segment state="final">
+        <source>Your registration is confirmed: {title}</source>
+        <target>Regisztrációja megerősítve: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.confirmed.text">
+      <segment state="final">
+        <source>Your registration is confirmed. We look forward to seeing you.</source>
+        <target>Regisztrációját megerősítettük. Várjuk szeretettel.</target>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistConfirmed.subject">
+      <segment state="final">
+        <source>You are on the waiting list: {title}</source>
+        <target>Ön a várólistán van: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.waitlistConfirmed.text">
+      <segment state="final">
+        <source>Your place on the waiting list is confirmed. We will write to you as soon as a place is free.</source>
+        <target>Várólistás helyét megerősítettük. Amint felszabadul egy hely, írunk Önnek.</target>
+      </segment>
+    </unit>
+    <unit id="mail.cancelled.subject">
+      <segment state="final">
+        <source>Your registration is cancelled: {title}</source>
+        <target>Regisztrációját töröltük: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.cancelled.text">
+      <segment state="final">
+        <source>We have cancelled your registration as you asked.</source>
+        <target>Kérésének megfelelően töröltük a regisztrációját.</target>
+      </segment>
+    </unit>
+    <unit id="mail.moveUp.subject">
+      <segment state="final">
+        <source>A place is free for you: {title}</source>
+        <target>Felszabadult egy hely Önnek: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.moveUp.text">
+      <segment state="final">
+        <source>You have moved up from the waiting list and now have a place.</source>
+        <target>Ön előrelépett a várólistáról, és most már van helye.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.new.subject">
+      <segment state="final">
+        <source>New registration, not confirmed yet: {title}</source>
+        <target>Új regisztráció, még nincs megerősítve: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.new.text">
+      <segment state="final">
+        <source>Someone has registered. The registration still has to be confirmed.</source>
+        <target>Új regisztráció érkezett. Még meg kell erősíteni.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistNew.subject">
+      <segment state="final">
+        <source>New entry on the waiting list, not confirmed yet: {title}</source>
+        <target>Új jelentkező a várólistán, még nincs megerősítve: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistNew.text">
+      <segment state="final">
+        <source>Someone has joined the waiting list. The entry still has to be confirmed.</source>
+        <target>Új jelentkező van a várólistán. Még meg kell erősíteni.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.confirmed.subject">
+      <segment state="final">
+        <source>Registration confirmed: {title}</source>
+        <target>Regisztráció megerősítve: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.confirmed.text">
+      <segment state="final">
+        <source>A registration was confirmed.</source>
+        <target>Egy regisztrációt megerősítettek.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistConfirmed.subject">
+      <segment state="final">
+        <source>Waiting list entry confirmed: {title}</source>
+        <target>Várólistás jelentkezés megerősítve: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.waitlistConfirmed.text">
+      <segment state="final">
+        <source>An entry on the waiting list was confirmed.</source>
+        <target>Egy várólistás jelentkezést megerősítettek.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.cancelled.subject">
+      <segment state="final">
+        <source>Registration cancelled: {title}</source>
+        <target>Regisztráció lemondva: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.cancelled.text">
+      <segment state="final">
+        <source>A registration was cancelled.</source>
+        <target>Egy regisztrációt lemondtak.</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.moveUp.subject">
+      <segment state="final">
+        <source>Moved up from the waiting list: {title}</source>
+        <target>Előrelépett a várólistáról: {title}</target>
+      </segment>
+    </unit>
+    <unit id="mail.admin.moveUp.text">
+      <segment state="final">
+        <source>A registration has moved up from the waiting list.</source>
+        <target>Egy regisztráció előrelépett a várólistáról.</target>
+      </segment>
+    </unit>
+    <unit id="field.firstname">
+      <segment state="final">
+        <source>First name</source>
+        <target>Keresztnév</target>
+      </segment>
+    </unit>
+    <unit id="field.lastname">
+      <segment state="final">
+        <source>Last name</source>
+        <target>Vezetéknév</target>
+      </segment>
+    </unit>
+    <unit id="field.email">
+      <segment state="final">
+        <source>E-mail</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="field.company">
+      <segment state="final">
+        <source>Organisation</source>
+        <target>Szervezet</target>
+      </segment>
+    </unit>
+    <unit id="field.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titulus</target>
+      </segment>
+    </unit>
+    <unit id="field.gender">
+      <segment state="final">
+        <source>Salutation</source>
+        <target>Megszólítás</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.notset">
+      <segment state="final">
+        <source>Not specified</source>
+        <target>Nincs megadva</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.female">
+      <segment state="final">
+        <source>Ms</source>
+        <target>Hölgy</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.male">
+      <segment state="final">
+        <source>Mr</source>
+        <target>Úr</target>
+      </segment>
+    </unit>
+    <unit id="field.gender.various">
+      <segment state="final">
+        <source>Mx</source>
+        <target>Egyéb</target>
+      </segment>
+    </unit>
+    <unit id="field.address">
+      <segment state="final">
+        <source>Address</source>
+        <target>Cím</target>
+      </segment>
+    </unit>
+    <unit id="field.zip">
+      <segment state="final">
+        <source>Postcode</source>
+        <target>Irányítószám</target>
+      </segment>
+    </unit>
+    <unit id="field.city">
+      <segment state="final">
+        <source>City</source>
+        <target>Város</target>
+      </segment>
+    </unit>
+    <unit id="field.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>Ország</target>
+      </segment>
+    </unit>
+    <unit id="field.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="field.dateOfBirth">
+      <segment state="final">
+        <source>Date of birth</source>
+        <target>Születési dátum</target>
+      </segment>
+    </unit>
+    <unit id="field.notes">
+      <segment state="final">
+        <source>Message to the organiser</source>
+        <target>Üzenet a szervezőnek</target>
+      </segment>
+    </unit>
+    <unit id="field.paymentmethod">
+      <segment state="final">
+        <source>Payment method</source>
+        <target>Fizetési mód</target>
+      </segment>
+    </unit>
+    <unit id="error.1221560910">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Kérjük, töltse ki ezt a mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="error.1221560718">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Kérjük, töltse ki ezt a mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="error.1347992400">
+      <segment state="final">
+        <source>Please choose an option.</source>
+        <target>Kérjük, válasszon egy lehetőséget.</target>
+      </segment>
+    </unit>
+    <unit id="error.1347992453">
+      <segment state="final">
+        <source>Please choose an option.</source>
+        <target>Kérjük, válasszon egy lehetőséget.</target>
+      </segment>
+    </unit>
+    <unit id="error.1221559976">
+      <segment state="final">
+        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <target>Kérjük, érvényes e-mail-címet adjon meg, például: name@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="error.1773493263">
+      <segment state="final">
+        <source>This text is too long.</source>
+        <target>Ez a szöveg túl hosszú.</target>
+      </segment>
+    </unit>
+    <unit id="error.1727776820">
+      <segment state="final">
+        <source>This ticket is not available.</source>
+        <target>Ez a jegy nem elérhető.</target>
+      </segment>
+    </unit>
+    <unit id="error.1578855253">
+      <segment state="final">
+        <source>The form was classified as spam. Please try again.</source>
+        <target>Az űrlapot kéretlen tartalomnak minősítettük. Kérjük, próbálja meg újra.</target>
+      </segment>
+    </unit>
+    <unit id="error.1631943016">
+      <segment state="final">
+        <source>Please solve the captcha.</source>
+        <target>Kérjük, oldja meg a captchát.</target>
+      </segment>
+    </unit>
+    <unit id="error.1631940277">
+      <segment state="final">
+        <source>Please solve the captcha.</source>
+        <target>Kérjük, oldja meg a captchát.</target>
+      </segment>
+    </unit>
+    <unit id="registrationResult.title.successful">
+      <segment state="final">
+        <source>Registration received</source>
+        <target>Regisztráció beérkezett</target>
+      </segment>
+    </unit>
+    <unit id="registrationWaitlistResult.title.successful">
+      <segment state="final">
+        <source>You are on the waiting list</source>
+        <target>Ön a várólistán van</target>
+      </segment>
+    </unit>
+    <unit id="registrationResult.title.failed">
+      <segment state="final">
+        <source>Registration not possible</source>
+        <target>A regisztráció nem lehetséges</target>
+      </segment>
+    </unit>
+    <unit id="confirmRegistration.title.successful">
+      <segment state="final">
+        <source>Registration confirmed</source>
+        <target>Regisztráció megerősítve</target>
+      </segment>
+    </unit>
+    <unit id="confirmRegistrationWaitlist.title.successful">
+      <segment state="final">
+        <source>You are on the waiting list</source>
+        <target>Ön a várólistán van</target>
+      </segment>
+    </unit>
+    <unit id="confirmRegistration.title.failed">
+      <segment state="final">
+        <source>Registration not confirmed</source>
+        <target>A regisztráció nincs megerősítve</target>
+      </segment>
+    </unit>
+    <unit id="cancelRegistration.title.successful">
+      <segment state="final">
+        <source>Registration cancelled</source>
+        <target>Regisztráció lemondva</target>
+      </segment>
+    </unit>
+    <unit id="cancelRegistration.title.failed">
+      <segment state="final">
+        <source>Registration not cancelled</source>
+        <target>A regisztrációt nem töröltük</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationsuccessful">
+      <segment state="final">
+        <source>We have received your registration.</source>
+        <target>Megkaptuk a regisztrációját.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationwaitlistsuccessful">
+      <segment state="final">
+        <source>We have put you on the waiting list.</source>
+        <target>Felvettük Önt a várólistára.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationsuccessfulwrongeventhmac">
+      <segment state="final">
+        <source>This link is not valid.</source>
+        <target>Ez a hivatkozás érvénytelen.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedeventexpired">
+      <segment state="final">
+        <source>The event has already started.</source>
+        <target>A rendezvény már elkezdődött.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedeventended">
+      <segment state="final">
+        <source>The event is over.</source>
+        <target>A rendezvény véget ért.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfaileddeadlineexpired">
+      <segment state="final">
+        <source>The registration deadline has passed.</source>
+        <target>A regisztrációs határidő lejárt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailednotenabled">
+      <segment state="final">
+        <source>This event takes no registrations.</source>
+        <target>Erre a rendezvényre nem lehet regisztrálni.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedmaxparticipants">
+      <segment state="final">
+        <source>The event is fully booked.</source>
+        <target>A rendezvény betelt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailednotenoughfreeplaces">
+      <segment state="final">
+        <source>There are fewer places left than you asked for.</source>
+        <target>Kevesebb szabad hely van, mint ahány főt regisztrálna.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedmaxamountregistrationsexceeded">
+      <segment state="final">
+        <source>You cannot register that many people at once.</source>
+        <target>Egyszerre ennyi főt nem regisztrálhat.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.registrationfailedemailnotunique">
+      <segment state="final">
+        <source>This e-mail address is already registered for the event.</source>
+        <target>Ezzel az e-mail-címmel már regisztráltak a rendezvényre.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_successful">
+      <segment state="final">
+        <source>Your place is confirmed.</source>
+        <target>Helyét megerősítettük.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_waitlist_successful">
+      <segment state="final">
+        <source>Your place on the waiting list is confirmed.</source>
+        <target>Várólistás helyét megerősítettük.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_wrong_hmac">
+      <segment state="final">
+        <source>This link is not valid.</source>
+        <target>Ez a hivatkozás érvénytelen.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_registration_not_found">
+      <segment state="final">
+        <source>We cannot find this registration.</source>
+        <target>Nem találjuk ezt a regisztrációt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_registration_event_not_found">
+      <segment state="final">
+        <source>We cannot find the event.</source>
+        <target>Nem találjuk a rendezvényt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_confirmation_until_expired">
+      <segment state="final">
+        <source>The confirmation link has expired. Please register again.</source>
+        <target>A megerősítő hivatkozás lejárt. Kérjük, regisztráljon újra.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.confirmation_failed_already_confirmed">
+      <segment state="final">
+        <source>This registration is already confirmed.</source>
+        <target>Ezt a regisztrációt már megerősítették.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_successful">
+      <segment state="final">
+        <source>We have cancelled your registration.</source>
+        <target>Töröltük a regisztrációját.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_wrong_hmac">
+      <segment state="final">
+        <source>This link is not valid.</source>
+        <target>Ez a hivatkozás érvénytelen.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_event_not_found">
+      <segment state="final">
+        <source>We cannot find the event.</source>
+        <target>Nem találjuk a rendezvényt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_registration_not_found_or_cancelled">
+      <segment state="final">
+        <source>We cannot find this registration. It may already be cancelled.</source>
+        <target>Nem találjuk ezt a regisztrációt. Lehet, hogy már lemondták.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_cancel_disabled">
+      <segment state="final">
+        <source>You cannot cancel this event online. Please contact the organiser.</source>
+        <target>Ezt a rendezvényt nem lehet online lemondani. Kérjük, forduljon a szervezőhöz.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_deadline_expired">
+      <segment state="final">
+        <source>The deadline for cancelling has passed.</source>
+        <target>A lemondási határidő lejárt.</target>
+      </segment>
+    </unit>
+    <unit id="event.message.cancel_failed_event_started">
+      <segment state="final">
+        <source>The event has already started.</source>
+        <target>A rendezvény már elkezdődött.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

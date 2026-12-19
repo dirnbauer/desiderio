@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="mail" type="string" description="Key of the mail in events.xlf: mail.admin.<mail>.text" />
+<f:argument name="event" type="object" />
+<f:argument name="registration" type="object" />
+<f:variable name="l" value="{registration.language}" />
+<p><f:translate domain="desiderio.events" key="mail.admin.{mail}.text" languageKey="{l}" /></p>
+<f:render partial="Notification/Facts" arguments="{event: event, registration: registration}" />
+<table role="presentation" cellpadding="6" cellspacing="0" border="0">
+    <f:for each="{0: 'company', 1: 'address', 2: 'zip', 3: 'city', 4: 'country', 5: 'email', 6: 'phone', 7: 'notes'}" as="property">
+        <f:if condition="{registration.{property}}"><tr><td valign="top"><f:translate domain="desiderio.events" key="field.{property}" languageKey="{l}" /></td><td>{registration.{property}}</td></tr></f:if>
+    </f:for>
+</table>
+<f:render partial="Notification/RegistrationFields" arguments="{registration: registration}" />
+</html>

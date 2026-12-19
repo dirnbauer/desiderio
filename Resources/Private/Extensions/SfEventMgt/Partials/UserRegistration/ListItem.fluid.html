@@ -1,0 +1,28 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="registration" type="object" />
+<f:argument name="settings" type="array" />
+<f:switch expression="{settings.listHeadingLevel}">
+    <f:case value="3"><f:variable name="headingTag" value="h3" /></f:case>
+    <f:case value="4"><f:variable name="headingTag" value="h4" /></f:case>
+    <f:defaultCase><f:variable name="headingTag" value="h2" /></f:defaultCase>
+</f:switch>
+<f:variable name="event" value="{registration.event}" />
+<d:molecule.card tag="li">
+    <d:molecule.cardContent class="grid gap-4 space-y-0! md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div class="flex min-w-0 flex-col gap-2">
+            <div class="flex flex-wrap gap-1.5"><f:render partial="Registration/State" arguments="{registration: registration}" /></div>
+            <d:atom.typography tag="{headingTag}" variant="h4" class="text-lg leading-snug">
+                <d:atom.link variant="title" href="{f:uri.action(action: 'detail', controller: 'UserRegistration', pluginName: 'Piuserreg', arguments: {registration: registration})}">{event.title}</d:atom.link>
+            </d:atom.typography>
+            <p class="text-sm text-muted-foreground">
+                <f:render partial="Event/DateRange" arguments="{event: event}" /><f:if condition="{event.location}"> · {event.location.city}</f:if> · {registration.firstname} {registration.lastname}
+            </p>
+        </div>
+        <f:render partial="UserRegistration/Actions" arguments="{registration: registration, event: event, settings: settings}" />
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

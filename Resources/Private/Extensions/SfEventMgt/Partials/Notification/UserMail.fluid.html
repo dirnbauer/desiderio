@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="mail" type="string" description="Key of the mail in events.xlf: mail.<mail>.text" />
+<f:argument name="event" type="object" />
+<f:argument name="registration" type="object" />
+<f:argument name="settings" type="array" />
+<f:argument name="hmac" type="string" optional="{true}" default="" />
+<f:argument name="confirmAction" type="string" optional="{true}" default="" description="Adds the confirmation link" />
+<f:argument name="cancelAction" type="string" optional="{true}" default="" description="Adds the cancellation link, when the event allows it" />
+<f:comment>One frame for every mail to a visitor, in the language of the registration.</f:comment>
+<f:variable name="l" value="{registration.language}" />
+<p><f:translate domain="desiderio.events" key="mail.greeting" languageKey="{l}" arguments="{firstname: registration.firstname, lastname: registration.lastname}" /></p>
+<p><f:translate domain="desiderio.events" key="mail.{mail}.text" languageKey="{l}" /></p>
+<f:render partial="Notification/Facts" arguments="{event: event, registration: registration}" />
+<f:if condition="{confirmAction}">
+    <f:variable name="confirmUrl" value="{f:uri.action(action: confirmAction, arguments: {reguid: registration.uid, hmac: hmac}, absolute: 1, controller: 'Event', extensionName: 'SfEventMgt', pluginName: 'Pieventregistration', pageUid: settings.registrationPid)}" />
+    <p><f:translate domain="desiderio.events" key="mail.confirm.text" languageKey="{l}" arguments="{until: registration.confirmationUntil}" /></p>
+    <p><a href="{confirmUrl}"><strong><f:translate domain="desiderio.events" key="verify.confirm.submit" languageKey="{l}" /></strong></a></p>
+</f:if>
+<f:if condition="{cancelAction} && {event.cancellationPossible}">
+    <f:variable name="cancelUrl" value="{f:uri.action(action: cancelAction, arguments: {reguid: registration.uid, hmac: hmac}, absolute: 1, controller: 'Event', extensionName: 'SfEventMgt', pluginName: 'Pieventregistration', pageUid: settings.registrationPid)}" />
+    <p><f:translate domain="desiderio.events" key="mail.cancel.text" languageKey="{l}" /> <a href="{cancelUrl}"><f:translate domain="desiderio.events" key="cancel" languageKey="{l}" /></a></p>
+</f:if>
+<p><f:translate domain="desiderio.events" key="mail.regards" languageKey="{l}" /></p>
+<f:if condition="{settings.notification.senderSignature}">
+    <f:then><f:format.html>{settings.notification.senderSignature}</f:format.html></f:then>
+    <f:else><p>{f:if(condition: event.organisator, then: event.organisator.name, else: settings.notification.senderName)}</p></f:else>
+</f:if>
+</html>

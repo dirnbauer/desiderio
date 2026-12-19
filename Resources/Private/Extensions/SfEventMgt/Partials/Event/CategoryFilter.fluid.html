@@ -1,0 +1,45 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="categories" type="mixed" optional="{true}" />
+<f:argument name="selected" type="mixed" optional="{true}" />
+<f:comment>
+    Filter links, one row per parent category: they work without JavaScript
+    and each result has its own address. The plugin needs the category mode
+    "and"; with an empty mode EXT:sf_event_mgt ignores categories.
+</f:comment>
+<f:variable name="groups" value="{dv:event.categoryGroups(categories: categories, selected: selected)}" />
+<f:if condition="{groups}">
+    <nav class="grid gap-x-4 gap-y-5 md:grid-cols-[auto_1fr] md:gap-y-3" aria-label="{f:translate(domain: 'desiderio.events', key: 'filter.aria')}">
+        <f:for each="{groups}" as="group">
+            <div class="grid gap-2 md:col-span-2 md:grid-cols-subgrid">
+                <span id="event-filter-{group.uid}" class="text-sm font-medium md:pt-1.5">{group.title}</span>
+                <ul role="list" class="flex flex-wrap gap-1.5" aria-labelledby="event-filter-{group.uid}">
+                    <li>
+                        <f:render section="Choice" arguments="{title: '{f:translate(domain: \'desiderio.events\', key: \'filter.all\')}', categories: group.reset, active: '{f:if(condition: group.active, then: 0, else: 1)}'}" />
+                    </li>
+                    <f:for each="{group.options}" as="option">
+                        <li>
+                            <f:render section="Choice" arguments="{title: option.title, categories: option.categories, active: option.active}" />
+                        </li>
+                    </f:for>
+                </ul>
+            </div>
+        </f:for>
+    </nav>
+</f:if>
+
+<f:section name="Choice">
+    <f:if condition="{categories}">
+        <f:then><f:variable name="href" value="{f:uri.action(action: 'list', controller: 'Event', arguments: {overwriteDemand: {category: categories}})}" /></f:then>
+        <f:else><f:variable name="href" value="{f:uri.action(action: 'list', controller: 'Event')}" /></f:else>
+    </f:if>
+    <f:if condition="{active}">
+        <f:then><d:atom.button href="{href}" variant="default" size="sm" attributes="{rel: 'nofollow', aria-current: 'true'}">{title}</d:atom.button></f:then>
+        <f:else><d:atom.button href="{href}" variant="outline" size="sm" attributes="{rel: 'nofollow'}">{title}</d:atom.button></f:else>
+    </f:if>
+</f:section>
+</html>

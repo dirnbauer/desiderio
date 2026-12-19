@@ -35,7 +35,13 @@
         "apache-solr-for-typo3/solr": "Optional. Drives the shadcn-styled Solr search templates. Thank you to dkd Internet Service GmbH and the TYPO3-Solr team.",
         "t3g/blog": "Optional. Drives the shadcn-styled t3g/blog overrides shipped under webconsulting/desiderio-blog. Thank you, TYPO3 GmbH.",
         "typo3/cms-felogin": "Optional. Drives the login area: sign-in form, password recovery and protected member pages.",
-        "netresearch/nr-llm": "Optional. Netresearch's AI foundation for TYPO3 \u2014 the shared LLM provider layer behind the agentic features shown in the styleguide, alongside nr-mcp-agent, nr-vault and t3-cowriter. Thank you, Netresearch DTT GmbH."
+        "derhansen/sf_event_mgt": "Optional. Drives the event templates under webconsulting/desiderio-events: list, calendar, search, registration. Thank you, Torben Hansen.",
+        "derhansen/sf-event-mgt-contentelements": "Optional. Content elements inside an event, used for travel, hotels and food. Thank you, Torben Hansen.",
+        "featdd/dpn-glossary": "Optional. Drives the glossary templates under webconsulting/desiderio-glossary. Thank you, Daniel Dorndorf.",
+        "in2code/femanager": "Optional. Drives registration, profile and directory under webconsulting/desiderio-members. Thank you, in2code.",
+        "itx/jobapplications": "Optional. Drives the job templates under webconsulting/desiderio-jobs. Thank you, it.x informationssysteme gmbh.",
+        "leuchtfeuer/secure-downloads": "Optional. Protects files for members, see the documentation. Thank you, Leuchtfeuer Digital Marketing.",
+        "netresearch/nr-llm": "Optional. The AI foundation for TYPO3 by Sebastian Mendel (Lufox) \u2014 the shared LLM provider layer behind the agentic features shown in the styleguide, alongside nr-mcp-agent, nr-vault and t3-cowriter. Thank you, Sebastian Mendel (Lufox)."
     },
     "autoload": {
         "psr-4": {

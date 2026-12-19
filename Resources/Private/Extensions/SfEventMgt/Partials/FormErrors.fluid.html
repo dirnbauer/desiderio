@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="field" type="string" />
+<f:argument name="id" type="string" optional="{true}" default="" description="The field points to this id with aria-describedby" />
+<f:comment>Known errors by their code, in the language of the page; any other error as the extension words it.</f:comment>
+<f:form.validationResults for="{field}">
+    <f:if condition="{validationResults.flattenedErrors}">
+        <f:variable name="errorClass"><d:atom.controlClass slot="fieldError" /></f:variable>
+        <div id="{id}" class="{errorClass -> f:format.trim()}" role="alert">
+            <f:for each="{validationResults.flattenedErrors}" as="errors">
+                <f:for each="{errors}" as="error"><p><f:translate domain="desiderio.events" key="error.{error.code}" default="{error}" /></p></f:for>
+            </f:for>
+        </div>
+    </f:if>
+</f:form.validationResults>
+</html>

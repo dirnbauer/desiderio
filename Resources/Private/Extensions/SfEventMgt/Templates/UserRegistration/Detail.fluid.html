@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default" />
+<f:section name="main">
+    <f:page.title>{registration.event.title}</f:page.title>
+    <d:layout.stack gap="lg" class="max-w-3xl">
+        <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{registration.event.title}</d:atom.typography>
+        <f:render partial="Registration/Summary" arguments="{event: registration.event, registration: registration}" />
+        <f:render partial="UserRegistration/Actions" arguments="{registration: registration, event: registration.event, settings: settings}" />
+        <p><d:atom.link variant="action" href="{f:uri.action(action: 'list', controller: 'UserRegistration', pluginName: 'Piuserreg')}">
+            <span aria-hidden="true"><d:atom.icon name="arrow-left" size="xs" /></span>
+            <span><f:translate domain="desiderio.events" key="registrations.back" /></span>
+        </d:atom.link></p>
+    </d:layout.stack>
+</f:section>
+</html>

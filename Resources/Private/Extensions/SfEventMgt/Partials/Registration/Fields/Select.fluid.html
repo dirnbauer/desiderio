@@ -1,0 +1,32 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="field" type="object" />
+<f:argument name="settings" type="array" />
+<f:variable name="required" value="{e:registration.isRequiredField(settings: settings, registrationField: field, then: 1, else: 0)}" />
+<f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(registrationField: field, class: \'1\')}', then: 1, else: 0)}" />
+<f:variable name="errorId" value="event-field-{field.uid}-error" />
+<f:variable name="aria" value="{}" />
+<f:if condition="{invalid}"><f:variable name="aria" value="{invalid: 'true', describedby: '{errorId}'}" /></f:if>
+
+<f:variable name="selectClass"><d:atom.controlClass slot="selectNative" /></f:variable>
+<f:variable name="selectIconClass"><d:atom.controlClass slot="selectIcon" /></f:variable>
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="event-field-{field.uid}" mandatory="{required}">{field.title}</d:molecule.fieldLabel>
+    <d:molecule.selectNative>
+        <f:form.select id="event-field-{field.uid}" property="fields.{field.uid}" required="{required}" aria="{aria}" data-slot="native-select" class="{selectClass -> f:format.trim()}">
+            <f:for each="{field.settingsForOption}" as="option">
+                <f:if condition="{e:registration.field.prefillMultiValueField(registrationField: field, currentValue: option.value)}">
+                    <f:then><option value="{option.value}" selected>{option.label}</option></f:then>
+                    <f:else><option value="{option.value}">{option.label}</option></f:else>
+                </f:if>
+            </f:for>
+        </f:form.select>
+        <d:atom.icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
+    </d:molecule.selectNative>
+    <f:render partial="FormErrors" arguments="{field: 'registration.fields.{field.uid}', id: errorId}" />
+</d:molecule.field>
+</html>

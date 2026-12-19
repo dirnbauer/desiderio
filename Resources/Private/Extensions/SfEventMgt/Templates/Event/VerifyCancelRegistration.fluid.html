@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+    <f:if condition="{cancellationPossible}">
+        <f:then><f:render partial="Registration/Verify" arguments="{step: 'cancel', action: 'cancelRegistration', event: event, registration: registration, hmac: hmac, settings: settings}" /></f:then>
+        <f:else><f:render partial="Registration/Result" arguments="{titleKey: titleKey, messageKey: messageKey, failed: 1, event: event, registration: registration, settings: settings, step: 'cancelled'}" /></f:else>
+    </f:if>
+</f:section>
+</html>

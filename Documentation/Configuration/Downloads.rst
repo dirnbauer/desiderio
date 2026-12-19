@@ -55,3 +55,7 @@ TYPO3 sites often keep pages for a long time.
 
 A visitor who opens a protected link without a login is sent to the login page
 if the site handles the error 403 with ``RedirectLoginErrorHandler``.
+
+TYPO3 does not link to a page that the visitor may not open. Set
+``config.typolinkLinkAccessRestrictedPages = NONE`` where a public page should
+link to the member page: the click then leads to the login and back.

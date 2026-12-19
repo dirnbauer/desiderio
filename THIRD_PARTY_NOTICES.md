@@ -19,6 +19,7 @@ licence. Each notice travels with the package.
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
 | [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg` |
+| [European Civilization Atlas screenshots](#civilization-atlas) (10) | <https://atlas.webconsulting.at/>, map data of Statistik Austria and other public sources, map artwork usaciv by Andrej Karpathy | 19 December 2026 | CC BY 4.0, ODbL 1.0, MIT and others (see below) | `Resources/Public/Styleguide/Frontend/frontend-feature-civatlas-*.webp` |
 
 ## Generated material
 
@@ -48,8 +49,9 @@ measures it before it is mixed).
 
 `Resources/Public/Styleguide/Logos/Fictional/` holds 22 logos of invented brands, written as
 SVG for this package. `Frontend/`, `Backend/` and `Mcp/` are screenshots taken by webconsulting
-of its own TYPO3 installations; they show the user interfaces of TYPO3 and of the extensions
-installed there.
+of its own TYPO3 installations and products; they show the user interfaces of TYPO3 and of the
+extensions installed there. The European Civilization Atlas screenshots also show third-party
+map data, listed [below](#civilization-atlas).
 
 ### Terms of the services, as published
 
@@ -481,3 +483,26 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+<a id="civilization-atlas"></a>
+
+## European Civilization Atlas screenshots
+
+- Source: screenshots of <https://atlas.webconsulting.at/> taken on 19 December 2026 by
+  `Build/Scripts/capture-feature-screenshots.mjs` with
+  `Build/Data/feature-screenshots.software-civilization-atlas.json`: the start page, the Austrian
+  atlas and its data dossier. The EU map is not shown: its boundaries (© EuroGeographics, through
+  Eurostat GISCO) are licensed for non-commercial use only.
+- Used in: `Classes/Data/Showcase/Software/CivilizationAtlas.php` (`/software/civilization-atlas`),
+  which repeats these credits on the page.
+- Datenquelle: Statistik Austria – data.statistik.gv.at, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Changed: the Atlas aggregates the municipalities to hexagons.
+- Land cover: CORINE Land Cover 2018, Umweltbundesamt for the Copernicus Land Monitoring Service, CC BY 4.0.
+- Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space
+  GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- Rivers: BMLUK – data.gv.at, CC BY 4.0. Roads and railways: GIP.at, ÖVDAT, CC BY 4.0.
+- Resource sites: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
+  Lakes and neighbouring land: Natural Earth, public domain.
+- Country figures on the start page: Eurostat, reused with acknowledgement.
+- Map artwork and interface: usaciv © 2026 Andrej Karpathy, MIT licence
+  (<https://karpathy.ai/usaciv/>).

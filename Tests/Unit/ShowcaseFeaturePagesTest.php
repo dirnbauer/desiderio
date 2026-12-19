@@ -66,14 +66,14 @@ final class ShowcaseFeaturePagesTest extends TestCase
         }
     }
 
-    public function testTheSplitKeepsThe28FeaturesAndTheFourProducts(): void
+    public function testTheSplitKeepsThe28FeaturesAndTheFiveProducts(): void
     {
         self::assertCount(1 + 17, ShowcaseFeaturePages::websitePages());
         self::assertCount(1 + 11, ShowcaseFeaturePages::aiPages());
-        self::assertCount(1 + 4, ShowcaseFeaturePages::softwarePages());
+        self::assertCount(1 + 5, ShowcaseFeaturePages::softwarePages());
     }
 
-    public function testTheSoftwareHubShowsItsFourProductsInTwoColumns(): void
+    public function testTheSoftwareHubShowsItsFiveProductsInTwoColumns(): void
     {
         $teasers = array_values(array_filter(
             ShowcaseFeaturePages::softwarePages()[0]['content'],

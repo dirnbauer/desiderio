@@ -169,7 +169,7 @@ final class ShowcaseHubPages
             'items' => [
                 ['title' => 'Website tools', 'count' => sprintf('%d tools', count(ShowcaseFeaturePages::websitePages()) - 1), 'description' => 'Themes, editing, search, forms, login and paid access: the extensions this site runs.', 'link' => '{{page:features}}'],
                 ['title' => 'AI and agents', 'count' => sprintf('%d tools', count(ShowcaseFeaturePages::aiPages()) - 1), 'description' => 'AI for editors, skills with safety checks, and tools that open a site to outside agents.', 'link' => '{{page:ai}}'],
-                ['title' => 'Software', 'count' => sprintf('%d products', count(ShowcaseFeaturePages::softwarePages()) - 1), 'description' => 'T3 Ops, Ledger, MedAtlas Austria and CapexOne Plus, built by webconsulting.', 'link' => '{{page:software}}'],
+                ['title' => 'Software', 'count' => sprintf('%d products', count(ShowcaseFeaturePages::softwarePages()) - 1), 'description' => 'T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and the Civilization Atlas, built by webconsulting.', 'link' => '{{page:software}}'],
                 ['title' => 'Website templates', 'count' => '10 templates', 'description' => 'Ten complete websites for TYPO3 v14, free under the MIT licence and live in this lab.', 'link' => '{{page:templates}}'],
             ],
         ]);

@@ -1,0 +1,139 @@
+{
+    "_note": "European Civilization Atlas (Beta), the public site https://atlas.webconsulting.at (run with --base https://atlas.webconsulting.at). Only the Austrian atlas and pages without EU map geometry: the EU boundaries (EuroGeographics through GISCO) are licensed for non-commercial use only. The Austrian layers are Statistik Austria, CORINE Land Cover (Umweltbundesamt), Copernicus DEM, BMLUK rivers, GIP.at roads and railways, OpenStreetMap resources and Natural Earth; their credits are on the page. The notes panel is closed in every map shot.",
+    "shots": [
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2000,
+            "name": "frontend-feature-civatlas-city-view",
+            "url": "/at/?lang=en#city=60101",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 600 },
+                { "click": "text=Open city view", "wait": 3500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2000,
+            "name": "frontend-feature-civatlas-lens",
+            "url": "/at/?lang=en#lens=unemployment",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 600 },
+                { "evaluate": "window.dispatchEvent(new MouseEvent('mousemove', { clientX: 905, clientY: 20 }))", "wait": 1200 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2000,
+            "name": "frontend-feature-civatlas-advisors",
+            "url": "/at/?lang=en",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 600 },
+                { "click": "#btn-advisors", "wait": 2500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2500,
+            "name": "frontend-feature-civatlas-economy",
+            "url": "/at/?lang=en#advisor=economy",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 2500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2500,
+            "name": "frontend-feature-civatlas-wonders",
+            "url": "/at/?lang=en#advisor=culture",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 2500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 2500,
+            "name": "frontend-feature-civatlas-explorer",
+            "url": "/at/?lang=en#advisor=explorer",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 2500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 1500,
+            "name": "frontend-feature-civatlas-search",
+            "url": "/at/?lang=en",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 600 },
+                { "press": "/", "wait": 600 },
+                { "fill": ["input[placeholder='Search places']", "Hallstatt"], "wait": 1500 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "css": "#topbar{position:fixed!important}",
+            "settle": 1200,
+            "name": "frontend-feature-civatlas-share",
+            "url": "/at/?lang=en",
+            "steps": [
+                { "click": "[aria-label=\"Hide the notes\"]", "optional": true, "wait": 600 },
+                { "click": "#btn-share", "wait": 1000 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "settle": 1200,
+            "name": "frontend-feature-civatlas-portal",
+            "url": "/?lang=en",
+            "steps": [
+                { "evaluate": "(() => { const h = [...document.querySelectorAll('h2')].find((x) => /Country atlases/.test(x.textContent)); window.scrollTo({ left: 0, top: h.getBoundingClientRect().top + window.scrollY - 30, behavior: 'instant' }); })()", "wait": 800 }
+            ],
+            "clip": "viewport"
+        },
+        {
+            "kind": "frontend",
+            "viewport": "1440x900",
+            "colorScheme": "dark",
+            "settle": 1200,
+            "name": "frontend-feature-civatlas-dossier",
+            "url": "/at/data.html",
+            "steps": [
+                { "click": "button[data-lang='en']", "wait": 1200 }
+            ],
+            "clip": "viewport"
+        }
+    ]
+}

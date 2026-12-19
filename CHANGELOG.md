@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.42.3] — 2026-12-19
+
+### Added
+
+- The agentic skills hub shows eight writing skills and credits Mathias Bolt Lesniak's AI-assisted writing workflows. The hub counts 69 skills.
+
 ## [4.42.2] — 2026-12-18
 
 ### Changed

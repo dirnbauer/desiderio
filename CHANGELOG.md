@@ -6,6 +6,17 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.43.0] — 2026-12-19
+
+### Added
+
+- A fifth software product: `/software/civilization-atlas` presents the European Civilization Atlas (Beta), 29 strategy-game maps of Europe from official open data on atlas.webconsulting.at. Ten screenshots of the start page and the Austrian atlas, the Atlas in figures, the five yields, the Austrian atlas as an example, a beta note, the credits of every data source and a thank-you to Andrej Karpathy for usaciv. The Software hub and the "Everything in this lab" card count five products.
+- Technical features opens with a hero, explains in four cards why Content Blocks and typed Fluid components pay off and shows a whole element built from components.
+
+### Changed
+
+- The Software hub says the four apps run on Next.js and PostgreSQL and the Atlas is a static site.
+
 ## [4.42.3] — 2026-12-19
 
 ### Added

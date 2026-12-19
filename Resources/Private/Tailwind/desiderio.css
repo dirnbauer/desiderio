@@ -243,6 +243,29 @@
     line-height: 1.7;
   }
 
+  /* The text of a record (news, blog post, job, address, event): space between
+     blocks and visible list markers, which the reset takes away. */
+  .prose :where(* + :is(p, ul, ol, dl, pre, figure)):not(:where(.desiderio-section *, .not-prose, .not-prose *)) {
+    margin-block-start: 1em;
+  }
+
+  .prose :where(* + :is(h2, h3, h4, h5, h6)):not(:where(.desiderio-section *, .not-prose, .not-prose *)) {
+    margin-block-start: 1.75em;
+  }
+
+  .prose :where(ul, ol):not(:where([class], .desiderio-section *, .not-prose, .not-prose *)) {
+    padding-inline-start: 1.5em;
+    list-style: disc;
+  }
+
+  .prose :where(ol):not(:where([class], .desiderio-section *, .not-prose, .not-prose *)) {
+    list-style-type: decimal;
+  }
+
+  .prose :where(li + li):not(:where([class], .desiderio-section *, .not-prose, .not-prose *)) {
+    margin-block-start: 0.375em;
+  }
+
   /* Anchor styling is for running text only — shadcn buttons render as <a>
      too and must keep their own contract (no underline, no color repaint).
      .not-prose is the generic escape hatch for embedded UI. */

@@ -1,0 +1,16 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="posting" type="object" />
+
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.job', text: posting.jobDescription}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.tasks', text: posting.roleDescription}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.profile', text: posting.skillRequirements}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.benefits', text: posting.benefits}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.documents', text: posting.requiredDocuments}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.company', text: posting.companyDescription}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.information', text: posting.companyInformation}" />
+
+</html>

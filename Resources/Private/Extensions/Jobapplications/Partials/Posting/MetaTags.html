@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="posting" type="object" />
+
+<f:variable name="metaDescription"><f:format.htmlentitiesDecode>{posting.jobDescription -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, respectWordBoundaries: '1')}</f:format.htmlentitiesDecode></f:variable>
+<f:page.meta property="og:title" replace="{true}">{posting.title}</f:page.meta>
+<f:page.meta property="og:url" replace="{true}">{f:uri.action(action: 'show', arguments: {posting: posting}, absolute: 1)}</f:page.meta>
+<f:if condition="{metaDescription}">
+    <f:page.meta property="twitter:description" replace="{true}">{metaDescription}</f:page.meta>
+    <f:page.meta property="description" replace="{true}">{metaDescription}</f:page.meta>
+    <f:page.meta property="og:description" replace="{true}">{metaDescription}</f:page.meta>
+</f:if>
+<f:if condition="{posting.detailViewImage}">
+    <f:page.meta property="og:image" replace="{true}">{f:uri.image(image: posting.detailViewImage, maxWidth: 1200, absolute: 1)}</f:page.meta>
+</f:if>
+</html>

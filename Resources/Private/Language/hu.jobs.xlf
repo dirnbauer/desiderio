@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="desiderio-jobs">
+    <unit id="field.employer">
+      <segment state="final">
+        <source>Employer</source>
+        <target>Munkáltató</target>
+      </segment>
+    </unit>
+    <unit id="field.employer.description">
+      <segment state="final">
+        <source>For job boards with several companies. Shown with the job and used in its structured data. Empty: the company name from the extension's settings.</source>
+        <target>Több céget tartalmazó állásportálokhoz. Az állásnál jelenik meg, és a strukturált adatokba is bekerül. Ha üres: a bővítmény beállításaiban megadott cégnév.</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite">
+      <segment state="final">
+        <source>Employer's website</source>
+        <target>A munkáltató webhelye</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite.description">
+      <segment state="final">
+        <source>Full address, for example https://www.example.org. Linked on the job's page.</source>
+        <target>Teljes cím, például https://www.example.org. Az állás oldalán hivatkozásként jelenik meg.</target>
+      </segment>
+    </unit>
+    <unit id="list.heading">
+      <segment state="final">
+        <source>Open positions</source>
+        <target>Nyitott pozíciók</target>
+      </segment>
+    </unit>
+    <unit id="list.range">
+      <segment state="final">
+        <source>Positions {first} to {last}, page {page} of {pages}</source>
+        <target>{first}–{last}. pozíció, {page}. oldal, összesen {pages}</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One position} other {# positions}}</source>
+        <target>{count, plural, one {Egy pozíció} other {# pozíció}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>There are no open positions at the moment.</source>
+        <target>Jelenleg nincs nyitott pozíció.</target>
+      </segment>
+    </unit>
+    <unit id="list.noMatch">
+      <segment state="final">
+        <source>No position matches these filters.</source>
+        <target>Ezekkel a szűrőkkel nincs találat.</target>
+      </segment>
+    </unit>
+    <unit id="filter.heading">
+      <segment state="final">
+        <source>Filter positions</source>
+        <target>Pozíciók szűrése</target>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment state="final">
+        <source>All</source>
+        <target>Összes</target>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment state="final">
+        <source>Show positions</source>
+        <target>Pozíciók megjelenítése</target>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment state="final">
+        <source>Reset filters</source>
+        <target>Szűrők törlése</target>
+      </segment>
+    </unit>
+    <unit id="job.division">
+      <segment state="final">
+        <source>Department</source>
+        <target>Részleg</target>
+      </segment>
+    </unit>
+    <unit id="job.careerLevel">
+      <segment state="final">
+        <source>Career level</source>
+        <target>Karrierszint</target>
+      </segment>
+    </unit>
+    <unit id="job.employmentType">
+      <segment state="final">
+        <source>Working time</source>
+        <target>Munkaidő</target>
+      </segment>
+    </unit>
+    <unit id="job.terms">
+      <segment state="final">
+        <source>Contract and start</source>
+        <target>Szerződés és kezdés</target>
+      </segment>
+    </unit>
+    <unit id="job.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Helyszín</target>
+      </segment>
+    </unit>
+    <unit id="job.remote">
+      <segment state="final">
+        <source>Remote</source>
+        <target>Távmunka</target>
+      </segment>
+    </unit>
+    <unit id="job.remoteFrom">
+      <segment state="final">
+        <source>Applicants from</source>
+        <target>Jelentkezhetnek innen</target>
+      </segment>
+    </unit>
+    <unit id="job.salary">
+      <segment state="final">
+        <source>Salary</source>
+        <target>Fizetés</target>
+      </segment>
+    </unit>
+    <unit id="job.datePosted">
+      <segment state="final">
+        <source>Published</source>
+        <target>Közzétéve</target>
+      </segment>
+    </unit>
+    <unit id="job.validThrough">
+      <segment state="final">
+        <source>Apply by</source>
+        <target>Jelentkezési határidő</target>
+      </segment>
+    </unit>
+    <unit id="job.view">
+      <segment state="final">
+        <source>View position</source>
+        <target>Pozíció megtekintése</target>
+      </segment>
+    </unit>
+    <unit id="job.apply">
+      <segment state="final">
+        <source>Apply now</source>
+        <target>Jelentkezzen most</target>
+      </segment>
+    </unit>
+    <unit id="employment.fulltime">
+      <segment state="final">
+        <source>Full-time</source>
+        <target>Teljes munkaidő</target>
+      </segment>
+    </unit>
+    <unit id="employment.parttime">
+      <segment state="final">
+        <source>Part-time</source>
+        <target>Részmunkaidő</target>
+      </segment>
+    </unit>
+    <unit id="employment.contractor">
+      <segment state="final">
+        <source>Freelance</source>
+        <target>Megbízásos</target>
+      </segment>
+    </unit>
+    <unit id="employment.temporary">
+      <segment state="final">
+        <source>Temporary</source>
+        <target>Határozott idejű</target>
+      </segment>
+    </unit>
+    <unit id="employment.intern">
+      <segment state="final">
+        <source>Internship</source>
+        <target>Gyakornoki</target>
+      </segment>
+    </unit>
+    <unit id="employment.volunteer">
+      <segment state="final">
+        <source>Volunteer</source>
+        <target>Önkéntes</target>
+      </segment>
+    </unit>
+    <unit id="employment.perdiem">
+      <segment state="final">
+        <source>Per day</source>
+        <target>Napi</target>
+      </segment>
+    </unit>
+    <unit id="employment.other">
+      <segment state="final">
+        <source>Other</source>
+        <target>Egyéb</target>
+      </segment>
+    </unit>
+    <unit id="salary.range">
+      <segment state="final">
+        <source>{minimum} to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>{minimum} – {maximum} {unit, select, YEAR {évente} MONTH {havonta} WEEK {hetente} DAY {naponta} HOUR {óránként} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="salary.minimum">
+      <segment state="final">
+        <source>from {minimum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>legalább {minimum} {unit, select, YEAR {évente} MONTH {havonta} WEEK {hetente} DAY {naponta} HOUR {óránként} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="salary.maximum">
+      <segment state="final">
+        <source>up to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>legfeljebb {maximum} {unit, select, YEAR {évente} MONTH {havonta} WEEK {hetente} DAY {naponta} HOUR {óránként} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="detail.facts">
+      <segment state="final">
+        <source>At a glance</source>
+        <target>Áttekintés</target>
+      </segment>
+    </unit>
+    <unit id="detail.job">
+      <segment state="final">
+        <source>The position</source>
+        <target>A pozíció</target>
+      </segment>
+    </unit>
+    <unit id="detail.tasks">
+      <segment state="final">
+        <source>Your tasks</source>
+        <target>Az Ön feladatai</target>
+      </segment>
+    </unit>
+    <unit id="detail.profile">
+      <segment state="final">
+        <source>Your profile</source>
+        <target>Az Ön profilja</target>
+      </segment>
+    </unit>
+    <unit id="detail.benefits">
+      <segment state="final">
+        <source>What we offer</source>
+        <target>Amit kínálunk</target>
+      </segment>
+    </unit>
+    <unit id="detail.documents">
+      <segment state="final">
+        <source>Documents for your application</source>
+        <target>A jelentkezéshez szükséges dokumentumok</target>
+      </segment>
+    </unit>
+    <unit id="detail.company">
+      <segment state="final">
+        <source>About the employer</source>
+        <target>A munkáltatóról</target>
+      </segment>
+    </unit>
+    <unit id="detail.information">
+      <segment state="final">
+        <source>Further information</source>
+        <target>További információk</target>
+      </segment>
+    </unit>
+    <unit id="detail.contact">
+      <segment state="final">
+        <source>Contact person</source>
+        <target>Kapcsolattartó</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>All positions</source>
+        <target>Összes pozíció</target>
+      </segment>
+    </unit>
+    <unit id="contact.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="contact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="form.heading">
+      <segment state="final">
+        <source>Apply for: {title}</source>
+        <target>Jelentkezés erre a pozícióra: {title}</target>
+      </segment>
+    </unit>
+    <unit id="form.headingUnsolicited">
+      <segment state="final">
+        <source>Unsolicited application</source>
+        <target>Spontán jelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="form.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>A *-gal jelölt mezők kitöltése kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="form.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>Keresztnév</target>
+      </segment>
+    </unit>
+    <unit id="form.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>Vezetéknév</target>
+      </segment>
+    </unit>
+    <unit id="form.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="form.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="form.salaryExpectation">
+      <segment state="final">
+        <source>Salary expectation</source>
+        <target>Fizetési igény</target>
+      </segment>
+    </unit>
+    <unit id="form.earliestDate">
+      <segment state="final">
+        <source>Earliest start date</source>
+        <target>Legkorábbi kezdés</target>
+      </segment>
+    </unit>
+    <unit id="form.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>Üzenet</target>
+      </segment>
+    </unit>
+    <unit id="form.privacy">
+      <segment state="final">
+        <source>I agree that my details are processed for this application.</source>
+        <target>Hozzájárulok, hogy az adataimat ehhez a jelentkezéshez kezeljék.</target>
+      </segment>
+    </unit>
+    <unit id="form.privacyLink">
+      <segment state="final">
+        <source>Read the privacy policy</source>
+        <target>Az adatvédelmi tájékoztató elolvasása</target>
+      </segment>
+    </unit>
+    <unit id="form.submit">
+      <segment state="final">
+        <source>Send application</source>
+        <target>Jelentkezés elküldése</target>
+      </segment>
+    </unit>
+    <unit id="form.back">
+      <segment state="final">
+        <source>Back to the position</source>
+        <target>Vissza a pozícióhoz</target>
+      </segment>
+    </unit>
+    <unit id="form.errorSummary">
+      <segment state="final">
+        <source>{count, plural, one {One field needs your attention} other {# fields need your attention}}</source>
+        <target>{count, plural, one {Kérjük, ellenőrizzen egy mezőt} other {Kérjük, ellenőrizzen # mezőt}}</target>
+      </segment>
+    </unit>
+    <unit id="form.error.required">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Kérjük, töltse ki ezt a mezőt.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.email">
+      <segment state="final">
+        <source>Please enter a valid email address, for example name@example.org.</source>
+        <target>Kérjük, érvényes e-mail-címet adjon meg, például name@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.tooLong">
+      <segment state="final">
+        <source>This text is too long. Please shorten it.</source>
+        <target>Ez a szöveg túl hosszú. Kérjük, rövidítse le.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.consent">
+      <segment state="final">
+        <source>Please agree before you send the application.</source>
+        <target>Kérjük, a jelentkezés elküldése előtt adja meg a hozzájárulását.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.date">
+      <segment state="final">
+        <source>Please enter a valid date.</source>
+        <target>Kérjük, érvényes dátumot adjon meg.</target>
+      </segment>
+    </unit>
+    <unit id="form.honeypot">
+      <segment state="final">
+        <source>Please leave this field empty</source>
+        <target>Kérjük, hagyja üresen ezt a mezőt</target>
+      </segment>
+    </unit>
+    <unit id="success.heading">
+      <segment state="final">
+        <source>Thank you for your application</source>
+        <target>Köszönjük a jelentkezését</target>
+      </segment>
+    </unit>
+    <unit id="success.text">
+      <segment state="final">
+        <source>Your application for “{title}” has arrived.</source>
+        <target>A(z) „{title}” pozícióra küldött jelentkezése megérkezett.</target>
+      </segment>
+    </unit>
+    <unit id="success.textUnsolicited">
+      <segment state="final">
+        <source>Your application has arrived.</source>
+        <target>A jelentkezése megérkezett.</target>
+      </segment>
+    </unit>
+    <unit id="success.mailProblem">
+      <segment state="final">
+        <source>The application is stored, but a message about it could not be sent. Please contact us if you do not hear from us.</source>
+        <target>A jelentkezést elmentettük, de az erről szóló üzenetet nem sikerült elküldeni. Kérjük, jelentkezzen nálunk, ha nem kap választ.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

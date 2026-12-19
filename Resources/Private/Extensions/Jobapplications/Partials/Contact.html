@@ -1,0 +1,36 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="contact" type="object" />
+<f:argument name="showPhoto" type="bool" optional="{true}" default="{false}" />
+
+<div class="flex items-start gap-3">
+    <f:if condition="{showPhoto} && {contact.photo}">
+        <d:atom.image image="{contact.photo}" alt="" width="112c" height="112c" class="size-14 shrink-0 rounded-full object-cover" />
+    </f:if>
+    <div class="min-w-0 text-sm">
+        <div class="font-medium text-foreground">{contact.firstName} {contact.lastName}</div>
+        <f:if condition="{contact.division}"><div class="text-muted-foreground">{contact.division}</div></f:if>
+        <f:if condition="{contact.email} || {contact.phone}">
+            <dl class="mt-2 grid gap-1">
+                <f:if condition="{contact.email}">
+                    <div class="flex flex-wrap gap-x-2">
+                        <dt class="text-muted-foreground"><f:translate domain="desiderio.jobs" key="contact.email" /></dt>
+                        <dd class="min-w-0 break-words"><d:atom.link href="mailto:{contact.email}">{contact.email}</d:atom.link></dd>
+                    </div>
+                </f:if>
+                <f:if condition="{contact.phone}">
+                    <div class="flex flex-wrap gap-x-2">
+                        <dt class="text-muted-foreground"><f:translate domain="desiderio.jobs" key="contact.phone" /></dt>
+                        <dd><d:atom.link href="tel:{f:replace(value: contact.phone, search: {0: ' ', 1: '(', 2: ')', 3: '-', 4: '/'}, replace: {0: '', 1: '', 2: '', 3: '', 4: ''})}">{contact.phone}</d:atom.link></dd>
+                    </div>
+                </f:if>
+            </dl>
+        </f:if>
+    </div>
+</div>
+
+</html>

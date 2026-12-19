@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="icon" type="string" />
+<f:argument name="label" type="string" description="Key in jobs.xlf" />
+<f:argument name="value" type="string" optional="{true}" default="" />
+<f:argument name="compact" type="bool" optional="{true}" default="{false}" description="The label is read out, not shown" />
+
+<f:if condition="{value -> f:format.trim()}">
+    <div class="flex items-start gap-2">
+        <span class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
+        <div class="min-w-0">
+            <dt class="{f:if(condition: compact, then: 'sr-only', else: 'text-xs text-muted-foreground')}"><f:translate domain="desiderio.jobs" key="{label}" /></dt>
+            <dd class="text-sm">{value -> f:format.trim()}</dd>
+        </div>
+    </div>
+</f:if>
+
+</html>

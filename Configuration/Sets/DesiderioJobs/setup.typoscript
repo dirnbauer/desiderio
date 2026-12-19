@@ -1,0 +1,22 @@
+plugin.tx_jobapplications {
+  view {
+    templateRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Jobapplications/Templates/
+    partialRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Jobapplications/Partials/
+    layoutRootPaths.200 = EXT:desiderio/Resources/Private/Extensions/Jobapplications/Layouts/
+  }
+
+  settings {
+    # The extension would print its own JobPosting without escaping "</script>"
+    # in a title and with one employer for the whole site. Desiderio's template
+    # Posting/Show prints the structured data instead, never both.
+    enableGoogleJobs = 0
+    structuredData.enabled = {$desiderio.seo.structuredDataEnabled}
+  }
+}
+
+# The job title is the h1 of a job's page.
+lib.pageHeadingOwnedByContent.38 = TEXT
+lib.pageHeadingOwnedByContent.38 {
+  value = 1
+  if.isTrue.data = GP:tx_jobapplications_detailview|posting
+}

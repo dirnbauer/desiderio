@@ -1,0 +1,24 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="posting" type="object" />
+<f:argument name="settings" type="array" optional="{true}" />
+
+<f:variable name="salary" value="{dv:jobs.salary(posting: posting, currency: settings.googleJobs.currency)}" />
+<f:if condition="{salary}">
+    <f:if condition="{salary.isAmount}">
+        <f:then>
+            <f:if condition="{salary.minimum} && {salary.maximum}">
+                <f:then><f:translate domain="desiderio.jobs" key="salary.range" arguments="{salary}" /></f:then>
+                <f:else if="{salary.minimum}"><f:translate domain="desiderio.jobs" key="salary.minimum" arguments="{salary}" /></f:else>
+                <f:else><f:translate domain="desiderio.jobs" key="salary.maximum" arguments="{salary}" /></f:else>
+            </f:if>
+        </f:then>
+        <f:else>{salary.text}</f:else>
+    </f:if>
+</f:if>
+
+</html>

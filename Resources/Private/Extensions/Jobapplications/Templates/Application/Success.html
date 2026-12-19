@@ -1,0 +1,34 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:flashMessages />
+    <div class="w-full max-w-2xl">
+        <d:molecule.alert role="status">
+            <d:atom.icon name="check-circle" size="sm" />
+            <d:molecule.alertTitle><f:translate domain="desiderio.jobs" key="success.heading" /></d:molecule.alertTitle>
+            <d:molecule.alertDescription>
+                <f:if condition="{settings.successMessage}">
+                    <f:then>
+                        <f:comment>The editor's own text. The values come from the form and are escaped before they get into it.</f:comment>
+                        <f:variable name="postingTitle"><f:if condition="{posting}"><f:then>{posting.title}</f:then><f:else><f:translate domain="desiderio.jobs" key="form.headingUnsolicited" /></f:else></f:if></f:variable>
+                        <f:variable name="escaped" value="{'%firstName%': '{firstName -> f:format.htmlspecialchars()}', '%lastName%': '{lastName -> f:format.htmlspecialchars()}', '%salutation%': '{salutation -> f:format.htmlspecialchars()}', '%postingTitle%': '{postingTitle}'}" />
+                        <f:format.html>{f:replace(value: settings.successMessage, replace: escaped)}</f:format.html>
+                    </f:then>
+                    <f:else if="{posting}"><p><f:translate domain="desiderio.jobs" key="success.text" arguments="{title: posting.title}" /></p></f:else>
+                    <f:else><p><f:translate domain="desiderio.jobs" key="success.textUnsolicited" /></p></f:else>
+                </f:if>
+                <f:if condition="{problems.problemWithApplicantMail} || {problems.problemWithNotificationMail}">
+                    <p><f:translate domain="desiderio.jobs" key="success.mailProblem" /></p>
+                </f:if>
+            </d:molecule.alertDescription>
+        </d:molecule.alert>
+    </div>
+</f:section>
+
+</html>

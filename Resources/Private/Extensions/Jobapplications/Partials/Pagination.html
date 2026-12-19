@@ -1,0 +1,54 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="pagination" type="object" />
+<f:argument name="paginator" type="object" />
+
+<f:comment>
+    d:molecule.pagination links to the argument "currentPage", the extension
+    reads "page". The links keep the filters of the current address.
+</f:comment>
+<f:variable name="labels" value="LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria" />
+<f:variable name="words" value="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination" />
+<f:variable name="total" value="{paginator.numberOfPages}" />
+<f:variable name="current" value="{paginator.currentPageNumber}" />
+
+<nav data-slot="pagination" class="d-pagination" aria-label="{f:translate(key: '{labels}.label', arguments: {totalPages: total})}">
+    <ul role="list" class="flex flex-wrap items-center gap-1">
+        <f:if condition="{pagination.previousPageNumber}">
+            <li>
+                <d:atom.button variant="outline" href="{f:uri.action(action: 'list', arguments: {page: pagination.previousPageNumber}, addQueryString: 'untrusted')}" attributes="{rel: 'prev'}">
+                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
+                    <span><f:translate key="{words}.previous" /></span>
+                </d:atom.button>
+            </li>
+        </f:if>
+        <f:for each="{pagination.allPageNumbers}" as="number">
+            <li>
+                <f:if condition="{number} == {current}">
+                    <f:then>
+                        <span class="inline-flex size-9 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground" aria-current="page">
+                            {number}<span class="sr-only"> &ndash; {f:translate(key: '{labels}.currentPage', arguments: {page: number, totalPages: total})}</span>
+                        </span>
+                    </f:then>
+                    <f:else>
+                        <d:atom.button variant="outline" href="{f:uri.action(action: 'list', arguments: {page: number}, addQueryString: 'untrusted')}" attributes="{aria-label: '{f:translate(key: \'{labels}.goToPage\', arguments: {page: number, totalPages: total})}'}">{number}</d:atom.button>
+                    </f:else>
+                </f:if>
+            </li>
+        </f:for>
+        <f:if condition="{pagination.nextPageNumber}">
+            <li>
+                <d:atom.button variant="outline" href="{f:uri.action(action: 'list', arguments: {page: pagination.nextPageNumber}, addQueryString: 'untrusted')}" attributes="{rel: 'next'}">
+                    <span><f:translate key="{words}.next" /></span>
+                    <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
+                </d:atom.button>
+            </li>
+        </f:if>
+    </ul>
+</nav>
+
+</html>

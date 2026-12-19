@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Jobs: templates for `itx/jobapplications` (set `webconsulting/desiderio-jobs`),
+  the fields "Employer" and "Employer website" on a job, and schema.org
+  `JobPosting` data on its detail page.
+
 ## [4.44.1] — 2026-12-19
 
 ### Fixed

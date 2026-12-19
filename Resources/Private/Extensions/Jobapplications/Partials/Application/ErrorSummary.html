@@ -1,0 +1,28 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:comment>Server-side errors: each one links to its field. The labels of the fields are form.<property>, two differ.</f:comment>
+<f:form.validationResults for="newApplication">
+    <f:if condition="{validationResults.flattenedErrors}">
+        <d:molecule.alert variant="destructive" class="mb-6" attributes="{id: 'job-application-errors', tabindex: '-1'}">
+            <d:molecule.alertTitle><f:translate domain="desiderio.jobs" key="form.errorSummary" arguments="{count: '{validationResults.flattenedErrors -> f:count()}'}" /></d:molecule.alertTitle>
+            <d:molecule.alertDescription>
+                <ul class="list-disc space-y-1 ps-4">
+                    <f:for each="{validationResults.flattenedErrors}" as="errors" key="property">
+                        <f:switch expression="{property}">
+                            <f:case value="earliestDateOfJoining"><f:variable name="labelKey" value="form.earliestDate" /></f:case>
+                            <f:case value="privacyAgreement"><f:variable name="labelKey" value="form.privacy" /></f:case>
+                            <f:defaultCase><f:variable name="labelKey" value="form.{property}" /></f:defaultCase>
+                        </f:switch>
+                        <li><d:atom.link href="#job-application-{property}" variant="underline"><f:translate domain="desiderio.jobs" key="{labelKey}" default="{property}" /></d:atom.link></li>
+                    </f:for>
+                </ul>
+            </d:molecule.alertDescription>
+        </d:molecule.alert>
+    </f:if>
+</f:form.validationResults>
+
+</html>

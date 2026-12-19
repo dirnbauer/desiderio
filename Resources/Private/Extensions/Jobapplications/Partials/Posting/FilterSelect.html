@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="name" type="string" />
+<f:argument name="label" type="string" description="Key in jobs.xlf" />
+<f:argument name="options" type="array" optional="{true}" default="{}" />
+<f:argument name="value" type="string" optional="{true}" default="" />
+
+<f:if condition="{options -> f:count()} > 1">
+    <f:variable name="selectNativeClass"><d:atom.controlClass slot="selectNative" /></f:variable>
+    <f:variable name="selectIconClass"><d:atom.controlClass slot="selectIcon" /></f:variable>
+    <d:molecule.field role="">
+        <d:molecule.fieldLabel for="job-filter-{name}"><f:translate domain="desiderio.jobs" key="{label}" /></d:molecule.fieldLabel>
+        <d:molecule.selectNative>
+            <f:form.select
+                name="constraint[{name}][]"
+                id="job-filter-{name}"
+                value="{value}"
+                prependOptionLabel="{f:translate(domain: 'desiderio.jobs', key: 'filter.all')}"
+                prependOptionValue=""
+                data-slot="select-trigger" data-size="default"
+                class="{selectNativeClass -> f:format.trim()}">
+                <f:for each="{options}" as="option">
+                    <f:switch expression="{name}">
+                        <f:case value="locations"><f:form.select.option value="{option.uid}">{option.name}</f:form.select.option></f:case>
+                        <f:case value="employmentType"><f:if condition="{option}"><f:form.select.option value="{option}"><f:translate domain="desiderio.jobs" key="employment.{option}" /></f:form.select.option></f:if></f:case>
+                        <f:defaultCase><f:if condition="{option}"><f:form.select.option value="{option}">{option}</f:form.select.option></f:if></f:defaultCase>
+                    </f:switch>
+                </f:for>
+            </f:form.select>
+            <d:atom.icon name="chevron-down" size="sm" class="{selectIconClass -> f:format.trim()}" />
+        </d:molecule.selectNative>
+    </d:molecule.field>
+</f:if>
+
+</html>

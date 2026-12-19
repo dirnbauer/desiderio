@@ -1,0 +1,46 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:comment>The extension's messages for a rejected form are English only. The errors stand at the fields instead.</f:comment>
+    <f:flashMessages as="messages"></f:flashMessages>
+
+    <div class="w-full max-w-2xl" id="job-application">
+        <f:if condition="{posting}">
+            <f:then>
+                <f:variable name="employer" value="{dv:jobs.employer(posting: posting, company: settings.googleJobs)}" />
+                <f:variable name="places"><f:render partial="Posting/Places" arguments="{posting: posting}" /></f:variable>
+                <f:variable name="types"><f:render partial="Posting/EmploymentTypes" arguments="{posting: posting}" /></f:variable>
+                <header class="mb-6 flex flex-col gap-3">
+                    <d:atom.typography tag="h2" variant="h3" class="text-balance"><f:translate domain="desiderio.jobs" key="form.heading" arguments="{title: posting.title}" /></d:atom.typography>
+                    <dl class="flex flex-wrap gap-x-6 gap-y-2">
+                        <f:render partial="Posting/Fact" arguments="{icon: 'building', label: 'field.employer', value: employer.name, compact: true}" />
+                        <f:render partial="Posting/Fact" arguments="{icon: 'map-pin', label: 'job.location', value: places, compact: true}" />
+                        <f:render partial="Posting/Fact" arguments="{icon: 'clock', label: 'job.employmentType', value: types, compact: true}" />
+                    </dl>
+                </header>
+            </f:then>
+            <f:else>
+                <d:atom.typography tag="h2" variant="h3" class="mb-6"><f:translate domain="desiderio.jobs" key="form.headingUnsolicited" /></d:atom.typography>
+            </f:else>
+        </f:if>
+
+        <f:render partial="Application/ErrorSummary" />
+
+        <f:form action="create" method="post" name="newApplication" object="{newApplication}" arguments="{posting: posting}" section="job-application" class="desiderio-form" id="job-application-form">
+            <f:render partial="Application/FormFields" arguments="{_all}" />
+            <f:render partial="Application/AdditionalFormFields" arguments="{_all}" />
+            <d:molecule.actionGroup class="mt-6">
+                <d:atom.button type="submit"><f:translate domain="desiderio.jobs" key="form.submit" /></d:atom.button>
+            </d:molecule.actionGroup>
+        </f:form>
+    </div>
+</f:section>
+
+</html>

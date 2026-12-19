@@ -1,0 +1,24 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:if condition="{settings.header}">
+        <d:atom.typography tag="h2" variant="h3" class="mb-4">{settings.header}</d:atom.typography>
+    </f:if>
+    <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <f:for each="{contacts}" as="contact">
+            <li class="min-w-0">
+                <d:molecule.card class="h-full">
+                    <d:molecule.cardContent><f:render partial="Contact" arguments="{contact: contact, showPhoto: true}" /></d:molecule.cardContent>
+                </d:molecule.card>
+            </li>
+        </f:for>
+    </ul>
+</f:section>
+
+</html>

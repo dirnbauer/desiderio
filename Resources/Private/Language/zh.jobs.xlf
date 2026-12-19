@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="desiderio-jobs">
+    <unit id="field.employer">
+      <segment state="final">
+        <source>Employer</source>
+        <target>雇主</target>
+      </segment>
+    </unit>
+    <unit id="field.employer.description">
+      <segment state="final">
+        <source>For job boards with several companies. Shown with the job and used in its structured data. Empty: the company name from the extension's settings.</source>
+        <target>适用于包含多家公司的招聘页面。显示在职位信息中，并用于结构化数据。留空时使用扩展设置中的公司名称。</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite">
+      <segment state="final">
+        <source>Employer's website</source>
+        <target>雇主网站</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite.description">
+      <segment state="final">
+        <source>Full address, for example https://www.example.org. Linked on the job's page.</source>
+        <target>完整网址，例如 https://www.example.org。在职位页面上显示为链接。</target>
+      </segment>
+    </unit>
+    <unit id="list.heading">
+      <segment state="final">
+        <source>Open positions</source>
+        <target>招聘职位</target>
+      </segment>
+    </unit>
+    <unit id="list.range">
+      <segment state="final">
+        <source>Positions {first} to {last}, page {page} of {pages}</source>
+        <target>第 {first} 至 {last} 个职位，第 {page} 页，共 {pages} 页</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One position} other {# positions}}</source>
+        <target>{count, plural, other {# 个职位}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>There are no open positions at the moment.</source>
+        <target>目前没有招聘职位。</target>
+      </segment>
+    </unit>
+    <unit id="list.noMatch">
+      <segment state="final">
+        <source>No position matches these filters.</source>
+        <target>没有符合这些筛选条件的职位。</target>
+      </segment>
+    </unit>
+    <unit id="filter.heading">
+      <segment state="final">
+        <source>Filter positions</source>
+        <target>筛选职位</target>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment state="final">
+        <source>All</source>
+        <target>全部</target>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment state="final">
+        <source>Show positions</source>
+        <target>显示职位</target>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment state="final">
+        <source>Reset filters</source>
+        <target>重置筛选</target>
+      </segment>
+    </unit>
+    <unit id="job.division">
+      <segment state="final">
+        <source>Department</source>
+        <target>部门</target>
+      </segment>
+    </unit>
+    <unit id="job.careerLevel">
+      <segment state="final">
+        <source>Career level</source>
+        <target>职业级别</target>
+      </segment>
+    </unit>
+    <unit id="job.employmentType">
+      <segment state="final">
+        <source>Working time</source>
+        <target>工作时间</target>
+      </segment>
+    </unit>
+    <unit id="job.terms">
+      <segment state="final">
+        <source>Contract and start</source>
+        <target>合同与入职时间</target>
+      </segment>
+    </unit>
+    <unit id="job.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>地点</target>
+      </segment>
+    </unit>
+    <unit id="job.remote">
+      <segment state="final">
+        <source>Remote</source>
+        <target>远程办公</target>
+      </segment>
+    </unit>
+    <unit id="job.remoteFrom">
+      <segment state="final">
+        <source>Applicants from</source>
+        <target>申请人所在地</target>
+      </segment>
+    </unit>
+    <unit id="job.salary">
+      <segment state="final">
+        <source>Salary</source>
+        <target>薪资</target>
+      </segment>
+    </unit>
+    <unit id="job.datePosted">
+      <segment state="final">
+        <source>Published</source>
+        <target>发布日期</target>
+      </segment>
+    </unit>
+    <unit id="job.validThrough">
+      <segment state="final">
+        <source>Apply by</source>
+        <target>申请截止</target>
+      </segment>
+    </unit>
+    <unit id="job.view">
+      <segment state="final">
+        <source>View position</source>
+        <target>查看职位</target>
+      </segment>
+    </unit>
+    <unit id="job.apply">
+      <segment state="final">
+        <source>Apply now</source>
+        <target>立即申请</target>
+      </segment>
+    </unit>
+    <unit id="employment.fulltime">
+      <segment state="final">
+        <source>Full-time</source>
+        <target>全职</target>
+      </segment>
+    </unit>
+    <unit id="employment.parttime">
+      <segment state="final">
+        <source>Part-time</source>
+        <target>兼职</target>
+      </segment>
+    </unit>
+    <unit id="employment.contractor">
+      <segment state="final">
+        <source>Freelance</source>
+        <target>自由职业</target>
+      </segment>
+    </unit>
+    <unit id="employment.temporary">
+      <segment state="final">
+        <source>Temporary</source>
+        <target>临时</target>
+      </segment>
+    </unit>
+    <unit id="employment.intern">
+      <segment state="final">
+        <source>Internship</source>
+        <target>实习</target>
+      </segment>
+    </unit>
+    <unit id="employment.volunteer">
+      <segment state="final">
+        <source>Volunteer</source>
+        <target>志愿者</target>
+      </segment>
+    </unit>
+    <unit id="employment.perdiem">
+      <segment state="final">
+        <source>Per day</source>
+        <target>按日</target>
+      </segment>
+    </unit>
+    <unit id="employment.other">
+      <segment state="final">
+        <source>Other</source>
+        <target>其他</target>
+      </segment>
+    </unit>
+    <unit id="salary.range">
+      <segment state="final">
+        <source>{minimum} to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>{unit, select, YEAR {每年} MONTH {每月} WEEK {每周} DAY {每日} HOUR {每小时} other {}}{minimum} 至 {maximum}</target>
+      </segment>
+    </unit>
+    <unit id="salary.minimum">
+      <segment state="final">
+        <source>from {minimum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>{unit, select, YEAR {每年} MONTH {每月} WEEK {每周} DAY {每日} HOUR {每小时} other {}}{minimum} 起</target>
+      </segment>
+    </unit>
+    <unit id="salary.maximum">
+      <segment state="final">
+        <source>up to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>{unit, select, YEAR {每年} MONTH {每月} WEEK {每周} DAY {每日} HOUR {每小时} other {}}最高 {maximum}</target>
+      </segment>
+    </unit>
+    <unit id="detail.facts">
+      <segment state="final">
+        <source>At a glance</source>
+        <target>职位概览</target>
+      </segment>
+    </unit>
+    <unit id="detail.job">
+      <segment state="final">
+        <source>The position</source>
+        <target>职位介绍</target>
+      </segment>
+    </unit>
+    <unit id="detail.tasks">
+      <segment state="final">
+        <source>Your tasks</source>
+        <target>工作职责</target>
+      </segment>
+    </unit>
+    <unit id="detail.profile">
+      <segment state="final">
+        <source>Your profile</source>
+        <target>任职要求</target>
+      </segment>
+    </unit>
+    <unit id="detail.benefits">
+      <segment state="final">
+        <source>What we offer</source>
+        <target>我们提供</target>
+      </segment>
+    </unit>
+    <unit id="detail.documents">
+      <segment state="final">
+        <source>Documents for your application</source>
+        <target>申请材料</target>
+      </segment>
+    </unit>
+    <unit id="detail.company">
+      <segment state="final">
+        <source>About the employer</source>
+        <target>关于雇主</target>
+      </segment>
+    </unit>
+    <unit id="detail.information">
+      <segment state="final">
+        <source>Further information</source>
+        <target>更多信息</target>
+      </segment>
+    </unit>
+    <unit id="detail.contact">
+      <segment state="final">
+        <source>Contact person</source>
+        <target>联系人</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>All positions</source>
+        <target>所有职位</target>
+      </segment>
+    </unit>
+    <unit id="contact.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>电子邮件</target>
+      </segment>
+    </unit>
+    <unit id="contact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="form.heading">
+      <segment state="final">
+        <source>Apply for: {title}</source>
+        <target>申请职位：{title}</target>
+      </segment>
+    </unit>
+    <unit id="form.headingUnsolicited">
+      <segment state="final">
+        <source>Unsolicited application</source>
+        <target>主动求职申请</target>
+      </segment>
+    </unit>
+    <unit id="form.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>标有 * 的字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="form.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>名字</target>
+      </segment>
+    </unit>
+    <unit id="form.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>姓氏</target>
+      </segment>
+    </unit>
+    <unit id="form.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>电子邮件</target>
+      </segment>
+    </unit>
+    <unit id="form.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="form.salaryExpectation">
+      <segment state="final">
+        <source>Salary expectation</source>
+        <target>期望薪资</target>
+      </segment>
+    </unit>
+    <unit id="form.earliestDate">
+      <segment state="final">
+        <source>Earliest start date</source>
+        <target>最早入职日期</target>
+      </segment>
+    </unit>
+    <unit id="form.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>留言</target>
+      </segment>
+    </unit>
+    <unit id="form.privacy">
+      <segment state="final">
+        <source>I agree that my details are processed for this application.</source>
+        <target>我同意为处理本次申请而使用我的信息。</target>
+      </segment>
+    </unit>
+    <unit id="form.privacyLink">
+      <segment state="final">
+        <source>Read the privacy policy</source>
+        <target>阅读隐私政策</target>
+      </segment>
+    </unit>
+    <unit id="form.submit">
+      <segment state="final">
+        <source>Send application</source>
+        <target>提交申请</target>
+      </segment>
+    </unit>
+    <unit id="form.back">
+      <segment state="final">
+        <source>Back to the position</source>
+        <target>返回职位</target>
+      </segment>
+    </unit>
+    <unit id="form.errorSummary">
+      <segment state="final">
+        <source>{count, plural, one {One field needs your attention} other {# fields need your attention}}</source>
+        <target>{count, plural, other {请检查 # 个字段}}</target>
+      </segment>
+    </unit>
+    <unit id="form.error.required">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>请填写此字段。</target>
+      </segment>
+    </unit>
+    <unit id="form.error.email">
+      <segment state="final">
+        <source>Please enter a valid email address, for example name@example.org.</source>
+        <target>请输入有效的电子邮件地址，例如 name@example.org。</target>
+      </segment>
+    </unit>
+    <unit id="form.error.tooLong">
+      <segment state="final">
+        <source>This text is too long. Please shorten it.</source>
+        <target>文本过长，请缩短。</target>
+      </segment>
+    </unit>
+    <unit id="form.error.consent">
+      <segment state="final">
+        <source>Please agree before you send the application.</source>
+        <target>提交申请前请先勾选同意。</target>
+      </segment>
+    </unit>
+    <unit id="form.error.date">
+      <segment state="final">
+        <source>Please enter a valid date.</source>
+        <target>请输入有效日期。</target>
+      </segment>
+    </unit>
+    <unit id="form.honeypot">
+      <segment state="final">
+        <source>Please leave this field empty</source>
+        <target>请将此字段留空</target>
+      </segment>
+    </unit>
+    <unit id="success.heading">
+      <segment state="final">
+        <source>Thank you for your application</source>
+        <target>感谢您的申请</target>
+      </segment>
+    </unit>
+    <unit id="success.text">
+      <segment state="final">
+        <source>Your application for “{title}” has arrived.</source>
+        <target>我们已收到您对“{title}”职位的申请。</target>
+      </segment>
+    </unit>
+    <unit id="success.textUnsolicited">
+      <segment state="final">
+        <source>Your application has arrived.</source>
+        <target>我们已收到您的申请。</target>
+      </segment>
+    </unit>
+    <unit id="success.mailProblem">
+      <segment state="final">
+        <source>The application is stored, but a message about it could not be sent. Please contact us if you do not hear from us.</source>
+        <target>申请已保存，但相关邮件未能发送。如果您没有收到我们的回复，请与我们联系。</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

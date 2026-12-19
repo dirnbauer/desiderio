@@ -4,3 +4,4 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/FriendlyCaptchaConfiguration.php';
 require_once __DIR__ . '/FriendlyCaptchaFormValidator.php';
+require_once __DIR__ . '/BeforeApplicationProcessedEvent.php';

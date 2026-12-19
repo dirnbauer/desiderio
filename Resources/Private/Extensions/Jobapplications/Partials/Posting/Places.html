@@ -1,0 +1,12 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="posting" type="object" />
+<f:argument name="full" type="bool" optional="{true}" default="{false}" />
+
+<f:for each="{posting.locations}" as="location" iteration="iterator"><f:if condition="!{iterator.isFirst}">, </f:if><f:if condition="{full} && {location.addressCity}"><f:then><f:if condition="{location.addressStreetAndNumber}">{location.addressStreetAndNumber}, </f:if>{location.addressPostCode} {location.addressCity}<f:if condition="{location.addressRegion}">, {location.addressRegion}</f:if><f:if condition="{location.addressCountry}">, {dv:jobs.country(code: location.addressCountry)}</f:if></f:then><f:else>{location.name}</f:else></f:if></f:for>
+
+</html>

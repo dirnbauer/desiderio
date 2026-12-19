@@ -1,0 +1,49 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:flashMessages />
+    <f:if condition="{postings -> f:count()} || {isFiltering}">
+        <f:then>
+            <d:layout.stack gap="lg">
+                <f:render partial="Posting/Filter" arguments="{filterOptions: filterOptions, constraint: constraint}" />
+                <section aria-labelledby="job-list-heading" class="flex flex-col gap-6">
+                    <header class="flex flex-col gap-1">
+                        <d:atom.typography tag="h2" variant="h3" attributes="{id: 'job-list-heading'}"><f:translate domain="desiderio.jobs" key="list.heading" /></d:atom.typography>
+                        <p class="text-sm text-muted-foreground" role="status">
+                            <f:if condition="{postings -> f:count()}">
+                                <f:then>
+                                    <f:if condition="{paginator.numberOfPages} > 1">
+                                        <f:then><f:translate domain="desiderio.jobs" key="list.range" arguments="{first: '{paginator.keyOfFirstPaginatedItem + 1}', last: '{paginator.keyOfLastPaginatedItem + 1}', page: paginator.currentPageNumber, pages: paginator.numberOfPages}" /></f:then>
+                                        <f:else><f:translate domain="desiderio.jobs" key="list.count" arguments="{count: '{postings -> f:count()}'}" /></f:else>
+                                    </f:if>
+                                </f:then>
+                                <f:else><f:translate domain="desiderio.jobs" key="list.noMatch" /></f:else>
+                            </f:if>
+                        </p>
+                    </header>
+                    <f:if condition="{postings -> f:count()}">
+                        <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <f:for each="{postings}" as="posting">
+                                <li class="min-w-0"><f:render partial="Posting/ListItem" arguments="{posting: posting, settings: settings}" /></li>
+                            </f:for>
+                        </ul>
+                    </f:if>
+                    <f:if condition="{paginator.numberOfPages} > 1">
+                        <f:render partial="Pagination" arguments="{pagination: pagination, paginator: paginator}" />
+                    </f:if>
+                </section>
+            </d:layout.stack>
+        </f:then>
+        <f:else>
+            <p><f:translate domain="desiderio.jobs" key="list.empty" /></p>
+        </f:else>
+    </f:if>
+</f:section>
+
+</html>

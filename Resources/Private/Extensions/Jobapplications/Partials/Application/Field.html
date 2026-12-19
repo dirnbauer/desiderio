@@ -1,0 +1,37 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="property" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="text" description="text, email, tel, date or textarea" />
+<f:argument name="label" type="string" description="Key in jobs.xlf" />
+<f:argument name="autocomplete" type="string" optional="{true}" default="off" />
+<f:argument name="mandatory" type="bool" optional="{true}" default="{false}" />
+<f:argument name="maxlength" type="integer" optional="{true}" default="{255}" />
+
+<f:variable name="id" value="job-application-{property}" />
+<f:form.validationResults for="newApplication.{property}">
+    <f:variable name="hasErrors" value="{f:if(condition: validationResults.errors, then: 1, else: 0)}" />
+    <f:variable name="state" value="{f:if(condition: hasErrors, then: '{aria-invalid: \'true\', aria-describedby: \'{id}-error\'}', else: '{data-slot: \'input\'}')}" />
+    <d:molecule.field role="">
+        <d:molecule.fieldLabel for="{id}" mandatory="{mandatory}"><f:translate domain="desiderio.jobs" key="{label}" /></d:molecule.fieldLabel>
+        <f:if condition="{type} == 'textarea'">
+            <f:then>
+                <f:variable name="textareaClass"><d:atom.controlClass slot="textarea" /></f:variable>
+                <f:form.textarea property="{property}" id="{id}" rows="6" maxlength="{maxlength}" autocomplete="{autocomplete}" required="{mandatory}" class="{textareaClass -> f:format.trim()}" additionalAttributes="{state}" />
+            </f:then>
+            <f:else>
+                <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+                <f:if condition="{type} == 'date'">
+                    <f:then><f:form.textfield type="date" property="{property}" id="{id}" required="{mandatory}" class="{inputClass -> f:format.trim()}" additionalAttributes="{state}" /></f:then>
+                    <f:else><f:form.textfield type="{type}" property="{property}" id="{id}" maxlength="{maxlength}" autocomplete="{autocomplete}" required="{mandatory}" class="{inputClass -> f:format.trim()}" additionalAttributes="{state}" /></f:else>
+                </f:if>
+            </f:else>
+        </f:if>
+        <f:render partial="Application/FieldError" arguments="{id: id, type: type, results: validationResults}" />
+    </d:molecule.field>
+</f:form.validationResults>
+
+</html>

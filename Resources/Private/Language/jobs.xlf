@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="desiderio-jobs">
+    <unit id="field.employer">
+      <segment>
+        <source>Employer</source>
+      </segment>
+    </unit>
+    <unit id="field.employer.description">
+      <segment>
+        <source>For job boards with several companies. Shown with the job and used in its structured data. Empty: the company name from the extension's settings.</source>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite">
+      <segment>
+        <source>Employer's website</source>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite.description">
+      <segment>
+        <source>Full address, for example https://www.example.org. Linked on the job's page.</source>
+      </segment>
+    </unit>
+    <unit id="list.heading">
+      <segment>
+        <source>Open positions</source>
+      </segment>
+    </unit>
+    <unit id="list.range">
+      <segment>
+        <source>Positions {first} to {last}, page {page} of {pages}</source>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment>
+        <source>{count, plural, one {One position} other {# positions}}</source>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment>
+        <source>There are no open positions at the moment.</source>
+      </segment>
+    </unit>
+    <unit id="list.noMatch">
+      <segment>
+        <source>No position matches these filters.</source>
+      </segment>
+    </unit>
+    <unit id="filter.heading">
+      <segment>
+        <source>Filter positions</source>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment>
+        <source>All</source>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment>
+        <source>Show positions</source>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment>
+        <source>Reset filters</source>
+      </segment>
+    </unit>
+    <unit id="job.division">
+      <segment>
+        <source>Department</source>
+      </segment>
+    </unit>
+    <unit id="job.careerLevel">
+      <segment>
+        <source>Career level</source>
+      </segment>
+    </unit>
+    <unit id="job.employmentType">
+      <segment>
+        <source>Working time</source>
+      </segment>
+    </unit>
+    <unit id="job.terms">
+      <segment>
+        <source>Contract and start</source>
+      </segment>
+    </unit>
+    <unit id="job.location">
+      <segment>
+        <source>Location</source>
+      </segment>
+    </unit>
+    <unit id="job.remote">
+      <segment>
+        <source>Remote</source>
+      </segment>
+    </unit>
+    <unit id="job.remoteFrom">
+      <segment>
+        <source>Applicants from</source>
+      </segment>
+    </unit>
+    <unit id="job.salary">
+      <segment>
+        <source>Salary</source>
+      </segment>
+    </unit>
+    <unit id="job.datePosted">
+      <segment>
+        <source>Published</source>
+      </segment>
+    </unit>
+    <unit id="job.validThrough">
+      <segment>
+        <source>Apply by</source>
+      </segment>
+    </unit>
+    <unit id="job.view">
+      <segment>
+        <source>View position</source>
+      </segment>
+    </unit>
+    <unit id="job.apply">
+      <segment>
+        <source>Apply now</source>
+      </segment>
+    </unit>
+    <unit id="employment.fulltime">
+      <segment>
+        <source>Full-time</source>
+      </segment>
+    </unit>
+    <unit id="employment.parttime">
+      <segment>
+        <source>Part-time</source>
+      </segment>
+    </unit>
+    <unit id="employment.contractor">
+      <segment>
+        <source>Freelance</source>
+      </segment>
+    </unit>
+    <unit id="employment.temporary">
+      <segment>
+        <source>Temporary</source>
+      </segment>
+    </unit>
+    <unit id="employment.intern">
+      <segment>
+        <source>Internship</source>
+      </segment>
+    </unit>
+    <unit id="employment.volunteer">
+      <segment>
+        <source>Volunteer</source>
+      </segment>
+    </unit>
+    <unit id="employment.perdiem">
+      <segment>
+        <source>Per day</source>
+      </segment>
+    </unit>
+    <unit id="employment.other">
+      <segment>
+        <source>Other</source>
+      </segment>
+    </unit>
+    <unit id="salary.range">
+      <segment>
+        <source>{minimum} to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+      </segment>
+    </unit>
+    <unit id="salary.minimum">
+      <segment>
+        <source>from {minimum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+      </segment>
+    </unit>
+    <unit id="salary.maximum">
+      <segment>
+        <source>up to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+      </segment>
+    </unit>
+    <unit id="detail.facts">
+      <segment>
+        <source>At a glance</source>
+      </segment>
+    </unit>
+    <unit id="detail.job">
+      <segment>
+        <source>The position</source>
+      </segment>
+    </unit>
+    <unit id="detail.tasks">
+      <segment>
+        <source>Your tasks</source>
+      </segment>
+    </unit>
+    <unit id="detail.profile">
+      <segment>
+        <source>Your profile</source>
+      </segment>
+    </unit>
+    <unit id="detail.benefits">
+      <segment>
+        <source>What we offer</source>
+      </segment>
+    </unit>
+    <unit id="detail.documents">
+      <segment>
+        <source>Documents for your application</source>
+      </segment>
+    </unit>
+    <unit id="detail.company">
+      <segment>
+        <source>About the employer</source>
+      </segment>
+    </unit>
+    <unit id="detail.information">
+      <segment>
+        <source>Further information</source>
+      </segment>
+    </unit>
+    <unit id="detail.contact">
+      <segment>
+        <source>Contact person</source>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment>
+        <source>All positions</source>
+      </segment>
+    </unit>
+    <unit id="contact.email">
+      <segment>
+        <source>Email</source>
+      </segment>
+    </unit>
+    <unit id="contact.phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="form.heading">
+      <segment>
+        <source>Apply for: {title}</source>
+      </segment>
+    </unit>
+    <unit id="form.headingUnsolicited">
+      <segment>
+        <source>Unsolicited application</source>
+      </segment>
+    </unit>
+    <unit id="form.required">
+      <segment>
+        <source>Fields marked with * are required.</source>
+      </segment>
+    </unit>
+    <unit id="form.firstName">
+      <segment>
+        <source>First name</source>
+      </segment>
+    </unit>
+    <unit id="form.lastName">
+      <segment>
+        <source>Last name</source>
+      </segment>
+    </unit>
+    <unit id="form.email">
+      <segment>
+        <source>Email</source>
+      </segment>
+    </unit>
+    <unit id="form.phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="form.salaryExpectation">
+      <segment>
+        <source>Salary expectation</source>
+      </segment>
+    </unit>
+    <unit id="form.earliestDate">
+      <segment>
+        <source>Earliest start date</source>
+      </segment>
+    </unit>
+    <unit id="form.message">
+      <segment>
+        <source>Message</source>
+      </segment>
+    </unit>
+    <unit id="form.privacy">
+      <segment>
+        <source>I agree that my details are processed for this application.</source>
+      </segment>
+    </unit>
+    <unit id="form.privacyLink">
+      <segment>
+        <source>Read the privacy policy</source>
+      </segment>
+    </unit>
+    <unit id="form.submit">
+      <segment>
+        <source>Send application</source>
+      </segment>
+    </unit>
+    <unit id="form.back">
+      <segment>
+        <source>Back to the position</source>
+      </segment>
+    </unit>
+    <unit id="form.errorSummary">
+      <segment>
+        <source>{count, plural, one {One field needs your attention} other {# fields need your attention}}</source>
+      </segment>
+    </unit>
+    <unit id="form.error.required">
+      <segment>
+        <source>Please fill in this field.</source>
+      </segment>
+    </unit>
+    <unit id="form.error.email">
+      <segment>
+        <source>Please enter a valid email address, for example name@example.org.</source>
+      </segment>
+    </unit>
+    <unit id="form.error.tooLong">
+      <segment>
+        <source>This text is too long. Please shorten it.</source>
+      </segment>
+    </unit>
+    <unit id="form.error.consent">
+      <segment>
+        <source>Please agree before you send the application.</source>
+      </segment>
+    </unit>
+    <unit id="form.error.date">
+      <segment>
+        <source>Please enter a valid date.</source>
+      </segment>
+    </unit>
+    <unit id="form.honeypot">
+      <segment>
+        <source>Please leave this field empty</source>
+      </segment>
+    </unit>
+    <unit id="success.heading">
+      <segment>
+        <source>Thank you for your application</source>
+      </segment>
+    </unit>
+    <unit id="success.text">
+      <segment>
+        <source>Your application for “{title}” has arrived.</source>
+      </segment>
+    </unit>
+    <unit id="success.textUnsolicited">
+      <segment>
+        <source>Your application has arrived.</source>
+      </segment>
+    </unit>
+    <unit id="success.mailProblem">
+      <segment>
+        <source>The application is stored, but a message about it could not be sent. Please contact us if you do not hear from us.</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

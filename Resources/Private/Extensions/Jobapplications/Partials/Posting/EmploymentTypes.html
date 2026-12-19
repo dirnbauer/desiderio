@@ -1,0 +1,10 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="posting" type="object" />
+
+<f:for each="{posting.deserializedEmploymentTypes}" as="employmentType" iteration="iterator"><f:if condition="!{iterator.isFirst}">, </f:if><f:translate domain="desiderio.jobs" key="employment.{employmentType}" /></f:for>
+
+</html>

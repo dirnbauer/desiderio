@@ -1,0 +1,31 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="filterOptions" type="array" />
+<f:argument name="constraint" type="object" optional="{true}" />
+
+<f:comment>
+    The extension's own filter form needs jQuery and selectize. This one is a
+    plain GET form: one choice per filter, no script. The field names end in
+    "[]" because the extension's filter object takes lists.
+</f:comment>
+<f:form action="list" method="get" name="constraint" object="{constraint}" class="desiderio-form" id="job-filter" role="search" aria-label="{f:translate(domain: 'desiderio.jobs', key: 'filter.heading')}">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <f:render partial="Posting/FilterSelect" arguments="{name: 'division', label: 'job.division', options: filterOptions.division, value: constraint.division.0}" />
+        <f:render partial="Posting/FilterSelect" arguments="{name: 'careerLevel', label: 'job.careerLevel', options: filterOptions.careerLevel, value: constraint.careerLevel.0}" />
+        <f:render partial="Posting/FilterSelect" arguments="{name: 'employmentType', label: 'job.employmentType', options: filterOptions.employmentType, value: constraint.employmentType.0}" />
+        <f:render partial="Posting/FilterSelect" arguments="{name: 'locations', label: 'job.location', options: '{dv:jobs.locations(locations: filterOptions.locations)}', value: constraint.locations.0}" />
+    </div>
+    <d:molecule.actionGroup class="mt-4">
+        <d:atom.button type="submit"><f:translate domain="desiderio.jobs" key="filter.submit" /></d:atom.button>
+        <f:if condition="{constraint}">
+            <d:atom.button variant="outline" href="{f:uri.action(action: 'list')}"><f:translate domain="desiderio.jobs" key="filter.reset" /></d:atom.button>
+        </f:if>
+    </d:molecule.actionGroup>
+</f:form>
+
+</html>

@@ -1,0 +1,21 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="id" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="text" />
+<f:argument name="results" type="object" optional="{true}" />
+
+<f:if condition="{results.errors}">
+    <f:variable name="errorClass"><d:atom.controlClass slot="fieldError" /></f:variable>
+    <div id="{id}-error" class="{errorClass -> f:format.trim()}">
+        <f:if condition="{type} == 'date'">
+            <f:then><f:translate domain="desiderio.jobs" key="form.error.date" /></f:then>
+            <f:else><f:for each="{results.errors}" as="error">{error.message} </f:for></f:else>
+        </f:if>
+    </div>
+</f:if>
+
+</html>

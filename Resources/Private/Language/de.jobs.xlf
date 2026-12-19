@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="de">
+  <file id="desiderio-jobs">
+    <unit id="field.employer">
+      <segment state="final">
+        <source>Employer</source>
+        <target>Arbeitgeber</target>
+      </segment>
+    </unit>
+    <unit id="field.employer.description">
+      <segment state="final">
+        <source>For job boards with several companies. Shown with the job and used in its structured data. Empty: the company name from the extension's settings.</source>
+        <target>Für Stellenbörsen mit mehreren Unternehmen. Wird bei der Stelle angezeigt und in den strukturierten Daten verwendet. Leer: Firmenname aus den Einstellungen der Erweiterung.</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite">
+      <segment state="final">
+        <source>Employer's website</source>
+        <target>Website des Arbeitgebers</target>
+      </segment>
+    </unit>
+    <unit id="field.employerWebsite.description">
+      <segment state="final">
+        <source>Full address, for example https://www.example.org. Linked on the job's page.</source>
+        <target>Vollständige Adresse, zum Beispiel https://www.example.org. Wird auf der Seite der Stelle verlinkt.</target>
+      </segment>
+    </unit>
+    <unit id="list.heading">
+      <segment state="final">
+        <source>Open positions</source>
+        <target>Offene Stellen</target>
+      </segment>
+    </unit>
+    <unit id="list.range">
+      <segment state="final">
+        <source>Positions {first} to {last}, page {page} of {pages}</source>
+        <target>Stellen {first} bis {last}, Seite {page} von {pages}</target>
+      </segment>
+    </unit>
+    <unit id="list.count">
+      <segment state="final">
+        <source>{count, plural, one {One position} other {# positions}}</source>
+        <target>{count, plural, one {Eine Stelle} other {# Stellen}}</target>
+      </segment>
+    </unit>
+    <unit id="list.empty">
+      <segment state="final">
+        <source>There are no open positions at the moment.</source>
+        <target>Derzeit sind keine Stellen ausgeschrieben.</target>
+      </segment>
+    </unit>
+    <unit id="list.noMatch">
+      <segment state="final">
+        <source>No position matches these filters.</source>
+        <target>Zu diesen Filtern gibt es keine Stelle.</target>
+      </segment>
+    </unit>
+    <unit id="filter.heading">
+      <segment state="final">
+        <source>Filter positions</source>
+        <target>Stellen filtern</target>
+      </segment>
+    </unit>
+    <unit id="filter.all">
+      <segment state="final">
+        <source>All</source>
+        <target>Alle</target>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment state="final">
+        <source>Show positions</source>
+        <target>Stellen anzeigen</target>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment state="final">
+        <source>Reset filters</source>
+        <target>Filter zurücksetzen</target>
+      </segment>
+    </unit>
+    <unit id="job.division">
+      <segment state="final">
+        <source>Department</source>
+        <target>Abteilung</target>
+      </segment>
+    </unit>
+    <unit id="job.careerLevel">
+      <segment state="final">
+        <source>Career level</source>
+        <target>Karrierestufe</target>
+      </segment>
+    </unit>
+    <unit id="job.employmentType">
+      <segment state="final">
+        <source>Working time</source>
+        <target>Arbeitszeit</target>
+      </segment>
+    </unit>
+    <unit id="job.terms">
+      <segment state="final">
+        <source>Contract and start</source>
+        <target>Vertrag und Beginn</target>
+      </segment>
+    </unit>
+    <unit id="job.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Standort</target>
+      </segment>
+    </unit>
+    <unit id="job.remote">
+      <segment state="final">
+        <source>Remote</source>
+        <target>Remote</target>
+      </segment>
+    </unit>
+    <unit id="job.remoteFrom">
+      <segment state="final">
+        <source>Applicants from</source>
+        <target>Bewerbung möglich aus</target>
+      </segment>
+    </unit>
+    <unit id="job.salary">
+      <segment state="final">
+        <source>Salary</source>
+        <target>Gehalt</target>
+      </segment>
+    </unit>
+    <unit id="job.datePosted">
+      <segment state="final">
+        <source>Published</source>
+        <target>Veröffentlicht</target>
+      </segment>
+    </unit>
+    <unit id="job.validThrough">
+      <segment state="final">
+        <source>Apply by</source>
+        <target>Bewerbung bis</target>
+      </segment>
+    </unit>
+    <unit id="job.view">
+      <segment state="final">
+        <source>View position</source>
+        <target>Stelle ansehen</target>
+      </segment>
+    </unit>
+    <unit id="job.apply">
+      <segment state="final">
+        <source>Apply now</source>
+        <target>Jetzt bewerben</target>
+      </segment>
+    </unit>
+    <unit id="employment.fulltime">
+      <segment state="final">
+        <source>Full-time</source>
+        <target>Vollzeit</target>
+      </segment>
+    </unit>
+    <unit id="employment.parttime">
+      <segment state="final">
+        <source>Part-time</source>
+        <target>Teilzeit</target>
+      </segment>
+    </unit>
+    <unit id="employment.contractor">
+      <segment state="final">
+        <source>Freelance</source>
+        <target>Freie Mitarbeit</target>
+      </segment>
+    </unit>
+    <unit id="employment.temporary">
+      <segment state="final">
+        <source>Temporary</source>
+        <target>Befristet</target>
+      </segment>
+    </unit>
+    <unit id="employment.intern">
+      <segment state="final">
+        <source>Internship</source>
+        <target>Praktikum</target>
+      </segment>
+    </unit>
+    <unit id="employment.volunteer">
+      <segment state="final">
+        <source>Volunteer</source>
+        <target>Ehrenamt</target>
+      </segment>
+    </unit>
+    <unit id="employment.perdiem">
+      <segment state="final">
+        <source>Per day</source>
+        <target>Tageweise</target>
+      </segment>
+    </unit>
+    <unit id="employment.other">
+      <segment state="final">
+        <source>Other</source>
+        <target>Sonstige</target>
+      </segment>
+    </unit>
+    <unit id="salary.range">
+      <segment state="final">
+        <source>{minimum} to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>{minimum} bis {maximum} {unit, select, YEAR {pro Jahr} MONTH {pro Monat} WEEK {pro Woche} DAY {pro Tag} HOUR {pro Stunde} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="salary.minimum">
+      <segment state="final">
+        <source>from {minimum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>ab {minimum} {unit, select, YEAR {pro Jahr} MONTH {pro Monat} WEEK {pro Woche} DAY {pro Tag} HOUR {pro Stunde} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="salary.maximum">
+      <segment state="final">
+        <source>up to {maximum} {unit, select, YEAR {per year} MONTH {per month} WEEK {per week} DAY {per day} HOUR {per hour} other {}}</source>
+        <target>bis {maximum} {unit, select, YEAR {pro Jahr} MONTH {pro Monat} WEEK {pro Woche} DAY {pro Tag} HOUR {pro Stunde} other {}}</target>
+      </segment>
+    </unit>
+    <unit id="detail.facts">
+      <segment state="final">
+        <source>At a glance</source>
+        <target>Auf einen Blick</target>
+      </segment>
+    </unit>
+    <unit id="detail.job">
+      <segment state="final">
+        <source>The position</source>
+        <target>Die Stelle</target>
+      </segment>
+    </unit>
+    <unit id="detail.tasks">
+      <segment state="final">
+        <source>Your tasks</source>
+        <target>Ihre Aufgaben</target>
+      </segment>
+    </unit>
+    <unit id="detail.profile">
+      <segment state="final">
+        <source>Your profile</source>
+        <target>Ihr Profil</target>
+      </segment>
+    </unit>
+    <unit id="detail.benefits">
+      <segment state="final">
+        <source>What we offer</source>
+        <target>Wir bieten</target>
+      </segment>
+    </unit>
+    <unit id="detail.documents">
+      <segment state="final">
+        <source>Documents for your application</source>
+        <target>Unterlagen für Ihre Bewerbung</target>
+      </segment>
+    </unit>
+    <unit id="detail.company">
+      <segment state="final">
+        <source>About the employer</source>
+        <target>Über den Arbeitgeber</target>
+      </segment>
+    </unit>
+    <unit id="detail.information">
+      <segment state="final">
+        <source>Further information</source>
+        <target>Weitere Informationen</target>
+      </segment>
+    </unit>
+    <unit id="detail.contact">
+      <segment state="final">
+        <source>Contact person</source>
+        <target>Ansprechperson</target>
+      </segment>
+    </unit>
+    <unit id="detail.back">
+      <segment state="final">
+        <source>All positions</source>
+        <target>Alle Stellen</target>
+      </segment>
+    </unit>
+    <unit id="contact.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="contact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="form.heading">
+      <segment state="final">
+        <source>Apply for: {title}</source>
+        <target>Bewerbung für: {title}</target>
+      </segment>
+    </unit>
+    <unit id="form.headingUnsolicited">
+      <segment state="final">
+        <source>Unsolicited application</source>
+        <target>Initiativbewerbung</target>
+      </segment>
+    </unit>
+    <unit id="form.required">
+      <segment state="final">
+        <source>Fields marked with * are required.</source>
+        <target>Felder mit * sind Pflichtfelder.</target>
+      </segment>
+    </unit>
+    <unit id="form.firstName">
+      <segment state="final">
+        <source>First name</source>
+        <target>Vorname</target>
+      </segment>
+    </unit>
+    <unit id="form.lastName">
+      <segment state="final">
+        <source>Last name</source>
+        <target>Nachname</target>
+      </segment>
+    </unit>
+    <unit id="form.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="form.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="form.salaryExpectation">
+      <segment state="final">
+        <source>Salary expectation</source>
+        <target>Gehaltsvorstellung</target>
+      </segment>
+    </unit>
+    <unit id="form.earliestDate">
+      <segment state="final">
+        <source>Earliest start date</source>
+        <target>Frühester Eintrittstermin</target>
+      </segment>
+    </unit>
+    <unit id="form.message">
+      <segment state="final">
+        <source>Message</source>
+        <target>Nachricht</target>
+      </segment>
+    </unit>
+    <unit id="form.privacy">
+      <segment state="final">
+        <source>I agree that my details are processed for this application.</source>
+        <target>Ich stimme zu, dass meine Angaben für diese Bewerbung verarbeitet werden.</target>
+      </segment>
+    </unit>
+    <unit id="form.privacyLink">
+      <segment state="final">
+        <source>Read the privacy policy</source>
+        <target>Datenschutzerklärung lesen</target>
+      </segment>
+    </unit>
+    <unit id="form.submit">
+      <segment state="final">
+        <source>Send application</source>
+        <target>Bewerbung absenden</target>
+      </segment>
+    </unit>
+    <unit id="form.back">
+      <segment state="final">
+        <source>Back to the position</source>
+        <target>Zurück zur Stelle</target>
+      </segment>
+    </unit>
+    <unit id="form.errorSummary">
+      <segment state="final">
+        <source>{count, plural, one {One field needs your attention} other {# fields need your attention}}</source>
+        <target>{count, plural, one {Bitte prüfen Sie ein Feld} other {Bitte prüfen Sie # Felder}}</target>
+      </segment>
+    </unit>
+    <unit id="form.error.required">
+      <segment state="final">
+        <source>Please fill in this field.</source>
+        <target>Bitte füllen Sie dieses Feld aus.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.email">
+      <segment state="final">
+        <source>Please enter a valid email address, for example name@example.org.</source>
+        <target>Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.org.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.tooLong">
+      <segment state="final">
+        <source>This text is too long. Please shorten it.</source>
+        <target>Dieser Text ist zu lang. Bitte kürzen Sie ihn.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.consent">
+      <segment state="final">
+        <source>Please agree before you send the application.</source>
+        <target>Bitte stimmen Sie zu, bevor Sie die Bewerbung absenden.</target>
+      </segment>
+    </unit>
+    <unit id="form.error.date">
+      <segment state="final">
+        <source>Please enter a valid date.</source>
+        <target>Bitte geben Sie ein gültiges Datum ein.</target>
+      </segment>
+    </unit>
+    <unit id="form.honeypot">
+      <segment state="final">
+        <source>Please leave this field empty</source>
+        <target>Bitte lassen Sie dieses Feld leer</target>
+      </segment>
+    </unit>
+    <unit id="success.heading">
+      <segment state="final">
+        <source>Thank you for your application</source>
+        <target>Vielen Dank für Ihre Bewerbung</target>
+      </segment>
+    </unit>
+    <unit id="success.text">
+      <segment state="final">
+        <source>Your application for “{title}” has arrived.</source>
+        <target>Ihre Bewerbung für „{title}“ ist eingegangen.</target>
+      </segment>
+    </unit>
+    <unit id="success.textUnsolicited">
+      <segment state="final">
+        <source>Your application has arrived.</source>
+        <target>Ihre Bewerbung ist eingegangen.</target>
+      </segment>
+    </unit>
+    <unit id="success.mailProblem">
+      <segment state="final">
+        <source>The application is stored, but a message about it could not be sent. Please contact us if you do not hear from us.</source>
+        <target>Die Bewerbung ist gespeichert, die Nachricht dazu konnte aber nicht versendet werden. Bitte melden Sie sich, falls Sie nichts von uns hören.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

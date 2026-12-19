@@ -1,0 +1,64 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="settings" type="array" optional="{true}" />
+
+<f:comment>
+    The extension's form also asks for a salutation and a postal address and
+    offers uploads. Salutation and address are not needed to answer an
+    application. Uploads are left out on purpose: see Documentation/
+    Configuration/Jobs.rst. A site package that needs more fields overrides
+    this partial or the extension's Application/AdditionalFormFields.
+</f:comment>
+<d:molecule.fieldGroup>
+    <p class="text-sm text-muted-foreground"><f:translate domain="desiderio.jobs" key="form.required" /></p>
+    <div class="grid gap-5 sm:grid-cols-2">
+        <f:render partial="Application/Field" arguments="{property: 'firstName', label: 'form.firstName', autocomplete: 'given-name', mandatory: true}" />
+        <f:render partial="Application/Field" arguments="{property: 'lastName', label: 'form.lastName', autocomplete: 'family-name', mandatory: true}" />
+        <f:render partial="Application/Field" arguments="{property: 'email', type: 'email', label: 'form.email', autocomplete: 'email', mandatory: true}" />
+        <f:render partial="Application/Field" arguments="{property: 'phone', type: 'tel', label: 'form.phone', autocomplete: 'tel'}" />
+        <f:if condition="{settings.showSalarayExpectation}">
+            <f:render partial="Application/Field" arguments="{property: 'salaryExpectation', label: 'form.salaryExpectation'}" />
+        </f:if>
+        <f:if condition="{settings.showEarliestDateOfJoining}">
+            <f:render partial="Application/Field" arguments="{property: 'earliestDateOfJoining', type: 'date', label: 'form.earliestDate'}" />
+        </f:if>
+    </div>
+    <f:if condition="{settings.showMessage}">
+        <f:render partial="Application/Field" arguments="{property: 'message', type: 'textarea', label: 'form.message', maxlength: '{f:if(condition: settings.messageMaxLength, then: settings.messageMaxLength, else: 2000)}'}" />
+    </f:if>
+
+    <f:form.validationResults for="newApplication.privacyAgreement">
+        <f:variable name="checkboxInputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+        <f:variable name="checkboxIconClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+        <f:variable name="optionTextClass"><d:atom.controlClass slot="optionText" /></f:variable>
+        <d:molecule.field role="">
+            <d:molecule.optionLabel for="job-application-privacyAgreement">
+                <d:molecule.checkboxControl>
+                    <f:form.checkbox property="privacyAgreement" value="1" id="job-application-privacyAgreement" required="{true}" class="{checkboxInputClass -> f:format.trim()}"
+                        additionalAttributes="{f:if(condition: validationResults.errors, then: '{aria-invalid: \'true\', aria-describedby: \'job-application-privacyAgreement-error\'}', else: '{data-slot: \'checkbox\'}')}" />
+                    <d:atom.icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
+                </d:molecule.checkboxControl>
+                <span data-slot="label" class="{optionTextClass -> f:format.trim()}">
+                    <span><f:translate domain="desiderio.jobs" key="form.privacy" /> <span class="text-destructive" aria-hidden="true">*</span></span>
+                </span>
+            </d:molecule.optionLabel>
+            <f:render partial="Application/FieldError" arguments="{id: 'job-application-privacyAgreement', results: validationResults}" />
+            <f:if condition="{settings.linkPrivacy}">
+                <p class="text-sm"><d:atom.link href="{f:uri.typolink(parameter: settings.linkPrivacy)}" variant="underline"><f:translate domain="desiderio.jobs" key="form.privacyLink" /></d:atom.link></p>
+            </f:if>
+        </d:molecule.field>
+    </f:form.validationResults>
+
+    <f:if condition="{settings.honeypot} == 1">
+        <div class="hidden" aria-hidden="true">
+            <label for="job-application-new-mail"><f:translate domain="desiderio.jobs" key="form.honeypot" /></label>
+            <f:form.textfield name="new_mail" id="job-application-new-mail" autocomplete="off" additionalAttributes="{tabindex: '-1'}" />
+        </div>
+    </f:if>
+</d:molecule.fieldGroup>
+
+</html>

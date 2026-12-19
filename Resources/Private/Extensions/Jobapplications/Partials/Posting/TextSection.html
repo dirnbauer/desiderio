@@ -1,0 +1,17 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="label" type="string" description="Key in jobs.xlf" />
+<f:argument name="text" type="string" optional="{true}" default="" />
+
+<f:if condition="{text}">
+    <section>
+        <d:atom.typography tag="h2" variant="h3" class="mb-3"><f:translate domain="desiderio.jobs" key="{label}" /></d:atom.typography>
+        <div class="d-richtext"><f:format.html>{text}</f:format.html></div>
+    </section>
+</f:if>
+
+</html>

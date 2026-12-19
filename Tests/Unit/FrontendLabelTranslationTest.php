@@ -188,11 +188,44 @@ final class FrontendLabelTranslationTest extends TestCase
      */
     private function placeholders(string $text): array
     {
-        preg_match_all('/%(?:\d+\$)?[sdf]|\{\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\}|,\s*(?:plural|select|selectordinal|number|date|time)\b)|\{\d+\}/', $text, $matches);
-        $found = array_map(static fn(string $match): string => (string)preg_replace('/\s+/', '', $match), $matches[0]);
+        preg_match_all('/%(?:\d+\$)?[sdf]/', $text, $matches);
+        $position = 0;
+        $found = array_merge($matches[0], array_values(array_unique($this->icuArguments($text, $position))));
         sort($found);
 
         return $found;
+    }
+
+    /**
+     * Names of the ICU arguments, also inside plural and select branches. A
+     * language may need other branches than English, so only names count.
+     *
+     * @return list<string>
+     */
+    private function icuArguments(string $text, int &$position): array
+    {
+        $names = [];
+        for ($length = strlen($text); $position < $length && $text[$position] !== '}'; $position++) {
+            if ($text[$position] !== '{') {
+                continue;
+            }
+            $position++;
+            $end = $position + strcspn($text, ',}', $position);
+            $names[] = trim(substr($text, $position, $end - $position));
+            $position = $end;
+            if (preg_match('/\G,\s*(?:plural|select|selectordinal)\s*,/', $text, $match, 0, $position) === 1) {
+                $position += strlen($match[0]);
+                while ($position < $length && $text[$position += strcspn($text, '{}', $position)] === '{') {
+                    $position++;
+                    $names = [...$names, ...$this->icuArguments($text, $position)];
+                    $position++;
+                }
+            } else {
+                $position += strcspn($text, '}', $position);
+            }
+        }
+
+        return $names;
     }
 
     /**

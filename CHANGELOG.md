@@ -16,6 +16,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   the fields "Employer" and "Employer website" on a job, and schema.org
   `JobPosting` data on its detail page.
 
+### Changed
+
+- `d:molecule.pagination` takes `pageArgument` for plugins whose page argument
+  is not called `currentPage`.
+
 ### Fixed
 
 - Text of a record in `.prose` (news, blog, comments, addresses, events) keeps

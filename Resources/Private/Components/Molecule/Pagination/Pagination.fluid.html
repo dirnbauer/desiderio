@@ -1,12 +1,13 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <f:comment>
-    Shared pager for the paginated plugin lists (EXT:news, EXT:blog). Page
-    links are built with f:uri.action, so the component works for every
-    Extbase plugin that paginates with a `currentPage` argument; pass the
-    controller action through `actionName` when the list is not the default
-    action.
+    Shared pager for the paginated plugin lists (EXT:news, EXT:blog and
+    others). Page links are built with f:uri.action, so the component works for
+    every Extbase plugin. Pass the name of the plugin's page argument through
+    `pageArgument` when it is not `currentPage`, and the controller action
+    through `actionName` when the list is not the default action.
 
     Callers hand over the numbers of the core PaginationInterface
     (allPageNumbers / displayPageNumbers, currentPageNumber, first/last,
@@ -26,6 +27,7 @@
 <f:argument name="hasLessPages" type="bool" optional="{true}" default="{false}" />
 <f:argument name="hasMorePages" type="bool" optional="{true}" default="{false}" />
 <f:argument name="actionName" type="string" optional="{true}" default="" />
+<f:argument name="pageArgument" type="string" optional="{true}" default="currentPage" />
 <f:argument name="addQueryString" type="string" optional="{true}" default="untrusted" />
 <f:argument name="class" type="string" optional="{true}" default="" />
 
@@ -39,7 +41,7 @@
         <ul role="list" class="flex flex-wrap items-center gap-1">
             <f:if condition="{previousPage} && {previousPage} < {currentPage}">
                 <li>
-                    <a href="{f:uri.action(action: actionName, arguments: {currentPage: previousPage}, addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
+                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: previousPage)}', addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
                         <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
                         <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
                     </a>
@@ -49,7 +51,7 @@
             <f:if condition="{hasLessPages}">
                 <f:if condition="{firstPage}">
                     <li>
-                        <a href="{f:uri.action(action: actionName, arguments: {currentPage: firstPage}, addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: firstPage, totalPages: totalPages})}">{firstPage}</a>
+                        <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: firstPage)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: firstPage, totalPages: totalPages})}">{firstPage}</a>
                     </li>
                 </f:if>
                 <li><span class="{ellipsisClass}" aria-hidden="true">&#8230;</span></li>
@@ -64,7 +66,7 @@
                             </span>
                         </f:then>
                         <f:else>
-                            <a href="{f:uri.action(action: actionName, arguments: {currentPage: page}, addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: page, totalPages: totalPages})}">{page}</a>
+                            <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: page)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: page, totalPages: totalPages})}">{page}</a>
                         </f:else>
                     </f:if>
                 </li>
@@ -74,14 +76,14 @@
                 <li><span class="{ellipsisClass}" aria-hidden="true">&#8230;</span></li>
                 <f:if condition="{lastPage}">
                     <li>
-                        <a href="{f:uri.action(action: actionName, arguments: {currentPage: lastPage}, addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: lastPage, totalPages: totalPages})}">{lastPage}</a>
+                        <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: lastPage)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: lastPage, totalPages: totalPages})}">{lastPage}</a>
                     </li>
                 </f:if>
             </f:if>
 
             <f:if condition="{nextPage} && {nextPage} > {currentPage}">
                 <li>
-                    <a href="{f:uri.action(action: actionName, arguments: {currentPage: nextPage}, addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
+                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: nextPage)}', addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
                         <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
                         <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
                     </a>

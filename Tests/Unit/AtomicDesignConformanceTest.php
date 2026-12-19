@@ -62,6 +62,7 @@ final class AtomicDesignConformanceTest extends TestCase
         'Resources/Private/Extensions/Powermail/Partials/Misc/ConditionsState.html' => 'JSON script body from json_encode (powermail_cond actions: field markers and hide/show only); escaping would break the JSON',
         'Resources/Private/Extensions/DpnGlossary/Partials/Term/StructuredData.html' => 'JSON-LD script body; every value goes through f:format.json, which escapes "<"',
         'Resources/Private/Extensions/DpnGlossary/Partials/Term/StructuredDataSet.html' => 'JSON-LD script body; every value goes through f:format.json, which escapes "<"',
+        'Resources/Private/Extensions/Jobapplications/Templates/Posting/Show.html' => '{texts} holds the output of the partial Posting/Texts, which escapes or formats every field',
         'Resources/Private/Extensions/News/Partials/Detail/StructuredData.html' => 'JSON-LD script body; escaping would break the JSON',
         'Resources/Private/Extensions/Blog/Partials/Meta/Rendering/Group.html' => '{content} is the output of the EXT:blog meta ViewHelpers (already HTML)',
         'Resources/Private/Extensions/Blog/Partials/Meta/Rendering/Item.html' => 'icon, prefix and content are EXT:blog meta ViewHelper output (already HTML)',

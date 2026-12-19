@@ -492,11 +492,15 @@ final class StyleguideShowcasePages
             'description' => 'How Desiderio works: typed Fluid 5.3 components, a runtime theme engine, Content Blocks 2.2 and PHPStan level 8. All of it is on GitHub.',
             'parentSlug' => 'product',
             'content' => [
-                ShowcaseBlocks::block('desiderio_headersection', [
-                    'eyebrow' => 'For developers',
-                    'header' => 'Every claim here can be checked on GitHub',
-                    'subheadline' => 'This page explains how the features on the home page work. The full source code is public.',
-                    'variant' => 'center',
+                ShowcaseBlocks::block('desiderio_herosaas', [
+                    'badge_text' => 'For developers',
+                    'header' => 'How Desiderio is built',
+                    'subheadline' => 'Every element is a TYPO3 Content Block whose template combines typed Fluid components. 244 elements share 67 components and one set of design tokens, so one theme and one audit cover them all. The source is on GitHub.',
+                    'primary_button_text' => 'Read the source',
+                    'primary_button_link' => ShowcaseBlocks::REPO_URL,
+                    'secondary_button_text' => 'See every element',
+                    'secondary_button_link' => '{{page:content-types}}',
+                    'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-bcb44df4.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 67 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_contentgrid', [
                     'header' => 'Components, themes and quality checks',
@@ -518,6 +522,24 @@ final class StyleguideShowcasePages
                         ['title' => '4 organisms', 'description' => 'Site header, footer, breadcrumb and page header. Page templates only arrange organisms and content areas.'],
                         ['title' => '244 content elements', 'description' => 'Heroes, pricing tables, dashboards and footers use the same components. That is why one audit can check all of them on every commit.'],
                     ],
+                ]),
+                ShowcaseBlocks::block('desiderio_benefitcards', [
+                    'eyebrow' => 'Content Blocks and Fluid components',
+                    'header' => 'Why this way of building pays off',
+                    'subheadline' => 'An element is a schema and a template. The template does not repeat markup: it combines components that every other element uses too.',
+                    'columns' => '2',
+                    'items' => [
+                        ['icon' => 'file', 'title' => 'One schema file per element', 'description' => 'A config.yaml lists the fields. Content Blocks creates the database columns, the editing form, the labels and the backend preview from it. Nobody writes TCA or SQL by hand.', 'link' => 'https://docs.typo3.org/p/friendsoftypo3/content-blocks/main/en-us/'],
+                        ['icon' => 'shield-check', 'title' => 'Typed components fail early', 'description' => 'Each component declares its arguments with f:argument. Pass a wrong type and the page fails when it renders on your machine, not later in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
+                        ['icon' => 'settings', 'title' => 'Fix a component, fix every element', 'description' => 'A card, a button or a section intro exists once. A fix or an accessibility improvement there reaches every element that uses it, and one audit checks all 244 on every commit.', 'link' => ''],
+                        ['icon' => 'sparkles', 'title' => 'One theme for everything', 'description' => 'Components paint only with design tokens. Pick another preset or switch to dark mode and all elements follow, including your own and those grafted with Innesto.', 'link' => 'https://github.com/dirnbauer/innesto'],
+                    ],
+                ]),
+                ShowcaseBlocks::block('desiderio_codeblock', [
+                    'header' => 'A whole element: 3-Column Feature Grid',
+                    'language' => 'Fluid',
+                    'filename' => 'ContentBlocks/ContentElements/feature-grid-3/templates/frontend.html',
+                    'code' => "<!-- config.yaml lists the fields: header, subheadline and items, a collection of icon cards. -->\n<!-- The template only combines components of the d: namespace. Shortened. -->\n<d:layout.section class=\"feature-grid-3\" frame=\"{data.frame_class}\"\n    spaceBefore=\"{data.space_before_class}\" spaceAfter=\"{data.space_after_class}\">\n    <d:layout.container>\n        <d:molecule.sectionIntro prefix=\"feature-grid-3\" align=\"center\">\n            <f:fragment name=\"heading\">{data -> f:render.text(field: 'header')}</f:fragment>\n            <f:fragment name=\"lead\">{data -> f:render.text(field: 'subheadline')}</f:fragment>\n        </d:molecule.sectionIntro>\n        <div class=\"feature-grid-3__grid\">\n            <f:for each=\"{data.items}\" as=\"item\">\n                <d:molecule.card class=\"feature-grid-3__item\">\n                    <d:molecule.featureItem icon=\"{item.icon}\" iconSize=\"lg\" link=\"{item.link.url}\">\n                        <f:fragment name=\"title\">{item -> f:render.text(field: 'title')}</f:fragment>\n                        <f:fragment name=\"text\">{item -> f:render.text(field: 'description')}</f:fragment>\n                    </d:molecule.featureItem>\n                </d:molecule.card>\n            </f:for>\n        </div>\n    </d:layout.container>\n</d:layout.section>",
                 ]),
                 ShowcaseBlocks::block('desiderio_featurestats', [
                     'header' => 'Fast to run, edit and launch',
@@ -543,15 +565,10 @@ final class StyleguideShowcasePages
                         ['title' => 'Content Blocks — thank you, Nikita Hovratov', 'content' => 'All 244 Desiderio elements are Content Blocks. Nikita Hovratov made it possible to define an element in one schema file, with database columns and a backend preview created from it.', 'link' => 'https://github.com/nhovratov'],
                     ],
                 ]),
-                ShowcaseBlocks::block('desiderio_headersection', [
-                    'eyebrow' => 'More credits',
-                    'header' => 'The tools and extensions we build on',
-                    'subheadline' => 'The toolchain and the integrations around Fluid and Content Blocks are other people’s work too. Thank you to each of them.',
-                    'variant' => 'center',
-                ]),
                 ShowcaseBlocks::block('desiderio_benefitcards', [
                     'header' => 'Toolchain, integrations and the AI layer',
-                    'eyebrow' => 'Third-party projects',
+                    'eyebrow' => 'More credits',
+                    'subheadline' => 'The toolchain and the integrations around Fluid and Content Blocks are other people’s work too. Thank you to each of them.',
                     'columns' => '3',
                     'items' => [
                         ['icon' => 'sparkles', 'title' => 'shadcn/ui — shadcn', 'description' => 'Components, design tokens, the OKLCH theme model and the preset format all come from shadcn/ui. Desiderio follows it one to one. Thank you.', 'link' => 'https://ui.shadcn.com'],
@@ -616,17 +633,6 @@ final class StyleguideShowcasePages
                     'language' => 'Bash',
                     'filename' => 'install.sh',
                     'code' => "# Desiderio and the Visual Editor enhancements it requires are not on Packagist\ncomposer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git\ncomposer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git\ncomposer require webconsulting/desiderio\nvendor/bin/typo3 extension:setup\nvendor/bin/typo3 desiderio:styleguide:seed\n# then pick a theme preset in the site settings",
-                ]),
-                ShowcaseBlocks::block('desiderio_definitionlist', [
-                    'header' => 'Five Desiderio terms',
-                    'shadcn_layout' => 'default',
-                    'items' => [
-                        ['term' => 'Preset', 'definition' => 'A complete set of design decisions (colours, radius, fonts and density), stored as OKLCH tokens and switched at runtime. Design one on the shadcn/ui create page or pick a house preset.'],
-                        ['term' => 'Token', 'definition' => 'A named CSS custom property, such as --primary or --radius, that every component uses. Change the token and every component follows.'],
-                        ['term' => 'Atom, molecule, layout, organism', 'definition' => '20 atoms, 39 molecules, 4 layouts and 4 organisms. Content elements combine the first three. Page templates add the header, footer and other organisms.'],
-                        ['term' => 'Content Block', 'definition' => 'A TYPO3 content element defined in one schema file, with database columns and a backend preview created from it. Desiderio ships 244 of them.'],
-                        ['term' => 'ICU MessageFormat', 'definition' => 'The translation syntax for plurals and dates. It makes "1 result" and "12 results" correct in every included language.'],
-                    ],
                 ]),
                 ShowcaseBlocks::block('desiderio_ctabanner', [
                     'header' => 'Install it yourself or book the setup',

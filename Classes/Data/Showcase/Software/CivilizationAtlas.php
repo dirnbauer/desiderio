@@ -240,7 +240,7 @@ final class CivilizationAtlas
                     . '<ul>'
                     . '<li>Datenquelle: Statistik Austria – data.statistik.gv.at, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed: the Atlas aggregates the municipalities to hexagons.</li>'
                     . '<li>Land cover: CORINE Land Cover 2018, Umweltbundesamt for the Copernicus Land Monitoring Service, CC BY 4.0.</li>'
-                    . '<li>Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>'
+                    . '<li>Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.</li>'
                     . '<li>Rivers: BMLUK – data.gv.at, CC BY 4.0. Roads and railways: GIP.at, ÖVDAT, CC BY 4.0.</li>'
                     . '<li>Resource sites: © OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright">ODbL 1.0</a>. Lakes and neighbouring land: Natural Earth, public domain.</li>'
                     . '<li>Country figures on the start page: Eurostat, reused with acknowledgement.</li>'

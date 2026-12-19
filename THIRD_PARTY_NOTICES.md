@@ -500,6 +500,8 @@ SOFTWARE.
 - Land cover: CORINE Land Cover 2018, Umweltbundesamt for the Copernicus Land Monitoring Service, CC BY 4.0.
 - Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space
   GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+  The organisations in charge of the Copernicus programme by law or by delegation do not incur
+  any liability for any use of the Copernicus WorldDEM™-90.
 - Rivers: BMLUK – data.gv.at, CC BY 4.0. Roads and railways: GIP.at, ÖVDAT, CC BY 4.0.
 - Resource sites: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
   Lakes and neighbouring land: Natural Earth, public domain.

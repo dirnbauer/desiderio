@@ -6,11 +6,13 @@ namespace Webconsulting\Desiderio\Tests\Functional\Command;
 
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
 use TYPO3\CMS\Core\Crypto\PasswordHashing\PasswordHashFactory;
 use TYPO3\CMS\Core\Crypto\Random;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use Webconsulting\Desiderio\Command\SeedLoginAreaCommand;
 use Webconsulting\Desiderio\Seeding\DataHandlerRecordWriter;
@@ -69,15 +71,71 @@ final class SeedLoginAreaCommandFunctionalTest extends FunctionalTestCase
         self::assertSame((string)$group['uid'], (string)$this->row('pages', ['slug' => '/login/members', 'sys_language_uid' => 1])['fe_group']);
 
         $plugin = $this->row('tt_content', ['pid' => $login['uid'], 'CType' => 'felogin_login', 'sys_language_uid' => 0]);
-        self::assertStringContainsString('getpost,login', (string)$plugin['pi_flexform']);
+        self::assertSame($this->redirect($members['uid'], '1'), $this->redirectOf((int)$plugin['uid']));
 
         $user = $this->row('fe_users', ['username' => 'demo']);
         self::assertTrue($this->get(PasswordHashFactory::class)->getDefaultHashInstance('FE')->checkPassword('Correct-Horse-7-Battery', (string)$user['password']));
     }
 
+    public function testLoginElementsWithTheOldRedirectGetTheMissingSetting(): void
+    {
+        $this->run900();
+        $members = $this->row('pages', ['slug' => '/login/members', 'sys_language_uid' => 0]);
+        $login = $this->row('pages', ['slug' => '/login', 'sys_language_uid' => 0]);
+        $original = (int)$this->row('tt_content', ['pid' => $login['uid'], 'CType' => 'felogin_login', 'sys_language_uid' => 0])['uid'];
+        $translation = (int)$this->row('tt_content', ['l18n_parent' => $original, 'sys_language_uid' => 1])['uid'];
+        $edited = [...$this->redirect($members['uid'], null), 'settings.redirectMode' => 'login'];
+        $this->writeRedirect($original, $this->redirect($members['uid'], null));
+        $this->writeRedirect($translation, $edited);
+
+        $this->run900();
+
+        self::assertSame($this->redirect($members['uid'], '1'), $this->redirectOf($original));
+        self::assertSame($edited, $this->redirectOf($translation), 'A redirect an editor changed stays.');
+        self::assertStringContainsString('settings.showForgotPassword', (string)$this->row('tt_content', ['uid' => $original])['pi_flexform']);
+    }
+
     public function testAMissingParentPageIsAnError(): void
     {
         self::assertSame(Command::FAILURE, $this->tester()->execute(['--parent' => '4711']));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function redirect(int|string|null $memberPage, ?string $first): array
+    {
+        $settings = ['settings.redirectMode' => 'getpost,login', 'settings.redirectPageLogin' => (string)$memberPage];
+
+        return $first === null ? $settings : ['settings.redirectFirstMethod' => $first, ...$settings];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function redirectOf(int $uid): array
+    {
+        $flexForm = GeneralUtility::xml2array((string)$this->row('tt_content', ['uid' => $uid])['pi_flexform']);
+        self::assertIsArray($flexForm);
+        $settings = array_map(static fn(array $field): string => (string)$field['vDEF'], $flexForm['data']['s_redirect']['lDEF']);
+        ksort($settings);
+
+        return $settings;
+    }
+
+    /**
+     * @param array<string, string> $settings
+     */
+    private function writeRedirect(int $uid, array $settings): void
+    {
+        $flexForm = GeneralUtility::xml2array((string)$this->row('tt_content', ['uid' => $uid])['pi_flexform']);
+        self::assertIsArray($flexForm);
+        $flexForm['data']['s_redirect']['lDEF'] = array_map(static fn(string $value): array => ['vDEF' => $value], $settings);
+        $this->get(ConnectionPool::class)->getConnectionForTable('tt_content')->update(
+            'tt_content',
+            ['pi_flexform' => $this->get(FlexFormTools::class)->flexArray2Xml($flexForm)],
+            ['uid' => $uid],
+        );
     }
 
     private function run900(): void
@@ -93,6 +151,7 @@ final class SeedLoginAreaCommandFunctionalTest extends FunctionalTestCase
             new DataHandlerRecordWriter($this->get(ConnectionPool::class)),
             $this->get(SiteFinder::class),
             new Random(),
+            $this->get(ConnectionPool::class),
         ));
     }
 

@@ -13,10 +13,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Crypto\Random;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\Desiderio\Data\LoginAreaTexts;
 use Webconsulting\Desiderio\Seeding\DataHandlerRecordWriter;
 
@@ -34,10 +36,14 @@ final class SeedLoginAreaCommand extends Command
 {
     private const string GROUP = 'Members';
 
+    /** felogin takes the last target it finds unless this is set, so the page the visitor asked for would lose to the member page. */
+    private const array FIRST_TARGET_WINS = ['redirectFirstMethod' => '1'];
+
     public function __construct(
         private readonly DataHandlerRecordWriter $writer,
         private readonly SiteFinder $siteFinder,
         private readonly Random $random,
+        private readonly ConnectionPool $connectionPool,
     ) {
         parent::__construct();
     }
@@ -105,8 +111,9 @@ final class SeedLoginAreaCommand extends Command
         ], $reset);
         $loginElements[] = $this->element($site, $loginPage, 'felogin_login', static fn(): array => [], $reset, [
             'sDEF' => ['pages' => (string)$folder, 'showForgotPassword' => '1', 'showPermaLogin' => '0'],
-            's_redirect' => ['redirectMode' => 'getpost,login', 'redirectPageLogin' => (string)$memberPage],
+            's_redirect' => [...self::FIRST_TARGET_WINS, 'redirectMode' => 'getpost,login', 'redirectPageLogin' => (string)$memberPage],
         ]);
+        $this->correctRedirect($loginElements[1], $memberPage);
         $this->writer->sort('tt_content', $loginPage, $loginElements);
 
         $memberElements = [];
@@ -206,6 +213,36 @@ final class SeedLoginAreaCommand extends Command
         }
 
         return $uid;
+    }
+
+    /**
+     * Up to version 4.44 this command left out redirectFirstMethod, and every
+     * login ended on the member page. Login elements that still hold exactly
+     * those redirect settings get the missing one, all others stay as they are.
+     */
+    private function correctRedirect(int $uid, int $memberPage): void
+    {
+        $seeded = ['settings.redirectMode' => 'getpost,login', 'settings.redirectPageLogin' => (string)$memberPage];
+        $connection = $this->connectionPool->getConnectionForTable('tt_content');
+        $rows = [
+            ...$connection->select(['uid', 'pi_flexform'], 'tt_content', ['uid' => $uid])->fetchAllAssociative(),
+            ...$connection->select(['uid', 'pi_flexform'], 'tt_content', ['l18n_parent' => $uid, 'deleted' => 0, 't3ver_wsid' => 0])->fetchAllAssociative(),
+        ];
+        foreach ($rows as $row) {
+            $flexForm = is_string($row['pi_flexform']) ? GeneralUtility::xml2array($row['pi_flexform']) : null;
+            $redirect = is_array($flexForm) ? ($flexForm['data']['s_redirect']['lDEF'] ?? null) : null;
+            if (!is_array($redirect) || !is_numeric($row['uid'])) {
+                continue;
+            }
+            $current = array_map(static fn(mixed $field): mixed => is_array($field) ? ($field['vDEF'] ?? null) : null, $redirect);
+            ksort($current);
+            if ($current !== $seeded) {
+                continue;
+            }
+            $this->writer->upsert('tt_content', ['uid' => (int)$row['uid']], [
+                'pi_flexform' => ['data' => ['s_redirect' => ['lDEF' => ['settings.redirectFirstMethod' => ['vDEF' => self::FIRST_TARGET_WINS['redirectFirstMethod']]]]]],
+            ]);
+        }
     }
 
     /**

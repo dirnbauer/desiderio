@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.43.3] — 2026-12-19
+
+### Fixed
+
+- The writing skills section of the skills hub credits Felicity Brand alongside Mathias Bolt Lesniak and names the TYPO3 Association as publisher of the seven prompts.
+
 ## [4.43.2] — 2026-12-19
 
 ### Fixed

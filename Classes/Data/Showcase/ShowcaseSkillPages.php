@@ -524,7 +524,7 @@ final class ShowcaseSkillPages
         return ShowcaseBlocks::block('desiderio_benefitcards', [
             'eyebrow' => '8 writing skills',
             'header' => 'Write and edit TYPO3 content',
-            'subheadline' => 'Seven skills adapt the writing prompts by Mathias Bolt Lesniak in the TYPO3 Content and Marketing Guide. The eighth helps you build pages with Desiderio.',
+            'subheadline' => 'Seven skills adapt the TYPO3 Association’s writing prompts by Mathias Bolt Lesniak with Felicity Brand in the TYPO3 Content and Marketing Guide. The eighth helps you build pages with Desiderio.',
             'columns' => '2',
             'items' => $items,
         ]);

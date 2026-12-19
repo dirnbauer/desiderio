@@ -296,6 +296,7 @@ final class ShowcaseSkillPagesTest extends TestCase
         self::assertCount(1, $cards);
         $fields = $cards[0]['fields'];
         self::assertStringContainsString('Mathias Bolt Lesniak', (string)$fields['subheadline']);
+        self::assertStringContainsString('Felicity Brand', (string)$fields['subheadline']);
         $items = self::items($fields);
         self::assertCount(8, $items);
         self::assertSame(array_keys(ShowcaseSkillGroups::writingSkills()), array_column($items, 'title'));

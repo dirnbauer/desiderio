@@ -77,6 +77,36 @@ final class MembersTest extends TestCase
     }
 
     #[Test]
+    public function memberLabelsRenderWithIcuInEveryLanguage(): void
+    {
+        foreach ([
+            'en' => ['Email', 'One member', '2 members'],
+            'de' => ['E-Mail', 'Ein Mitglied', '2 Mitglieder'],
+            'zh' => ['电子邮箱', '1 位会员', '2 位会员'],
+            'hu' => ['E-mail-cím', 'Egy tag', '2 tag'],
+        ] as $language => [$email, $one, $two]) {
+            $segments = $this->segments($language === 'en' ? 'members.xlf' : $language . '.members.xlf');
+            $column = $language === 'en' ? 'source' : 'target';
+            self::assertSame($email, $segments['field.email'][$column]);
+            foreach ([1 => $one, 2 => $two] as $count => $expected) {
+                $arguments = ['count' => $count, 'name' => 'Alex', 'format' => 'MM/DD/YYYY', 'date' => '01/31/2027'];
+                foreach ($segments as $id => $segment) {
+                    $pattern = $segment[$column];
+                    if (!str_contains($pattern, '{')) {
+                        continue;
+                    }
+                    $rendered = \MessageFormatter::formatMessage($language, $pattern, $arguments);
+                    self::assertIsString($rendered, $language . '.' . $id);
+                    self::assertStringNotContainsString('{', $rendered, $language . '.' . $id);
+                    if ($id === 'list.count') {
+                        self::assertSame($expected, $rendered);
+                    }
+                }
+            }
+        }
+    }
+
+    #[Test]
     public function everyLabelTheTemplatesNameExists(): void
     {
         $text = $this->read('Configuration/Sets/DesiderioMembers/setup.typoscript');

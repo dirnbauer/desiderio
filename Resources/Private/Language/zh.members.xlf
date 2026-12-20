@@ -15,7 +15,7 @@
     </unit>
     <unit id="field.passwordRepeat">
       <segment state="final">
-        <source>Password again</source>
+        <source>Confirm password</source>
         <target>再次输入密码</target>
       </segment>
     </unit>
@@ -27,13 +27,13 @@
     </unit>
     <unit id="field.newPasswordRepeat">
       <segment state="final">
-        <source>New password again</source>
+        <source>Confirm new password</source>
         <target>再次输入新密码</target>
       </segment>
     </unit>
     <unit id="field.email">
       <segment state="final">
-        <source>E-mail address</source>
+        <source>Email</source>
         <target>电子邮箱</target>
       </segment>
     </unit>
@@ -75,7 +75,7 @@
     </unit>
     <unit id="field.address">
       <segment state="final">
-        <source>Street and number</source>
+        <source>Street and house number</source>
         <target>街道和门牌号</target>
       </segment>
     </unit>
@@ -135,7 +135,7 @@
     </unit>
     <unit id="field.gender.2">
       <segment state="final">
-        <source>Diverse</source>
+        <source>Other</source>
         <target>其他</target>
       </segment>
     </unit>
@@ -177,26 +177,26 @@
     </unit>
     <unit id="hint.username">
       <segment state="final">
-        <source>Without spaces. You log in with this name.</source>
-        <target>不能包含空格。您将使用此名称登录。</target>
+        <source>Use this name to log in. Spaces are not allowed.</source>
+        <target>您将使用此用户名登录。用户名不能包含空格。</target>
       </segment>
     </unit>
     <unit id="hint.password">
       <segment state="final">
-        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
-        <target>至少 8 个字符，并包含一个大写字母、一个数字和一个特殊字符（例如 ! 或 ?）。</target>
+        <source>Use at least 8 characters, including an uppercase letter (A–Z), a digit and a special character (e.g. ! or ?).</source>
+        <target>密码至少需要 8 个字符，且须包含大写字母（A–Z）、数字和特殊字符（如 ! 或 ?）。</target>
       </segment>
     </unit>
     <unit id="hint.date">
       <segment state="final">
-        <source>Day, month and year in this order: {format}</source>
-        <target>请按以下格式填写日期：{format}</target>
+        <source>Date format: {format}</source>
+        <target>日期格式：{format}</target>
       </segment>
     </unit>
     <unit id="hint.www">
       <segment state="final">
-        <source>For example https://www.example.org</source>
-        <target>例如 https://www.example.org</target>
+        <source>Example: https://www.example.org</source>
+        <target>示例：https://www.example.org</target>
       </segment>
     </unit>
     <unit id="register.legend">
@@ -213,14 +213,14 @@
     </unit>
     <unit id="register.resend">
       <segment state="final">
-        <source>No e-mail received?</source>
-        <target>没有收到邮件？</target>
+        <source>Didn’t receive a confirmation email?</source>
+        <target>没有收到确认邮件？</target>
       </segment>
     </unit>
     <unit id="register.login">
       <segment state="final">
         <source>Already a member? Log in</source>
-        <target>已是会员？前往登录</target>
+        <target>已有账户？请登录</target>
       </segment>
     </unit>
     <unit id="status.title">
@@ -237,8 +237,8 @@
     </unit>
     <unit id="status.login">
       <segment state="final">
-        <source>Go to the login</source>
-        <target>前往登录</target>
+        <source>Log in</source>
+        <target>登录</target>
       </segment>
     </unit>
     <unit id="status.again">
@@ -255,8 +255,8 @@
     </unit>
     <unit id="confirm.user.text">
       <segment state="final">
-        <source>One click is missing: confirm that you want this account.</source>
-        <target>还差一步：请确认您要创建此账户。</target>
+        <source>Confirm that you want to create this account.</source>
+        <target>请确认您要创建此账户。</target>
       </segment>
     </unit>
     <unit id="confirm.user.submit">
@@ -273,8 +273,8 @@
     </unit>
     <unit id="confirm.refuse.text">
       <segment state="final">
-        <source>The account was not activated yet. Deleting removes it.</source>
-        <target>该账户尚未激活。删除后账户将被移除。</target>
+        <source>This account has not been activated. Deleting the registration will remove the account.</source>
+        <target>此账户尚未激活。删除注册信息后，账户也会一并删除。</target>
       </segment>
     </unit>
     <unit id="confirm.refuse.submit">
@@ -291,7 +291,7 @@
     </unit>
     <unit id="confirm.admin.text">
       <segment state="final">
-        <source>After your approval the member can log in.</source>
+        <source>The member can log in once you approve the account.</source>
         <target>批准后，该会员即可登录。</target>
       </segment>
     </unit>
@@ -309,14 +309,14 @@
     </unit>
     <unit id="confirm.adminRefuse.text">
       <segment state="final">
-        <source>The account is deleted and the person gets an e-mail about it.</source>
-        <target>该账户将被删除，并通过电子邮件通知对方。</target>
+        <source>The account will be deleted and the applicant will be notified by email.</source>
+        <target>系统将删除此账户，并通过电子邮件通知申请人。</target>
       </segment>
     </unit>
     <unit id="confirm.adminRefuseSilent.text">
       <segment state="final">
-        <source>The account is deleted. The person gets no e-mail.</source>
-        <target>该账户将被删除，不会发送电子邮件。</target>
+        <source>The account will be deleted without sending an email.</source>
+        <target>系统将删除此账户，不会发送通知邮件。</target>
       </segment>
     </unit>
     <unit id="confirm.adminRefuse.submit">
@@ -327,14 +327,14 @@
     </unit>
     <unit id="resend.title">
       <segment state="final">
-        <source>Send the confirmation e-mail again</source>
+        <source>Resend confirmation email</source>
         <target>重新发送确认邮件</target>
       </segment>
     </unit>
     <unit id="resend.text">
       <segment state="final">
-        <source>Enter the e-mail address you registered with.</source>
-        <target>请输入您注册时使用的电子邮箱。</target>
+        <source>Enter the email address you used to register.</source>
+        <target>请输入您注册时使用的电子邮箱地址。</target>
       </segment>
     </unit>
     <unit id="resend.submit">
@@ -351,8 +351,8 @@
     </unit>
     <unit id="section.access.text">
       <segment state="final">
-        <source>You log in with your username and password.</source>
-        <target>您将使用用户名和密码登录。</target>
+        <source>Use your username and password to log in.</source>
+        <target>请使用用户名和密码登录。</target>
       </segment>
     </unit>
     <unit id="section.personal">
@@ -363,8 +363,8 @@
     </unit>
     <unit id="section.personal.text">
       <segment state="final">
-        <source>How we may address you.</source>
-        <target>我们对您的称呼。</target>
+        <source>How should we address you?</source>
+        <target>我们该如何称呼您？</target>
       </segment>
     </unit>
     <unit id="section.contact">
@@ -375,8 +375,8 @@
     </unit>
     <unit id="section.contact.text">
       <segment state="final">
-        <source>How we can reach you.</source>
-        <target>我们与您联系的方式。</target>
+        <source>How can we reach you?</source>
+        <target>我们如何与您联系？</target>
       </segment>
     </unit>
     <unit id="section.address">
@@ -387,8 +387,8 @@
     </unit>
     <unit id="section.address.text">
       <segment state="final">
-        <source>Where we can send you mail.</source>
-        <target>我们可以将邮件寄到此处。</target>
+        <source>Where should we send your mail?</source>
+        <target>您的收件地址是什么？</target>
       </segment>
     </unit>
     <unit id="section.picture">
@@ -411,8 +411,8 @@
     </unit>
     <unit id="profile.password.keep">
       <segment state="final">
-        <source>Leave the password fields empty to keep your current password.</source>
-        <target>如不修改密码，请将密码字段留空。</target>
+        <source>Leave both password fields blank to keep your current password.</source>
+        <target>如需保留当前密码，请将两个密码框都留空。</target>
       </segment>
     </unit>
     <unit id="profile.submit">
@@ -429,8 +429,8 @@
     </unit>
     <unit id="profile.login.text">
       <segment state="final">
-        <source>Log in to see and change your details.</source>
-        <target>请登录以查看和修改您的资料。</target>
+        <source>Log in to view and edit your profile.</source>
+        <target>请登录以查看和修改您的个人资料。</target>
       </segment>
     </unit>
     <unit id="profile.delete.title">
@@ -441,7 +441,7 @@
     </unit>
     <unit id="profile.delete.text">
       <segment state="final">
-        <source>You are logged out at once and cannot log in with this account again.</source>
+        <source>You will be logged out immediately and will no longer be able to log in with this account.</source>
         <target>您将立即退出登录，且无法再使用此账户登录。</target>
       </segment>
     </unit>
@@ -459,14 +459,14 @@
     </unit>
     <unit id="profile.deleted.title">
       <segment state="final">
-        <source>Your account is deleted</source>
+        <source>Your account has been deleted</source>
         <target>您的账户已删除</target>
       </segment>
     </unit>
     <unit id="profile.deleted.text">
       <segment state="final">
-        <source>You are logged out. Thank you for having been a member.</source>
-        <target>您已退出登录。感谢您曾经成为我们的会员。</target>
+        <source>You have been logged out. Thank you for being a member.</source>
+        <target>您已退出登录。感谢您的支持。</target>
       </segment>
     </unit>
     <unit id="list.search">
@@ -501,8 +501,8 @@
     </unit>
     <unit id="list.empty">
       <segment state="final">
-        <source>No member matches your search.</source>
-        <target>没有找到符合条件的会员。</target>
+        <source>No members match your search.</source>
+        <target>未找到符合条件的会员。</target>
       </segment>
     </unit>
     <unit id="list.profile">
@@ -549,8 +549,8 @@
     </unit>
     <unit id="error.validationErrorEmail">
       <segment state="final">
-        <source>Please enter a valid e-mail address, for example name@example.org.</source>
-        <target>请输入有效的电子邮箱，例如 name@example.org。</target>
+        <source>Please enter a valid email address, such as name@example.org.</source>
+        <target>请输入有效的电子邮箱地址，例如 name@example.org。</target>
       </segment>
     </unit>
     <unit id="error.validationErrorMin">
@@ -585,8 +585,8 @@
     </unit>
     <unit id="error.validationErrorMustInclude">
       <segment state="final">
-        <source>Please use a capital letter, a number and a special character.</source>
-        <target>请包含一个大写字母、一个数字和一个特殊字符。</target>
+        <source>Include an uppercase letter (A–Z), a digit and a special character.</source>
+        <target>请至少输入一个大写字母（A–Z）、一个数字和一个特殊字符。</target>
       </segment>
     </unit>
     <unit id="error.validationErrorMustNotInclude">
@@ -597,8 +597,8 @@
     </unit>
     <unit id="error.validationErrorInList">
       <segment state="final">
-        <source>Please choose one of the offered values.</source>
-        <target>请选择列表中的选项。</target>
+        <source>Please select an option from the list.</source>
+        <target>请从列表中选择一项。</target>
       </segment>
     </unit>
     <unit id="error.validationErrorPasswordRepeat">
@@ -621,7 +621,7 @@
     </unit>
     <unit id="mail.ignore">
       <segment state="final">
-        <source>You did not register? Then delete this registration:</source>
+        <source>If you did not register, use this link to delete the registration:</source>
         <target>如果不是您本人注册，请删除此注册：</target>
       </segment>
     </unit>
@@ -651,7 +651,7 @@
     </unit>
     <unit id="mail.confirm.valid">
       <segment state="final">
-        <source>The link works until {date}.</source>
+        <source>This link is valid until {date}.</source>
         <target>该链接有效期至 {date}。</target>
       </segment>
     </unit>

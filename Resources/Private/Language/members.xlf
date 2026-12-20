@@ -13,7 +13,7 @@
     </unit>
     <unit id="field.passwordRepeat">
       <segment>
-        <source>Password again</source>
+        <source>Confirm password</source>
       </segment>
     </unit>
     <unit id="field.newPassword">
@@ -23,12 +23,12 @@
     </unit>
     <unit id="field.newPasswordRepeat">
       <segment>
-        <source>New password again</source>
+        <source>Confirm new password</source>
       </segment>
     </unit>
     <unit id="field.email">
       <segment>
-        <source>E-mail address</source>
+        <source>Email</source>
       </segment>
     </unit>
     <unit id="field.title">
@@ -63,7 +63,7 @@
     </unit>
     <unit id="field.address">
       <segment>
-        <source>Street and number</source>
+        <source>Street and house number</source>
       </segment>
     </unit>
     <unit id="field.zip">
@@ -113,7 +113,7 @@
     </unit>
     <unit id="field.gender.2">
       <segment>
-        <source>Diverse</source>
+        <source>Other</source>
       </segment>
     </unit>
     <unit id="field.dateOfBirth">
@@ -148,22 +148,22 @@
     </unit>
     <unit id="hint.username">
       <segment>
-        <source>Without spaces. You log in with this name.</source>
+        <source>Use this name to log in. Spaces are not allowed.</source>
       </segment>
     </unit>
     <unit id="hint.password">
       <segment>
-        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+        <source>Use at least 8 characters, including an uppercase letter (A–Z), a digit and a special character (e.g. ! or ?).</source>
       </segment>
     </unit>
     <unit id="hint.date">
       <segment>
-        <source>Day, month and year in this order: {format}</source>
+        <source>Date format: {format}</source>
       </segment>
     </unit>
     <unit id="hint.www">
       <segment>
-        <source>For example https://www.example.org</source>
+        <source>Example: https://www.example.org</source>
       </segment>
     </unit>
     <unit id="register.legend">
@@ -178,7 +178,7 @@
     </unit>
     <unit id="register.resend">
       <segment>
-        <source>No e-mail received?</source>
+        <source>Didn’t receive a confirmation email?</source>
       </segment>
     </unit>
     <unit id="register.login">
@@ -198,7 +198,7 @@
     </unit>
     <unit id="status.login">
       <segment>
-        <source>Go to the login</source>
+        <source>Log in</source>
       </segment>
     </unit>
     <unit id="status.again">
@@ -213,7 +213,7 @@
     </unit>
     <unit id="confirm.user.text">
       <segment>
-        <source>One click is missing: confirm that you want this account.</source>
+        <source>Confirm that you want to create this account.</source>
       </segment>
     </unit>
     <unit id="confirm.user.submit">
@@ -228,7 +228,7 @@
     </unit>
     <unit id="confirm.refuse.text">
       <segment>
-        <source>The account was not activated yet. Deleting removes it.</source>
+        <source>This account has not been activated. Deleting the registration will remove the account.</source>
       </segment>
     </unit>
     <unit id="confirm.refuse.submit">
@@ -243,7 +243,7 @@
     </unit>
     <unit id="confirm.admin.text">
       <segment>
-        <source>After your approval the member can log in.</source>
+        <source>The member can log in once you approve the account.</source>
       </segment>
     </unit>
     <unit id="confirm.admin.submit">
@@ -258,12 +258,12 @@
     </unit>
     <unit id="confirm.adminRefuse.text">
       <segment>
-        <source>The account is deleted and the person gets an e-mail about it.</source>
+        <source>The account will be deleted and the applicant will be notified by email.</source>
       </segment>
     </unit>
     <unit id="confirm.adminRefuseSilent.text">
       <segment>
-        <source>The account is deleted. The person gets no e-mail.</source>
+        <source>The account will be deleted without sending an email.</source>
       </segment>
     </unit>
     <unit id="confirm.adminRefuse.submit">
@@ -273,12 +273,12 @@
     </unit>
     <unit id="resend.title">
       <segment>
-        <source>Send the confirmation e-mail again</source>
+        <source>Resend confirmation email</source>
       </segment>
     </unit>
     <unit id="resend.text">
       <segment>
-        <source>Enter the e-mail address you registered with.</source>
+        <source>Enter the email address you used to register.</source>
       </segment>
     </unit>
     <unit id="resend.submit">
@@ -293,7 +293,7 @@
     </unit>
     <unit id="section.access.text">
       <segment>
-        <source>You log in with your username and password.</source>
+        <source>Use your username and password to log in.</source>
       </segment>
     </unit>
     <unit id="section.personal">
@@ -303,7 +303,7 @@
     </unit>
     <unit id="section.personal.text">
       <segment>
-        <source>How we may address you.</source>
+        <source>How should we address you?</source>
       </segment>
     </unit>
     <unit id="section.contact">
@@ -313,7 +313,7 @@
     </unit>
     <unit id="section.contact.text">
       <segment>
-        <source>How we can reach you.</source>
+        <source>How can we reach you?</source>
       </segment>
     </unit>
     <unit id="section.address">
@@ -323,7 +323,7 @@
     </unit>
     <unit id="section.address.text">
       <segment>
-        <source>Where we can send you mail.</source>
+        <source>Where should we send your mail?</source>
       </segment>
     </unit>
     <unit id="section.picture">
@@ -343,7 +343,7 @@
     </unit>
     <unit id="profile.password.keep">
       <segment>
-        <source>Leave the password fields empty to keep your current password.</source>
+        <source>Leave both password fields blank to keep your current password.</source>
       </segment>
     </unit>
     <unit id="profile.submit">
@@ -358,7 +358,7 @@
     </unit>
     <unit id="profile.login.text">
       <segment>
-        <source>Log in to see and change your details.</source>
+        <source>Log in to view and edit your profile.</source>
       </segment>
     </unit>
     <unit id="profile.delete.title">
@@ -368,7 +368,7 @@
     </unit>
     <unit id="profile.delete.text">
       <segment>
-        <source>You are logged out at once and cannot log in with this account again.</source>
+        <source>You will be logged out immediately and will no longer be able to log in with this account.</source>
       </segment>
     </unit>
     <unit id="profile.delete.confirm">
@@ -383,12 +383,12 @@
     </unit>
     <unit id="profile.deleted.title">
       <segment>
-        <source>Your account is deleted</source>
+        <source>Your account has been deleted</source>
       </segment>
     </unit>
     <unit id="profile.deleted.text">
       <segment>
-        <source>You are logged out. Thank you for having been a member.</source>
+        <source>You have been logged out. Thank you for being a member.</source>
       </segment>
     </unit>
     <unit id="list.search">
@@ -418,7 +418,7 @@
     </unit>
     <unit id="list.empty">
       <segment>
-        <source>No member matches your search.</source>
+        <source>No members match your search.</source>
       </segment>
     </unit>
     <unit id="list.profile">
@@ -458,7 +458,7 @@
     </unit>
     <unit id="error.validationErrorEmail">
       <segment>
-        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <source>Please enter a valid email address, such as name@example.org.</source>
       </segment>
     </unit>
     <unit id="error.validationErrorMin">
@@ -488,7 +488,7 @@
     </unit>
     <unit id="error.validationErrorMustInclude">
       <segment>
-        <source>Please use a capital letter, a number and a special character.</source>
+        <source>Include an uppercase letter (A–Z), a digit and a special character.</source>
       </segment>
     </unit>
     <unit id="error.validationErrorMustNotInclude">
@@ -498,7 +498,7 @@
     </unit>
     <unit id="error.validationErrorInList">
       <segment>
-        <source>Please choose one of the offered values.</source>
+        <source>Please select an option from the list.</source>
       </segment>
     </unit>
     <unit id="error.validationErrorPasswordRepeat">
@@ -518,7 +518,7 @@
     </unit>
     <unit id="mail.ignore">
       <segment>
-        <source>You did not register? Then delete this registration:</source>
+        <source>If you did not register, use this link to delete the registration:</source>
       </segment>
     </unit>
     <unit id="mail.ignore.link">
@@ -543,7 +543,7 @@
     </unit>
     <unit id="mail.confirm.valid">
       <segment>
-        <source>The link works until {date}.</source>
+        <source>This link is valid until {date}.</source>
       </segment>
     </unit>
     <unit id="mail.welcome.subject">

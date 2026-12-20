@@ -15,7 +15,7 @@
     </unit>
     <unit id="field.passwordRepeat">
       <segment state="final">
-        <source>Password again</source>
+        <source>Confirm password</source>
         <target>Jelszó még egyszer</target>
       </segment>
     </unit>
@@ -27,13 +27,13 @@
     </unit>
     <unit id="field.newPasswordRepeat">
       <segment state="final">
-        <source>New password again</source>
+        <source>Confirm new password</source>
         <target>Új jelszó még egyszer</target>
       </segment>
     </unit>
     <unit id="field.email">
       <segment state="final">
-        <source>E-mail address</source>
+        <source>Email</source>
         <target>E-mail-cím</target>
       </segment>
     </unit>
@@ -75,7 +75,7 @@
     </unit>
     <unit id="field.address">
       <segment state="final">
-        <source>Street and number</source>
+        <source>Street and house number</source>
         <target>Utca és házszám</target>
       </segment>
     </unit>
@@ -135,7 +135,7 @@
     </unit>
     <unit id="field.gender.2">
       <segment state="final">
-        <source>Diverse</source>
+        <source>Other</source>
         <target>Egyéb</target>
       </segment>
     </unit>
@@ -177,25 +177,25 @@
     </unit>
     <unit id="hint.username">
       <segment state="final">
-        <source>Without spaces. You log in with this name.</source>
+        <source>Use this name to log in. Spaces are not allowed.</source>
         <target>Szóköz nélkül. Ezzel a névvel fog bejelentkezni.</target>
       </segment>
     </unit>
     <unit id="hint.password">
       <segment state="final">
-        <source>At least 8 characters, with a capital letter, a number and a special character such as ! or ?.</source>
+        <source>Use at least 8 characters, including an uppercase letter (A–Z), a digit and a special character (e.g. ! or ?).</source>
         <target>Legalább 8 karakter, köztük nagybetű, szám és különleges karakter, például ! vagy ?.</target>
       </segment>
     </unit>
     <unit id="hint.date">
       <segment state="final">
-        <source>Day, month and year in this order: {format}</source>
+        <source>Date format: {format}</source>
         <target>Dátum ebben a formában: {format}</target>
       </segment>
     </unit>
     <unit id="hint.www">
       <segment state="final">
-        <source>For example https://www.example.org</source>
+        <source>Example: https://www.example.org</source>
         <target>Például https://www.example.org</target>
       </segment>
     </unit>
@@ -213,7 +213,7 @@
     </unit>
     <unit id="register.resend">
       <segment state="final">
-        <source>No e-mail received?</source>
+        <source>Didn’t receive a confirmation email?</source>
         <target>Nem kapott e-mailt?</target>
       </segment>
     </unit>
@@ -237,7 +237,7 @@
     </unit>
     <unit id="status.login">
       <segment state="final">
-        <source>Go to the login</source>
+        <source>Log in</source>
         <target>Tovább a bejelentkezéshez</target>
       </segment>
     </unit>
@@ -255,7 +255,7 @@
     </unit>
     <unit id="confirm.user.text">
       <segment state="final">
-        <source>One click is missing: confirm that you want this account.</source>
+        <source>Confirm that you want to create this account.</source>
         <target>Már csak egy kattintás hiányzik: erősítse meg, hogy szeretné ezt a fiókot.</target>
       </segment>
     </unit>
@@ -273,7 +273,7 @@
     </unit>
     <unit id="confirm.refuse.text">
       <segment state="final">
-        <source>The account was not activated yet. Deleting removes it.</source>
+        <source>This account has not been activated. Deleting the registration will remove the account.</source>
         <target>A fiók még nem aktív. A törléssel eltávolítja.</target>
       </segment>
     </unit>
@@ -291,7 +291,7 @@
     </unit>
     <unit id="confirm.admin.text">
       <segment state="final">
-        <source>After your approval the member can log in.</source>
+        <source>The member can log in once you approve the account.</source>
         <target>A jóváhagyás után a tag bejelentkezhet.</target>
       </segment>
     </unit>
@@ -309,13 +309,13 @@
     </unit>
     <unit id="confirm.adminRefuse.text">
       <segment state="final">
-        <source>The account is deleted and the person gets an e-mail about it.</source>
+        <source>The account will be deleted and the applicant will be notified by email.</source>
         <target>A fiók törlődik, az érintett e-mailben értesül róla.</target>
       </segment>
     </unit>
     <unit id="confirm.adminRefuseSilent.text">
       <segment state="final">
-        <source>The account is deleted. The person gets no e-mail.</source>
+        <source>The account will be deleted without sending an email.</source>
         <target>A fiók törlődik. Az érintett nem kap e-mailt.</target>
       </segment>
     </unit>
@@ -327,13 +327,13 @@
     </unit>
     <unit id="resend.title">
       <segment state="final">
-        <source>Send the confirmation e-mail again</source>
+        <source>Resend confirmation email</source>
         <target>Megerősítő e-mail újraküldése</target>
       </segment>
     </unit>
     <unit id="resend.text">
       <segment state="final">
-        <source>Enter the e-mail address you registered with.</source>
+        <source>Enter the email address you used to register.</source>
         <target>Adja meg azt az e-mail-címet, amellyel regisztrált.</target>
       </segment>
     </unit>
@@ -351,7 +351,7 @@
     </unit>
     <unit id="section.access.text">
       <segment state="final">
-        <source>You log in with your username and password.</source>
+        <source>Use your username and password to log in.</source>
         <target>Felhasználónevével és jelszavával jelentkezik be.</target>
       </segment>
     </unit>
@@ -363,7 +363,7 @@
     </unit>
     <unit id="section.personal.text">
       <segment state="final">
-        <source>How we may address you.</source>
+        <source>How should we address you?</source>
         <target>Így szólíthatjuk meg Önt.</target>
       </segment>
     </unit>
@@ -375,7 +375,7 @@
     </unit>
     <unit id="section.contact.text">
       <segment state="final">
-        <source>How we can reach you.</source>
+        <source>How can we reach you?</source>
         <target>Így érhetjük el Önt.</target>
       </segment>
     </unit>
@@ -387,7 +387,7 @@
     </unit>
     <unit id="section.address.text">
       <segment state="final">
-        <source>Where we can send you mail.</source>
+        <source>Where should we send your mail?</source>
         <target>Ide küldhetünk Önnek postát.</target>
       </segment>
     </unit>
@@ -411,7 +411,7 @@
     </unit>
     <unit id="profile.password.keep">
       <segment state="final">
-        <source>Leave the password fields empty to keep your current password.</source>
+        <source>Leave both password fields blank to keep your current password.</source>
         <target>Ha nem módosítja a jelszavát, hagyja üresen a jelszómezőket.</target>
       </segment>
     </unit>
@@ -429,7 +429,7 @@
     </unit>
     <unit id="profile.login.text">
       <segment state="final">
-        <source>Log in to see and change your details.</source>
+        <source>Log in to view and edit your profile.</source>
         <target>Jelentkezzen be adatai megtekintéséhez és módosításához.</target>
       </segment>
     </unit>
@@ -441,7 +441,7 @@
     </unit>
     <unit id="profile.delete.text">
       <segment state="final">
-        <source>You are logged out at once and cannot log in with this account again.</source>
+        <source>You will be logged out immediately and will no longer be able to log in with this account.</source>
         <target>Azonnal kijelentkeztetjük, és ezzel a fiókkal többé nem tud bejelentkezni.</target>
       </segment>
     </unit>
@@ -459,13 +459,13 @@
     </unit>
     <unit id="profile.deleted.title">
       <segment state="final">
-        <source>Your account is deleted</source>
+        <source>Your account has been deleted</source>
         <target>A fiókja törölve</target>
       </segment>
     </unit>
     <unit id="profile.deleted.text">
       <segment state="final">
-        <source>You are logged out. Thank you for having been a member.</source>
+        <source>You have been logged out. Thank you for being a member.</source>
         <target>Kijelentkeztettük. Köszönjük, hogy tagunk volt.</target>
       </segment>
     </unit>
@@ -501,7 +501,7 @@
     </unit>
     <unit id="list.empty">
       <segment state="final">
-        <source>No member matches your search.</source>
+        <source>No members match your search.</source>
         <target>A keresésnek egyetlen tag sem felel meg.</target>
       </segment>
     </unit>
@@ -549,7 +549,7 @@
     </unit>
     <unit id="error.validationErrorEmail">
       <segment state="final">
-        <source>Please enter a valid e-mail address, for example name@example.org.</source>
+        <source>Please enter a valid email address, such as name@example.org.</source>
         <target>Kérjük, adjon meg érvényes e-mail-címet, például: name@example.org.</target>
       </segment>
     </unit>
@@ -585,7 +585,7 @@
     </unit>
     <unit id="error.validationErrorMustInclude">
       <segment state="final">
-        <source>Please use a capital letter, a number and a special character.</source>
+        <source>Include an uppercase letter (A–Z), a digit and a special character.</source>
         <target>Kérjük, használjon nagybetűt, számot és különleges karaktert.</target>
       </segment>
     </unit>
@@ -597,7 +597,7 @@
     </unit>
     <unit id="error.validationErrorInList">
       <segment state="final">
-        <source>Please choose one of the offered values.</source>
+        <source>Please select an option from the list.</source>
         <target>Kérjük, válasszon a felkínált értékek közül.</target>
       </segment>
     </unit>
@@ -621,7 +621,7 @@
     </unit>
     <unit id="mail.ignore">
       <segment state="final">
-        <source>You did not register? Then delete this registration:</source>
+        <source>If you did not register, use this link to delete the registration:</source>
         <target>Nem Ön regisztrált? Akkor törölje ezt a regisztrációt:</target>
       </segment>
     </unit>
@@ -651,7 +651,7 @@
     </unit>
     <unit id="mail.confirm.valid">
       <segment state="final">
-        <source>The link works until {date}.</source>
+        <source>This link is valid until {date}.</source>
         <target>A hivatkozás eddig érvényes: {date}.</target>
       </segment>
     </unit>

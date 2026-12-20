@@ -40,28 +40,49 @@
         <f:else>
             <d:layout.recordDetail>
                 <f:fragment name="aside">
-                    <d:molecule.card tag="aside">
+                    <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
+                    <d:molecule.card tag="aside" class="d-record-summary d-address-contact">
                         <d:molecule.cardHeader>
-                            <d:atom.typography tag="h2" variant="unstyled" class="{cardTitleClass -> f:format.trim()}"><f:translate key="contact" domain="desiderio.addresses"/></d:atom.typography>
+                            <f:variable name="initials">
+                                <f:if condition="{address.firstName} && {address.lastName}">
+                                    <f:then>{address.firstName -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}{address.lastName -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}</f:then>
+                                    <f:else>{displayName -> f:format.crop(maxCharacters: 1, append: '', respectWordBoundaries: false)}</f:else>
+                                </f:if>
+                            </f:variable>
+                            <span aria-hidden="true"><d:atom.avatar size="lg" fallback="{initials -> f:format.trim() -> f:format.case(mode: 'upper')}"/></span>
+                            <div>
+                                <d:atom.typography tag="h2" variant="unstyled" class="{cardTitleClass -> f:format.trim()}"><f:translate key="contact" domain="desiderio.addresses"/></d:atom.typography>
+                                <p>{displayName}</p>
+                            </div>
                         </d:molecule.cardHeader>
                         <d:molecule.cardContent>
-                            <d:molecule.factList layout="aside">
+                            <d:molecule.factList layout="aside" class="d-address-contact__links">
+                                <f:if condition="{address.phone}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'phone', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedPhone}" class="inline-block min-h-6">{address -> f:render.text(field: 'phone')}</d:atom.link></d:molecule.fact></f:if>
+                                <f:if condition="{address.mobile}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'mobile', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedMobile}" class="inline-block min-h-6">{address -> f:render.text(field: 'mobile')}</d:atom.link></d:molecule.fact></f:if>
+                                <d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'fax', domain: 'desiderio.addresses')}">{address -> f:render.text(field: 'fax')}</d:molecule.fact>
+                                <f:if condition="{address.email}"><d:molecule.fact kind="mail" variant="boxed" label="{f:translate(key: 'email', domain: 'desiderio.addresses')}"><f:link.email email="{address.email}" class="inline-block min-h-6 text-link underline underline-offset-4"/></d:molecule.fact></f:if>
+                                <f:if condition="{address.www}"><d:molecule.fact kind="online" variant="boxed" label="{f:translate(key: 'website', domain: 'desiderio.addresses')}"><d:atom.link typolink="{address.www}" class="inline-block min-h-6">{address.wwwSimplified}</d:atom.link></d:molecule.fact></f:if>
+                            </d:molecule.factList>
+                            <d:molecule.factList layout="aside" class="d-address-contact__details">
                                 <f:if condition="{address.address} || {address.city}">
                                     <d:molecule.fact kind="place" variant="boxed" label="{f:translate(key: 'location', domain: 'desiderio.addresses')}">
                                         <address class="not-italic"><f:render section="postalAddress" arguments="{address: address, profile: profile}"/></address>
                                     </d:molecule.fact>
                                 </f:if>
-                                <f:if condition="{address.phone}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'phone', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedPhone}" class="inline-block min-h-6">{address -> f:render.text(field: 'phone')}</d:atom.link></d:molecule.fact></f:if>
-                                <f:if condition="{address.mobile}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'mobile', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedMobile}" class="inline-block min-h-6">{address -> f:render.text(field: 'mobile')}</d:atom.link></d:molecule.fact></f:if>
-                                <d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'fax', domain: 'desiderio.addresses')}">{address -> f:render.text(field: 'fax')}</d:molecule.fact>
-                                <f:if condition="{address.email}"><d:molecule.fact kind="mail" variant="boxed"><f:link.email email="{address.email}" class="inline-block min-h-6 text-link underline underline-offset-4"/></d:molecule.fact></f:if>
-                                <f:if condition="{address.www}"><d:molecule.fact kind="online" variant="boxed" label="{f:translate(key: 'website', domain: 'desiderio.addresses')}"><d:atom.link typolink="{address.www}" class="inline-block min-h-6">{address.wwwSimplified}</d:atom.link></d:molecule.fact></f:if>
                                 <f:if condition="{profile.openingHoursLines} || {profile.languages} || {profile.companySize}">
                                     <d:molecule.fact kind="time" variant="boxed" label="{f:translate(key: 'field.openingHours', domain: 'desiderio.addresses')}">
                                         <f:render section="hours" arguments="{profile: profile}"/>
                                     </d:molecule.fact>
                                 </f:if>
-                                <f:if condition="{profile.languages}"><d:molecule.fact kind="language" variant="boxed" label="{f:translate(key: 'field.languages', domain: 'desiderio.addresses')}">{profile.languages -> f:join(separator: ', ')}</d:molecule.fact></f:if>
+                                <f:if condition="{profile.languages}">
+                                    <d:molecule.fact kind="language" variant="boxed" label="{f:translate(key: 'field.languages', domain: 'desiderio.addresses')}">
+                                        <div class="flex flex-wrap gap-1">
+                                            <f:for each="{profile.languages}" as="language">
+                                                <d:atom.badge variant="secondary">{language}</d:atom.badge>
+                                            </f:for>
+                                        </div>
+                                    </d:molecule.fact>
+                                </f:if>
                                 <f:if condition="{profile.companySize}"><d:molecule.fact kind="people" variant="boxed" label="{f:translate(key: 'field.companySize', domain: 'desiderio.addresses')}"><f:translate key="companySize.{profile.companySize}" domain="desiderio.addresses"/></d:molecule.fact></f:if>
                             </d:molecule.factList>
                             <f:if condition="{profile.mapUrl} && !{profile.mapEmbedUrl}">

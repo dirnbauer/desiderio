@@ -1,0 +1,156 @@
+.d-record-summary,
+.d-record-summary__strip,
+.d-record-summary__benefits {
+    --summary-tint: color-mix(in oklch, var(--primary) 6%, var(--card));
+}
+
+.d-record-summary {
+    padding-top: 0;
+    gap: 1.25rem;
+}
+
+.d-record-summary > [data-slot="card-header"],
+.d-record-summary__strip {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+    border-radius: 0;
+}
+
+.d-record-summary__strip {
+    border-radius: var(--radius);
+    padding-block: 0.875rem;
+    color: var(--foreground);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.d-record-summary > [data-slot="card-header"],
+.d-record-summary__strip,
+.d-record-summary__benefits {
+    background:
+        linear-gradient(105deg, var(--summary-tint) 48%, transparent 90%),
+        repeating-radial-gradient(circle at 105% 155%, transparent 0 0.9rem, color-mix(in oklch, var(--primary) 8%, transparent) 0.9rem calc(0.9rem + 1px)),
+        var(--muted);
+}
+
+.d-record-summary__symbol {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+}
+
+.d-record-summary__symbol,
+.d-record-summary [data-slot="avatar-fallback"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.d-address-contact h2 {
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.d-address-contact [data-slot="card-header"] p {
+    color: var(--card-foreground);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.d-record-summary > [data-slot="card-content"] {
+    padding-inline: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.d-record-summary [data-variant="boxed"][data-slot="fact"] {
+    padding-left: 2.75rem;
+    overflow-wrap: anywhere;
+}
+
+.d-record-summary [data-variant="boxed"] > dt > [aria-hidden] {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--summary-tint);
+    color: var(--primary);
+}
+
+.d-address-contact__links a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-decoration-color: color-mix(in oklch, currentColor 32%, transparent);
+}
+
+.d-address-contact__links a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+}
+
+.d-address-contact__links + .d-address-contact__details {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+}
+
+.d-record-summary .d-address-contact__details [data-slot="fact"] {
+    padding-left: 0;
+    gap: 0.375rem;
+}
+
+.d-address-contact__details [data-slot="fact"] > dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.d-record-summary .d-address-contact__details dt > [aria-hidden] {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    color: inherit;
+}
+
+.d-address-contact__details [data-slot="fact"] > dd {
+    font-weight: 400;
+}
+
+.d-address-contact__details dl {
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background-color: var(--summary-tint);
+    font-size: 0.8125rem;
+}
+
+
+.d-record-summary > [data-slot="card-header"] [data-slot="badge"],
+.d-record-summary [data-slot="fact"] a {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+}
+
+.d-record-summary > [data-slot="card-header"] h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.d-record-summary__benefits .newsletter-signup__check {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: 50%;
+    padding: 0.125rem;
+    flex: none;
+}

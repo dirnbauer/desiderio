@@ -10,14 +10,19 @@
         <f:render partial="Misc/FlashMessages" />
         <f:if condition="{user}">
             <f:then>
-                <div class="flex items-center gap-4">
-                    <f:render partial="User/Avatar" arguments="{user: user, size: 'xl'}" />
-                    <div class="min-w-0 space-y-1">
-                        <d:atom.typography tag="h2" variant="h3">{user -> f:render.text(field: 'title')} {user -> f:render.text(field: 'first_name')} {user -> f:render.text(field: 'last_name')}</d:atom.typography>
-                        <f:render partial="User/Badge" arguments="{user: user}" />
-                    </div>
-                </div>
-                <f:render partial="Member/Facts" arguments="{user: user, fields: 'company,address,zip,city,country,telephone,email,www,username'}" />
+                <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
+                <d:molecule.card class="d-record-summary">
+                    <d:molecule.cardHeader>
+                        <f:render partial="User/Avatar" arguments="{user: user, size: 'xl'}" />
+                        <div class="min-w-0 space-y-1">
+                            <d:atom.typography tag="h2" variant="h3">{user -> f:render.text(field: 'title')} {user -> f:render.text(field: 'first_name')} {user -> f:render.text(field: 'last_name')}</d:atom.typography>
+                            <f:render partial="User/Badge" arguments="{user: user}" />
+                        </div>
+                    </d:molecule.cardHeader>
+                    <d:molecule.cardContent>
+                        <f:render partial="Member/Facts" arguments="{user: user, fields: 'company,address,zip,city,country,telephone,email,www,username'}" />
+                    </d:molecule.cardContent>
+                </d:molecule.card>
             </f:then>
             <f:else><p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.empty" /></p></f:else>
         </f:if>

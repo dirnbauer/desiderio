@@ -1,14 +1,20 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:argument name="event" type="object" />
 <f:argument name="settings" type="array" />
 <f:comment>The event in short, beside the registration form and the answers to it.</f:comment>
-<d:molecule.card>
-    <d:molecule.cardContent>
+<f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
+<d:molecule.card class="d-record-summary">
+    <d:molecule.cardHeader>
+        <f:variable name="headingFact" value="{dv:recordFact(kind: 'date')}" />
+        <span class="d-record-summary__symbol" aria-hidden="true"><d:atom.icon name="{headingFact.icon}"/></span>
         <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
+    </d:molecule.cardHeader>
+    <d:molecule.cardContent>
         <d:molecule.factList class="gap-4!">
             <f:render partial="Event/Fact" arguments="{fact: 'date', event: event, short: 1}" />
             <f:if condition="{event.location}">

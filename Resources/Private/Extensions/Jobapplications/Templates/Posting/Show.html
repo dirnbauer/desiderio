@@ -47,9 +47,12 @@
                 </header>
             </f:fragment>
             <f:fragment name="aside">
+                <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
                 <aside class="flex min-w-0 flex-col gap-6 lg:sticky lg:top-24 lg:self-start" aria-labelledby="job-{posting.uid}-facts">
-                    <d:molecule.card>
+                    <d:molecule.card class="d-record-summary">
                         <d:molecule.cardHeader>
+                            <f:variable name="headingFact" value="{dv:recordFact(kind: 'organisation')}" />
+                            <span class="d-record-summary__symbol" aria-hidden="true"><d:atom.icon name="{headingFact.icon}"/></span>
                             <h2 id="job-{posting.uid}-facts" data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.jobs" key="detail.facts" /></h2>
                         </d:molecule.cardHeader>
                         <d:molecule.cardContent>
@@ -83,8 +86,10 @@
                     </d:molecule.card>
 
                     <f:if condition="{settings.showContact} && {posting.contact}">
-                        <d:molecule.card>
+                        <d:molecule.card class="d-record-summary">
                             <d:molecule.cardHeader>
+                                <f:variable name="headingFact" value="{dv:recordFact(kind: 'person')}" />
+                                <span class="d-record-summary__symbol" aria-hidden="true"><d:atom.icon name="{headingFact.icon}"/></span>
                                 <h2 data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.jobs" key="detail.contact" /></h2>
                             </d:molecule.cardHeader>
                             <d:molecule.cardContent>

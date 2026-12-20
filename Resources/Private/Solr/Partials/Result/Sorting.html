@@ -8,31 +8,71 @@
 <f:argument name="resultSet" type="object"/>
 
 <f:section name="Sorting">
+    <f:comment>EXT:solr marks the reset option when the URL has no sort, even if query.sortBy orders the results.</f:comment>
+    <f:variable name="current" value="{resultSet.sortings.selected}" />
+    <f:variable name="direction" value="{current.direction}" />
+    <f:for each="{resultSet.usedQuery.sorts}" key="field" as="order" iteration="iterator">
+        <f:if condition="{iterator.isFirst}">
+            <f:for each="{resultSet.sortings}" as="option">
+                <f:if condition="{option.field} == {field}">
+                    <f:variable name="current" value="{option}" />
+                    <f:variable name="direction" value="{order}" />
+                </f:if>
+            </f:for>
+        </f:if>
+    </f:for>
     <d:molecule.linkMenu id="tx-solr-sorting">
-        <f:fragment name="label"><f:translate key="solr.sortBy" domain="desiderio.labels">Sort by</f:translate></f:fragment>
+        <f:fragment name="label">
+            <f:if condition="{current} && !{current.isResetOption}">
+                <f:render section="direction" arguments="{direction: direction}" />
+            </f:if>
+            <span class="text-muted-foreground"><f:translate key="solr.sortBy" domain="desiderio.labels">Sort by</f:translate></span>
+            <f:if condition="{current}"><span>{current.label}</span></f:if>
+        </f:fragment>
         <f:fragment name="options">
             <f:variable name="rowClass" value="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors" />
             <f:for each="{resultSet.sortings}" as="sorting">
+                <f:variable name="selected" value="{f:if(condition: '{sorting.name} == {current.name}', then: 1, else: 0)}" />
                 <f:if condition="{sorting.isResetOption}">
                     <f:then>
-                        <d:atom.link variant="unstyled" class="{rowClass} {f:if(condition: '{sorting.selected}', then: 'is-current')}" href="{s:uri.sorting.removeSorting()}">{sorting.label}</d:atom.link>
+                        <f:comment>Removing the sort parameter would restore the page default, which may be alphabetical.</f:comment>
+                        <f:if condition="{sorting.field} == 'relevance'">
+                            <f:then><f:variable name="url" value="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: 'desc')}" /></f:then>
+                            <f:else><f:variable name="url" value="{s:uri.sorting.removeSorting()}" /></f:else>
+                        </f:if>
                     </f:then>
                     <f:else>
-                        <f:if condition="{sorting.selected}">
-                            <f:then>
-                                <d:atom.link variant="unstyled" class="{rowClass} is-current font-medium" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.oppositeDirection)}" attributes="{aria-current: 'true'}">
-                                    <span>{sorting.label}</span>
-                                    <span aria-hidden="true">{f:if(condition: '{sorting.isAscDirection}', then: 'asc', else: 'desc')}</span>
-                                </d:atom.link>
-                            </f:then>
-                            <f:else>
-                                <d:atom.link variant="unstyled" class="{rowClass}" href="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: sorting.direction)}">{sorting.label}</d:atom.link>
-                            </f:else>
+                        <f:variable name="next" value="{sorting.direction}" />
+                        <f:if condition="{selected}">
+                            <f:variable name="next"><f:if condition="{direction} == 'asc'" then="desc" else="asc" /></f:variable>
                         </f:if>
+                        <f:variable name="url" value="{s:uri.sorting.setSorting(sortingName: sorting.name, sortingDirection: next)}" />
                     </f:else>
+                </f:if>
+                <f:if condition="{selected}">
+                    <f:then>
+                        <d:atom.link variant="unstyled" class="{rowClass} is-current font-medium" href="{url}" attributes="{aria-current: 'true'}">
+                            <span>{sorting.label}</span>
+                            <f:if condition="!{sorting.isResetOption}"><f:render section="direction" arguments="{direction: direction}" /></f:if>
+                        </d:atom.link>
+                    </f:then>
+                    <f:else><d:atom.link variant="unstyled" class="{rowClass}" href="{url}">{sorting.label}</d:atom.link></f:else>
                 </f:if>
             </f:for>
         </f:fragment>
     </d:molecule.linkMenu>
+</f:section>
+
+<f:section name="direction">
+    <f:if condition="{direction} == 'asc'">
+        <f:then>
+            <d:atom.icon name="arrow-up" size="sm" />
+            <span class="sr-only"><f:translate key="sort.ascending" domain="desiderio.search"/></span>
+        </f:then>
+        <f:else>
+            <d:atom.icon name="arrow-down" size="sm" />
+            <span class="sr-only"><f:translate key="sort.descending" domain="desiderio.search"/></span>
+        </f:else>
+    </f:if>
 </f:section>
 </html>

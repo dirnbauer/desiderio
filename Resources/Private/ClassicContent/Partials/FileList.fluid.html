@@ -12,9 +12,11 @@
 <f:argument name="uploadsType" type="integer" optional="true" default="1"/>
 
 <f:if condition="{files}">
+    <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
     <f:variable name="fileCount" value="{files -> f:count()}"/>
     <div class="ce-fsc-files" data-slot="attachment-group" data-uploads-type="{uploadsType}">
-        <p class="ce-fsc-files__summary" data-slot="attachment-group-label">
+        <p class="ce-fsc-files__summary d-record-summary__strip" data-slot="attachment-group-label">
+            <span class="d-record-summary__symbol" aria-hidden="true"><dc:atom.icon name="download"/></span>
             <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:fsc.download_count" arguments="{count: fileCount}"/>
         </p>
         <div class="ce-fsc-files__list">

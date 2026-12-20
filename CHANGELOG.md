@@ -6,6 +6,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.4] — 2026-12-20
+
+### Fixed
+
+- The Solr sort button shows the active field and direction. Best match now
+  restores relevance even when a page initially sorts by name.
+
+### Changed
+
+- Address contacts, events, jobs, member profiles, glossary definitions,
+  downloads and newsletter benefits share responsive, theme-aware summaries.
+- Member forms use localized labels in all four frontend languages.
+
 ## [4.45.3] — 2026-12-20
 
 ### Fixed

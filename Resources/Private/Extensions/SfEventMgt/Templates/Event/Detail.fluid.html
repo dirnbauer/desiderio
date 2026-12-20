@@ -49,9 +49,12 @@
                 </f:if>
             </f:fragment>
             <f:fragment name="aside">
+                <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
                 <aside aria-labelledby="event-{event.uid}-facts">
-                    <d:molecule.card class="lg:sticky lg:top-24">
+                    <d:molecule.card class="d-record-summary lg:sticky lg:top-24">
                         <d:molecule.cardHeader>
+                            <f:variable name="headingFact" value="{dv:recordFact(kind: 'date')}" />
+                            <span class="d-record-summary__symbol" aria-hidden="true"><d:atom.icon name="{headingFact.icon}"/></span>
                             <h2 id="event-{event.uid}-facts" data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.events" key="facts.heading" /></h2>
                         </d:molecule.cardHeader>
                         <d:molecule.cardContent>

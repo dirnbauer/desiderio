@@ -15,8 +15,10 @@ use Webconsulting\Desiderio\Templates\TemplateLinter;
  * The lint gate over every template Desiderio ships: components, content
  * elements, page templates, classic content, extension template sets and
  * form templates. Zero errors is the bar; checks that need EXT:news, EXT:solr,
- * EXT:powermail or EXT:friendlycaptcha_official are skipped because those
- * extensions are optional and not part of the test install. Content Blocks,
+ * EXT:powermail, EXT:femanager, EXT:sf_event_mgt or
+ * EXT:friendlycaptcha_official are skipped because those extensions are
+ * optional and not part of the test install. To check them as well, run
+ * `desiderio:templates:lint --strict` where they are installed. Content Blocks,
  * Visual Editor (+ enhancements) and the Vite asset collector are hard
  * requirements (cb:, f:render.* / f:editMode and vite: ViewHelpers), EXT:blog
  * is a dev dependency; all of them are loaded so every template set is linted
@@ -54,7 +56,7 @@ final class ShippedTemplatesLintTest extends FunctionalTestCase
 
         $unexpected = [];
         foreach ($report->findings(LintSeverity::Skipped) as $finding) {
-            if (preg_match('/GeorgRinger\\\\News|In2code\\\\Powermail|ApacheSolrForTypo3\\\\Solr|StudioMitte\\\\FriendlyCaptcha|EXT:(?:news|powermail|solr)\b/', $finding->message) !== 1) {
+            if (preg_match('/GeorgRinger\\\\News|In2code\\\\Powermail|ApacheSolrForTypo3\\\\Solr|StudioMitte\\\\FriendlyCaptcha|In2code\\\\Femanager|DERHANSEN\\\\SfEventMgt|Derhansen\\\\SfEventMgtContentelements|EXT:(?:news|powermail|solr)\b/', $finding->message) !== 1) {
                 $unexpected[] = $finding->file . ': ' . $finding->message;
             }
         }

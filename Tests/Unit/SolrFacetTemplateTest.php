@@ -42,6 +42,18 @@ final class SolrFacetTemplateTest extends TestCase
     }
 
     #[Test]
+    public function addressResultsShowIndustryAndServicesAsBadgesWithoutRepeatingTheIndustryOrPath(): void
+    {
+        $directory = self::ROOT . '/Resources/Private/Solr/Partials/Result/';
+        $result = (string)file_get_contents($directory . 'Document.html');
+        $facts = (string)file_get_contents($directory . 'Facts.html');
+        self::assertMatchesRegularExpression('~<d:atom.badge variant="secondary">[^\n]*\{document.addressIndustry_stringS\}</d:atom.badge>~', $result);
+        self::assertMatchesRegularExpression('~<f:for each="\{document.addressServices_stringM\}" as="service">\s*<d:atom.badge variant="outline">\{service\}</d:atom.badge>~', $result);
+        self::assertStringContainsString("{field.kind} != 'category' || {field.value} != {document.addressIndustry_stringS}", $facts);
+        self::assertStringContainsString("{document.type} != 'tt_address' && {document.url}", $result);
+    }
+
+    #[Test]
     public function selectedOptionRemovesAndUnselectedOptionAddsTheFacetItem(): void
     {
         $checkbox = (string)file_get_contents(self::ROOT . '/Resources/Private/Solr/Partials/Facets/Checkbox.html');

@@ -265,6 +265,14 @@
     box-shadow: var(--shadow-md);
 }
 
+.d-solr-result-card [data-slot="badge"] {
+    max-width: 100%;
+    height: auto;
+    min-height: 1.25rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .d-solr-create__sidebar .d-solr-suggest--facet {
     color: var(--sidebar-foreground);
     background: transparent;

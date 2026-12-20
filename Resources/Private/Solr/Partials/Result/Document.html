@@ -21,6 +21,12 @@
             <f:if condition="{document.type} && !{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchQueryFilterConfiguration.desiderioAddresses}">
                 <d:atom.badge variant="outline"><f:render partial="Result/TypeLabel" arguments="{type: document.type}"/></d:atom.badge>
             </f:if>
+            <f:if condition="{document.addressIndustry_stringS}">
+                <d:atom.badge variant="secondary"><span class="sr-only"><f:translate key="field.industry" domain="desiderio.addresses"/>: </span>{document.addressIndustry_stringS}</d:atom.badge>
+            </f:if>
+            <f:for each="{document.addressServices_stringM}" as="service">
+                <d:atom.badge variant="outline">{service}</d:atom.badge>
+            </f:for>
         </f:fragment>
         <f:fragment name="title">
             <d:atom.link variant="title" href="{s:uri.result.addSearchWordList(url:document.url, searchWords:resultSet.usedQuery.query)}">
@@ -28,7 +34,7 @@
             </d:atom.link>
         </f:fragment>
         <f:fragment name="text">
-            <f:if condition="!{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchQueryFilterConfiguration.desiderioAddresses} && {document.url}">
+            <f:if condition="{document.type} != 'tt_address' && {document.url}">
                 <p class="truncate text-xs">{document.url}</p>
             </f:if>
             <p class="result-content"><di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/></p>

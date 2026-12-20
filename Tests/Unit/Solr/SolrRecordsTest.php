@@ -62,8 +62,9 @@ final class SolrRecordsTest extends TestCase
     public function everyLabelOfAFacetExistsInFourLanguages(): void
     {
         $keys = [];
+        $typoScript = glob(self::ROOT . '/Configuration/Sets/DesiderioSolrRecords/TypoScript/*.typoscript');
         $files = [
-            ...(glob(self::ROOT . '/Configuration/Sets/DesiderioSolrRecords/TypoScript/*.typoscript') ?: []),
+            ...($typoScript === false ? [] : $typoScript),
             self::ROOT . '/Configuration/Sets/DesiderioSolrRecords/setup.typoscript',
             self::ROOT . '/Configuration/Sets/SolrDefaults/setup.typoscript',
         ];

@@ -70,7 +70,11 @@ final class IndexField
         $locale = $this->locale();
 
         return $this->json(array_map(
-            fn(string $value): string => $this->options->countryCode($value, $locale) ?: $value,
+            function (string $value) use ($locale): string {
+                $code = $this->options->countryCode($value, $locale);
+
+                return $code !== '' ? $code : $value;
+            },
             $this->values($configuration),
         ));
     }

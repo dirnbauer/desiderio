@@ -4,7 +4,7 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [4.45.0] — 2026-12-20
 
 ### Added
 
@@ -16,7 +16,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   page with opening hours and schema.org data, and five fields to filter by.
 - Search: the set `webconsulting/desiderio-solr-records` indexes addresses,
   events, jobs and glossary terms. The filters follow the chosen content type,
-  and results show the facts that matter for their type.
+  and results show the facts that matter for their type. Events and jobs are
+  found by venue, city and country.
 - Events: templates for `derhansen/sf_event_mgt` (set
   `webconsulting/desiderio-events`) with list, filters, calendar, search,
   detail page, registration, member page, mails and schema.org `Event` data.

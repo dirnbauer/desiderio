@@ -26,7 +26,8 @@ final readonly class OpeningHours
     public static function fromText(string $text): self
     {
         $rules = [];
-        foreach (preg_split('/\R/', $text) ?: [] as $line) {
+        $lines = preg_split('/\R/', $text);
+        foreach ($lines === false ? [] : $lines as $line) {
             if (preg_match('/^([A-Za-z,\-]+)\s+([\d:,\-]+)$/', trim($line), $match) !== 1) {
                 continue;
             }

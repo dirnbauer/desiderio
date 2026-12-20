@@ -58,9 +58,11 @@ final class FacetLabel
             return $value;
         }
         $pattern = (new \IntlDatePatternGenerator($locale))->getBestPattern('yMMMM');
-        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', null, $pattern ?: 'LLLL y');
+        $formatter = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', null, $pattern === false ? 'LLLL y' : $pattern);
 
-        return $formatter->format((int)gmmktime(12, 0, 0, (int)$match[2], 1, (int)$match[1])) ?: $value;
+        $name = $formatter->format((int)gmmktime(12, 0, 0, (int)$match[2], 1, (int)$match[1]));
+
+        return $name === false ? $value : $name;
     }
 
     private function value(): string

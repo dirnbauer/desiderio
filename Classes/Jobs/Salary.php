@@ -34,10 +34,21 @@ final readonly class Salary
         return new self(
             $isAmount ? ($from['amount'] ?? null) : null,
             $isAmount ? ($to['amount'] ?? null) : null,
-            ($from['currency'] ?? '') ?: (($to['currency'] ?? '') ?: (strtoupper(trim($currency)) ?: 'EUR')),
+            self::firstCurrency($from['currency'] ?? '', $to['currency'] ?? '', strtoupper(trim($currency))),
             in_array($unit, self::UNITS, true) ? $unit : '',
             $text,
         );
+    }
+
+    private static function firstCurrency(string ...$candidates): string
+    {
+        foreach ($candidates as $candidate) {
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        return 'EUR';
     }
 
     public function isAmount(): bool

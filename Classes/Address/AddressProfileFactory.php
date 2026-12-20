@@ -38,6 +38,10 @@ final readonly class AddressProfileFactory
         }
         $text = static fn(string $field): string => is_scalar($row[$field] ?? null) ? trim((string)$row[$field]) : '';
 
+        $languageCodes = array_values(array_filter(
+            explode(',', $text('tx_desiderio_languages')),
+            static fn(string $code): bool => $code !== '',
+        ));
         $industry = $this->categories([(int)$text('tx_desiderio_industry')], $language);
         $hours = OpeningHours::fromText($text('tx_desiderio_opening_hours'));
         $isPerson = $text('first_name') !== '' || $text('last_name') !== '';
@@ -51,9 +55,9 @@ final readonly class AddressProfileFactory
             services: $this->categories($this->serviceUids($uid), $language),
             languages: array_map(
                 static fn(string $code): string => AddressOptions::languageName($code, $locale),
-                array_values(array_filter(explode(',', $text('tx_desiderio_languages')))),
+                $languageCodes,
             ),
-            languageCodes: array_values(array_filter(explode(',', $text('tx_desiderio_languages')))),
+            languageCodes: $languageCodes,
             companySize: in_array($text('tx_desiderio_company_size'), AddressOptions::COMPANY_SIZES, true) ? $text('tx_desiderio_company_size') : '',
             country: $this->options->countryName($text('country'), $locale),
             countryCode: $this->options->countryCode($text('country'), $locale),
@@ -91,7 +95,7 @@ final readonly class AddressProfileFactory
      */
     private function categories(array $uids, LanguageAspect $language): array
     {
-        $uids = array_values(array_filter($uids));
+        $uids = array_values(array_filter($uids, static fn(int $uid): bool => $uid > 0));
         if ($uids === []) {
             return [];
         }
@@ -105,6 +109,9 @@ final readonly class AddressProfileFactory
             $titles[$uid] = is_string($overlay['title'] ?? null) ? $overlay['title'] : '';
         }
 
-        return array_values(array_filter(array_map(static fn(int $uid): string => $titles[$uid] ?? '', $uids)));
+        return array_values(array_filter(
+            array_map(static fn(int $uid): string => $titles[$uid] ?? '', $uids),
+            static fn(string $title): bool => $title !== '',
+        ));
     }
 }

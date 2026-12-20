@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Webconsulting\WebconNewsletter\Domain\Enum {
     enum SignupSource: string
     {
+        case Powermail = 'powermail';
         case Form = 'form';
     }
 

@@ -252,7 +252,7 @@ final class BrevoContactFinisherTest extends TestCase
         bool $service = true,
         array $element = [],
         ?SubscriptionResult $result = null,
-        ?string &$output = null,
+        ?string & $output = null,
     ): ?ResponseInterface {
         $site = new Site('lab', 1, [
             'base' => 'https://lab.example.org/',

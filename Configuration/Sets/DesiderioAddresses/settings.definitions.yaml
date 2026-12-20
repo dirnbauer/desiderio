@@ -11,3 +11,15 @@ settings:
     type: string
     default: ''
     category: desiderio.search
+  desiderio.addresses.itemsPerPage:
+    label: 'Addresses per page'
+    description: 'Number of addresses on one page of the directory. A number in the plugin wins.'
+    type: int
+    default: 20
+    category: desiderio.search
+  desiderio.addresses.pageSizes:
+    label: 'Numbers visitors can choose from'
+    description: 'Comma list for the menu "per page" above the directory. Empty: no menu.'
+    type: string
+    default: '20,50,100,500'
+    category: desiderio.search

@@ -166,6 +166,11 @@
         <source>{count, plural, one {# address} other {# addresses}}</source>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment>
+        <source>{count} per page</source>
+      </segment>
+    </unit>
     <unit id="notFound">
       <segment>
         <source>This address is not available.</source>

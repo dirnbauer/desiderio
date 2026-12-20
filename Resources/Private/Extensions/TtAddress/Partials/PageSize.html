@@ -1,0 +1,36 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="size" type="integer"/>
+<f:argument name="options" type="array"/>
+
+<f:comment>
+    Entries per page: a menu of links, so it works by keyboard and without
+    JavaScript, and TYPO3 can cache every choice. A choice starts at page 1.
+</f:comment>
+<f:if condition="{options}">
+    <details class="group/page-size relative" data-d-close-on-outside>
+        <f:variable name="buttonClass"><d:atom.controlClass slot="buttonOutline"/></f:variable>
+        <summary class="{buttonClass -> f:format.trim()} cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <f:translate key="perPage" domain="desiderio.addresses" arguments="{count: size}"/>
+            <span class="transition-transform group-open/page-size:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm"/></span>
+        </summary>
+        <ul role="list" class="d-menu-surface d-menu-popover absolute right-0 z-40 mt-2 min-w-full p-1">
+            <f:for each="{options}" as="option">
+                <li>
+                    <d:atom.link
+                        variant="unstyled"
+                        class="d-menu-row flex rounded-md px-3 py-2 text-sm whitespace-nowrap !no-underline transition-colors {f:if(condition: option.active, then: 'is-current font-medium')}"
+                        href="{f:uri.action(action: 'list', arguments: option.linkArguments)}"
+                        attributes="{aria-current: '{f:if(condition: option.active, then: \'true\', else: \'false\')}'}"
+                    ><f:translate key="perPage" domain="desiderio.addresses" arguments="{count: option.size}"/></d:atom.link>
+                </li>
+            </f:for>
+        </ul>
+    </details>
+</f:if>
+
+</html>

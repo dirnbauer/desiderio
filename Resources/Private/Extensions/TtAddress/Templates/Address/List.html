@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -36,12 +37,18 @@
 <f:section name="list">
     <f:if condition="{settings.hidePagination}">
         <f:then><f:variable name="items" value="{addresses}"/></f:then>
-        <f:else><f:variable name="items" value="{pagination.paginator.paginatedItems}"/></f:else>
+        <f:else>
+            <f:variable name="paging" value="{di:pageSize(paginator: pagination.paginator, total: '{addresses -> f:count()}', default: settings.paginate.itemsPerPage, sizes: settings.paginate.sizes)}"/>
+            <f:variable name="items" value="{paging.paginator.paginatedItems}"/>
+        </f:else>
     </f:if>
     <d:layout.stack gap="lg">
-        <p class="text-sm text-muted-foreground"><f:translate key="list.count" domain="desiderio.addresses" arguments="{count: '{addresses -> f:count()}'}"/></p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm text-muted-foreground"><f:translate key="list.count" domain="desiderio.addresses" arguments="{count: '{addresses -> f:count()}'}"/></p>
+            <f:if condition="{paging.options}"><f:render partial="PageSize" arguments="{size: paging.size, options: paging.options}"/></f:if>
+        </div>
         <f:if condition="!{settings.hidePagination} && {settings.paginate.insertAbove}">
-            <f:render partial="Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}"/>
+            <f:render partial="Pagination" arguments="{pagination: paging.pagination, paginator: paging.paginator, linkArguments: paging.linkArguments}"/>
         </f:if>
         <ul role="list" class="grid gap-4 md:grid-cols-2">
             <f:for each="{items}" as="address">
@@ -49,7 +56,7 @@
             </f:for>
         </ul>
         <f:if condition="!{settings.hidePagination} && {settings.paginate.insertBelow}">
-            <f:render partial="Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}"/>
+            <f:render partial="Pagination" arguments="{pagination: paging.pagination, paginator: paging.paginator, linkArguments: paging.linkArguments}"/>
         </f:if>
     </d:layout.stack>
 </f:section>

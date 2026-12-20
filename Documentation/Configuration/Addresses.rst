@@ -66,6 +66,19 @@ Pages
     folder in the plugin: an address outside that folder is not shown. Empty:
     addresses are not indexed.
 
+..  confval:: desiderio.addresses.itemsPerPage
+    :type: int
+    :default: 20
+
+    Addresses on one page of the directory. A number in the plugin wins.
+
+..  confval:: desiderio.addresses.pageSizes
+    :type: string
+    :default: 20,50,100,500
+
+    The numbers visitors choose from in the menu above the directory. Every
+    choice is a page of its own in the cache. Empty: no menu.
+
 A route enhancer gives an address a short URL:
 
 ..  code-block:: yaml

@@ -6,6 +6,7 @@
 
 <f:argument name="pagination" type="object"/>
 <f:argument name="paginator" type="object"/>
+<f:argument name="linkArguments" type="array" optional="true" default="{}"/>
 
 <d:molecule.pagination
     pages="{pagination.allPageNumbers}"
@@ -15,6 +16,7 @@
     previousPage="{pagination.previousPageNumber}"
     nextPage="{pagination.nextPageNumber}"
     actionName="list"
+    linkArguments="{linkArguments}"
 />
 
 </html>

@@ -199,6 +199,12 @@
         <target>{count, plural, one {# Adresse} other {# Adressen}}</target>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment state="final">
+        <source>{count} per page</source>
+        <target>{count} pro Seite</target>
+      </segment>
+    </unit>
     <unit id="notFound">
       <segment state="final">
         <source>This address is not available.</source>

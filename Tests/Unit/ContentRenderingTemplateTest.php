@@ -995,7 +995,9 @@ final class ContentRenderingTemplateTest extends TestCase
 
         $metaAuthorsPartial = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Blog/Partials/Meta/Elements/Authors.html');
         self::assertStringContainsString('<d:molecule.fact kind="author"', $metaAuthorsPartial);
-        self::assertSame('user', RecordFactViewHelper::ICONS['author']);
+        $authorFact = new RecordFactViewHelper();
+        $authorFact->setArguments(['kind' => 'author']);
+        self::assertSame('user', $authorFact->render()['icon']);
         self::assertStringNotContainsString('blogvh:uri.avatar', $metaAuthorsPartial);
         self::assertStringNotContainsString('<d:atom.avatar', $metaAuthorsPartial);
 

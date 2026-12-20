@@ -58,8 +58,8 @@
     justify-content: space-between;
     min-width: 0;
     overflow-wrap: anywhere;
-    gap: clamp(1.25rem, 4cqi, 2rem);
-    padding: clamp(1.25rem, 3.75cqi, 2.25rem);
+    gap: clamp(calc(var(--d-spacing-md) + var(--d-spacing-2xs)), 4cqi, var(--d-spacing-xl));
+    padding: clamp(calc(var(--d-spacing-md) + var(--d-spacing-2xs)), 3.75cqi, calc(var(--d-spacing-xl) + var(--d-spacing-2xs)));
     background: linear-gradient(145deg, var(--card), color-mix(in oklab, var(--primary) 9%, var(--card)));
     color: var(--card-foreground);
 }
@@ -79,7 +79,7 @@
 
 .map-embed__place {
     display: grid;
-    gap: .875rem;
+    gap: calc(var(--d-spacing-sm) + var(--d-spacing-0-5));
 }
 
 .map-embed .map-embed__panel p.map-embed__eyebrow {
@@ -109,7 +109,7 @@
 .map-embed__foot {
     display: grid;
     justify-items: start;
-    gap: .875rem;
+    gap: calc(var(--d-spacing-sm) + var(--d-spacing-0-5));
 }
 
 .map-embed .map-embed__panel .map-embed__coordinates {
@@ -126,7 +126,7 @@
     white-space: normal;
     height: auto;
     min-height: 2.75rem;
-    padding-block: .625rem;
+    padding-block: calc(var(--d-spacing-xs) + var(--d-spacing-0-5));
 }
 .map-embed__open svg {
     transition: translate var(--d-motion-fast) var(--d-ease);

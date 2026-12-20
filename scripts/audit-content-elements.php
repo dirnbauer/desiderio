@@ -601,7 +601,7 @@ foreach (scandir($elementsDir) as $entry) {
         // A one-off width means one element reflows where its neighbours do not,
         // which reads as a bug in the page rather than in the element.
         $allowedBreakpoints = [480, 640, 768, 1024];
-        if (preg_match_all('/@media[^{]*?\(\s*(?:min|max)-width\s*:\s*([0-9.]+)(px|rem)/i', $css, $bm, PREG_SET_ORDER)) {
+        if (preg_match_all('/@(?:media|container)[^{]*?\(\s*(?:min|max)-width\s*:\s*([0-9.]+)(px|rem)/i', $css, $bm, PREG_SET_ORDER)) {
             foreach ($bm as $match) {
                 $pixels = (float)$match[1] * (strtolower($match[2]) === 'rem' ? 16 : 1);
                 // Exact complements are deliberate and count as normalised in
@@ -643,7 +643,7 @@ foreach (scandir($elementsDir) as $entry) {
         // is capped. Media-query preludes are stripped first: without that, the
         // 71 `max-width: 768px` conditions in the catalog would all read as
         // declarations.
-        $declarationsOnly = (string)preg_replace('/@media[^{]*/', '', $css);
+        $declarationsOnly = (string)preg_replace('/@(?:media|container)[^{]*/', '', $css);
         if (preg_match_all('/(?<![a-z-])(?:min-)?width\s*:\s*([0-9.]+)px/i', $declarationsOnly, $wm, PREG_SET_ORDER)) {
             foreach ($wm as $match) {
                 if ((float)$match[1] > 343 && !preg_match('/max-width\s*:\s*100%/i', $css)) {
@@ -694,7 +694,7 @@ foreach (scandir($elementsDir) as $entry) {
             }
         }
 
-        // No width media query is not wrong — a single-column stack or an
+        // No width media or container query is not wrong — a single-column stack or an
         // icon-gutter grid (one fixed track + one flexible track) needs none,
         // and the 390px browser sweep verifies every element for real. What IS
         // wrong is a static multi-column layout with no breakpoint: two or more
@@ -702,7 +702,7 @@ foreach (scandir($elementsDir) as $entry) {
         // side at 390px and squish. auto-fit/auto-fill grids reflow on their
         // own and are exempt; fixed rem/px gutter tracks don't count as
         // content columns.
-        if (!preg_match('/@media[^{]*\((?:min|max)-width/i', $css)) {
+        if (!preg_match('/@(?:media|container)[^{]*\((?:min|max)-width/i', $css)) {
             if (preg_match_all('/grid-template-columns\s*:\s*([^;{}]+);/', $declarationsOnly, $gm, PREG_SET_ORDER)) {
                 foreach ($gm as $match) {
                     $tracks = trim($match[1]);

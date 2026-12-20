@@ -114,7 +114,7 @@ final class SolrFacetTemplateTest extends TestCase
                 ),
                 sprintf('The %s facet must be configured', $facet)
             );
-            $body = $match['body'] ?? '';
+            $body = $match['body'];
             self::assertStringContainsString('operator = OR', $body, sprintf('The %s facet must use OR semantics', $facet));
             self::assertStringContainsString('keepAllOptionsOnSelection = 1', $body, sprintf('The %s facet must keep every option selectable', $facet));
             // The sites share their cores: at 0, Solr lists every value of the

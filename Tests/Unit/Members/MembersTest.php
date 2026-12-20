@@ -133,7 +133,7 @@ final class MembersTest extends TestCase
         }
 
         $sections = $this->read('Resources/Private/Extensions/Femanager/Partials/Member/Sections.fluid.html');
-        self::assertSame(1, preg_match("/others: 1, names: \\{([^}]+)\\}/", $sections, $known));
+        self::assertSame(1, preg_match('/others: 1, names: \\{([^}]+)\\}/', $sections, $known));
         preg_match_all("/'([A-Za-z]+)'/", $known[1], $known);
         $grouped = [];
         preg_match_all("/(?:names: |contactFields\" value=\")\\{(0: '[^}]+)\\}/", str_replace('others: 1, names:', '', $sections), $groups);

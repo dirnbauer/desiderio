@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Domain\Finishers;
 
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Form\Domain\Finishers\AbstractFinisher;
@@ -26,6 +27,7 @@ final class BrevoContactFinisher extends AbstractFinisher
     public function __construct(
         private readonly RequestFactory $requestFactory,
         private readonly BrevoConfigurationResolver $configurationResolver = new BrevoConfigurationResolver(),
+        private readonly ?NewsletterSignup $newsletterSignup = null,
     ) {
         $this->defaultOptions = [
             'emailField' => 'email',
@@ -34,6 +36,7 @@ final class BrevoContactFinisher extends AbstractFinisher
             'trackEvent' => true,
             'updateEnabled' => true,
             'doubleOptIn' => false,
+            'consentField' => '',
         ];
     }
 
@@ -42,6 +45,10 @@ final class BrevoContactFinisher extends AbstractFinisher
         $formIdentifier = $this->finisherContext->getFormRuntime()->getIdentifier();
         if (!DesiderioFormIdentifier::matches($formIdentifier)) {
             return null;
+        }
+
+        if ($this->isNewsletterSignup()) {
+            return $this->signUp($formIdentifier);
         }
 
         $configuration = $this->resolveConfiguration();
@@ -54,12 +61,7 @@ final class BrevoContactFinisher extends AbstractFinisher
         }
 
         $values = $this->normalizeFormValues($this->finisherContext->getFormValues());
-        $emailField = $this->getStringOption('emailField');
-        if ($emailField === '') {
-            $emailField = 'email';
-        }
-
-        $email = $this->extractEmail($values, $emailField);
+        $email = $this->extractEmail($values, $this->getEmailField());
         $contactAttributes = $this->buildContactAttributes($values);
 
         if ($email === '' && !isset($contactAttributes['SMS'])) {
@@ -71,6 +73,58 @@ final class BrevoContactFinisher extends AbstractFinisher
 
         if ($configuration['trackEvent'] && $email !== '') {
             $this->trackEvent($configuration, $email, $values, $formIdentifier);
+        }
+
+        return null;
+    }
+
+    /**
+     * webcon_newsletter runs the double opt-in of its sites, so it needs neither the API key nor the
+     * switch "desiderio.forms.brevo.enabled". The option "enabled: false" of one form still counts.
+     */
+    private function isNewsletterSignup(): bool
+    {
+        return $this->newsletterSignup?->isAvailableFor($this->getCurrentSite()) === true
+            && $this->getBooleanOption('doubleOptIn', false)
+            && $this->configurationResolver->resolveBoolean($this->getRawOption('enabled'), true)
+            && $this->extractEmail($this->normalizeFormValues($this->finisherContext->getFormValues()), $this->getEmailField()) !== '';
+    }
+
+    /**
+     * Ends with a redirect as the finisher "Redirect" does: finishers after this one do not run.
+     */
+    private function signUp(string $formIdentifier): null
+    {
+        $site = $this->getCurrentSite();
+        $request = $this->getCurrentRequest();
+        if ($this->newsletterSignup === null || $site === null || $request === null) {
+            return null;
+        }
+
+        $values = $this->normalizeFormValues($this->finisherContext->getFormValues());
+        $email = $this->extractEmail($values, $this->getEmailField());
+        try {
+            $response = $this->newsletterSignup->request(
+                $this->finisherContext->getFormRuntime(),
+                $request,
+                $site,
+                $email,
+                $this->getStringOption('consentField'),
+                $this->configurationResolver->parseListIds($this->getRawOption('listIds')),
+                $this->buildContactAttributes($values)
+            );
+        } catch (NewsletterSignupRefused $refused) {
+            $this->setOption('errorMessage', $refused->getMessage());
+            throw new FinisherException('The newsletter sign-up was refused.', 1762361005, $refused);
+        }
+
+        $configuration = $this->resolveConfiguration();
+        if ($configuration['enabled'] && $configuration['apiKey'] !== '' && $configuration['trackEvent']) {
+            $this->trackEvent($configuration, $email, $values, $formIdentifier);
+        }
+        if ($response !== null) {
+            $this->finisherContext->cancel();
+            throw new PropagateResponseException($response, 1762361006);
         }
 
         return null;
@@ -430,6 +484,13 @@ final class BrevoContactFinisher extends AbstractFinisher
         $propertyName = trim($propertyName, '_-');
 
         return mb_substr($propertyName, 0, 255);
+    }
+
+    private function getEmailField(): string
+    {
+        $emailField = $this->getStringOption('emailField');
+
+        return $emailField !== '' ? $emailField : 'email';
     }
 
     private function getStringOption(string $optionName): string

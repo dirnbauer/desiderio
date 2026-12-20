@@ -8,6 +8,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Newsletter form: with `webconsulting/webcon-newsletter` on the site, the
+  `BrevoContact` finisher hands its double opt-in to that extension. The new
+  option `consentField` names a consent checkbox.
 - Addresses: templates for `friendsoftypo3/tt-address` (set
   `webconsulting/desiderio-addresses`) with a search, an A to Z list, a detail
   page with opening hours and schema.org data, and five fields to filter by.

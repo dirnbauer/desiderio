@@ -45,7 +45,7 @@ final class FrontendLabelTranslationTest extends TestCase
      */
     public static function frontendLabelFiles(): iterable
     {
-        foreach (['forms', 'labels', 'locallang', 'powermail'] as $name) {
+        foreach (['forms', 'labels', 'locallang', 'powermail', 'addresses', 'events', 'glossary', 'jobs', 'members', 'search'] as $name) {
             foreach (self::LANGUAGES as $language) {
                 yield $language . '.' . $name => [$name, $language];
             }
@@ -59,6 +59,38 @@ final class FrontendLabelTranslationTest extends TestCase
         $translated = array_filter($this->units($directory . $language . '.' . $name . '.xlf'), static fn(array $unit): bool => ($unit[1] ?? '') !== '');
 
         self::assertSame([], array_keys(array_diff_key($this->units($directory . $name . '.xlf'), $translated)));
+    }
+
+    public function testFileCountsAndFormNavigationAreLocalised(): void
+    {
+        $root = dirname(__DIR__, 2) . '/Resources/Private/';
+        $files = (string)file_get_contents($root . 'ClassicContent/Partials/FileList.fluid.html');
+        $navigation = (string)file_get_contents($root . 'Extensions/Form/Partials/Form/Navigation.fluid.html');
+        self::assertStringContainsString('labels.xlf:fsc.download_count" arguments="{count: fileCount}"', $files);
+        self::assertStringContainsString("key: 'form.navigation', domain: 'desiderio.labels'", $navigation);
+        self::assertStringContainsString('aria-label="{navigationLabel}"', $navigation);
+        foreach ([
+            'en' => ['1 file', '2 files'],
+            'de' => ['1 Datei', '2 Dateien'],
+            'hu' => ['1 fájl', '2 fájl'],
+            'zh' => ['1 个文件', '2 个文件'],
+        ] as $language => $expected) {
+            $prefix = $language === 'en' ? '' : $language . '.';
+            $labels = $this->units($root . 'Language/' . $prefix . 'labels.xlf');
+            $column = $language === 'en' ? 0 : 1;
+            $name = $labels['form.navigation'][$column] ?? '';
+            self::assertNotSame('', trim($name));
+            if ($language !== 'en') {
+                self::assertNotSame('form navigation', strtolower($name));
+            }
+            foreach ($expected as $index => $text) {
+                self::assertSame($text, \MessageFormatter::formatMessage(
+                    $language,
+                    $labels['fsc.download_count'][$column] ?? '',
+                    ['count' => $index + 1]
+                ));
+            }
+        }
     }
 
     /**

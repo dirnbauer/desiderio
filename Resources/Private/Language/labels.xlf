@@ -1371,6 +1371,16 @@
         <source>Skills</source>
       </segment>
     </unit>
+    <unit id="fsc.download_count">
+      <segment>
+        <source>{count, plural, one {# file} other {# files}}</source>
+      </segment>
+    </unit>
+    <unit id="form.navigation">
+      <segment>
+        <source>Form navigation</source>
+      </segment>
+    </unit>
     <unit id="download_file">
       <segment>
         <source>Download</source>

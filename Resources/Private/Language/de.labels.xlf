@@ -1645,6 +1645,18 @@
         <target>Skills</target>
       </segment>
     </unit>
+    <unit id="fsc.download_count">
+      <segment state="final">
+        <source>{count, plural, one {# file} other {# files}}</source>
+        <target>{count, plural, one {# Datei} other {# Dateien}}</target>
+      </segment>
+    </unit>
+    <unit id="form.navigation">
+      <segment state="final">
+        <source>Form navigation</source>
+        <target>Formularnavigation</target>
+      </segment>
+    </unit>
     <unit id="download_file">
       <segment state="final">
         <source>Download</source>

@@ -13,14 +13,23 @@
 <f:argument name="settings" type="array" optional="{true}" default="{}" />
 
 <f:if condition="{settings.edit.showDeleteLink}">
-    <details class="rounded-lg border border-border p-4">
-        <summary class="cursor-pointer text-sm font-medium"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.title" /></summary>
-        <f:form action="delete" class="mt-4">
-            <p class="mb-4 text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.text" /></p>
-            <f:form.hidden name="user[__identity]" value="{user.uid}" respectSubmittedDataValue="{false}" />
-            <f:form.hidden name="token" value="{token}" respectSubmittedDataValue="{false}" />
-            <d:atom.button type="submit" variant="destructive"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.submit" /></d:atom.button>
-        </f:form>
-    </details>
+    <f:variable name="toggleClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+    <d:molecule.card tag="section" class="border border-destructive/50" attributes="{aria-labelledby: 'femanager-delete-title'}">
+        <d:molecule.cardContent class="space-y-4!">
+            <div class="space-y-1">
+                <h2 id="femanager-delete-title" class="text-base font-medium! text-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.title" /></h2>
+                <p class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.text" /></p>
+            </div>
+            <details class="group/delete">
+                <summary class="{toggleClass -> f:format.trim()} w-fit cursor-pointer [&::-webkit-details-marker]:hidden"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.title" /><d:atom.icon name="chevron-down" size="sm" class="transition-transform group-open/delete:rotate-180 motion-reduce:transition-none" /></summary>
+                <f:form action="delete" class="mt-4">
+                    <p class="text-sm text-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.confirm" /></p>
+                    <f:form.hidden name="user[__identity]" value="{user.uid}" respectSubmittedDataValue="{false}" />
+                    <f:form.hidden name="token" value="{token}" respectSubmittedDataValue="{false}" />
+                    <d:atom.button type="submit" variant="destructive" class="w-fit"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.delete.submit" /></d:atom.button>
+                </f:form>
+            </details>
+        </d:molecule.cardContent>
+    </d:molecule.card>
 </f:if>
 </html>

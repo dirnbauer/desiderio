@@ -11,29 +11,26 @@
         <f:render partial="Misc/FlashMessages" />
         <f:render partial="Misc/FormErrors" />
 
+        <p class="text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:hint.required" /></p>
+        <f:variable name="fields" value="{f:if(condition: settings.new.fields, then: settings.new.fields, else: 'username,email,password,firstName,lastName,terms')}" />
         <f:form
             name="user"
             object="{user}"
             action="create"
+            aria="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.legend\')}'}"
             additionalAttributes="{spellcheck: 'false'}">
-            <d:molecule.fieldSet>
-                <d:molecule.fieldLegend class="text-base"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.legend" /></d:molecule.fieldLegend>
-                <d:molecule.fieldGroup>
-                    <p class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:hint.required" /></p>
-                    <f:variable name="fields" value="{f:if(condition: settings.new.fields, then: settings.new.fields, else: 'username,email,password,firstName,lastName,terms')}" />
-                    <f:for each="{femanager:misc.explode(string: fields)}" as="field">
-                        <f:render partial="Fields/{femanager:misc.upper(string: field)}" arguments="{_all}" />
-                    </f:for>
-                    <f:render partial="Fields/Newsletter" arguments="{_all}" />
-                    <d:molecule.actionGroup>
-                        <f:render partial="Fields/SubmitCreate" arguments="{_all}" />
-                        <f:render partial="Member/LoginLink" arguments="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.login\')}', variant: 'link'}" />
-                        <f:if condition="{settings.new.confirmByUser}">
-                            <d:atom.button variant="link" href="{f:uri.action(action: 'resendConfirmationDialogue')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.resend" /></d:atom.button>
-                        </f:if>
-                    </d:molecule.actionGroup>
-                </d:molecule.fieldGroup>
-            </d:molecule.fieldSet>
+            <d:molecule.card class="min-w-0">
+                <d:molecule.cardContent>
+                    <f:render partial="Member/Sections" arguments="{fields: '{femanager:misc.explode(string: fields)}', context: _all}" />
+                </d:molecule.cardContent>
+                <d:molecule.cardFooter class="flex-wrap gap-3 rounded-t-none">
+                    <f:render partial="Fields/SubmitCreate" arguments="{_all}" />
+                    <f:render partial="Member/LoginLink" arguments="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.login\')}', variant: 'link'}" />
+                    <f:if condition="{settings.new.confirmByUser}">
+                        <d:atom.button variant="link" href="{f:uri.action(action: 'resendConfirmationDialogue')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:register.resend" /></d:atom.button>
+                    </f:if>
+                </d:molecule.cardFooter>
+            </d:molecule.card>
         </f:form>
     </d:layout.stack>
 </f:section>

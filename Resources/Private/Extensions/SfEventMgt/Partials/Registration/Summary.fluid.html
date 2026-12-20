@@ -1,30 +1,54 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:argument name="event" type="object" />
 <f:argument name="registration" type="object" />
+<f:argument name="short" type="bool" optional="{true}" default="{false}" description="Without event and state, where the page already shows both" />
 <f:comment>What was registered: event, date, name, number, price and state.</f:comment>
 <f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
-<dl class="grid gap-x-6 gap-y-3 rounded-xl border border-border p-4 text-sm sm:grid-cols-[auto_1fr] [&_dt]:text-muted-foreground [&_dd]:font-medium">
-    <dt><f:translate domain="desiderio.events" key="summary.event" /></dt><dd>{event.title}</dd>
-    <dt><f:translate domain="desiderio.events" key="facts.date" /></dt><dd><f:render partial="Event/DateRange" arguments="{event: event}" /></dd>
-    <f:if condition="{event.location}"><dt><f:translate domain="desiderio.events" key="facts.place" /></dt><dd>{event.location.title}, {event.location.city}</dd></f:if>
-    <dt><f:translate domain="desiderio.events" key="summary.name" /></dt><dd>{registration.firstname} {registration.lastname}</dd>
-    <f:if condition="{registration.amountOfRegistrations} > 1"><dt><f:translate domain="desiderio.events" key="registration.amount" /></dt><dd>{registration.amountOfRegistrations}</dd></f:if>
-    <dt><f:translate domain="desiderio.events" key="facts.price" /></dt>
-    <dd>
-        <f:if condition="{registration.priceOption}">{registration.priceOption.title}: </f:if>
-        <f:if condition="{registration.price} > 0">
-            <f:then>
-                {dv:event.price(amount: registration.price, currency: currency)}
-                <f:if condition="{registration.amountOfRegistrations} > 1"><f:translate domain="desiderio.events" key="price.each" /></f:if>
-            </f:then>
-            <f:else><f:translate domain="desiderio.events" key="price.free" /></f:else>
-        </f:if>
-    </dd>
-    <dt><f:translate domain="desiderio.events" key="summary.state" /></dt>
-    <dd><f:render partial="Registration/State" arguments="{registration: registration}" /></dd>
-</dl>
+<f:if condition="{short}">
+    <f:then>
+        <d:molecule.factList layout="grid" class="rounded-xl border border-border p-4">
+            <d:molecule.fact kind="date" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'facts.date')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></d:molecule.fact>
+            <f:if condition="{event.location}"><d:molecule.fact kind="place" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'facts.place')}">{event.location.title}, {event.location.city}</d:molecule.fact></f:if>
+            <d:molecule.fact kind="person" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'summary.name')}">{registration.firstname} {registration.lastname}</d:molecule.fact>
+            <f:if condition="{registration.amountOfRegistrations} > 1"><d:molecule.fact kind="people" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'registration.amount')}">{registration.amountOfRegistrations}</d:molecule.fact></f:if>
+            <d:molecule.fact kind="price" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'facts.price')}">
+                <f:if condition="{registration.priceOption}">{registration.priceOption.title}: </f:if>
+                <f:if condition="{registration.price} > 0">
+                    <f:then>
+                        {dv:event.price(amount: registration.price, currency: currency)}
+                        <f:if condition="{registration.amountOfRegistrations} > 1"><f:translate domain="desiderio.events" key="price.each" /></f:if>
+                    </f:then>
+                    <f:else><f:translate domain="desiderio.events" key="price.free" /></f:else>
+                </f:if>
+            </d:molecule.fact>
+        </d:molecule.factList>
+    </f:then>
+    <f:else>
+        <dl class="grid gap-x-6 gap-y-3 rounded-xl border border-border p-4 text-sm sm:grid-cols-[auto_1fr] [&_dt]:text-muted-foreground [&_dd]:font-medium">
+            <dt><f:translate domain="desiderio.events" key="summary.event" /></dt><dd>{event.title}</dd>
+            <dt><f:translate domain="desiderio.events" key="facts.date" /></dt><dd><f:render partial="Event/DateRange" arguments="{event: event}" /></dd>
+            <f:if condition="{event.location}"><dt><f:translate domain="desiderio.events" key="facts.place" /></dt><dd>{event.location.title}, {event.location.city}</dd></f:if>
+            <dt><f:translate domain="desiderio.events" key="summary.name" /></dt><dd>{registration.firstname} {registration.lastname}</dd>
+            <f:if condition="{registration.amountOfRegistrations} > 1"><dt><f:translate domain="desiderio.events" key="registration.amount" /></dt><dd>{registration.amountOfRegistrations}</dd></f:if>
+            <dt><f:translate domain="desiderio.events" key="facts.price" /></dt>
+            <dd>
+                <f:if condition="{registration.priceOption}">{registration.priceOption.title}: </f:if>
+                <f:if condition="{registration.price} > 0">
+                    <f:then>
+                        {dv:event.price(amount: registration.price, currency: currency)}
+                        <f:if condition="{registration.amountOfRegistrations} > 1"><f:translate domain="desiderio.events" key="price.each" /></f:if>
+                    </f:then>
+                    <f:else><f:translate domain="desiderio.events" key="price.free" /></f:else>
+                </f:if>
+            </dd>
+            <dt><f:translate domain="desiderio.events" key="summary.state" /></dt>
+            <dd><f:render partial="Registration/State" arguments="{registration: registration}" /></dd>
+        </dl>
+    </f:else>
+</f:if>
 </html>

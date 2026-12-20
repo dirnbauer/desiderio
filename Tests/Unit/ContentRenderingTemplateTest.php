@@ -7,6 +7,7 @@ namespace Webconsulting\Desiderio\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
 use Webconsulting\Desiderio\Icon\IconRegistry;
+use Webconsulting\Desiderio\ViewHelpers\RecordFactViewHelper;
 
 final class ContentRenderingTemplateTest extends TestCase
 {
@@ -993,7 +994,8 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringNotContainsString('partial="Meta/Rendering/Group" arguments="{metatype: \'teaserheader\'}"', $teaserPostPartial);
 
         $metaAuthorsPartial = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/Blog/Partials/Meta/Elements/Authors.html');
-        self::assertStringContainsString('<d:atom.icon name="user" size="xs"/>', $metaAuthorsPartial);
+        self::assertStringContainsString('<d:molecule.fact kind="author"', $metaAuthorsPartial);
+        self::assertSame('user', RecordFactViewHelper::ICONS['author']);
         self::assertStringNotContainsString('blogvh:uri.avatar', $metaAuthorsPartial);
         self::assertStringNotContainsString('<d:atom.avatar', $metaAuthorsPartial);
 
@@ -1376,7 +1378,11 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('https://schema.org/NewsArticle', $detailLayout);
         self::assertStringContainsString('partial="Detail/StructuredData"', $detailTemplate);
         self::assertStringContainsString('partial="Taxonomy"', $detailTemplate);
-        self::assertStringContainsString('itemprop="dateModified"', $detailTemplate);
+        $recordFacts = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/News/Partials/General/RecordFacts.html');
+        self::assertStringContainsString('partial="General/RecordFacts"', $detailTemplate);
+        self::assertStringContainsString('itemprop="dateModified"', $recordFacts);
+        self::assertStringContainsString("{newsItem -> f:render.text(field: 'author')}", $recordFacts);
+        self::assertStringContainsString("{newsItem -> f:render.text(field: 'bodytext')}", $detailTemplate);
         self::assertStringContainsString('partial="Taxonomy"', $listItem);
         self::assertStringContainsString('partial="Taxonomy"', $magazineList);
         self::assertStringContainsString('partial="General/NewsIcons" section="Category"', $taxonomy);
@@ -1390,12 +1396,13 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('https://schema.org/NewsArticle', $listItem);
         self::assertStringContainsString('https://schema.org/NewsArticle', $magazineList);
         self::assertStringContainsString('value="{newsItem.falMedia.0}"', $listItem);
-        self::assertStringContainsString('<f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1"', $listItem);
-        self::assertStringContainsString('aspect-[4/3]', $listItem);
+        self::assertStringContainsString("f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1'", $listItem);
+        self::assertStringContainsString("{newsItem -> f:render.text(field: 'title')}", $listItem);
+        self::assertStringContainsString('aspect-[16/9]', $listItem);
         self::assertStringContainsString('width="900"', $listItem);
         self::assertStringNotContainsString('settings.list.media.image.maxHeight', $listItem);
         self::assertStringNotContainsString('dummyImage', $listItem);
-        self::assertStringContainsString('lg:grid-cols-3', (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/News/Partials/List/LoadMore.html'));
+        self::assertStringContainsString('<d:layout.recordGrid', (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/News/Partials/List/LoadMore.html'));
         self::assertStringContainsString('lg:grid-cols-3', (string)file_get_contents(__DIR__ . '/../../Resources/Private/Extensions/News/Partials/Detail/MediaContainer.html'));
         self::assertStringContainsString('<n:headerData>', $structuredData);
         self::assertStringContainsString('type="application/ld+json"', $structuredData);

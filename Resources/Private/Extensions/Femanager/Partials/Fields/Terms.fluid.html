@@ -23,7 +23,7 @@
                 aria="{describedby: 'femanager_error_terms'}" />
             <d:atom.icon name="check" size="sm" class="{checkClass -> f:format.trim()}" />
         </d:molecule.checkboxControl>
-        <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.terms" /><f:if condition="{required}"> <span class="text-destructive" aria-hidden="true">*</span></f:if></span>
+        <span data-slot="label" class="{textClass -> f:format.trim()}"><span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.terms" /><f:if condition="{required}"> <span class="text-destructive" aria-hidden="true">*</span></f:if></span></span>
     </d:molecule.optionLabel>
     <f:render partial="Member/FieldError" arguments="{property: 'terms'}" />
     <f:if condition="{settings.misc.termsUrl}">

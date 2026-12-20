@@ -15,11 +15,13 @@
 <f:variable name="inputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
 <f:variable name="markClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
 <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="gridClass"><d:atom.controlClass slot="optionGrid" /></f:variable>
+<f:comment>A single box is a consent, not a choice, and stays without a card.</f:comment>
 <d:molecule.fieldSet>
     <d:molecule.fieldLegend mandatory="{required}">{field.title}</d:molecule.fieldLegend>
-    <div data-slot="checkbox-group" class="grid gap-3">
+    <div data-slot="checkbox-group" class="{gridClass -> f:format.trim()}">
         <f:for each="{field.settingsForOption}" as="option" iteration="i">
-            <d:molecule.optionLabel for="event-field-{field.uid}-{i.cycle}">
+            <d:molecule.optionLabel variant="{f:if(condition: '{i.total} > 1', then: 'card', else: 'default')}" for="event-field-{field.uid}-{i.cycle}">
                 <d:molecule.checkboxControl>
                     <f:form.checkbox id="event-field-{field.uid}-{i.cycle}" property="fields.{field.uid}.{i.cycle}" value="{option.value}" checked="{e:registration.field.prefillMultiValueField(registrationField: field, currentValue: option.value)}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
                     <d:atom.icon name="check" size="sm" class="{markClass -> f:format.trim()}" />

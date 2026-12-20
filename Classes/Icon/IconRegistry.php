@@ -404,6 +404,16 @@ final class IconRegistry
                 'group' => 'Communication',
                 'paths' => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
             ],
+            'calendar-clock' => [
+                'label' => 'Calendar Clock',
+                'group' => 'Communication',
+                'paths' => '<path d="M8 2v4m8-4v4M3 10h18v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l2 1"/>',
+            ],
+            'languages' => [
+                'label' => 'Languages',
+                'group' => 'Communication',
+                'paths' => '<path d="M2 5h12M8 2v3m4 0Q10 14 2 17m2-9q2 5 7 7m0 7 5.5-13L22 22m-9-4h7"/>',
+            ],
             'calendar' => [
                 'label' => 'Calendar',
                 'group' => 'Communication',

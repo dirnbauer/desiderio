@@ -116,6 +116,10 @@ plugin.tx_solr.index.queue.events {
     facts_stringM = USER
     facts_stringM {
       userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      kinds.10 = date
+      kinds.20 = place
+      kinds.30 = place
+      kinds.40 = place
       10 = TEXT
       10.field = startdate
       10.formattedDate = LONGDATE

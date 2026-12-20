@@ -4,7 +4,7 @@
     <div class="d-solr-create__viewport">
         <div class="d-solr-create__grid{f:if(condition: extraContentPlain, else: ' d-solr-create__grid--single')}">
             <f:if condition="{extraContentPlain}">
-                <aside class="d-solr-create__sidebar" aria-label="{f:translate(key: 'solr.filters', domain: 'desiderio.labels', default: 'Search filters')}">
+                <aside class="d-solr-create__sidebar" tabindex="0" aria-label="{f:translate(key: 'solr.filters', domain: 'desiderio.labels', default: 'Search filters')}">
                     <f:comment>
                         Closed below 900px, so that the results are not pushed down
                         by every filter; beside the results it is always open

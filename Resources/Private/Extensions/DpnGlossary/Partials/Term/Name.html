@@ -2,7 +2,7 @@
 <f:argument name="term" type="object"/>
 <f:comment>The name, marked with its own language where the term says so.</f:comment>
 <f:if condition="{term.termLang}">
-    <f:then><span lang="{term.termLang}">{term.name}</span></f:then>
-    <f:else>{term.name}</f:else>
+    <f:then><span lang="{term.termLang}">{term -> f:render.text(field: 'name')}</span></f:then>
+    <f:else>{term -> f:render.text(field: 'name')}</f:else>
 </f:if>
 </html>

@@ -35,18 +35,15 @@
         data-load-more-count="{loadMoreCount}"
         data-total-items="{totalItems}"
     >
-        <div
-            class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-            data-news-loadmore="grid"
-        >
+        <d:layout.recordGrid attributes="{data-news-loadmore: 'grid'}">
             <f:for each="{newsList}" as="newsItem" iteration="iterator">
                 <f:if condition="{iterator.index} >= {skipFirst}">
-                    <div data-news-loadmore="item" data-index="{iterator.index}">
+                    <li class="min-w-0" data-news-loadmore="item" data-index="{iterator.index}">
                         <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, headingLevel: headingLevel}"/>
-                    </div>
+                    </li>
                 </f:if>
             </f:for>
-        </div>
+        </d:layout.recordGrid>
 
         <f:if condition="{totalItems} > {initialCount}">
             <div class="flex flex-col items-center gap-2 pt-2" data-news-loadmore="actions" hidden>

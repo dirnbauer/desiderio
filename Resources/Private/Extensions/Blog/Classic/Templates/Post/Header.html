@@ -26,12 +26,12 @@
                         </f:for>
                     </p>
                 </f:if>
-                <d:atom.typography tag="h1" variant="h1" class="desiderio-blog-classic-post__title text-balance" attributes="{itemprop: 'headline'}">{post.title}</d:atom.typography>
+                <d:atom.typography tag="h1" variant="h1" class="desiderio-blog-classic-post__title text-balance" attributes="{itemprop: 'headline'}">{post -> f:render.text(field: 'title')}</d:atom.typography>
                 <f:if condition="{post.abstract} || {post.description}">
                     <d:atom.typography variant="lead" class="text-pretty" attributes="{itemprop: 'description'}">
                         <f:if condition="{post.abstract}">
-                            <f:then>{post.abstract}</f:then>
-                            <f:else>{post.description}</f:else>
+                            <f:then>{post -> f:render.text(field: 'abstract')}</f:then>
+                            <f:else>{post -> f:render.text(field: 'description')}</f:else>
                         </f:if>
                     </d:atom.typography>
                 </f:if>

@@ -1,28 +1,29 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:argument name="registration" type="object" />
 <f:argument name="settings" type="array" />
-<f:switch expression="{settings.listHeadingLevel}">
-    <f:case value="3"><f:variable name="headingTag" value="h3" /></f:case>
-    <f:case value="4"><f:variable name="headingTag" value="h4" /></f:case>
-    <f:defaultCase><f:variable name="headingTag" value="h2" /></f:defaultCase>
-</f:switch>
+<f:comment>The state stands above the list (Templates/UserRegistration/List).</f:comment>
+<f:variable name="headingTag" value="{f:if(condition: '{settings.listHeadingLevel} > 2', then: 'h4', else: 'h3')}" />
 <f:variable name="event" value="{registration.event}" />
-<d:molecule.card tag="li">
-    <d:molecule.cardContent class="grid gap-4 space-y-0! md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <div class="flex min-w-0 flex-col gap-2">
-            <div class="flex flex-wrap gap-1.5"><f:render partial="Registration/State" arguments="{registration: registration}" /></div>
-            <d:atom.typography tag="{headingTag}" variant="h4" class="text-lg leading-snug">
-                <d:atom.link variant="title" href="{f:uri.action(action: 'detail', controller: 'UserRegistration', pluginName: 'Piuserreg', arguments: {registration: registration})}">{event.title}</d:atom.link>
-            </d:atom.typography>
-            <p class="text-sm text-muted-foreground">
-                <f:render partial="Event/DateRange" arguments="{event: event}" /><f:if condition="{event.location}"> · {event.location.city}</f:if> · {registration.firstname} {registration.lastname}
-            </p>
-        </div>
-        <f:render partial="UserRegistration/Actions" arguments="{registration: registration, event: event, settings: settings}" />
-    </d:molecule.cardContent>
-</d:molecule.card>
+<d:molecule.recordCard tag="li" headingTag="{headingTag}" layout="row">
+    <f:fragment name="badges">
+        <dv:event.hasCategory event="{event}" slug="{settings.categories.cancelled}">
+            <f:then><div><d:atom.badge variant="destructive"><f:translate domain="desiderio.events" key="status.cancelled" /></d:atom.badge></div></f:then>
+        </dv:event.hasCategory>
+    </f:fragment>
+    <f:fragment name="title"><d:atom.link variant="title" href="{f:uri.action(action: 'detail', controller: 'UserRegistration', pluginName: 'Piuserreg', arguments: {registration: registration})}">{event.title}</d:atom.link></f:fragment>
+    <f:fragment name="facts">
+        <d:molecule.factList layout="row">
+            <d:molecule.fact kind="date"><time datetime="{event.startdate -> f:format.date(format: 'Y-m-d')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></time></d:molecule.fact>
+            <f:if condition="{event.location}"><d:molecule.fact kind="place">{event.location.title}, {event.location.city}</d:molecule.fact></f:if>
+            <d:molecule.fact kind="person"><f:render partial="UserRegistration/People" arguments="{registration: registration}" /></d:molecule.fact>
+        </d:molecule.factList>
+        <f:render partial="UserRegistration/CancelHint" arguments="{event: event}" />
+    </f:fragment>
+    <f:fragment name="actions"><f:render partial="UserRegistration/Actions" arguments="{registration: registration, event: event, settings: settings}" /></f:fragment>
+</d:molecule.recordCard>
 </html>

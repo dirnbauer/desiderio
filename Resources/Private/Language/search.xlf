@@ -276,6 +276,11 @@
         <source>Remove a filter to see more.</source>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment>
+        <source>{count} per page</source>
+      </segment>
+    </unit>
     <unit id="perPage.apply">
       <segment>
         <source>Apply</source>
@@ -284,6 +289,96 @@
     <unit id="remote.yes">
       <segment>
         <source>Remote possible</source>
+      </segment>
+    </unit>
+    <unit id="fact.date">
+      <segment>
+        <source>Date</source>
+      </segment>
+    </unit>
+    <unit id="fact.deadline">
+      <segment>
+        <source>Deadline</source>
+      </segment>
+    </unit>
+    <unit id="fact.time">
+      <segment>
+        <source>Hours</source>
+      </segment>
+    </unit>
+    <unit id="fact.place">
+      <segment>
+        <source>Location</source>
+      </segment>
+    </unit>
+    <unit id="fact.online">
+      <segment>
+        <source>Online</source>
+      </segment>
+    </unit>
+    <unit id="fact.price">
+      <segment>
+        <source>Price</source>
+      </segment>
+    </unit>
+    <unit id="fact.person">
+      <segment>
+        <source>Person</source>
+      </segment>
+    </unit>
+    <unit id="fact.people">
+      <segment>
+        <source>People</source>
+      </segment>
+    </unit>
+    <unit id="fact.organisation">
+      <segment>
+        <source>Organisation</source>
+      </segment>
+    </unit>
+    <unit id="fact.level">
+      <segment>
+        <source>Position</source>
+      </segment>
+    </unit>
+    <unit id="fact.category">
+      <segment>
+        <source>Category</source>
+      </segment>
+    </unit>
+    <unit id="fact.document">
+      <segment>
+        <source>Document</source>
+      </segment>
+    </unit>
+    <unit id="fact.mail">
+      <segment>
+        <source>Email</source>
+      </segment>
+    </unit>
+    <unit id="fact.phone">
+      <segment>
+        <source>Phone</source>
+      </segment>
+    </unit>
+    <unit id="fact.language">
+      <segment>
+        <source>Language</source>
+      </segment>
+    </unit>
+    <unit id="fact.author">
+      <segment>
+        <source>Author</source>
+      </segment>
+    </unit>
+    <unit id="fact.employment">
+      <segment>
+        <source>Employment type</source>
+      </segment>
+    </unit>
+    <unit id="fact.other">
+      <segment>
+        <source>Information</source>
       </segment>
     </unit>
   </file>

@@ -663,8 +663,9 @@ body[data-section-seam="none"] {
 
 @media (hover: hover) and (pointer: fine) {
     /* Only a card that leads somewhere as a whole lifts: a plan card whose
-       one link is its button stays put. */
-    .desiderio-section [data-slot="card"]:has(a[href]:not([data-slot="button"])):hover {
+       one link is its button stays put, and so does the card of a form that
+       links its terms. */
+    .desiderio-section [data-slot="card"]:not(form *):has(a[href]:not([data-slot="button"])):hover {
         transform: translateY(-2px);
         box-shadow:
             0 0 0 1px color-mix(in oklch, var(--primary) 32%, transparent),

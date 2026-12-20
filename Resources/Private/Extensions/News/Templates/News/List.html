@@ -19,21 +19,21 @@
                         <f:else>
                             <f:if condition="{settings.hidePagination}">
                                 <f:then>
-                                    <d:layout.grid cols="3" gap="md" class="items-stretch">
+                                    <d:layout.recordGrid>
                                         <f:for each="{news}" as="newsItem" iteration="iterator">
-                                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                                            <li class="min-w-0"><f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" /></li>
                                         </f:for>
-                                    </d:layout.grid>
+                                    </d:layout.recordGrid>
                                 </f:then>
                                 <f:else>
                                     <f:if condition="{settings.list.paginate.insertAbove}">
                                         <f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
                                     </f:if>
-                                    <d:layout.grid cols="3" gap="md" class="items-stretch">
+                                    <d:layout.recordGrid>
                                         <f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
-                                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" />
+                                            <li class="min-w-0"><f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator}" /></li>
                                         </f:for>
-                                    </d:layout.grid>
+                                    </d:layout.recordGrid>
                                     <f:if condition="{settings.list.paginate.insertBelow}">
                                         <f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
                                     </f:if>
@@ -45,10 +45,7 @@
             </div>
         </f:then>
         <f:else>
-            <d:molecule.alert>
-                <d:atom.icon name="book-open" size="sm"/>
-                <d:molecule.alertDescription><f:translate key="list_nonewsfound" /></d:molecule.alertDescription>
-            </d:molecule.alert>
+            <d:molecule.emptyState><f:translate key="list_nonewsfound" /></d:molecule.emptyState>
         </f:else>
     </f:if>
     <!--TYPO3SEARCH_begin-->

@@ -59,7 +59,7 @@ final class FocusRingAndListHeadingTest extends TestCase
 
         $item = self::read('Resources/Private/Extensions/News/Partials/List/Item.html');
         self::assertStringNotContainsString('<d:atom.typography tag="h3"', $item, 'no fixed level');
-        self::assertStringContainsString('<d:atom.typography tag="{itemHeadingTag}"', $item);
+        self::assertStringContainsString('headingTag="{itemHeadingTag}"', $item);
         self::assertStringContainsString('<f:defaultCase><f:variable name="itemHeadingTag" value="h2"/></f:defaultCase>', $item);
 
         // The magazine list nests its items below "More articles" (h3).

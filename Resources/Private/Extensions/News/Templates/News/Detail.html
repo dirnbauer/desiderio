@@ -69,26 +69,17 @@
                             <span><f:translate key="news.featured" extensionName="desiderio">Featured</f:translate></span>
                         </d:atom.badge>
                     </f:if>
-                    <span class="inline-flex items-center gap-1.5">
-                        <f:render partial="General/NewsIcons" section="Published"/>
-                        <time itemprop="datePublished" datetime="{f:format.date(date: newsItem.datetime, format: 'c')}">
-                            <f:format.date format="{f:translate(key: 'dateFormat')}">{newsItem.datetime}</f:format.date>
-                        </time>
-                    </span>
-                    <meta itemprop="dateModified" content="{f:format.date(date: newsItem.tstamp, format: 'c')}" />
-                    <f:if condition="{newsItem.author}">
-                        <span class="inline-flex items-center gap-1.5" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
-                            <f:render partial="General/NewsIcons" section="Author"/>
-                            <span itemprop="name">{newsItem.author}</span>
-                        </span>
-                    </f:if>
+                    <f:render partial="General/RecordFacts" arguments="{newsItem: newsItem}"/>
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight" attributes="{itemprop: 'headline'}">{newsItem.title}</d:atom.typography>
+                    <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight" attributes="{itemprop: 'headline'}">{newsItem -> f:render.text(field: 'title')}</d:atom.typography>
                     <f:if condition="{newsItem.teaser}">
                         <d:atom.typography variant="lead" class="max-w-3xl text-pretty leading-8" attributes="{itemprop: 'description'}">
-                            <f:format.html>{newsItem.teaser}</f:format.html>
+                            <f:editMode>
+                                <f:then>{newsItem -> f:render.text(field: 'teaser')}</f:then>
+                                <f:else><f:format.html>{newsItem.teaser}</f:format.html></f:else>
+                            </f:editMode>
                         </d:atom.typography>
                     </f:if>
                 </div>
@@ -106,7 +97,7 @@
                 <f:render partial="Detail/MediaContainer" arguments="{media: newsItem.mediaNonPreviews, settings: settings}" />
 
                 <div class="news-text-wrap prose max-w-none" itemprop="articleBody">
-                    <f:format.html>{newsItem.bodytext}</f:format.html>
+                    {newsItem -> f:render.text(field: 'bodytext')}
                 </div>
             </n:renderMedia>
 
@@ -137,7 +128,7 @@
                                         <li class="grid gap-1 py-2">
                                             <d:atom.link href="{f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1', pageUid: settings.detailPid, arguments: {news: related})}"
                                                          title="{related.title}" class="font-medium !no-underline">{related.title}</d:atom.link>
-                                            <span class="text-muted-foreground"><f:format.date format="{f:translate(key: 'dateFormat')}">{related.datetime}</f:format.date></span>
+                                            <span class="text-muted-foreground"><f:format.date pattern="LONGDATE">{related.datetime}</f:format.date></span>
                                         </li>
                                     </f:for>
                                 </ul>

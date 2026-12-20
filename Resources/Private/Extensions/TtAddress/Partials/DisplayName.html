@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="address" type="FriendsOfTYPO3\TtAddress\Domain\Model\Address"/>
+<f:argument name="displayName" type="string"/>
+<f:comment>fullName is computed. Edit its individual columns, keeping the same fallback for organisations.</f:comment>
+<f:editMode>
+    <f:then>
+        <f:if condition="{address.fullName}">
+            <f:then>
+                <f:if condition="{address.title}">{address -> f:render.text(field: 'title')}</f:if>
+                <f:if condition="{address.firstName}">{address -> f:render.text(field: 'first_name')}</f:if>
+                <f:if condition="{address.middleName}">{address -> f:render.text(field: 'middle_name')}</f:if>
+                <f:if condition="{address.lastName}">{address -> f:render.text(field: 'last_name')}</f:if><f:if condition="{address.titleSuffix}">, {address -> f:render.text(field: 'title_suffix')}</f:if>
+            </f:then>
+            <f:else>{address -> f:render.text(field: 'name')}</f:else>
+        </f:if>
+    </f:then>
+    <f:else>{displayName}</f:else>
+</f:editMode>
+</html>

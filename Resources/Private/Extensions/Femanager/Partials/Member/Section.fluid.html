@@ -1,0 +1,58 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:femanager="http://typo3.org/ns/In2code/Femanager/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    One group of fields in the card of registration and profile: heading, short
+    description, two columns from sm on. It shows the fields of `names` that the
+    site's setting (`fields`) lists, in the order of `names`, so the columns
+    always line up, and nothing without a match. With `others` it shows the
+    fields that `names` does not list: the terms and fields a site adds.
+</f:comment>
+<f:argument name="fields" type="array" />
+<f:argument name="names" type="array" />
+<f:argument name="others" type="boolean" optional="{true}" default="{false}" />
+<f:argument name="heading" type="string" optional="{true}" default="" />
+<f:argument name="description" type="string" optional="{true}" default="" />
+<f:argument name="newPassword" type="boolean" optional="{true}" default="{false}" description="The profile: the password is optional and called new" />
+<f:argument name="context" type="array" description="The variables of the template, for the partials of the fields" />
+
+<f:variable name="wideFields" value="{0: 'name', 1: 'gender', 2: 'company', 3: 'www', 4: 'address', 5: 'country', 6: 'image'}" />
+<f:variable name="content">
+    <f:for each="{f:if(condition: others, then: fields, else: names)}" as="field">
+        <f:variable name="inNames" value="{f:if(condition: '{f:contains(value: field, subject: names)}', then: 1, else: 0)}" />
+        <f:variable name="inFields" value="{f:if(condition: '{f:contains(value: field, subject: fields)}', then: 1, else: 0)}" />
+        <f:if condition="({others} && !{inNames}) || (!{others} && {inFields})">
+            <f:variable name="cell" value="min-w-0" />
+            <f:if condition="{others} || {f:contains(value: field, subject: wideFields)}"><f:variable name="cell" value="min-w-0 sm:col-span-2" /></f:if>
+            <f:comment>Half a row of its own for the title and for the username above the two fields of a new password.</f:comment>
+            <f:if condition="{field} == 'title' || ({newPassword} && {field} == 'username')"><f:variable name="cell" value="min-w-0 sm:col-span-2 sm:pe-[calc(50%+0.5rem)]" /></f:if>
+            <f:comment>Two fields in one partial.</f:comment>
+            <f:if condition="{field} == 'password'"><f:variable name="cell" value="contents" /></f:if>
+            <div class="{cell}">
+                <f:if condition="{newPassword} && {field} == 'password'">
+                    <f:then><f:render partial="Member/PasswordFields" arguments="{required: 0, label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.newPassword\')}', labelRepeat: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.newPasswordRepeat\')}'}" /></f:then>
+                    <f:else><f:render partial="Fields/{femanager:misc.upper(string: field)}" arguments="{context}" /></f:else>
+                </f:if>
+            </div>
+        </f:if>
+    </f:for>
+</f:variable>
+
+<f:if condition="{content -> f:format.trim()}">
+    <div data-slot="field-section" class="border-b border-border pb-6 last:border-b-0 last:pb-0">
+        <f:if condition="{heading}">
+            <f:then>
+                <d:molecule.fieldSet>
+                    <d:molecule.fieldLegend class="text-base! mb-1!">{heading}</d:molecule.fieldLegend>
+                    <f:if condition="{description}"><p class="text-xs text-muted-foreground">{description}</p></f:if>
+                    <div class="grid items-start gap-x-4 gap-y-5 sm:grid-cols-2">{content -> f:format.raw()}</div>
+                </d:molecule.fieldSet>
+            </f:then>
+            <f:else><div class="grid items-start gap-x-4 gap-y-5 sm:grid-cols-2">{content -> f:format.raw()}</div></f:else>
+        </f:if>
+    </div>
+</f:if>
+</html>

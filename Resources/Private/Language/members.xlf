@@ -286,19 +286,64 @@
         <source>Send again</source>
       </segment>
     </unit>
+    <unit id="section.access">
+      <segment>
+        <source>Login details</source>
+      </segment>
+    </unit>
+    <unit id="section.access.text">
+      <segment>
+        <source>You log in with your username and password.</source>
+      </segment>
+    </unit>
+    <unit id="section.personal">
+      <segment>
+        <source>Personal details</source>
+      </segment>
+    </unit>
+    <unit id="section.personal.text">
+      <segment>
+        <source>How we may address you.</source>
+      </segment>
+    </unit>
+    <unit id="section.contact">
+      <segment>
+        <source>Contact</source>
+      </segment>
+    </unit>
+    <unit id="section.contact.text">
+      <segment>
+        <source>How we can reach you.</source>
+      </segment>
+    </unit>
+    <unit id="section.address">
+      <segment>
+        <source>Address</source>
+      </segment>
+    </unit>
+    <unit id="section.address.text">
+      <segment>
+        <source>Where we can send you mail.</source>
+      </segment>
+    </unit>
+    <unit id="section.picture">
+      <segment>
+        <source>Picture</source>
+      </segment>
+    </unit>
+    <unit id="section.picture.text">
+      <segment>
+        <source>A photo for your profile.</source>
+      </segment>
+    </unit>
     <unit id="profile.legend">
       <segment>
         <source>Your details</source>
       </segment>
     </unit>
-    <unit id="profile.password.legend">
-      <segment>
-        <source>Change password</source>
-      </segment>
-    </unit>
     <unit id="profile.password.keep">
       <segment>
-        <source>Leave both fields empty to keep your current password.</source>
+        <source>Leave the password fields empty to keep your current password.</source>
       </segment>
     </unit>
     <unit id="profile.submit">
@@ -324,6 +369,11 @@
     <unit id="profile.delete.text">
       <segment>
         <source>You are logged out at once and cannot log in with this account again.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.confirm">
+      <segment>
+        <source>Do you really want to delete your account?</source>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

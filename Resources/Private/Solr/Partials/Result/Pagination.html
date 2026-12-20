@@ -1,6 +1,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -9,45 +10,25 @@
 <f:argument name="currentPage" type="integer"/>
 
 <f:section name="Pagination">
-    <nav class="solr-pagination" aria-label="{f:translate(key: 'solr.pagination.aria', domain: 'desiderio.labels')}">
-        <f:variable name="pageClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
-        <f:variable name="currentClass"><d:atom.controlClass slot="buttonDefault" /></f:variable>
+    <f:variable name="totalPages" value="{pagination.lastPageNumber}" />
+    <f:variable name="previousPage" value="{pagination.previousPageNumber}" />
+    <f:variable name="nextPage" value="{pagination.nextPageNumber}" />
+    <nav data-slot="pagination" class="d-pagination solr-pagination" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.label', arguments: {totalPages: totalPages})}">
         <ul role="list" class="flex flex-wrap items-center gap-1">
-            <f:if condition="{pagination.previousPageNumber}">
-                <li>
-                    <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{s:uri.paginate.resultPage(page: pagination.previousPageNumber)}" rel="prev" aria-label="{f:translate(key: 'solr.pagination.previous', domain: 'desiderio.labels', default: 'Go to previous page')}"><span aria-hidden="true">&laquo;</span></a>
-                </li>
+            <f:if condition="{previousPage} && {previousPage} < {currentPage}">
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" class="solr-ajaxified" step="prev" href="{s:uri.paginate.resultPage(page: previousPage)}" />
             </f:if>
-
-            <f:if condition="{pagination.hasLessPages}">
-                <li><span class="inline-flex h-8 items-center px-2 text-sm text-muted-foreground" aria-hidden="true">&#8230;</span></li>
-            </f:if>
-
-            <f:for each="{pagination.allPageNumbers}" as="page">
-                <f:if condition="{page} == {currentPage}">
-                    <f:then>
-                        <li><span class="min-w-8 {currentClass -> f:format.trim()}" aria-current="page">{page}</span></li>
-                    </f:then>
-                    <f:else>
-                        <li>
-                            <f:variable name="url" value="{f:if(condition: '{page} > 1', then: '{s:uri.paginate.resultPage(page: page)}', else: '{s:uri.paginate.resultPage()}')}" />
-                            <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{url}" aria-label="{f:translate(key: 'solr.pagination.page', domain: 'desiderio.labels', arguments: {page: page}, default: 'Go to page {page}')}">{page}</a>
-                        </li>
-                    </f:else>
+            <f:for each="{di:pageWindow(current: currentPage, total: totalPages)}" as="item">
+                <f:variable name="url" value="" />
+                <f:if condition="{item.page} && {item.page} != {currentPage}">
+                    <f:variable name="url" value="{s:uri.paginate.resultPage(page: item.page)}" />
                 </f:if>
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" class="solr-ajaxified" page="{item.page}" screen="{item.screen}" href="{url}" />
             </f:for>
-
-            <f:if condition="{pagination.hasMorePages}">
-                <li><span class="inline-flex h-8 items-center px-2 text-sm text-muted-foreground" aria-hidden="true">&#8230;</span></li>
-            </f:if>
-
-            <f:if condition="{pagination.nextPageNumber}">
-                <li>
-                    <a class="solr-ajaxified min-w-8 {pageClass -> f:format.trim()}" href="{s:uri.paginate.resultPage(page: pagination.nextPageNumber)}" rel="next" aria-label="{f:translate(key: 'solr.pagination.next', domain: 'desiderio.labels', default: 'Go to next page')}"><span aria-hidden="true">&raquo;</span></a>
-                </li>
+            <f:if condition="{nextPage} && {nextPage} > {currentPage}">
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" class="solr-ajaxified" step="next" href="{s:uri.paginate.resultPage(page: nextPage)}" />
             </f:if>
         </ul>
     </nav>
 </f:section>
-
 </html>

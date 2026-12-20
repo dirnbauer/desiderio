@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="layout" type="string" optional="{true}" default="cards" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+
+<ul role="list" data-slot="record-grid" data-layout="{layout}" class="grid min-w-0 grid-cols-1 gap-6 {f:if(condition: '{layout} == \'cards\'', then: 'md:grid-cols-2 lg:has-[[data-slot=record-media]]:grid-cols-3')} {class}"<f:for each="{attributes}" as="value" key="name"> {name}="{value}"</f:for>>
+    <f:slot />
+</ul>
+</html>

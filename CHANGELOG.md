@@ -6,8 +6,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.1] — 2026-12-20
+
 ### Added
 
+- Ten Fluid components for extension lists, detail panels and search results.
+  See [Record views](Documentation/Developer/RecordViews.rst) for the slots,
+  fact kinds and search index configuration.
+
+- Visual Editor 1.12 or later can edit text and rich text in the detail
+  views of events, jobs, addresses, glossary terms, members, news and blog
+  posts. Click a title in the list to edit it, or Ctrl/Cmd-click to open
+  the detail view.
 - Events: the search suggests events while a visitor types, when the set
   `webconsulting/desiderio-solr-records` is active. It also pages its results:
   `desiderio.events.searchItemsPerPage`, 9 by default, 0 for all on one page.
@@ -24,7 +34,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Jobs: the cards name each fact, and the page of a job follows the page of an
   event: facts, buttons and contact in a box beside the text, above it on a
   phone.
-- Cards of events, jobs and addresses share one layout.
+- Event, job, address, member, glossary and News lists share responsive cards.
+  News uses one title link across the card and dates in the page language.
+  Blog Classic and Modern keep their own layouts.
+- Solr shares the fact icons, menus and pager with the other lists. Reindex
+  pages, News, addresses, events, jobs and glossary terms to show typed facts.
+  Existing plain values remain readable. Update overrides of
+  `Solr/Partials/Result/Document.html` that use `d-solr-result-card__*`.
 - A lone last card in a grid moves to the middle only below a centred heading.
   Otherwise it stays at the start of the row.
 - The pager of all lists shows the first, the last and the pages around the
@@ -35,6 +51,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   and city, not only in title and teaser.
 - Suggestions find events by venue, city and country. Reindex the events after
   the update.
+- Events: "My registrations" shows one section per state with a sentence on what
+  it means, the venue and the last day to cancel. A registration for several
+  people is one entry instead of one per person.
+- Glossary: the synonyms of a term are plain text instead of badges, which
+  looked like links.
 
 ### Fixed
 

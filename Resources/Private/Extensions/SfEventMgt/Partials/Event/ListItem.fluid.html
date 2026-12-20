@@ -13,42 +13,29 @@
 </f:switch>
 <f:variable name="detailUrl" value="{f:uri.action(action: 'detail', controller: 'Event', extensionName: 'SfEventMgt', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" />
 
-<d:molecule.card tag="li" class="d-card-link h-full min-w-0">
-    <f:if condition="{event.firstListViewImage}">
-        <d:atom.image image="{event.firstListViewImage}" alt="" width="900" class="aspect-[16/9] w-full object-cover" />
-    </f:if>
-    <d:molecule.cardContent class="h-full"><div class="flex h-full flex-col gap-4">
-        <div class="flex flex-wrap items-center gap-1.5">
-            <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
-            <f:if condition="{event.topEvent}">
-                <d:atom.badge>
-                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs" /></span>
-                    <span><f:translate domain="desiderio.events" key="topEvent" /></span>
-                </d:atom.badge>
-            </f:if>
-        </div>
-        <div class="flex flex-col gap-2">
-            <d:atom.typography tag="{headingTag}" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
-                <d:atom.link href="{detailUrl}" variant="title">{event.title}</d:atom.link>
-            </d:atom.typography>
-            <p class="line-clamp-3 text-sm leading-6 text-muted-foreground">{event.teaser}</p>
-        </div>
-        <ul role="list" class="mt-auto flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
-            <li class="flex items-start gap-2">
-                <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="calendar" size="sm" /></span>
-                <time datetime="{event.startdate -> f:format.date(format: 'Y-m-d')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></time>
-            </li>
-            <f:if condition="{event.location}">
-                <li class="flex items-start gap-2">
-                    <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="map-pin" size="sm" /></span>
-                    <span><f:translate domain="desiderio.events" key="place" arguments="{city: event.location.city, country: event.location.country}" /></span>
-                </li>
-            </f:if>
-            <li class="flex items-start gap-2">
-                <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="tag" size="sm" /></span>
-                <span><f:render partial="Event/Price" arguments="{event: event}" /></span>
-            </li>
-        </ul>
-    </div></d:molecule.cardContent>
-</d:molecule.card>
+<d:molecule.recordCard tag="li" headingTag="{headingTag}">
+    <f:fragment name="media">
+        <f:if condition="{event.firstListViewImage}">
+            <d:atom.image image="{event.firstListViewImage}" alt="" width="900" class="aspect-[16/9] w-full object-cover" />
+        </f:if>
+    </f:fragment>
+    <f:fragment name="badges">
+        <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
+        <f:if condition="{event.topEvent}">
+            <d:atom.badge>
+                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs" /></span>
+                <span><f:translate domain="desiderio.events" key="topEvent" /></span>
+            </d:atom.badge>
+        </f:if>
+    </f:fragment>
+    <f:fragment name="title"><d:atom.link href="{detailUrl}" variant="title">{event -> f:render.text(field: 'title')}</d:atom.link></f:fragment>
+    <f:fragment name="text"><f:if condition="{event.teaser}"><p class="{f:editMode(else: 'line-clamp-3')}">{event -> f:render.text(field: 'teaser')}</p></f:if></f:fragment>
+    <f:fragment name="facts">
+        <d:molecule.factList>
+            <d:molecule.fact kind="date"><time datetime="{event.startdate -> f:format.date(format: 'Y-m-d')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></time></d:molecule.fact>
+            <f:if condition="{event.location}"><d:molecule.fact kind="place"><f:translate domain="desiderio.events" key="place" arguments="{city: event.location.city, country: event.location.country}" /></d:molecule.fact></f:if>
+            <d:molecule.fact kind="price"><f:render partial="Event/Price" arguments="{event: event}" /></d:molecule.fact>
+        </d:molecule.factList>
+    </f:fragment>
+</d:molecule.recordCard>
 </html>

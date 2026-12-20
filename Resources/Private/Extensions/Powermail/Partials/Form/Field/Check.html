@@ -12,6 +12,7 @@
 <f:variable name="checkboxInputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
 <f:variable name="checkboxIconClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
 <f:variable name="optionTextClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="optionGridClass"><d:atom.controlClass slot="optionGrid" /></f:variable>
 <f:variable name="errorClass" value="{vh:validation.errorClass(field: field, class: 'powermail_field_error')}" />
 
 <d:molecule.fieldSet class="powermail_fieldwrap_{field.marker} {field.css}">
@@ -20,27 +21,25 @@
             <vh:string.escapeLabels>{field.title}</vh:string.escapeLabels>
         </d:molecule.fieldLegend>
     </f:if>
-    <div data-slot="checkbox-group" class="grid gap-3">
+    <div data-slot="checkbox-group" class="{optionGridClass -> f:format.trim()}">
         <f:for each="{field.modifiedSettings}" as="setting" iteration="index">
-            <div>
-                <d:molecule.optionLabel for="powermail_field_{field.marker}_{index.cycle}">
-                    <d:molecule.checkboxControl>
-                        <f:form.checkbox
-                            property="{field.marker}"
-                            multiple="true"
-                            value="{setting.value}"
-                            checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
-                            id="powermail_field_{field.marker}_{index.cycle}"
-                            additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
-                            aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
-                            class="{checkboxInputClass -> f:format.trim()} {errorClass}" />
-                        <d:atom.icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
-                    </d:molecule.checkboxControl>
-                    <span data-slot="label" class="{optionTextClass -> f:format.trim()}">
-                        <vh:string.escapeLabels>{setting.label}</vh:string.escapeLabels>
-                    </span>
-                </d:molecule.optionLabel>
-            </div>
+            <d:molecule.optionLabel variant="{f:if(condition: '{index.total} > 1', then: 'card', else: 'default')}" for="powermail_field_{field.marker}_{index.cycle}">
+                <d:molecule.checkboxControl>
+                    <f:form.checkbox
+                        property="{field.marker}"
+                        multiple="true"
+                        value="{setting.value}"
+                        checked="{vh:misc.prefillMultiField(field: field, mail: mail, cycle: index.cycle)}"
+                        id="powermail_field_{field.marker}_{index.cycle}"
+                        additionalAttributes="{vh:validation.validationDataAttribute(field: field, iteration: index) -> di:powermail.describedBy(field: field)}"
+                        aria-invalid="{f:if(condition: errorClass, then: 'true', else: 'false')}"
+                        class="{checkboxInputClass -> f:format.trim()} {errorClass}" />
+                    <d:atom.icon name="check" size="sm" class="{checkboxIconClass -> f:format.trim()}" />
+                </d:molecule.checkboxControl>
+                <span data-slot="label" class="{optionTextClass -> f:format.trim()}">
+                    <vh:string.escapeLabels>{setting.label}</vh:string.escapeLabels>
+                </span>
+            </d:molecule.optionLabel>
         </f:for>
     </div>
     <f:render partial="Form/FieldDescription" arguments="{field: field}" />

@@ -26,9 +26,7 @@
             </f:switch>
         </f:then>
         <f:else>
-            <d:molecule.alert role="status">
-                <d:molecule.alertDescription><f:translate key="list.empty" domain="desiderio.addresses"/></d:molecule.alertDescription>
-            </d:molecule.alert>
+            <d:molecule.emptyState><f:translate key="list.empty" domain="desiderio.addresses"/></d:molecule.emptyState>
             <f:render partial="BackLink" arguments="{settings: settings}"/>
         </f:else>
     </f:if>
@@ -43,18 +41,18 @@
         </f:else>
     </f:if>
     <d:layout.stack gap="lg">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm text-muted-foreground"><f:translate key="list.count" domain="desiderio.addresses" arguments="{count: '{addresses -> f:count()}'}"/></p>
-            <f:if condition="{paging.options}"><f:render partial="PageSize" arguments="{size: paging.size, options: paging.options}"/></f:if>
-        </div>
+        <d:molecule.resultBar>
+            <f:fragment name="count"><f:translate key="list.count" domain="desiderio.addresses" arguments="{count: '{addresses -> f:count()}'}"/></f:fragment>
+            <f:fragment name="controls"><f:if condition="{paging.options}"><f:render partial="PageSize" arguments="{size: paging.size, options: paging.options}"/></f:if></f:fragment>
+        </d:molecule.resultBar>
         <f:if condition="!{settings.hidePagination} && {settings.paginate.insertAbove}">
             <f:render partial="Pagination" arguments="{pagination: paging.pagination, paginator: paging.paginator, linkArguments: paging.linkArguments}"/>
         </f:if>
-        <ul role="list" class="grid gap-4 md:grid-cols-2">
+        <d:layout.recordGrid>
             <f:for each="{items}" as="address">
                 <li class="min-w-0"><f:render partial="ListItem" arguments="{address: address, settings: settings}"/></li>
             </f:for>
-        </ul>
+        </d:layout.recordGrid>
         <f:if condition="!{settings.hidePagination} && {settings.paginate.insertBelow}">
             <f:render partial="Pagination" arguments="{pagination: paging.pagination, paginator: paging.paginator, linkArguments: paging.linkArguments}"/>
         </f:if>

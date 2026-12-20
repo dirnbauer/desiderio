@@ -36,7 +36,7 @@
                 </p>
             </f:if>
             <d:atom.typography tag="h2" variant="h2" class="desiderio-blog-classic-entry__title" attributes="{itemprop: 'headline'}">
-                <blogvh:link.post post="{post}" class="desiderio-blog-classic-entry__link">{post.title}</blogvh:link.post>
+                <blogvh:link.post post="{post}" class="desiderio-blog-classic-entry__link"><span>{post -> f:render.text(field: 'title')}</span></blogvh:link.post>
             </d:atom.typography>
             <f:render partial="Post/Byline" arguments="{post: post, settings: settings}"/>
         </header>
@@ -50,8 +50,8 @@
         <f:if condition="{post.abstract} || {post.description}">
             <p class="desiderio-blog-classic-entry__excerpt" itemprop="description">
                 <f:if condition="{post.abstract}">
-                    <f:then>{post.abstract}</f:then>
-                    <f:else>{post.description}</f:else>
+                    <f:then>{post -> f:render.text(field: 'abstract')}</f:then>
+                    <f:else>{post -> f:render.text(field: 'description')}</f:else>
                 </f:if>
             </p>
         </f:if>

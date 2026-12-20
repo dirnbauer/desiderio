@@ -28,11 +28,15 @@ final class SolrFacetTemplateTest extends TestCase
             self::assertStringContainsString($hook, $form);
         }
         $result = (string)file_get_contents($partials . 'Result/Document.html');
-        foreach (['<d:molecule.card tag="article"', 'data-document-id: document.id', 's:uri.result.addSearchWordList', '<di:searchSnippet', '<d:atom.badge'] as $hook) {
+        foreach (['<d:molecule.recordCard layout="row"', 'data-document-id: document.id', 's:uri.result.addSearchWordList', '<di:searchSnippet', '<d:atom.badge'] as $hook) {
             self::assertStringContainsString($hook, $result);
         }
         $pagination = (string)file_get_contents($partials . 'Result/Pagination.html');
-        foreach (['slot="buttonOutline"', 'aria-current="page"', 'rel="prev"', 'rel="next"', 's:uri.paginate.resultPage()', 'solr-ajaxified'] as $hook) {
+        $item = (string)file_get_contents(self::ROOT . '/Resources/Private/Components/Molecule/PaginationItem/PaginationItem.fluid.html');
+        foreach (['aria-current="page"', 'rel="prev"', 'rel="next"'] as $hook) {
+            self::assertStringContainsString($hook, $item);
+        }
+        foreach (['<d:molecule.paginationItem', 'di:pageWindow', 's:uri.paginate.resultPage(', 'solr-ajaxified'] as $hook) {
             self::assertStringContainsString($hook, $pagination);
         }
     }
@@ -98,11 +102,12 @@ final class SolrFacetTemplateTest extends TestCase
                 ),
                 sprintf('The %s facet must be configured', $facet)
             );
-            self::assertStringContainsString('operator = OR', $match['body'], sprintf('The %s facet must use OR semantics', $facet));
-            self::assertStringContainsString('keepAllOptionsOnSelection = 1', $match['body'], sprintf('The %s facet must keep every option selectable', $facet));
+            $body = $match['body'] ?? '';
+            self::assertStringContainsString('operator = OR', $body, sprintf('The %s facet must use OR semantics', $facet));
+            self::assertStringContainsString('keepAllOptionsOnSelection = 1', $body, sprintf('The %s facet must keep every option selectable', $facet));
             // The sites share their cores: at 0, Solr lists every value of the
             // field in the core, other sites' types and categories included.
-            self::assertStringContainsString('minimumCount = 1', $match['body'], sprintf('The %s facet must only list values this site has', $facet));
+            self::assertStringContainsString('minimumCount = 1', $body, sprintf('The %s facet must only list values this site has', $facet));
         }
         // Skills are nr_llm records indexed by EXT:skillflow: their type is tx_nrllm_skill.
         self::assertStringContainsString('tx_nrllm_skill.data = LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:solr.contentType.skills', $setup);

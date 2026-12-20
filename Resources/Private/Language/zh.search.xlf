@@ -331,6 +331,12 @@
         <target>请移除一个筛选条件以查看更多内容。</target>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment state="final">
+        <source>{count} per page</source>
+        <target>每页 {count} 个</target>
+      </segment>
+    </unit>
     <unit id="perPage.apply">
       <segment state="final">
         <source>Apply</source>
@@ -341,6 +347,114 @@
       <segment state="final">
         <source>Remote possible</source>
         <target>可远程办公</target>
+      </segment>
+    </unit>
+    <unit id="fact.date">
+      <segment state="final">
+        <source>Date</source>
+        <target>日期</target>
+      </segment>
+    </unit>
+    <unit id="fact.deadline">
+      <segment state="final">
+        <source>Deadline</source>
+        <target>截止日期</target>
+      </segment>
+    </unit>
+    <unit id="fact.time">
+      <segment state="final">
+        <source>Hours</source>
+        <target>时间</target>
+      </segment>
+    </unit>
+    <unit id="fact.place">
+      <segment state="final">
+        <source>Location</source>
+        <target>地点</target>
+      </segment>
+    </unit>
+    <unit id="fact.online">
+      <segment state="final">
+        <source>Online</source>
+        <target>在线</target>
+      </segment>
+    </unit>
+    <unit id="fact.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>价格</target>
+      </segment>
+    </unit>
+    <unit id="fact.person">
+      <segment state="final">
+        <source>Person</source>
+        <target>人员</target>
+      </segment>
+    </unit>
+    <unit id="fact.people">
+      <segment state="final">
+        <source>People</source>
+        <target>人数</target>
+      </segment>
+    </unit>
+    <unit id="fact.organisation">
+      <segment state="final">
+        <source>Organisation</source>
+        <target>机构</target>
+      </segment>
+    </unit>
+    <unit id="fact.level">
+      <segment state="final">
+        <source>Position</source>
+        <target>职位</target>
+      </segment>
+    </unit>
+    <unit id="fact.category">
+      <segment state="final">
+        <source>Category</source>
+        <target>类别</target>
+      </segment>
+    </unit>
+    <unit id="fact.document">
+      <segment state="final">
+        <source>Document</source>
+        <target>文档</target>
+      </segment>
+    </unit>
+    <unit id="fact.mail">
+      <segment state="final">
+        <source>Email</source>
+        <target>电子邮件</target>
+      </segment>
+    </unit>
+    <unit id="fact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="fact.language">
+      <segment state="final">
+        <source>Language</source>
+        <target>语言</target>
+      </segment>
+    </unit>
+    <unit id="fact.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>作者</target>
+      </segment>
+    </unit>
+    <unit id="fact.employment">
+      <segment state="final">
+        <source>Employment type</source>
+        <target>雇佣类型</target>
+      </segment>
+    </unit>
+    <unit id="fact.other">
+      <segment state="final">
+        <source>Information</source>
+        <target>信息</target>
       </segment>
     </unit>
   </file>

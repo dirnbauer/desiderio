@@ -45,6 +45,8 @@ plugin.tx_solr.index.queue.pages {
     facts_stringM = USER
     facts_stringM {
       userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      kinds.10 = date
+      kinds.20 = author
       10 = TEXT
       10 {
         field = publish_date
@@ -104,6 +106,8 @@ plugin.tx_solr.index.queue.news.fields {
   facts_stringM = USER
   facts_stringM {
     userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+    kinds.10 = date
+    kinds.20 = author
     10 = TEXT
     10 {
       field = datetime

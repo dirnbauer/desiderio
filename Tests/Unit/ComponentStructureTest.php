@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ComponentStructureTest extends TestCase
 {
-    private const int EXPECTED_TOTAL = 66;
+    private const int EXPECTED_TOTAL = 76;
     private const string COMPONENTS_DIR = __DIR__ . '/../../Resources/Private/Components';
     private const array EXPECTED_ATOMS = [
         'AspectRatio', 'Avatar', 'Badge', 'Button', 'ControlClass', 'File', 'Icon', 'Image', 'Input',
@@ -23,8 +23,9 @@ final class ComponentStructureTest extends TestCase
         'Tabs', 'TabsContent', 'TabsList', 'TabsTrigger',
         'ActionGroup', 'CaptchaPlaceholder', 'FacetCheckbox', 'FeatureItem', 'Figure', 'Pagination',
         'ScrollControls', 'SectionIntro', 'Stat',
+        'EmptyState', 'Fact', 'FactList', 'FilterRow', 'LinkMenu', 'PaginationItem', 'RecordCard', 'ResultBar',
     ];
-    private const array EXPECTED_LAYOUTS = ['Container', 'Grid', 'Section', 'Stack'];
+    private const array EXPECTED_LAYOUTS = ['Container', 'Grid', 'RecordDetail', 'RecordGrid', 'Section', 'Stack'];
     private const array EXPECTED_ORGANISMS = ['Breadcrumb', 'PageHeader', 'SiteFooter', 'SiteHeader'];
 
     public function testExpectedNumberOfComponents(): void
@@ -36,8 +37,8 @@ final class ComponentStructureTest extends TestCase
         $organisms = is_array($organismDirectories) ? $organismDirectories : [];
 
         self::assertCount(19, $atoms, 'Expected 19 atoms');
-        self::assertCount(39, $molecules, 'Expected 39 molecules');
-        self::assertCount(4, $layouts, 'Expected 4 layouts');
+        self::assertCount(47, $molecules, 'Expected 47 molecules');
+        self::assertCount(6, $layouts, 'Expected 6 layouts');
         self::assertCount(4, $organisms, 'Expected 4 organisms');
         self::assertSame(self::EXPECTED_TOTAL, count($atoms) + count($molecules) + count($layouts) + count($organisms));
     }

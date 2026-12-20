@@ -25,11 +25,11 @@
             <f:variable name="remainingCount" value="{f:count(subject: news) - featuredCount}"/>
 
             <div class="news-magazine flex flex-col gap-10" id="news-magazine-{contentObjectData.uid}">
-                <d:molecule.card tag="article" class="news-magazine__feature relative"
+                <d:molecule.card tag="article" class="news-magazine__feature d-card-link d-record-card"
                                  attributes="{itemscope: 'itemscope', itemtype: 'https://schema.org/NewsArticle'}">
                     <div class="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-stretch">
                         <f:if condition="{featured.mediaPreviews} || {settings.displayDummyIfNoMedia}">
-                            <d:atom.link href="{detailUrl}" title="{featured.title}" variant="unstyled" class="block overflow-hidden md:order-2" attributes="{aria-hidden: 'true', tabindex: '-1'}">
+                            <div class="overflow-hidden md:order-2">
                                 <f:if condition="{featured.mediaPreviews}">
                                     <f:then>
                                         <f:variable name="mediaElement" value="{featured.mediaPreviews.0}" />
@@ -43,7 +43,7 @@
                                         <f:image src="{settings.list.media.dummyImage}" title="" alt="" loading="lazy" maxWidth="1200" maxHeight="900" class="aspect-[4/3] w-full object-cover opacity-80"/>
                                     </f:else>
                                 </f:if>
-                            </d:atom.link>
+                            </div>
                         </f:if>
 
                         <d:molecule.cardContent class="flex flex-col pb-4 md:order-1 md:pb-6 md:pt-6">
@@ -52,22 +52,15 @@
                                     <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs"/></span>
                                     <f:translate key="news.featured" extensionName="desiderio">Featured</f:translate>
                                 </d:atom.badge>
-                                <span class="inline-flex items-center gap-1.5">
-                                    <f:render partial="General/NewsIcons" section="Published"/>
-                                    <time itemprop="datePublished" datetime="{f:format.date(date: featured.datetime, format: 'c')}">
-                                        <f:format.date format="{f:translate(key: 'dateFormat')}">{featured.datetime}</f:format.date>
-                                    </time>
-                                </span>
-                                <meta itemprop="dateModified" content="{f:format.date(date: featured.tstamp, format: 'c')}" />
                             </div>
 
                             <d:atom.typography tag="h2" variant="h2" attributes="{itemprop: 'headline'}">
-                                <d:atom.link href="{detailUrl}" title="{featured.title}" class="text-foreground hover:text-link">
-                                    {featured.title}
+                                <d:atom.link href="{detailUrl}" variant="title" attributes="{itemprop: 'url'}">
+                                    {featured -> f:render.text(field: 'title')}
                                 </d:atom.link>
                             </d:atom.typography>
 
-                            <f:render partial="Taxonomy" arguments="{newsItem: featured, settings: settings}"/>
+                            <f:render partial="Taxonomy" arguments="{newsItem: featured, settings: settings, static: true}"/>
 
                             <div class="text-base leading-7 text-muted-foreground" itemprop="description">
                                 <n:removeMediaTags>
@@ -78,20 +71,7 @@
                                 </n:removeMediaTags>
                             </div>
 
-                            <d:molecule.actionGroup class="mt-auto">
-                                <d:atom.button href="{detailUrl}" size="lg" attributes="{title: featured.title}">
-                                    <span><f:translate key="more-link" /></span>
-                                    <span class="sr-only">{featured.title}</span>
-                                    <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
-                                </d:atom.button>
-                                <f:if condition="{featured.author}">
-                                    <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
-                                        <f:render partial="General/NewsIcons" section="Author"/>
-                                        <span><f:translate key="author" arguments="{0: featured.author}"/></span>
-                                        <meta itemprop="name" content="{featured.author}" />
-                                    </span>
-                                </f:if>
-                            </d:molecule.actionGroup>
+                            <f:render partial="General/RecordFacts" arguments="{newsItem: featured}"/>
                         </d:molecule.cardContent>
                     </div>
                 </d:molecule.card>
@@ -112,13 +92,13 @@
                                 <f:render partial="List/LoadMore" arguments="{newsList: news, settings: settings, contentObjectData: contentObjectData, skipFirst: 1, headingLevel: '4'}"/>
                             </f:then>
                             <f:else>
-                                <d:layout.grid cols="3" gap="md" class="items-stretch">
+                                <d:layout.recordGrid>
                                     <f:for each="{news}" as="newsItem" iteration="iterator">
                                         <f:if condition="{iterator.index} > 0">
-                                            <f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, headingLevel: '4'}" />
+                                            <li class="min-w-0"><f:render partial="List/Item" arguments="{newsItem: newsItem, settings: settings, iterator: iterator, headingLevel: '4'}" /></li>
                                         </f:if>
                                     </f:for>
-                                </d:layout.grid>
+                                </d:layout.recordGrid>
                             </f:else>
                         </f:if>
                     </section>
@@ -126,10 +106,7 @@
             </div>
         </f:then>
         <f:else>
-            <d:molecule.alert>
-                <d:atom.icon name="book-open" size="sm"/>
-                <d:molecule.alertDescription><f:translate key="list_nonewsfound" /></d:molecule.alertDescription>
-            </d:molecule.alert>
+            <d:molecule.emptyState><f:translate key="list_nonewsfound" /></d:molecule.emptyState>
         </f:else>
     </f:if>
     <!--TYPO3SEARCH_begin-->

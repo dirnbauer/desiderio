@@ -331,6 +331,12 @@
         <target>Entfernen Sie einen Filter, um mehr zu sehen.</target>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment state="final">
+        <source>{count} per page</source>
+        <target>{count} pro Seite</target>
+      </segment>
+    </unit>
     <unit id="perPage.apply">
       <segment state="final">
         <source>Apply</source>
@@ -341,6 +347,114 @@
       <segment state="final">
         <source>Remote possible</source>
         <target>Homeoffice möglich</target>
+      </segment>
+    </unit>
+    <unit id="fact.date">
+      <segment state="final">
+        <source>Date</source>
+        <target>Datum</target>
+      </segment>
+    </unit>
+    <unit id="fact.deadline">
+      <segment state="final">
+        <source>Deadline</source>
+        <target>Frist</target>
+      </segment>
+    </unit>
+    <unit id="fact.time">
+      <segment state="final">
+        <source>Hours</source>
+        <target>Zeiten</target>
+      </segment>
+    </unit>
+    <unit id="fact.place">
+      <segment state="final">
+        <source>Location</source>
+        <target>Ort</target>
+      </segment>
+    </unit>
+    <unit id="fact.online">
+      <segment state="final">
+        <source>Online</source>
+        <target>Online</target>
+      </segment>
+    </unit>
+    <unit id="fact.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>Preis</target>
+      </segment>
+    </unit>
+    <unit id="fact.person">
+      <segment state="final">
+        <source>Person</source>
+        <target>Person</target>
+      </segment>
+    </unit>
+    <unit id="fact.people">
+      <segment state="final">
+        <source>People</source>
+        <target>Personen</target>
+      </segment>
+    </unit>
+    <unit id="fact.organisation">
+      <segment state="final">
+        <source>Organisation</source>
+        <target>Organisation</target>
+      </segment>
+    </unit>
+    <unit id="fact.level">
+      <segment state="final">
+        <source>Position</source>
+        <target>Position</target>
+      </segment>
+    </unit>
+    <unit id="fact.category">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategorie</target>
+      </segment>
+    </unit>
+    <unit id="fact.document">
+      <segment state="final">
+        <source>Document</source>
+        <target>Dokument</target>
+      </segment>
+    </unit>
+    <unit id="fact.mail">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </segment>
+    </unit>
+    <unit id="fact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="fact.language">
+      <segment state="final">
+        <source>Language</source>
+        <target>Sprache</target>
+      </segment>
+    </unit>
+    <unit id="fact.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>Autor</target>
+      </segment>
+    </unit>
+    <unit id="fact.employment">
+      <segment state="final">
+        <source>Employment type</source>
+        <target>Beschäftigungsart</target>
+      </segment>
+    </unit>
+    <unit id="fact.other">
+      <segment state="final">
+        <source>Information</source>
+        <target>Angabe</target>
       </segment>
     </unit>
   </file>

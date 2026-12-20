@@ -131,6 +131,93 @@ final class ComponentReuseTest extends TestCase
         self::assertStringContainsString('EXT:desiderio/Resources/Private/Extensions/Felogin/', $setup);
     }
 
+    #[Test]
+    public function recordAdaptersLeavePresentationToComponents(): void
+    {
+        $root = self::ROOT . '/Resources/Private/';
+        $adapters = [
+            'molecule.recordCard' => [
+                'Extensions/SfEventMgt/Partials/Event/ListItem.fluid.html',
+                'Extensions/SfEventMgt/Partials/UserRegistration/ListItem.fluid.html',
+                'Extensions/Jobapplications/Partials/Posting/ListItem.html',
+                'Extensions/TtAddress/Partials/ListItem.html',
+                'Extensions/Femanager/Templates/User/List.fluid.html',
+                'Extensions/DpnGlossary/Partials/Term/List.html',
+                'Extensions/News/Partials/List/Item.html',
+                'Solr/Partials/Result/Document.html',
+            ],
+            'layout.recordGrid' => [
+                'Extensions/SfEventMgt/Templates/UserRegistration/List.fluid.html',
+                'Extensions/DpnGlossary/Partials/Term/List.html',
+                'Extensions/Femanager/Templates/User/List.fluid.html',
+                'Extensions/SfEventMgt/Templates/Event/List.fluid.html',
+                'Extensions/SfEventMgt/Templates/Event/Search.fluid.html',
+                'Extensions/Jobapplications/Templates/Posting/List.html',
+                'Extensions/TtAddress/Templates/Address/List.html',
+                'Extensions/News/Templates/News/List.html',
+                'Solr/Templates/Search/Results.html',
+            ],
+            'layout.recordDetail' => [
+                'Extensions/Jobapplications/Templates/Posting/Show.html',
+                'Extensions/TtAddress/Partials/Full.html',
+            ],
+            'molecule.factList' => [
+                'Extensions/Blog/Partials/Meta/Elements/Published.html',
+                'Extensions/Blog/Modern/Partials/List/Post.html',
+                'Extensions/Femanager/Partials/Member/Facts.fluid.html',
+                'Extensions/SfEventMgt/Partials/Registration/Summary.fluid.html',
+                'Solr/Partials/Result/Facts.html',
+            ],
+            'molecule.resultBar' => [
+                'Extensions/SfEventMgt/Templates/Event/Search.fluid.html',
+                'Extensions/Jobapplications/Templates/Posting/List.html',
+                'Extensions/TtAddress/Templates/Address/List.html',
+                'Extensions/News/Templates/News/SearchResult.html',
+                'Extensions/Femanager/Templates/User/List.fluid.html',
+                'Solr/Templates/Search/Results.html',
+            ],
+            'molecule.filterRow' => [
+                'Extensions/SfEventMgt/Partials/Event/CategoryFilter.fluid.html',
+            ],
+            'molecule.emptyState' => [
+                'Extensions/Blog/Partials/List.html',
+                'Extensions/Blog/Modern/Partials/List.html',
+                'Extensions/SfEventMgt/Templates/UserRegistration/List.fluid.html',
+                'Extensions/DpnGlossary/Partials/Term/Empty.html',
+                'Solr/Templates/Search/Results.html',
+            ],
+            'molecule.linkMenu' => [
+                'Extensions/TtAddress/Partials/PageSize.html',
+                'Solr/Partials/Result/PerPage.html',
+                'Solr/Partials/Result/Sorting.html',
+            ],
+            'molecule.paginationItem' => [
+                'Components/Molecule/Pagination/Pagination.fluid.html',
+                'Solr/Partials/Result/Pagination.html',
+            ],
+            'molecule.fact' => [
+                'Extensions/Jobapplications/Partials/Posting/Fact.html',
+                'Extensions/SfEventMgt/Partials/Event/Fact.fluid.html',
+                'Extensions/News/Partials/General/RecordFacts.html',
+                'Solr/Partials/Result/Facts.html',
+            ],
+        ];
+        foreach ($adapters as $component => $paths) {
+            foreach ($paths as $path) {
+                $source = (string)file_get_contents($root . $path);
+                self::assertStringContainsString('<d:' . $component, $source, $path);
+                self::assertDoesNotMatchRegularExpression(
+                    '~<ul [^>]*grid-cols-|d-menu-popover|<a [^>]*rel="(?:prev|next)"|<d:atom.icon name="(?:calendar|calendar-clock|map-pin|tag|clock|user|building|briefcase)"~',
+                    $source,
+                    $path,
+                );
+            }
+        }
+        // The separate speaker list has its own avatar fallback and two-column grid.
+        self::assertStringContainsString('<d:layout.recordDetail', (string)file_get_contents($root . 'Extensions/SfEventMgt/Templates/Event/Detail.fluid.html'));
+        self::assertStringContainsString('d-card-link', $this->component('Molecule/RecordCard'));
+    }
+
     /** @return iterable<string, string> */
     private function frontendTemplates(): iterable
     {

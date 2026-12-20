@@ -1,0 +1,32 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    The groups of registration and profile. A registration starts with the
+    login details, the profile ends with them.
+</f:comment>
+<f:argument name="fields" type="array" />
+<f:argument name="profile" type="boolean" optional="{true}" default="{false}" />
+<f:argument name="context" type="array" />
+
+<f:if condition="!{profile}">
+    <f:render partial="Member/Section" arguments="{fields: fields, names: {0: 'username', 1: 'email', 2: 'password'}, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.access\')}', description: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.access.text\')}', context: context}" />
+</f:if>
+<f:render partial="Member/Section" arguments="{fields: fields, names: {0: 'title', 1: 'name', 2: 'firstName', 3: 'middleName', 4: 'lastName', 5: 'gender', 6: 'dateOfBirth', 7: 'company'}, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.personal\')}', description: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.personal.text\')}', context: context}" />
+<f:variable name="contactFields" value="{0: 'telephone', 1: 'fax', 2: 'www'}" />
+<f:if condition="{profile}"><f:variable name="contactFields" value="{0: 'email', 1: 'telephone', 2: 'fax', 3: 'www'}" /></f:if>
+<f:render partial="Member/Section" arguments="{fields: fields, names: contactFields, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.contact\')}', description: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.contact.text\')}', context: context}" />
+<f:render partial="Member/Section" arguments="{fields: fields, names: {0: 'address', 1: 'zip', 2: 'city', 3: 'state', 4: 'country'}, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.address\')}', description: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.address.text\')}', context: context}" />
+<f:render partial="Member/Section" arguments="{fields: fields, names: {0: 'image'}, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.picture\')}', description: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.picture.text\')}', context: context}" />
+<f:if condition="{profile}">
+    <f:variable name="accessText"><f:if condition="{f:contains(value: 'password', subject: fields)}"><f:then><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.password.keep" /></f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.access.text" /></f:else></f:if></f:variable>
+    <f:render partial="Member/Section" arguments="{fields: fields, names: {0: 'username', 1: 'password'}, newPassword: 1, heading: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:section.access\')}', description: '{accessText -> f:format.trim()}', context: context}" />
+</f:if>
+<f:comment>What no group names: the terms and the fields a site adds.</f:comment>
+<f:render partial="Member/Section" arguments="{fields: fields, others: 1, names: {0: 'username', 1: 'email', 2: 'password', 3: 'title', 4: 'name', 5: 'firstName', 6: 'middleName', 7: 'lastName', 8: 'gender', 9: 'dateOfBirth', 10: 'company', 11: 'telephone', 12: 'fax', 13: 'www', 14: 'address', 15: 'zip', 16: 'city', 17: 'state', 18: 'country', 19: 'image'}, context: context}" />
+<f:variable name="newsletter"><f:render partial="Fields/Newsletter" arguments="{context}" /></f:variable>
+<f:if condition="{newsletter -> f:format.trim()}">
+    <div data-slot="field-section" class="border-b border-border pb-6 last:border-b-0 last:pb-0 [&>fieldset>legend]:text-base!">{newsletter -> f:format.raw()}</div>
+</f:if>
+</html>

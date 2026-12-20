@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="id" type="string" />
+<f:argument name="label" type="string" />
+
+<div class="grid gap-2 md:col-span-2 md:grid-cols-subgrid">
+    <span id="{id}" class="text-sm font-medium md:pt-1.5">{label}</span>
+    <ul role="list" class="flex flex-wrap gap-1.5" aria-labelledby="{id}"><f:slot /></ul>
+</div>
+</html>

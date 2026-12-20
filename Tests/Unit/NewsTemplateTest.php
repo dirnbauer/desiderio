@@ -47,19 +47,18 @@ final class NewsTemplateTest extends TestCase
     {
         foreach (['Partials/List/Item' => 'newsItem', 'Templates/News/MagazineList' => 'featured'] as $path => $item) {
             $source = self::template($path);
-            self::assertStringContainsString('<d:molecule.card tag="article"', $source);
+            self::assertStringContainsString($item === 'featured' ? 'd-card-link' : '<d:molecule.recordCard', $source);
             self::assertStringContainsString("itemtype: 'https://schema.org/NewsArticle'", $source);
             self::assertStringContainsString("f:uri.action(action: 'detail', controller: 'News', extensionName: 'News', pluginName: 'Pi1', pageUid: settings.detailPid, arguments: {news: " . $item . '}', $source);
             self::assertStringContainsString('<d:atom.link href="{detailUrl}"', $source);
-            self::assertStringContainsString("aria-hidden: 'true', tabindex: '-1'", $source);
-            self::assertStringContainsString('<span class="sr-only">{' . $item . '.title}</span>', $source);
+            self::assertSame(1, substr_count($source, 'href="{detailUrl}"'));
+            self::assertStringContainsString('variant="title"', $source);
+            self::assertStringContainsString('{' . $item . " -> f:render.text(field: 'title')}", $source);
+            self::assertStringNotContainsString('more-link', $source);
+            self::assertStringContainsString('partial="General/RecordFacts"', $source);
         }
-        // Content frames underline plain links; the title and action variants of the link atom opt out.
-        foreach (['variant="title"', 'variant="action"'] as $variant) {
-            self::assertStringContainsString($variant, self::template('Partials/List/Item'));
-        }
+        self::assertStringContainsString('pattern="LONGDATE"', self::template('Partials/General/RecordFacts'));
         self::assertStringContainsString('!no-underline', (string)file_get_contents(__DIR__ . '/../../Resources/Private/Components/Atom/ControlClass/ControlClass.fluid.html'));
-        self::assertStringContainsString('<d:atom.button href="{detailUrl}"', self::template('Templates/News/MagazineList'));
         self::assertStringContainsString('<n:excludeDisplayedNews', self::template('Partials/List/Item'));
     }
 
@@ -87,7 +86,7 @@ final class NewsTemplateTest extends TestCase
         }
         $taxonomy = self::template('Partials/Taxonomy');
         self::assertStringContainsString('<d:atom.link typolink="{category.shortcut}"', $taxonomy);
-        self::assertStringContainsString('<f:if condition="{settings.listPid}">', $taxonomy);
+        self::assertStringContainsString('<f:if condition="{settings.listPid} && !{static}">', $taxonomy);
         self::assertStringContainsString('href="{tagUrl}"', $taxonomy);
         self::assertStringContainsString('overwriteDemand: {year: year, month: month}', self::template('Templates/News/DateMenu'));
     }

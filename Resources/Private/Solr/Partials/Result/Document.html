@@ -12,42 +12,31 @@
 <f:argument name="logging" type="array" optional="true"/>
 
 <f:section name="Document">
-    <d:molecule.card tag="article" class="search-result results-entry d-solr-result-card{f:if(condition:document.isElevated, then: ' results-elevated')}"
+    <d:molecule.recordCard layout="row" headingTag="h3" class="search-result results-entry d-solr-result-card{f:if(condition: document.isElevated, then: ' results-elevated')}"
         attributes="{data-document-score: document.score, data-document-id: document.id, data-document-url: document.url}">
-        <f:if condition="{document.isElevated}">
-            <d:atom.badge variant="secondary" class="d-solr-result-card__sponsored">
-                <f:translate key="solr.sponsored" domain="desiderio.labels"/>
-            </d:atom.badge>
-        </f:if>
-
-        <header class="d-solr-result-card__header">
-            <div class="d-solr-result-card__title-group">
-                <h3 class="d-solr-result-card__title">
-                    <d:atom.link variant="unstyled" href="{s:uri.result.addSearchWordList(url:document.url, searchWords:resultSet.usedQuery.query)}">
-                        <di:searchSnippet text="{document.title}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="140"/>
-                    </d:atom.link>
-                </h3>
-                <f:if condition="{document.url}">
-                    <p class="d-solr-result-card__url">{document.url}</p>
-                </f:if>
-            </div>
-            <f:if condition="{document.type}">
-                <d:atom.badge variant="outline" class="d-solr-result-card__type">
-                    <f:render partial="Result/TypeLabel" arguments="{type: document.type}"/>
-                </d:atom.badge>
+        <f:fragment name="badges">
+            <f:if condition="{document.isElevated}">
+                <d:atom.badge variant="secondary"><f:translate key="solr.sponsored" domain="desiderio.labels"/></d:atom.badge>
             </f:if>
-        </header>
-
-        <div class="d-solr-result-card__body">
-            <f:render partial="Result/Facts" arguments="{document: document}"/>
-            <p class="result-content d-solr-result-card__content">
-                <di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/>
-            </p>
+            <f:if condition="{document.type} && !{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchQueryFilterConfiguration.desiderioAddresses}">
+                <d:atom.badge variant="outline"><f:render partial="Result/TypeLabel" arguments="{type: document.type}"/></d:atom.badge>
+            </f:if>
+        </f:fragment>
+        <f:fragment name="title">
+            <d:atom.link variant="title" href="{s:uri.result.addSearchWordList(url:document.url, searchWords:resultSet.usedQuery.query)}">
+                <di:searchSnippet text="{document.title}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="140"/>
+            </d:atom.link>
+        </f:fragment>
+        <f:fragment name="text">
+            <f:if condition="!{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchQueryFilterConfiguration.desiderioAddresses} && {document.url}">
+                <p class="truncate text-xs">{document.url}</p>
+            </f:if>
+            <p class="result-content"><di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/></p>
             <f:if condition="{document.type} == 'tx_solr_file'">
-                <div class="d-solr-result-card__file">
+                <div class="grid gap-2 rounded-md border p-3">
                     <p><f:translate key="solr.fileMimeType" domain="desiderio.labels"/>: {document.fileMimeType}</p>
                     <p><f:translate key="solr.fileReferenced" domain="desiderio.labels"/>:</p>
-                    <ul role="list" class="d-solr-result-card__file-list">
+                    <ul role="list" class="grid gap-1">
                         <f:if condition="{document.fileReferenceUrl}">
                             <li><d:atom.typolink title="{document.fileReferenceTitle}" parameter="{document.fileReferenceUrl}">{document.fileReferenceTitle}</d:atom.typolink></li>
                         </f:if>
@@ -63,11 +52,11 @@
             <f:if condition="{settings.logging.debugOutput} || {logging.debugOutput}">
                 <f:variable name="documentScoreAnalyze"><f:render partial="Debug/Explain" section="Explain" arguments="{document: document, resultSet: resultSet}" /></f:variable>
                 <f:if condition="{documentScoreAnalyze}">
-                    <div class="d-solr-result-card__debug"><f:format.raw>{documentScoreAnalyze}</f:format.raw></div>
+                    <div class="relative z-10 overflow-auto"><f:format.raw>{documentScoreAnalyze}</f:format.raw></div>
                 </f:if>
             </f:if>
-        </div>
-    </d:molecule.card>
+        </f:fragment>
+        <f:fragment name="facts"><f:render partial="Result/Facts" arguments="{document: document}"/></f:fragment>
+    </d:molecule.recordCard>
 </f:section>
-
 </html>

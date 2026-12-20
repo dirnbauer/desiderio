@@ -100,7 +100,7 @@ final class IndexField
     }
 
     /**
-     * The short facts a result shows above its text, in the order of the
+     * The short facts a result shows with its text, in the order of the
      * cObjects: EXT:desiderio prints the field `facts_stringM` of any type.
      *
      * @param array<array-key, mixed> $configuration
@@ -108,7 +108,9 @@ final class IndexField
     #[AsAllowedCallable]
     public function facts(string $content, array $configuration): string
     {
-        return $this->json($this->values($configuration));
+        $kinds = $configuration['kinds.'] ?? [];
+
+        return $this->json($this->values($configuration, is_array($kinds) ? $kinds : []));
     }
 
     /**
@@ -288,9 +290,10 @@ final class IndexField
      * The cObjects 10, 20, 30 … of the configuration, each a text or a JSON list.
      *
      * @param array<array-key, mixed> $configuration
+     * @param array<array-key, mixed> $kinds Optional fact kinds by cObject number
      * @return list<string>
      */
-    private function values(array $configuration): array
+    private function values(array $configuration, array $kinds = []): array
     {
         $values = [];
         foreach ($configuration as $key => $type) {
@@ -300,7 +303,12 @@ final class IndexField
             $sub = $configuration[$key . '.'] ?? [];
             $value = $this->contentObject->cObjGetSingle($type, is_array($sub) ? $sub : []);
             $decoded = json_decode($value, true);
-            array_push($values, ...(is_array($decoded) ? array_filter($decoded, is_string(...)) : [$value]));
+            $kind = $kinds[$key] ?? '';
+            foreach (is_array($decoded) ? $decoded : [$value] as $entry) {
+                if (is_string($entry) && trim($entry) !== '') {
+                    $values[] = is_string($kind) && $kind !== '' ? $kind . '|' . $entry : $entry;
+                }
+            }
         }
 
         return $values;

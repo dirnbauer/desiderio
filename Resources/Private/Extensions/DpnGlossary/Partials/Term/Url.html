@@ -3,8 +3,9 @@
 <f:argument name="term" type="object"/>
 <f:argument name="settings" type="array" optional="true"/>
 <f:argument name="absolute" type="bool" optional="true" default="{false}"/>
+<f:comment>Return a URL. The link or JSON encoder escapes it once, including editMode after ADMCMD_prev.</f:comment>
 <f:if condition="{term.termMode} == 'link'">
-    <f:then><f:uri.typolink parameter="{term.termLink}" absolute="{absolute}"/></f:then>
-    <f:else if="{settings.detailPage}"><f:uri.action action="show" controller="Term" extensionName="DpnGlossary" pluginName="Glossary" pageUid="{settings.detailPage}" arguments="{term: term}" absolute="{absolute}"/></f:else>
+    <f:then><f:format.raw><f:uri.typolink parameter="{term.termLink}" absolute="{absolute}"/></f:format.raw></f:then>
+    <f:else if="{settings.detailPage}"><f:format.raw><f:uri.action action="show" controller="Term" extensionName="DpnGlossary" pluginName="Glossary" pageUid="{settings.detailPage}" arguments="{term: term}" absolute="{absolute}"/></f:format.raw></f:else>
 </f:if>
 </html>

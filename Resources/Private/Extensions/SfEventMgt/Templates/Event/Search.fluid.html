@@ -46,23 +46,20 @@
             </f:form>
         </search>
 
-        <p class="text-sm text-muted-foreground" role="status"><f:translate domain="desiderio.events" key="list.count" arguments="{count: '{events -> f:count()}'}" /></p>
+        <d:molecule.resultBar><f:fragment name="count"><f:translate domain="desiderio.events" key="list.count" arguments="{count: '{events -> f:count()}'}" /></f:fragment></d:molecule.resultBar>
         <f:if condition="{events -> f:count()}">
             <f:then>
-                <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <d:layout.recordGrid>
                     <f:for each="{f:if(condition: pagination, then: pagination.paginator.paginatedItems, else: events)}" as="event">
                         <f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
                     </f:for>
-                </ul>
+                </d:layout.recordGrid>
                 <f:if condition="{pagination}">
                     <f:render partial="Event/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator, actionName: 'search', linkArguments: pagination.linkArguments}" />
                 </f:if>
             </f:then>
             <f:else>
-                <d:molecule.alert role="status">
-                    <d:atom.icon name="search" size="sm" />
-                    <d:molecule.alertDescription><f:translate domain="desiderio.events" key="search.empty" /></d:molecule.alertDescription>
-                </d:molecule.alert>
+                <d:molecule.emptyState><f:translate domain="desiderio.events" key="search.empty" /></d:molecule.emptyState>
             </f:else>
         </f:if>
     </d:layout.stack>

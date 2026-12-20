@@ -30,18 +30,20 @@
                         </f:for>
                     </span>
                 </f:if>
-                <time class="tabular-nums" datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(pattern: 'LONGDATE', date: post.publishDate)}</time>
                 <f:variable name="readingMinutes" value="{di:blog.readingTime(page: post.uid)}"/>
-                <span><f:translate key="blog.readingTime" extensionName="desiderio" arguments="{minutes: readingMinutes}"/></span>
+                <d:molecule.factList layout="row">
+                    <d:molecule.fact kind="date"><time class="tabular-nums" datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(pattern: 'LONGDATE', date: post.publishDate)}</time></d:molecule.fact>
+                    <d:molecule.fact kind="time"><f:translate key="blog.readingTime" extensionName="desiderio" arguments="{minutes: readingMinutes}"/></d:molecule.fact>
+                </d:molecule.factList>
             </div>
 
-            <d:atom.typography tag="h1" variant="h1" class="text-balance" attributes="{itemprop: 'headline'}">{post.title}</d:atom.typography>
+            <d:atom.typography tag="h1" variant="h1" class="text-balance" attributes="{itemprop: 'headline'}">{post -> f:render.text(field: 'title')}</d:atom.typography>
 
             <f:if condition="{post.abstract} || {post.description}">
                 <d:atom.typography variant="lead" class="text-pretty" attributes="{itemprop: 'description'}">
                     <f:if condition="{post.abstract}">
-                        <f:then>{post.abstract}</f:then>
-                        <f:else>{post.description}</f:else>
+                        <f:then>{post -> f:render.text(field: 'abstract')}</f:then>
+                        <f:else>{post -> f:render.text(field: 'description')}</f:else>
                     </f:if>
                 </d:atom.typography>
             </f:if>

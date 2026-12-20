@@ -40,11 +40,7 @@
             </d:layout.stack>
         </f:else>
         <f:else>
-            <d:molecule.alert>
-                <d:atom.icon name="book-open" size="sm"/>
-                <d:molecule.alertTitle><f:translate extensionName="Blog" key="list.no_posts.title">No posts</f:translate></d:molecule.alertTitle>
-                <d:molecule.alertDescription><f:translate extensionName="Blog" key="list.no_posts.message">There are no posts yet.</f:translate></d:molecule.alertDescription>
-            </d:molecule.alert>
+            <d:molecule.emptyState><f:translate extensionName="Blog" key="list.no_posts.message">There are no posts yet.</f:translate></d:molecule.emptyState>
         </f:else>
     </f:if>
 </section>

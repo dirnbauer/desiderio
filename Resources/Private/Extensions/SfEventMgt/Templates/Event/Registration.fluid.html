@@ -133,19 +133,18 @@
     <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
     <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
     <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+    <f:variable name="gridClass"><d:atom.controlClass slot="optionGridCompact" /></f:variable>
     <d:molecule.fieldSet class="sm:col-span-2">
         <d:molecule.fieldLegend mandatory="{e:registration.isRequiredField(settings: settings, fieldname: 'gender', then: 1, else: 0)}"><f:translate domain="desiderio.events" key="field.gender" /></d:molecule.fieldLegend>
-        <div data-slot="radio-group" class="flex flex-wrap gap-x-6 gap-y-3">
+        <div data-slot="radio-group" class="{gridClass -> f:format.trim()}">
             <f:for each="{notset: '', female: 'f', male: 'm', various: 'v'}" as="value" key="label">
-                <div>
-                    <d:molecule.optionLabel for="event-gender-{label}">
-                        <d:molecule.radioControl>
-                            <f:form.radio id="event-gender-{label}" property="gender" value="{value}" class="{inputClass -> f:format.trim()}" />
-                            <span class="{markClass -> f:format.trim()}"></span>
-                        </d:molecule.radioControl>
-                        <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate domain="desiderio.events" key="field.gender.{label}" /></span>
-                    </d:molecule.optionLabel>
-                </div>
+                <d:molecule.optionLabel variant="card" for="event-gender-{label}">
+                    <d:molecule.radioControl>
+                        <f:form.radio id="event-gender-{label}" property="gender" value="{value}" class="{inputClass -> f:format.trim()}" />
+                        <span class="{markClass -> f:format.trim()}"></span>
+                    </d:molecule.radioControl>
+                    <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate domain="desiderio.events" key="field.gender.{label}" /></span>
+                </d:molecule.optionLabel>
             </f:for>
         </div>
         <f:render partial="FormErrors" arguments="{field: 'registration.gender', id: 'event-gender-error'}" />
@@ -171,7 +170,6 @@
         <f:if condition="{event.activePriceOptions -> f:count()}">
             <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
             <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
-            <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
             <f:variable name="invalid" value="{f:if(condition: '{e:validation.errorClass(fieldname: \'priceOption\', class: \'1\')}', then: 1, else: 0)}" />
             <f:variable name="aria" value="{}" />
             <f:if condition="{invalid}"><f:variable name="aria" value="{invalid: 'true', describedby: 'event-priceOption-error'}" /></f:if>
@@ -179,24 +177,24 @@
                 <d:molecule.fieldLegend mandatory="1"><f:translate domain="desiderio.events" key="registration.price" /></d:molecule.fieldLegend>
                 <div data-slot="radio-group" class="grid gap-2">
                     <f:for each="{event.activePriceOptions}" as="priceOption">
-                        <div class="rounded-md border border-border p-3">
-                            <d:molecule.optionLabel for="event-price-{priceOption.uid}">
-                                <d:molecule.radioControl>
-                                    <f:form.radio id="event-price-{priceOption.uid}" property="priceOption" value="{priceOption.uid}" required="{true}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
-                                    <span class="{markClass -> f:format.trim()}"></span>
-                                </d:molecule.radioControl>
-                                <span data-slot="label" class="{textClass -> f:format.trim()} w-full flex-wrap justify-between leading-snug">
-                                    <span>
-                                        <span class="block font-medium">{priceOption.title}</span>
+                        <d:molecule.optionLabel variant="card" for="event-price-{priceOption.uid}">
+                            <d:molecule.radioControl class="mt-px">
+                                <f:form.radio id="event-price-{priceOption.uid}" property="priceOption" value="{priceOption.uid}" required="{true}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
+                                <span class="{markClass -> f:format.trim()}"></span>
+                            </d:molecule.radioControl>
+                            <span data-slot="field-content" class="flex min-w-0 flex-1 flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-snug">
+                                <span class="min-w-0 flex-[1_1_9rem]">
+                                    <span class="block font-medium break-words text-foreground">{priceOption.title}</span>
+                                    <f:if condition="{priceOption.description} || {priceOption.validUntil}">
                                         <span class="block text-muted-foreground">
                                             <f:if condition="{priceOption.description}">{priceOption.description -> f:format.stripTags()} </f:if>
                                             <f:if condition="{priceOption.validUntil}"><f:translate domain="desiderio.events" key="price.validUntil" arguments="{start: priceOption.validUntil}" /></f:if>
                                         </span>
-                                    </span>
-                                    <span class="font-medium">{dv:event.price(amount: priceOption.price, currency: currency)}</span>
+                                    </f:if>
                                 </span>
-                            </d:molecule.optionLabel>
-                        </div>
+                                <span class="ms-auto font-medium whitespace-nowrap text-foreground tabular-nums">{dv:event.price(amount: priceOption.price, currency: currency)}</span>
+                            </span>
+                        </d:molecule.optionLabel>
                     </f:for>
                 </div>
                 <f:render partial="FormErrors" arguments="{field: 'registration.priceOption', id: 'event-priceOption-error'}" />

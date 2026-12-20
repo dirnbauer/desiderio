@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="id" type="string" optional="{true}" default="" />
+
+<details class="group/link-menu relative" data-d-close-on-outside<f:if condition="{id}"> id="{id}"</f:if>>
+    <f:variable name="buttonClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
+    <summary class="{buttonClass -> f:format.trim()} cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <f:slot name="label" />
+        <span class="transition-transform group-open/link-menu:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm" /></span>
+    </summary>
+    <div class="d-menu-surface d-menu-popover absolute right-0 z-40 mt-2 min-w-full w-max max-w-[calc(100vw-2rem)] p-1">
+        <f:slot name="options" />
+    </div>
+</details>
+</html>

@@ -8,24 +8,18 @@
 <f:argument name="resultSet" type="object"/>
 
 <f:section name="PerPage">
-    <div id="results-per-page">
-        <form method="post" action="{s:uri.search.currentSearch()}" class="d-solr-per-page">
-            <d:atom.label class="d-solr-per-page__label" for="results-per-page-select">
-                <f:translate key="solr.resultsPerPage" domain="desiderio.labels">Results per page:</f:translate>
-            </d:atom.label>
-            <d:atom.select id="results-per-page-select" name="{resultSet.usedSearchRequest.argumentNameSpace}[resultsPerPage]" class="d-solr-per-page__select" attributes="{onchange: 'this.form.submit()'}">
-                <f:for each="{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchResultsPerPageSwitchOptionsAsArray}" as="availablePerPage">
-                    <f:if condition="{availablePerPage} == {resultSet.usedResultsPerPage}">
-                        <f:then><option selected="selected" value="{availablePerPage}">{availablePerPage}</option></f:then>
-                        <f:else><option value="{availablePerPage}">{availablePerPage}</option></f:else>
-                    </f:if>
-                </f:for>
-            </d:atom.select>
-            <noscript>
-                <d:atom.button type="submit" variant="outline"><f:translate key="perPage.apply" domain="desiderio.search">Apply</f:translate></d:atom.button>
-            </noscript>
-        </form>
-    </div>
+    <f:variable name="options" value="{resultSet.usedSearchRequest.contextTypoScriptConfiguration.searchResultsPerPageSwitchOptionsAsArray}" />
+    <f:if condition="{options -> f:count()} > 1">
+        <d:molecule.linkMenu id="results-per-page">
+            <f:fragment name="label"><f:translate key="perPage" domain="desiderio.search" arguments="{count: resultSet.usedResultsPerPage}"/></f:fragment>
+            <f:fragment name="options">
+                <form method="post" action="{s:uri.search.currentSearch()}">
+                    <f:for each="{options}" as="size">
+                        <button type="submit" class="d-menu-row flex w-full rounded-md px-3 py-2 text-sm {f:if(condition: '{size} == {resultSet.usedResultsPerPage}', then: 'is-current font-medium')}" name="{resultSet.usedSearchRequest.argumentNameSpace}[resultsPerPage]" value="{size}" aria-current="{f:if(condition: '{size} == {resultSet.usedResultsPerPage}', then: 'true', else: 'false')}"><f:translate key="perPage" domain="desiderio.search" arguments="{count: size}"/></button>
+                    </f:for>
+                </form>
+            </f:fragment>
+        </d:molecule.linkMenu>
+    </f:if>
 </f:section>
-
 </html>

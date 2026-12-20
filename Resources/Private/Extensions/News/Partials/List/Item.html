@@ -28,78 +28,43 @@
     <f:else><f:variable name="listMediaElement" value="{newsItem.falMedia.0}"/></f:else>
 </f:if>
 
-<d:molecule.card tag="article"
-    class="article articletype-{newsItem.type}{f:if(condition: newsItem.istopnews, then: ' topnews')} h-full min-w-0 border-border/80 transition-colors hover:border-primary/40"
-    attributes="{itemscope: 'itemscope', itemtype: 'https://schema.org/NewsArticle'}"
->
-    <f:if condition="{listMediaElement}">
-        <div class="border-b border-border bg-muted">
-            <f:link.action action="detail" controller="News" extensionName="News" pluginName="Pi1" pageUid="{settings.detailPid}"
-                           arguments="{news: newsItem}" title="{newsItem.title}" class="block overflow-hidden !no-underline"
-                           additionalAttributes="{aria-hidden: 'true', tabindex: '-1'}">
-                <f:if condition="{listMediaElement.originalResource.type} == 2 || {listMediaElement.originalResource.type} == 5">
-                    <d:atom.image image="{listMediaElement}" attributes="{title: listMediaElement.originalResource.title}"
-                                  alt="{listMediaElement.originalResource.alternative}" loading="{settings.list.media.image.lazyLoading}"
-                                  width="900" class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover/card:scale-[1.02]"/>
-                </f:if>
-                <f:if condition="{listMediaElement.originalResource.type} == 4">
-                    <f:render partial="Detail/MediaVideo" arguments="{mediaElement: listMediaElement, settings: settings}"/>
-                </f:if>
-            </f:link.action>
-        </div>
-    </f:if>
-
-    <d:molecule.cardContent class="flex h-full flex-col gap-4 py-4">
-        <meta itemprop="dateModified" content="{f:format.date(date: newsItem.tstamp, format: 'c')}" />
-
-        <div class="flex flex-wrap items-center gap-1.5">
-            <d:atom.badge variant="secondary">
-                <span data-icon="inline-start" aria-hidden="true"><f:render partial="General/NewsIcons" section="Published"/></span>
-                <time itemprop="datePublished" datetime="{f:format.date(date: newsItem.datetime, format: 'c')}">
-                    <f:format.date format="{f:translate(key: 'dateFormat')}">{newsItem.datetime}</f:format.date>
-                </time>
-            </d:atom.badge>
-            <f:if condition="{newsItem.istopnews}">
-                <d:atom.badge>
-                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs"/></span>
-                    <span><f:translate key="news.featured" extensionName="desiderio">Featured</f:translate></span>
-                </d:atom.badge>
+<d:molecule.recordCard tag="article" headingTag="{itemHeadingTag}" headingAttributes="{itemprop: 'headline'}"
+    class="article articletype-{newsItem.type}{f:if(condition: newsItem.istopnews, then: ' topnews')}"
+    attributes="{itemscope: 'itemscope', itemtype: 'https://schema.org/NewsArticle'}">
+    <f:fragment name="media">
+        <f:if condition="{listMediaElement}">
+            <f:if condition="{listMediaElement.originalResource.type} == 2 || {listMediaElement.originalResource.type} == 5">
+                <d:atom.image image="{listMediaElement}" attributes="{title: listMediaElement.originalResource.title}"
+                              alt="{listMediaElement.originalResource.alternative}" loading="{settings.list.media.image.lazyLoading}"
+                              width="900" class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover/card:scale-[1.02]"/>
             </f:if>
-        </div>
-
-        <header class="flex flex-col gap-3">
-            <d:atom.typography tag="{itemHeadingTag}" variant="h4" class="text-balance text-lg leading-snug tracking-normal" attributes="{itemprop: 'headline'}">
-                <d:atom.link href="{detailUrl}" title="{newsItem.title}" attributes="{itemprop: 'url'}" variant="title">
-                    {newsItem.title}
-                </d:atom.link>
-            </d:atom.typography>
-
-            <f:render partial="Taxonomy" arguments="{newsItem: newsItem, settings: settings}"/>
-        </header>
-
-        <div class="teaser-text line-clamp-4 text-sm leading-6 text-muted-foreground" itemprop="description">
+            <f:if condition="{listMediaElement.originalResource.type} == 4">
+                <f:render partial="Detail/MediaVideo" arguments="{mediaElement: listMediaElement, settings: settings}"/>
+            </f:if>
+        </f:if>
+    </f:fragment>
+    <f:fragment name="badges">
+        <f:if condition="{newsItem.istopnews}">
+            <d:atom.badge>
+                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="star" size="xs"/></span>
+                <span><f:translate key="news.featured" extensionName="desiderio">Featured</f:translate></span>
+            </d:atom.badge>
+        </f:if>
+        <f:render partial="Taxonomy" arguments="{newsItem: newsItem, settings: settings, static: true}"/>
+    </f:fragment>
+    <f:fragment name="title">
+        <d:atom.link href="{detailUrl}" attributes="{itemprop: 'url'}" variant="title">{newsItem -> f:render.text(field: 'title')}</d:atom.link>
+    </f:fragment>
+    <f:fragment name="text">
+        <div class="teaser-text line-clamp-3" itemprop="description">
             <n:removeMediaTags>
                 <f:if condition="{newsItem.teaser}">
-                    <f:then>{newsItem.teaser -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries: '1') -> f:format.html()}</f:then>
-                    <f:else>{newsItem.bodytext -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries: '1') -> f:format.html()}</f:else>
+                    <f:then>{newsItem.teaser -> f:format.stripTags() -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries: '1')}</f:then>
+                    <f:else>{newsItem.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}', respectWordBoundaries: '1')}</f:else>
                 </f:if>
             </n:removeMediaTags>
         </div>
-
-        <d:molecule.actionGroup class="mt-auto justify-between text-sm">
-            <f:if condition="{newsItem.author}">
-                <span class="news-list-author inline-flex min-w-0 items-center gap-1.5 text-muted-foreground" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
-                    <span aria-hidden="true"><f:render partial="General/NewsIcons" section="Author"/></span>
-                    <span itemprop="name">{newsItem.author}</span>
-                </span>
-            </f:if>
-            <d:atom.link href="{detailUrl}" title="{newsItem.title}" variant="action" class="more min-h-6">
-                <span><f:translate key="more-link"/></span>
-                <span class="sr-only">{newsItem.title}</span>
-                <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs"/></span>
-            </d:atom.link>
-        </d:molecule.actionGroup>
-    </d:molecule.cardContent>
-</d:molecule.card>
-
+    </f:fragment>
+    <f:fragment name="facts"><f:render partial="General/RecordFacts" arguments="{newsItem: newsItem}"/></f:fragment>
+</d:molecule.recordCard>
 </html>

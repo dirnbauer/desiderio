@@ -14,20 +14,16 @@
                 <d:atom.badge variant="secondary"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:type.{term.termType}"/></d:atom.badge>
             </f:if>
             <d:atom.typography tag="h1" variant="h1" class="text-balance break-words"><f:render partial="Term/Name" arguments="{term: term}"/></d:atom.typography>
-            <d:atom.typography variant="lead" class="text-pretty leading-8">{term.tooltiptext}</d:atom.typography>
+            <d:atom.typography variant="lead" class="text-pretty leading-8">{term -> f:render.text(field: 'tooltiptext')}</d:atom.typography>
             <f:if condition="{term.synonyms -> f:count()}">
-                <dl class="flex flex-wrap items-center gap-2 text-sm">
-                    <dt class="text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.synonyms"/></dt>
-                    <f:for each="{term.synonyms}" as="synonym">
-                        <dd><d:atom.badge variant="outline" class="h-auto min-h-5 max-w-full whitespace-normal">{synonym.name}</d:atom.badge></dd>
-                    </f:for>
-                </dl>
+                <f:comment>Plain text: a synonym has no page of its own, so it must not look like a link or a filter.</f:comment>
+                <p class="text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/glossary.xlf:term.synonyms"/> <span class="text-foreground"><f:for each="{term.synonyms}" as="synonym" iteration="iterator">{synonym -> f:render.text(field: 'name')}<f:if condition="!{iterator.isLast}">, </f:if></f:for></span></p>
             </f:if>
         </header>
         <f:for each="{term.descriptions}" as="description">
             <section class="flex flex-col gap-3">
-                <d:atom.typography tag="h2" variant="h3">{description.meaning}</d:atom.typography>
-                <div class="ce-fsc__richtext"><f:format.html>{description.text}</f:format.html></div>
+                <d:atom.typography tag="h2" variant="h3">{description -> f:render.text(field: 'meaning')}</d:atom.typography>
+                <div class="ce-fsc__richtext">{description -> f:render.text(field: 'text')}</div>
             </section>
         </f:for>
         <f:if condition="{term.media -> f:count()}">

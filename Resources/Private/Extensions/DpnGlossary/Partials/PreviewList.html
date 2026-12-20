@@ -15,7 +15,7 @@
                     <d:molecule.card class="w-full">
                         <d:molecule.cardHeader>
                             <d:atom.typography variant="large" class="min-w-0 break-words text-base text-card-foreground"><f:render partial="Term/Name" arguments="{term: term}"/></d:atom.typography>
-                            <d:atom.typography variant="muted" class="leading-6">{term.tooltiptext}</d:atom.typography>
+                            <d:atom.typography variant="muted" class="leading-6">{term -> f:render.text(field: 'tooltiptext')}</d:atom.typography>
                         </d:molecule.cardHeader>
                         <f:variable name="termUrl" value="{f:render(partial: 'Term/Url', arguments: {term: term, settings: settings}) -> f:format.trim()}"/>
                         <f:if condition="{termUrl}">

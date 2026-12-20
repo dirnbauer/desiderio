@@ -5,8 +5,20 @@
   Control shape is tokenized (radius via --radius, height/text/padding via --d-control-*, focus ring via --d-ring-width, card elevation via --d-surface-shadow), so shape switches per preset.
 </f:comment>
 <f:argument name="for" type="string" optional="{true}" />
+<f:comment>
+    `card` is the shadcn choice card: border, tint when selected, the whole card is the click target.
+    For an option of a group. A single consent checkbox keeps the default.
+</f:comment>
+<f:argument name="variant" type="string" optional="{true}" default="default" />
 <f:argument name="class" type="string" optional="{true}" default="" />
 
-<label for="{for}" data-slot="field" data-orientation="horizontal" class="group/field flex w-full gap-2 data-[invalid=true]:text-destructive flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px cursor-pointer items-center gap-3 {class}">
+<f:variable name="variantClass">
+    <f:switch expression="{variant}">
+        <f:case value="card">group/field-label relative flex w-full min-w-0 cursor-pointer flex-row items-center gap-3 rounded-md border border-border p-3 transition-colors motion-reduce:transition-none has-[>[data-slot=field-content]]:items-start not-has-[:checked,:disabled]:hover:bg-muted/50 has-checked:border-primary has-checked:bg-primary/5 dark:has-checked:bg-primary/10 not-has-checked:has-aria-invalid:border-destructive has-focus-visible:border-ring has-focus-visible:ring-[length:max(2px,var(--d-ring-width))] has-focus-visible:ring-ring/50 [&_input]:focus-visible:ring-0! has-disabled:cursor-not-allowed has-disabled:bg-muted/50 has-disabled:*:data-[slot=label]:opacity-50 has-disabled:*:data-[slot=field-content]:opacity-50 forced-colors:has-checked:border-[Highlight] forced-colors:has-focus-visible:outline-2 forced-colors:has-focus-visible:outline-offset-2</f:case>
+        <f:defaultCase>group/field flex w-full gap-2 data-[invalid=true]:text-destructive flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px cursor-pointer items-center gap-3</f:defaultCase>
+    </f:switch>
+</f:variable>
+
+<label for="{for}" data-slot="field" data-orientation="horizontal" data-variant="{variant}" class="{variantClass -> f:format.trim()} {class}">
     <f:slot />
 </label>

@@ -511,10 +511,46 @@
         <target>Warteliste</target>
       </segment>
     </unit>
+    <unit id="state.past">
+      <segment state="final">
+        <source>Past events</source>
+        <target>Vergangene Veranstaltungen</target>
+      </segment>
+    </unit>
+    <unit id="state.unconfirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved once the registration is confirmed.</source>
+        <target>Ihr Platz ist erst reserviert, wenn die Anmeldung bestätigt ist.</target>
+      </segment>
+    </unit>
+    <unit id="state.confirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved.</source>
+        <target>Ihr Platz ist reserviert.</target>
+      </segment>
+    </unit>
+    <unit id="state.waitlist.hint">
+      <segment state="final">
+        <source>The event is fully booked. You do not have a place yet.</source>
+        <target>Die Veranstaltung ist ausgebucht. Sie haben noch keinen festen Platz.</target>
+      </segment>
+    </unit>
+    <unit id="state.past.hint">
+      <segment state="final">
+        <source>You can still look up your details here.</source>
+        <target>Ihre Angaben können Sie hier weiterhin nachsehen.</target>
+      </segment>
+    </unit>
     <unit id="cancel">
       <segment state="final">
         <source>Cancel registration</source>
         <target>Anmeldung stornieren</target>
+      </segment>
+    </unit>
+    <unit id="cancel.until">
+      <segment state="final">
+        <source>You can cancel until {start, date,MMMM d, y}.</source>
+        <target>Sie können bis {start, date,d. MMMM y} stornieren.</target>
       </segment>
     </unit>
     <unit id="verify.confirm.heading">
@@ -563,6 +599,12 @@
       <segment state="final">
         <source>You have not registered for an event yet.</source>
         <target>Sie haben sich noch zu keiner Veranstaltung angemeldet.</target>
+      </segment>
+    </unit>
+    <unit id="registrations.people">
+      <segment state="final">
+        <source>{name} and {count, plural, one {# other person} other {# other people}}</source>
+        <target>{name} und {count, plural, one {# weitere Person} other {# weitere Personen}}</target>
       </segment>
     </unit>
     <unit id="registrations.event">

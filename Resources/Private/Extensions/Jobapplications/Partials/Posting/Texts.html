@@ -5,12 +5,12 @@
 
 <f:argument name="posting" type="object" />
 
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.job', text: posting.jobDescription}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.tasks', text: posting.roleDescription}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.profile', text: posting.skillRequirements}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.benefits', text: posting.benefits}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.documents', text: posting.requiredDocuments}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.company', text: posting.companyDescription}" />
-<f:render partial="Posting/TextSection" arguments="{label: 'detail.information', text: posting.companyInformation}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.job', posting: posting, field: 'job_description'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.tasks', posting: posting, field: 'role_description'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.profile', posting: posting, field: 'skill_requirements'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.benefits', posting: posting, field: 'benefits'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.documents', posting: posting, field: 'required_documents'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.company', posting: posting, field: 'company_description'}" />
+<f:render partial="Posting/TextSection" arguments="{label: 'detail.information', posting: posting, field: 'company_information'}" />
 
 </html>

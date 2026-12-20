@@ -5,12 +5,15 @@
 >
 
 <f:argument name="label" type="string" description="Key in jobs.xlf" />
-<f:argument name="text" type="string" optional="{true}" default="" />
+<f:argument name="posting" type="object" />
+<f:argument name="field" type="string" />
 
-<f:if condition="{text}">
+<f:variable name="text" value="{posting -> f:render.text(field: field)}" />
+
+<f:if condition="!{text.isEmpty}">
     <section>
         <d:atom.typography tag="h2" variant="h3" ><f:translate domain="desiderio.jobs" key="{label}" /></d:atom.typography>
-        <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3"><f:format.html>{text}</f:format.html></div>
+        <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3">{text -> f:format.raw()}</div>
     </section>
 </f:if>
 

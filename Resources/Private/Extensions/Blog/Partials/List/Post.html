@@ -32,7 +32,7 @@
                     <div class="flex min-w-0 flex-col gap-3">
                         <d:atom.typography tag="h2" variant="h3" class="min-w-0 max-w-3xl text-balance leading-tight tracking-normal" attributes="{itemprop: 'headline'}">
                             <blogvh:link.post post="{post}" class="{titleLink -> f:format.trim()}">
-                                {post.title}
+                                <span>{post -> f:render.text(field: 'title')}</span>
                             </blogvh:link.post>
                         </d:atom.typography>
                     </div>
@@ -41,8 +41,8 @@
                 <f:if condition="{post.abstract} || {post.description}">
                     <d:atom.typography variant="muted" class="max-w-3xl text-pretty leading-7" attributes="{itemprop: 'description'}">
                         <f:if condition="{post.abstract}">
-                            <f:then>{post.abstract}</f:then>
-                            <f:else>{post.description}</f:else>
+                            <f:then>{post -> f:render.text(field: 'abstract')}</f:then>
+                            <f:else>{post -> f:render.text(field: 'description')}</f:else>
                         </f:if>
                     </d:atom.typography>
                 </f:if>

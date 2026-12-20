@@ -343,22 +343,76 @@
         <target>重新发送</target>
       </segment>
     </unit>
+    <unit id="section.access">
+      <segment state="final">
+        <source>Login details</source>
+        <target>登录信息</target>
+      </segment>
+    </unit>
+    <unit id="section.access.text">
+      <segment state="final">
+        <source>You log in with your username and password.</source>
+        <target>您将使用用户名和密码登录。</target>
+      </segment>
+    </unit>
+    <unit id="section.personal">
+      <segment state="final">
+        <source>Personal details</source>
+        <target>个人信息</target>
+      </segment>
+    </unit>
+    <unit id="section.personal.text">
+      <segment state="final">
+        <source>How we may address you.</source>
+        <target>我们对您的称呼。</target>
+      </segment>
+    </unit>
+    <unit id="section.contact">
+      <segment state="final">
+        <source>Contact</source>
+        <target>联系方式</target>
+      </segment>
+    </unit>
+    <unit id="section.contact.text">
+      <segment state="final">
+        <source>How we can reach you.</source>
+        <target>我们与您联系的方式。</target>
+      </segment>
+    </unit>
+    <unit id="section.address">
+      <segment state="final">
+        <source>Address</source>
+        <target>地址</target>
+      </segment>
+    </unit>
+    <unit id="section.address.text">
+      <segment state="final">
+        <source>Where we can send you mail.</source>
+        <target>我们可以将邮件寄到此处。</target>
+      </segment>
+    </unit>
+    <unit id="section.picture">
+      <segment state="final">
+        <source>Picture</source>
+        <target>头像</target>
+      </segment>
+    </unit>
+    <unit id="section.picture.text">
+      <segment state="final">
+        <source>A photo for your profile.</source>
+        <target>用于您个人资料的照片。</target>
+      </segment>
+    </unit>
     <unit id="profile.legend">
       <segment state="final">
         <source>Your details</source>
         <target>您的资料</target>
       </segment>
     </unit>
-    <unit id="profile.password.legend">
-      <segment state="final">
-        <source>Change password</source>
-        <target>修改密码</target>
-      </segment>
-    </unit>
     <unit id="profile.password.keep">
       <segment state="final">
-        <source>Leave both fields empty to keep your current password.</source>
-        <target>如不修改密码，请将两个字段留空。</target>
+        <source>Leave the password fields empty to keep your current password.</source>
+        <target>如不修改密码，请将密码字段留空。</target>
       </segment>
     </unit>
     <unit id="profile.submit">
@@ -389,6 +443,12 @@
       <segment state="final">
         <source>You are logged out at once and cannot log in with this account again.</source>
         <target>您将立即退出登录，且无法再使用此账户登录。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.confirm">
+      <segment state="final">
+        <source>Do you really want to delete your account?</source>
+        <target>您确定要删除您的账户吗？</target>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

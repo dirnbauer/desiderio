@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="class" type="string" optional="{true}" default="" />
+
+<d:molecule.alert role="status" class="{class}">
+    <d:atom.icon name="search" size="sm" />
+    <d:molecule.alertDescription><f:slot /></d:molecule.alertDescription>
+</d:molecule.alert>
+</html>

@@ -511,10 +511,46 @@
         <target>Várólista</target>
       </segment>
     </unit>
+    <unit id="state.past">
+      <segment state="final">
+        <source>Past events</source>
+        <target>Elmúlt rendezvények</target>
+      </segment>
+    </unit>
+    <unit id="state.unconfirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved once the registration is confirmed.</source>
+        <target>A helye csak a regisztráció megerősítése után biztos.</target>
+      </segment>
+    </unit>
+    <unit id="state.confirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved.</source>
+        <target>A helye biztosítva van.</target>
+      </segment>
+    </unit>
+    <unit id="state.waitlist.hint">
+      <segment state="final">
+        <source>The event is fully booked. You do not have a place yet.</source>
+        <target>A rendezvény betelt. Önnek még nincs biztos helye.</target>
+      </segment>
+    </unit>
+    <unit id="state.past.hint">
+      <segment state="final">
+        <source>You can still look up your details here.</source>
+        <target>Az adatait itt továbbra is megnézheti.</target>
+      </segment>
+    </unit>
     <unit id="cancel">
       <segment state="final">
         <source>Cancel registration</source>
         <target>Regisztráció lemondása</target>
+      </segment>
+    </unit>
+    <unit id="cancel.until">
+      <segment state="final">
+        <source>You can cancel until {start, date,MMMM d, y}.</source>
+        <target>{start, date,y. MMMM d.} napjáig mondhatja le.</target>
       </segment>
     </unit>
     <unit id="verify.confirm.heading">
@@ -563,6 +599,12 @@
       <segment state="final">
         <source>You have not registered for an event yet.</source>
         <target>Még nem regisztrált egyetlen rendezvényre sem.</target>
+      </segment>
+    </unit>
+    <unit id="registrations.people">
+      <segment state="final">
+        <source>{name} and {count, plural, one {# other person} other {# other people}}</source>
+        <target>{name} és még {count} fő</target>
       </segment>
     </unit>
     <unit id="registrations.event">

@@ -4,7 +4,7 @@
     data-namespace-typo3-fluid="true"
 >
 <f:argument name="event" type="object" />
-<f:comment>The price in one line: "Free of charge", "€890" or, with several price options, "from €490".</f:comment>
+<f:comment>The price in one line: "Free of charge", "€890.00" or, with several price options, "from €490.00".</f:comment>
 <f:variable name="currency" value="{f:if(condition: event.currencyIso, then: event.currencyIso, else: event.currency)}" />
 <f:if condition="{event.currentPrice} == 0">
     <f:then><f:translate domain="desiderio.events" key="price.free" /></f:then>

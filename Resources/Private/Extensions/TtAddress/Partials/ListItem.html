@@ -12,26 +12,14 @@
 <f:variable name="displayName" value="{f:if(condition: address.fullName, then: address.fullName, else: address.name)}"/>
 <f:variable name="organization" value="{f:if(condition: '{address.company} != {displayName}', then: address.company)}"/>
 
-<d:molecule.card tag="article" class="d-card-link h-full min-w-0">
-    <d:molecule.cardContent class="h-full"><div class="flex h-full flex-col gap-4">
-        <f:if condition="{profile.industry}">
-            <div><d:atom.badge variant="secondary">{profile.industry}</d:atom.badge></div>
-        </f:if>
-        <div class="flex flex-col gap-1">
-            <d:atom.typography tag="h2" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
-                <d:atom.link href="{f:uri.action(action: 'show', controller: 'Address', extensionName: 'TtAddress', pluginName: 'ListView', pageUid: settings.singlePid, arguments: {address: address})}" variant="title">{displayName}</d:atom.link>
-            </d:atom.typography>
-            <f:if condition="{address.position} || {organization}">
-                <p class="text-sm leading-6 text-muted-foreground">{address.position}<f:if condition="{address.position} && {organization}">, </f:if>{organization}</p>
-            </f:if>
-        </div>
-        <f:if condition="{address.city} || {profile.country}">
-            <p class="mt-auto flex items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
-                <d:atom.icon name="map-pin" size="sm"/>
-                <span>{address.city}<f:if condition="{address.city} && {profile.country}">, </f:if>{profile.country}</span>
-            </p>
-        </f:if>
-    </div></d:molecule.cardContent>
-</d:molecule.card>
-
+<d:molecule.recordCard>
+    <f:fragment name="badges"><f:if condition="{profile.industry}"><d:atom.badge variant="secondary">{profile.industry}</d:atom.badge></f:if></f:fragment>
+    <f:fragment name="title"><d:atom.link href="{f:uri.action(action: 'show', controller: 'Address', extensionName: 'TtAddress', pluginName: 'ListView', pageUid: settings.singlePid, arguments: {address: address})}" variant="title"><f:render partial="DisplayName" arguments="{address: address, displayName: displayName}"/></d:atom.link></f:fragment>
+    <f:fragment name="text">{address -> f:render.text(field: 'position')}<f:if condition="{address.position} && {organization}">, </f:if><f:if condition="{organization}">{address -> f:render.text(field: 'company')}</f:if></f:fragment>
+    <f:fragment name="facts">
+        <d:molecule.factList>
+            <d:molecule.fact kind="place">{address -> f:render.text(field: 'city')}<f:if condition="{address.city} && {profile.country}">, </f:if>{profile.country}</d:molecule.fact>
+        </d:molecule.factList>
+    </f:fragment>
+</d:molecule.recordCard>
 </html>

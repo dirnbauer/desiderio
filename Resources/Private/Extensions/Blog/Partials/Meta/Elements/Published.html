@@ -8,14 +8,13 @@
 <f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
 
 <f:variable name="name" value="published" />
-<f:variable name="icon"><f:render partial="General/BlogIcons" section="Published" optional="true" /></f:variable>
 <f:variable name="prefix"><f:translate extensionName="Blog" key="meta.published.published" /></f:variable>
 
-<f:render partial="Meta/Rendering/Item" arguments="{name: name, icon: icon, prefix: prefix}" contentAs="content">
+<d:molecule.factList layout="row"><d:molecule.fact kind="date" label="{prefix}">
     <blogvh:link.post post="{post}" rel="bookmark" class="{titleLink -> f:format.trim()}">
         <f:if condition="!{publishDateFormat}"><f:variable name="publishDateFormat" value="d.m.Y" /></f:if>
         <time datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(format: publishDateFormat, date: post.publishDate)}</time>
     </blogvh:link.post>
-</f:render>
+</d:molecule.fact></d:molecule.factList>
 
 </html>

@@ -13,32 +13,18 @@
 
         <f:if condition="{user}">
             <f:then>
-                <f:variable name="fields" value="{f:if(condition: settings.edit.fields, then: settings.edit.fields, else: 'title,firstName,lastName,company,address,zip,city,country,telephone,www,email,username,password')}" />
-                <f:variable name="fields" value="{femanager:misc.explode(string: fields)}" />
-                <f:form name="user" object="{user}" action="update" additionalAttributes="{spellcheck: 'false'}">
+                <p class="text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:hint.required" /></p>
+                <f:variable name="fields" value="{f:if(condition: settings.edit.fields, then: settings.edit.fields, else: 'title,firstName,lastName,company,email,telephone,www,address,zip,city,country,username,password')}" />
+                <f:form name="user" object="{user}" action="update" aria="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.legend\')}'}" additionalAttributes="{spellcheck: 'false'}">
                     <f:form.hidden name="token" value="{token}" />
-                    <d:layout.stack gap="xl">
-                        <d:molecule.fieldSet>
-                            <d:molecule.fieldLegend class="text-base"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.legend" /></d:molecule.fieldLegend>
-                            <d:molecule.fieldGroup>
-                                <p class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:hint.required" /></p>
-                                <f:for each="{fields}" as="field">
-                                    <f:if condition="{field} != 'password'"><f:render partial="Fields/{femanager:misc.upper(string: field)}" arguments="{_all}" /></f:if>
-                                </f:for>
-                            </d:molecule.fieldGroup>
-                        </d:molecule.fieldSet>
-                        <f:if condition="{f:contains(value: 'password', subject: fields)}">
-                            <d:molecule.fieldSet>
-                                <d:molecule.fieldLegend class="text-base"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.password.legend" /></d:molecule.fieldLegend>
-                                <d:molecule.fieldGroup>
-                                    <p class="text-xs text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.password.keep" /></p>
-                                    <f:render partial="Member/PasswordFields" arguments="{required: 0, label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.newPassword\')}', labelRepeat: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.newPasswordRepeat\')}'}" />
-                                </d:molecule.fieldGroup>
-                            </d:molecule.fieldSet>
-                        </f:if>
-                        <f:render partial="Fields/Newsletter" arguments="{_all}" />
-                        <d:molecule.actionGroup><f:render partial="Fields/SubmitUpdate" arguments="{_all}" /></d:molecule.actionGroup>
-                    </d:layout.stack>
+                    <d:molecule.card class="min-w-0">
+                        <d:molecule.cardContent>
+                            <f:render partial="Member/Sections" arguments="{fields: '{femanager:misc.explode(string: fields)}', profile: 1, context: _all}" />
+                        </d:molecule.cardContent>
+                        <d:molecule.cardFooter class="flex-wrap gap-3 rounded-t-none">
+                            <f:render partial="Fields/SubmitUpdate" arguments="{_all}" />
+                        </d:molecule.cardFooter>
+                    </d:molecule.card>
                 </f:form>
                 <f:render partial="Misc/DeleteLink" arguments="{_all}" />
             </f:then>
@@ -49,9 +35,20 @@
                 </d:molecule.alert>
             </f:else>
             <f:else>
-                <d:atom.typography tag="h2" variant="h3"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.login.title" /></d:atom.typography>
-                <p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.login.text" /></p>
-                <f:render partial="Member/LoginLink" arguments="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.login\')}', return: '{f:uri.page(absolute: 1)}'}" />
+                <d:molecule.card tag="section" attributes="{aria-labelledby: 'femanager-login-title'}">
+                    <d:molecule.cardContent>
+                        <div class="flex flex-col items-start gap-4 sm:flex-row">
+                            <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-foreground" aria-hidden="true"><d:atom.icon name="lock" size="sm" /></span>
+                            <div class="flex min-w-0 flex-col items-start gap-4">
+                                <div class="space-y-1">
+                                    <h2 id="femanager-login-title" class="text-base font-medium! text-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.login.title" /></h2>
+                                    <p class="text-sm text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:profile.login.text" /></p>
+                                </div>
+                                <f:render partial="Member/LoginLink" arguments="{label: '{f:translate(key: \'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:status.login\')}', return: '{f:uri.page(absolute: 1)}'}" />
+                            </div>
+                        </div>
+                    </d:molecule.cardContent>
+                </d:molecule.card>
             </f:else>
         </f:if>
     </d:layout.stack>

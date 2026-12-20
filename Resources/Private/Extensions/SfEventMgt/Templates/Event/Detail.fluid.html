@@ -28,101 +28,105 @@
     </f:if>
 
     <d:layout.stack gap="xl">
-        <header class="flex max-w-4xl flex-col gap-4">
-            <div class="flex flex-wrap items-center gap-1.5">
-                <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
-                <f:for each="{event.categories}" as="category">
-                    <f:if condition="{category.parent}"><d:atom.badge variant="outline">{category.title}</d:atom.badge></f:if>
-                </f:for>
-            </div>
-            <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{event.title}</d:atom.typography>
-            <f:if condition="{event.teaser}"><d:atom.typography variant="lead" class="text-pretty leading-8">{event.teaser}</d:atom.typography></f:if>
-        </header>
+        <d:layout.recordDetail>
+            <f:fragment name="header">
+                <header class="flex max-w-4xl flex-col gap-4">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
+                        <f:for each="{event.categories}" as="category">
+                            <f:if condition="{category.parent}"><d:atom.badge variant="outline">{category.title}</d:atom.badge></f:if>
+                        </f:for>
+                    </div>
+                    <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{event -> f:render.text(field: 'title')}</d:atom.typography>
+                    <f:if condition="{event.teaser}"><d:atom.typography variant="lead" class="text-pretty leading-8">{event -> f:render.text(field: 'teaser')}</d:atom.typography></f:if>
+                </header>
 
-        <f:if condition="{event.customText}">
-            <d:molecule.alert role="note">
-                <d:atom.icon name="info" size="sm" />
-                <d:molecule.alertDescription><f:format.html>{event.customText}</f:format.html></d:molecule.alertDescription>
-            </d:molecule.alert>
-        </f:if>
-
-        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
-            <aside class="lg:order-2" aria-labelledby="event-{event.uid}-facts">
-                <d:molecule.card class="lg:sticky lg:top-24">
-                    <d:molecule.cardHeader>
-                        <h2 id="event-{event.uid}-facts" data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.events" key="facts.heading" /></h2>
-                    </d:molecule.cardHeader>
-                    <d:molecule.cardContent>
-                        <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                            <f:render partial="Event/Fact" arguments="{icon: 'calendar', fact: 'date', event: event}" />
-                            <f:if condition="{event.location}">
-                                <f:render partial="Event/Fact" arguments="{icon: 'map-pin', fact: 'place', event: event}" />
-                            </f:if>
-                            <f:render partial="Event/Fact" arguments="{icon: 'tag', fact: 'price', event: event}" />
-                            <f:if condition="{event.maxParticipants} > 0">
-                                <f:render partial="Event/Fact" arguments="{icon: 'users', fact: 'size', event: event}" />
-                            </f:if>
-                            <f:if condition="{event.registrationDeadline} && {event.enableRegistration}">
-                                <f:render partial="Event/Fact" arguments="{icon: 'clock', fact: 'deadline', event: event}" />
-                            </f:if>
-                            <f:if condition="{event.organisator}">
-                                <f:render partial="Event/Fact" arguments="{icon: 'building', fact: 'organiser', event: event}" />
-                            </f:if>
-                        </dl>
-                    </d:molecule.cardContent>
-                    <d:molecule.cardFooter class="flex-col gap-2 !rounded-t-none">
-                        <f:if condition="{registrationUrl}">
-                            <f:if condition="{event.maxParticipants} > 0 && {event.freePlaces} <= 0">
-                                <f:then><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register.waitlist" /></d:atom.button></f:then>
-                                <f:else><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register" /></d:atom.button></f:else>
-                            </f:if>
-                        </f:if>
-                        <d:atom.button href="{f:uri.action(action: 'icalDownload', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" variant="outline" class="w-full" attributes="{rel: 'nofollow'}">
-                            <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="download" size="sm" /></span>
-                            <span><f:translate domain="desiderio.events" key="ical" /></span>
-                        </d:atom.button>
-                    </d:molecule.cardFooter>
-                </d:molecule.card>
-            </aside>
-
-            <div class="flex min-w-0 flex-col gap-10">
-                <f:if condition="{event.description}">
-                    <section aria-labelledby="event-{event.uid}-about">
-                        <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-about'}"><f:translate domain="desiderio.events" key="about.heading" /></d:atom.typography>
-                        <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3"><f:format.html>{event.description}</f:format.html></div>
-                    </section>
+                <f:if condition="{event.customText}">
+                    <d:molecule.alert role="note">
+                        <d:atom.icon name="info" size="sm" />
+                        <d:molecule.alertDescription>{event -> f:render.text(field: 'custom_text')}</d:molecule.alertDescription>
+                    </d:molecule.alert>
                 </f:if>
-                <f:if condition="{event.program}">
-                    <section aria-labelledby="event-{event.uid}-programme">
-                        <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-programme'}"><f:translate domain="desiderio.events" key="programme.heading" /></d:atom.typography>
-                        <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3"><f:format.html>{event.program}</f:format.html></div>
-                    </section>
-                </f:if>
-                <f:if condition="{event.speaker -> f:count()}">
-                    <section aria-labelledby="event-{event.uid}-speakers">
-                        <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-speakers'}"><f:translate domain="desiderio.events" key="speakers.heading" /></d:atom.typography>
-                        <ul role="list" class="mt-4 grid gap-4 sm:grid-cols-2">
-                            <f:for each="{event.speaker}" as="speaker">
-                                <f:render section="Speaker" arguments="{speaker: speaker}" />
-                            </f:for>
-                        </ul>
-                    </section>
-                </f:if>
-                <f:if condition="{event.files -> f:count()}">
-                    <section aria-labelledby="event-{event.uid}-files">
-                        <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-files'}"><f:translate domain="desiderio.events" key="files.heading" /></d:atom.typography>
-                        <ul role="list" class="mt-4 divide-y divide-border text-sm">
-                            <f:for each="{event.files}" as="file">
-                                <li class="flex flex-wrap items-center justify-between gap-2 py-2">
-                                    <d:atom.link href="{file.originalResource.publicUrl}" class="font-medium">{f:if(condition: file.originalResource.title, then: file.originalResource.title, else: file.originalResource.name)}</d:atom.link>
-                                    <span class="text-muted-foreground">{file.originalResource.size -> f:format.bytes()}</span>
-                                </li>
-                            </f:for>
-                        </ul>
-                    </section>
-                </f:if>
-            </div>
-        </div>
+            </f:fragment>
+            <f:fragment name="aside">
+                <aside aria-labelledby="event-{event.uid}-facts">
+                    <d:molecule.card class="lg:sticky lg:top-24">
+                        <d:molecule.cardHeader>
+                            <h2 id="event-{event.uid}-facts" data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.events" key="facts.heading" /></h2>
+                        </d:molecule.cardHeader>
+                        <d:molecule.cardContent>
+                            <d:molecule.factList layout="aside">
+                                <f:render partial="Event/Fact" arguments="{fact: 'date', event: event}" />
+                                <f:if condition="{event.location}">
+                                    <f:render partial="Event/Fact" arguments="{fact: 'place', event: event}" />
+                                </f:if>
+                                <f:render partial="Event/Fact" arguments="{fact: 'price', event: event}" />
+                                <f:if condition="{event.maxParticipants} > 0">
+                                    <f:render partial="Event/Fact" arguments="{fact: 'size', event: event}" />
+                                </f:if>
+                                <f:if condition="{event.registrationDeadline} && {event.enableRegistration}">
+                                    <f:render partial="Event/Fact" arguments="{fact: 'deadline', event: event}" />
+                                </f:if>
+                                <f:if condition="{event.organisator}">
+                                    <f:render partial="Event/Fact" arguments="{fact: 'organiser', event: event}" />
+                                </f:if>
+                            </d:molecule.factList>
+                        </d:molecule.cardContent>
+                        <d:molecule.cardFooter class="flex-col gap-2 !rounded-t-none">
+                            <f:if condition="{registrationUrl}">
+                                <f:if condition="{event.maxParticipants} > 0 && {event.freePlaces} <= 0">
+                                    <f:then><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register.waitlist" /></d:atom.button></f:then>
+                                    <f:else><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register" /></d:atom.button></f:else>
+                                </f:if>
+                            </f:if>
+                            <d:atom.button href="{f:uri.action(action: 'icalDownload', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" variant="outline" class="w-full" attributes="{rel: 'nofollow'}">
+                                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="download" size="sm" /></span>
+                                <span><f:translate domain="desiderio.events" key="ical" /></span>
+                            </d:atom.button>
+                        </d:molecule.cardFooter>
+                    </d:molecule.card>
+                </aside>
+            </f:fragment>
+            <f:fragment name="main">
+                <div class="flex min-w-0 flex-col gap-10">
+                    <f:if condition="{event.description}">
+                        <section aria-labelledby="event-{event.uid}-about">
+                            <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-about'}"><f:translate domain="desiderio.events" key="about.heading" /></d:atom.typography>
+                            <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3">{event -> f:render.text(field: 'description')}</div>
+                        </section>
+                    </f:if>
+                    <f:if condition="{event.program}">
+                        <section aria-labelledby="event-{event.uid}-programme">
+                            <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-programme'}"><f:translate domain="desiderio.events" key="programme.heading" /></d:atom.typography>
+                            <div class="d-richtext mt-4 max-w-prose leading-7 [&_p+p]:mt-3">{event -> f:render.text(field: 'program')}</div>
+                        </section>
+                    </f:if>
+                    <f:if condition="{event.speaker -> f:count()}">
+                        <section aria-labelledby="event-{event.uid}-speakers">
+                            <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-speakers'}"><f:translate domain="desiderio.events" key="speakers.heading" /></d:atom.typography>
+                            <ul role="list" class="mt-4 grid gap-4 sm:grid-cols-2">
+                                <f:for each="{event.speaker}" as="speaker">
+                                    <f:render section="Speaker" arguments="{speaker: speaker}" />
+                                </f:for>
+                            </ul>
+                        </section>
+                    </f:if>
+                    <f:if condition="{event.files -> f:count()}">
+                        <section aria-labelledby="event-{event.uid}-files">
+                            <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-files'}"><f:translate domain="desiderio.events" key="files.heading" /></d:atom.typography>
+                            <ul role="list" class="mt-4 divide-y divide-border text-sm">
+                                <f:for each="{event.files}" as="file">
+                                    <li class="flex flex-wrap items-center justify-between gap-2 py-2">
+                                        <d:atom.link href="{file.originalResource.publicUrl}" class="font-medium">{f:if(condition: file.originalResource.title, then: file.originalResource.title, else: file.originalResource.name)}</d:atom.link>
+                                        <span class="text-muted-foreground">{file.originalResource.size -> f:format.bytes()}</span>
+                                    </li>
+                                </f:for>
+                            </ul>
+                        </section>
+                    </f:if>
+                </div>
+            </f:fragment>
+        </d:layout.recordDetail>
 
         <f:if condition="{settings.contentElements}">
             <f:render partial="Event/ContentElements" arguments="{event: event}" />
@@ -131,11 +135,11 @@
         <f:if condition="{event.related -> f:count()}">
             <section aria-labelledby="event-{event.uid}-related">
                 <d:atom.typography tag="h2" variant="h3" attributes="{id: 'event-{event.uid}-related'}"><f:translate domain="desiderio.events" key="related.heading" /></d:atom.typography>
-                <ul role="list" class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <d:layout.recordGrid class="mt-4">
                     <f:for each="{event.related}" as="relatedEvent">
                         <f:render partial="Event/ListItem" arguments="{event: relatedEvent, settings: '{categories: settings.categories, detailPid: settings.detailPid, listHeadingLevel: 3}'}" />
                     </f:for>
-                </ul>
+                </d:layout.recordGrid>
             </section>
         </f:if>
 

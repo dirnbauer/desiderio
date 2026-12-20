@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="tag" type="string" optional="{true}" default="article" />
+<f:argument name="headingTag" type="string" optional="{true}" default="h2" />
+<f:argument name="layout" type="string" optional="{true}" default="card" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<f:argument name="headingAttributes" type="array" optional="{true}" default="{}" />
+
+<f:variable name="media"><f:slot name="media" /></f:variable>
+<f:variable name="badges"><f:slot name="badges" /></f:variable>
+<f:variable name="text"><f:slot name="text" /></f:variable>
+<f:variable name="facts"><f:slot name="facts" /></f:variable>
+<f:variable name="actions"><f:slot name="actions" /></f:variable>
+<d:molecule.card tag="{tag}" class="d-card-link d-record-card h-full min-w-0 {f:if(condition: '{media -> f:format.trim()}', then: 'pt-0!')} {class}" attributes="{attributes}">
+    <f:if condition="{media -> f:format.trim()}"><div data-slot="record-media">{media -> f:format.raw()}</div></f:if>
+    <d:molecule.cardContent class="flex-1">
+        <div class="grid h-full min-w-0 gap-4 {f:if(condition: '{actions -> f:format.trim()}', then: 'md:grid-cols-[minmax(0,1fr)_auto] md:items-center')}">
+            <div class="flex min-w-0 flex-col gap-4">
+                <f:if condition="{badges -> f:format.trim()}"><div class="flex flex-wrap items-center gap-1.5">{badges -> f:format.raw()}</div></f:if>
+                <div class="flex min-w-0 flex-col gap-2">
+                    <d:atom.typography tag="{headingTag}" variant="h4" class="text-balance break-words text-lg leading-snug tracking-normal" attributes="{headingAttributes}"><f:slot name="title" /></d:atom.typography>
+                    <f:if condition="{text -> f:format.trim()}"><div class="text-sm leading-6 text-muted-foreground">{text -> f:format.raw()}</div></f:if>
+                </div>
+                <f:if condition="{facts -> f:format.trim()}">
+                    <div class="flex flex-col gap-2 {f:if(condition: '{layout} == \'card\'', then: 'mt-auto border-t border-border pt-4')}">{facts -> f:format.raw()}</div>
+                </f:if>
+            </div>
+            <f:if condition="{actions -> f:format.trim()}"><div class="relative z-10">{actions -> f:format.raw()}</div></f:if>
+        </div>
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

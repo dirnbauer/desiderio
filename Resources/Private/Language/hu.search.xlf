@@ -331,6 +331,12 @@
         <target>Vegyen le egy szűrőt, hogy többet lásson.</target>
       </segment>
     </unit>
+    <unit id="perPage">
+      <segment state="final">
+        <source>{count} per page</source>
+        <target>{count} oldalanként</target>
+      </segment>
+    </unit>
     <unit id="perPage.apply">
       <segment state="final">
         <source>Apply</source>
@@ -341,6 +347,114 @@
       <segment state="final">
         <source>Remote possible</source>
         <target>Távmunka lehetséges</target>
+      </segment>
+    </unit>
+    <unit id="fact.date">
+      <segment state="final">
+        <source>Date</source>
+        <target>Dátum</target>
+      </segment>
+    </unit>
+    <unit id="fact.deadline">
+      <segment state="final">
+        <source>Deadline</source>
+        <target>Határidő</target>
+      </segment>
+    </unit>
+    <unit id="fact.time">
+      <segment state="final">
+        <source>Hours</source>
+        <target>Időpont</target>
+      </segment>
+    </unit>
+    <unit id="fact.place">
+      <segment state="final">
+        <source>Location</source>
+        <target>Helyszín</target>
+      </segment>
+    </unit>
+    <unit id="fact.online">
+      <segment state="final">
+        <source>Online</source>
+        <target>Online</target>
+      </segment>
+    </unit>
+    <unit id="fact.price">
+      <segment state="final">
+        <source>Price</source>
+        <target>Ár</target>
+      </segment>
+    </unit>
+    <unit id="fact.person">
+      <segment state="final">
+        <source>Person</source>
+        <target>Személy</target>
+      </segment>
+    </unit>
+    <unit id="fact.people">
+      <segment state="final">
+        <source>People</source>
+        <target>Résztvevők</target>
+      </segment>
+    </unit>
+    <unit id="fact.organisation">
+      <segment state="final">
+        <source>Organisation</source>
+        <target>Szervezet</target>
+      </segment>
+    </unit>
+    <unit id="fact.level">
+      <segment state="final">
+        <source>Position</source>
+        <target>Beosztás</target>
+      </segment>
+    </unit>
+    <unit id="fact.category">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategória</target>
+      </segment>
+    </unit>
+    <unit id="fact.document">
+      <segment state="final">
+        <source>Document</source>
+        <target>Dokumentum</target>
+      </segment>
+    </unit>
+    <unit id="fact.mail">
+      <segment state="final">
+        <source>Email</source>
+        <target>E-mail</target>
+      </segment>
+    </unit>
+    <unit id="fact.phone">
+      <segment state="final">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </segment>
+    </unit>
+    <unit id="fact.language">
+      <segment state="final">
+        <source>Language</source>
+        <target>Nyelv</target>
+      </segment>
+    </unit>
+    <unit id="fact.author">
+      <segment state="final">
+        <source>Author</source>
+        <target>Szerző</target>
+      </segment>
+    </unit>
+    <unit id="fact.employment">
+      <segment state="final">
+        <source>Employment type</source>
+        <target>Foglalkoztatás típusa</target>
+      </segment>
+    </unit>
+    <unit id="fact.other">
+      <segment state="final">
+        <source>Information</source>
+        <target>Információ</target>
       </segment>
     </unit>
   </file>

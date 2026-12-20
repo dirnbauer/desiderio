@@ -1,18 +1,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
 
-<f:comment>
-    The short facts of a result (place, date, author …). An index queue
-    configuration decides which: it fills the field facts_stringM.
-</f:comment>
 <f:argument name="document" type="object"/>
-
 <f:if condition="{document.facts_stringM}">
-    <ul role="list" class="d-solr-result-card__facts">
-        <f:for each="{document.facts_stringM}" as="fact"><li>{fact}</li></f:for>
-    </ul>
+    <d:molecule.factList layout="row">
+        <f:for each="{di:searchFacts(entries: document.facts_stringM)}" as="field">
+            <d:molecule.fact kind="{field.kind}">{field.value}</d:molecule.fact>
+        </f:for>
+    </d:molecule.factList>
 </f:if>
-
 </html>

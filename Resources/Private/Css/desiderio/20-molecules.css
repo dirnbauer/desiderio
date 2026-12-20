@@ -187,6 +187,12 @@ iframe[data-d-frame-focus] {
 /* A card that leads to one page (event, job, address): the title link covers
    the whole card, so a click anywhere opens it, while a screen reader still
    hears one link with a short name. */
+/* Secondary links and media controls remain operable above the title link. */
+.d-record-card :where(a:not([data-variant="title"]), button, video, iframe, audio) {
+    position: relative;
+    z-index: 2;
+}
+
 .d-card-link {
     position: relative;
 }
@@ -215,4 +221,19 @@ iframe[data-d-frame-focus] {
 
 .d-card-link [data-slot="link"][data-variant="title"]:focus-visible {
     box-shadow: none;
+}
+
+/* The address detail shares its width with the contact panel. */
+@media (min-width: 768px) {
+    [data-slot="record-detail"] .desiderio-address__map .map-embed__card {
+        grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.65fr);
+    }
+}
+
+[data-slot="record-detail"] .desiderio-address__map .map-embed__open {
+    max-width: 100%;
+    height: auto;
+    min-height: 2.5rem;
+    padding-block: 0.5rem;
+    white-space: normal;
 }

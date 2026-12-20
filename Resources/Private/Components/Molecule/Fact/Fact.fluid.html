@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="kind" type="string" />
+<f:argument name="label" type="string" optional="{true}" default="" />
+<f:argument name="variant" type="string" optional="{true}" default="line" />
+
+<f:variable name="content"><f:slot /></f:variable>
+<f:if condition="{content -> f:format.trim()} != ''">
+    <f:variable name="fact" value="{di:recordFact(kind: kind)}" />
+    <f:variable name="boxed" value="{f:if(condition: '{variant} == \'boxed\'', then: 1, else: 0)}" />
+    <div data-slot="fact" data-kind="{fact.kind}" data-variant="{variant}" class="relative min-w-0 self-start text-sm {f:if(condition: boxed, then: 'flex min-h-9 flex-col justify-center gap-0.5 pl-12', else: '{f:if(condition: fact.icon, then: \'pl-6\')}')}">
+        <dt class="text-xs text-muted-foreground">
+            <f:if condition="{fact.icon}">
+                <span class="absolute left-0 {f:if(condition: boxed, then: 'top-0 grid size-9 place-items-center rounded-md border border-border bg-muted text-foreground', else: 'top-0.5')}" aria-hidden="true"><d:atom.icon name="{fact.icon}" size="sm" /></span>
+            </f:if>
+            <span class="{f:if(condition: '{variant} == \'line\'', then: 'sr-only')}"><f:if condition="{label}"><f:then>{label}</f:then><f:else><f:translate key="fact.{fact.kind}" domain="desiderio.search" /></f:else></f:if></span>
+        </dt>
+        <dd class="min-w-0 break-words text-foreground {f:if(condition: boxed, then: 'font-medium')}">{content -> f:format.trim() -> f:format.raw()}</dd>
+    </div>
+</f:if>
+</html>

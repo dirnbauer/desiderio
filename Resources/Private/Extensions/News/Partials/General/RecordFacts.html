@@ -1,0 +1,20 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="newsItem" type="GeorgRinger\News\Domain\Model\News" optional="true"/>
+
+<meta itemprop="dateModified" content="{f:format.date(date: newsItem.tstamp, format: 'c')}" />
+<d:molecule.factList layout="row">
+    <d:molecule.fact kind="date">
+        <time itemprop="datePublished" datetime="{f:format.date(date: newsItem.datetime, format: 'c')}"><f:format.date pattern="LONGDATE">{newsItem.datetime}</f:format.date></time>
+    </d:molecule.fact>
+    <f:if condition="{newsItem.author}">
+        <d:molecule.fact kind="author">
+            <span itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person"><span itemprop="name">{newsItem -> f:render.text(field: 'author')}</span></span>
+        </d:molecule.fact>
+    </f:if>
+</d:molecule.factList>
+</html>

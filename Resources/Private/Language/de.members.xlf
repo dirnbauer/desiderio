@@ -343,22 +343,76 @@
         <target>Erneut senden</target>
       </segment>
     </unit>
+    <unit id="section.access">
+      <segment state="final">
+        <source>Login details</source>
+        <target>Zugangsdaten</target>
+      </segment>
+    </unit>
+    <unit id="section.access.text">
+      <segment state="final">
+        <source>You log in with your username and password.</source>
+        <target>Mit Benutzername und Passwort melden Sie sich an.</target>
+      </segment>
+    </unit>
+    <unit id="section.personal">
+      <segment state="final">
+        <source>Personal details</source>
+        <target>Persönliche Angaben</target>
+      </segment>
+    </unit>
+    <unit id="section.personal.text">
+      <segment state="final">
+        <source>How we may address you.</source>
+        <target>So dürfen wir Sie ansprechen.</target>
+      </segment>
+    </unit>
+    <unit id="section.contact">
+      <segment state="final">
+        <source>Contact</source>
+        <target>Kontakt</target>
+      </segment>
+    </unit>
+    <unit id="section.contact.text">
+      <segment state="final">
+        <source>How we can reach you.</source>
+        <target>So erreichen wir Sie.</target>
+      </segment>
+    </unit>
+    <unit id="section.address">
+      <segment state="final">
+        <source>Address</source>
+        <target>Anschrift</target>
+      </segment>
+    </unit>
+    <unit id="section.address.text">
+      <segment state="final">
+        <source>Where we can send you mail.</source>
+        <target>Dorthin können wir Ihnen Post schicken.</target>
+      </segment>
+    </unit>
+    <unit id="section.picture">
+      <segment state="final">
+        <source>Picture</source>
+        <target>Bild</target>
+      </segment>
+    </unit>
+    <unit id="section.picture.text">
+      <segment state="final">
+        <source>A photo for your profile.</source>
+        <target>Ein Foto für Ihr Profil.</target>
+      </segment>
+    </unit>
     <unit id="profile.legend">
       <segment state="final">
         <source>Your details</source>
         <target>Ihre Angaben</target>
       </segment>
     </unit>
-    <unit id="profile.password.legend">
-      <segment state="final">
-        <source>Change password</source>
-        <target>Passwort ändern</target>
-      </segment>
-    </unit>
     <unit id="profile.password.keep">
       <segment state="final">
-        <source>Leave both fields empty to keep your current password.</source>
-        <target>Lassen Sie beide Felder leer, wenn Ihr Passwort gleich bleiben soll.</target>
+        <source>Leave the password fields empty to keep your current password.</source>
+        <target>Lassen Sie die Passwortfelder leer, wenn Ihr Passwort gleich bleiben soll.</target>
       </segment>
     </unit>
     <unit id="profile.submit">
@@ -389,6 +443,12 @@
       <segment state="final">
         <source>You are logged out at once and cannot log in with this account again.</source>
         <target>Sie werden sofort abgemeldet und können sich mit diesem Konto nicht mehr anmelden.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.confirm">
+      <segment state="final">
+        <source>Do you really want to delete your account?</source>
+        <target>Möchten Sie Ihr Konto wirklich löschen?</target>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

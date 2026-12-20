@@ -61,6 +61,11 @@ plugin.tx_solr.index.queue.addresses {
     facts_stringM = USER
     facts_stringM {
       userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      kinds.10 = level
+      kinds.20 = organisation
+      kinds.30 = place
+      kinds.40 = place
+      kinds.50 = category
       10 = TEXT
       10.field = position
       20 = TEXT

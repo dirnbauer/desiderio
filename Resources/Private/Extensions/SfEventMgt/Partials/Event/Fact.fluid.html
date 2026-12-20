@@ -4,18 +4,14 @@
     xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
-<f:argument name="icon" type="string" />
+<f:argument name="icon" type="string" optional="{true}" description="Legacy argument. The fact determines the icon." />
 <f:argument name="fact" type="string" description="date, place, price, size, deadline or organiser: the section below and the label facts.<fact>" />
 <f:argument name="event" type="object" />
 <f:argument name="short" type="bool" optional="{true}" default="{false}" description="One line only, for the box beside the registration form" />
-<f:comment>One line of a dl: icon, term, value. The same look as Posting/Fact of EXT:jobapplications.</f:comment>
-<div class="relative flex min-h-9 min-w-0 flex-col self-start justify-center gap-0.5 pl-12 text-sm">
-    <dt class="text-xs text-muted-foreground">
-        <span class="absolute top-0 left-0 grid size-9 place-items-center rounded-md border border-border bg-muted text-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
-        <f:translate domain="desiderio.events" key="facts.{fact}" />
-    </dt>
-    <dd class="min-w-0 font-medium break-words text-foreground"><f:render section="{fact}{f:if(condition: short, then: 'Short')}" arguments="{event: event}" /></dd>
-</div>
+<f:variable name="kinds" value="{size: 'people', organiser: 'organisation'}" />
+<d:molecule.fact kind="{f:if(condition: '{kinds.{fact}}', then: '{kinds.{fact}}', else: fact)}" variant="boxed" label="{f:translate(domain: 'desiderio.events', key: 'facts.{fact}')}">
+    <f:render section="{fact}{f:if(condition: short, then: 'Short')}" arguments="{event: event}" />
+</d:molecule.fact>
 
 <f:section name="date">
     <f:render partial="Event/DateRange" arguments="{event: event}" />

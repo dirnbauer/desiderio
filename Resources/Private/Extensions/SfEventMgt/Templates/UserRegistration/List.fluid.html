@@ -1,29 +1,41 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:layout name="Default" />
 <f:section name="main">
-    <d:layout.stack gap="lg">
-        <p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="registrations.count" arguments="{count: '{registrations -> f:count()}'}" /></p>
-        <f:if condition="{registrations -> f:count()}">
-            <f:then>
-                <ul role="list" class="grid gap-4">
-                    <f:for each="{registrations}" as="registration">
-                        <f:if condition="{registration.event}">
-                            <f:render partial="UserRegistration/ListItem" arguments="{registration: registration, settings: settings}" />
-                        </f:if>
-                    </f:for>
-                </ul>
-            </f:then>
-            <f:else>
-                <d:molecule.alert role="status">
-                    <d:atom.icon name="calendar" size="sm" />
-                    <d:molecule.alertDescription><f:translate domain="desiderio.events" key="registrations.empty" /></d:molecule.alertDescription>
-                </d:molecule.alert>
-            </f:else>
-        </f:if>
-    </d:layout.stack>
+    <f:comment>
+        One section per state. Its sentence says what the state means, so the
+        cards need no badge and no explanation of their own.
+    </f:comment>
+    <f:variable name="groupTag" value="{f:if(condition: '{settings.listHeadingLevel} > 2', then: 'h3', else: 'h2')}" />
+    <f:variable name="groups" value="{dv:event.registrationGroups(registrations: registrations)}" />
+    <f:if condition="{groups}">
+        <f:then>
+            <d:layout.stack gap="xl">
+                <f:for each="{groups}" as="group">
+                    <section class="flex flex-col gap-4" aria-labelledby="registrations-{group.key}">
+                        <div class="flex flex-col gap-1">
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <d:atom.typography tag="{groupTag}" variant="h3" attributes="{id: 'registrations-{group.key}'}"><f:translate domain="desiderio.events" key="state.{group.key}" /></d:atom.typography>
+                                <span class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="registrations.count" arguments="{count: '{group.registrations -> f:count()}'}" /></span>
+                            </div>
+                            <p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="state.{group.key}.hint" /></p>
+                        </div>
+                        <d:layout.recordGrid layout="rows">
+                            <f:for each="{group.registrations}" as="registration">
+                                <f:render partial="UserRegistration/ListItem" arguments="{registration: registration, settings: settings}" />
+                            </f:for>
+                        </d:layout.recordGrid>
+                    </section>
+                </f:for>
+            </d:layout.stack>
+        </f:then>
+        <f:else>
+            <d:molecule.emptyState><f:translate domain="desiderio.events" key="registrations.empty" /></d:molecule.emptyState>
+        </f:else>
+    </f:if>
 </f:section>
 </html>

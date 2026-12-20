@@ -40,56 +40,22 @@
 <f:argument name="class" type="string" optional="{true}" default="" />
 
 <f:variable name="totalPages" value="{f:if(condition: lastPage, then: lastPage, else: '{pages -> f:count()}')}" />
-<f:variable name="linkClass" value="inline-flex !no-underline size-9 items-center justify-center rounded-md border border-border bg-background text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
-<f:variable name="stepClass" value="relative inline-flex !no-underline h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-border bg-background text-sm sm:px-3 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
-<f:variable name="ellipsisClass" value="inline-flex size-9 items-center justify-center text-sm text-muted-foreground" />
 
 <f:if condition="{totalPages} > 1">
     <nav data-slot="pagination" class="d-pagination {class -> f:format.trim()}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.label', arguments: {totalPages: totalPages})}">
         <ul role="list" class="flex flex-wrap items-center gap-1">
             <f:if condition="{previousPage} && {previousPage} < {currentPage}">
-                <li>
-                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: previousPage, with: linkArguments)}', addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
-                        <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
-                        <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
-                    </a>
-                </li>
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" step="prev" href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: previousPage, with: linkArguments)}', addQueryString: addQueryString)}" />
             </f:if>
-
             <f:for each="{di:pageWindow(current: currentPage, total: totalPages)}" as="item">
-                <f:switch expression="{item.screen}">
-                    <f:case value="narrow"><f:variable name="screenClass" value="sm:hidden" /></f:case>
-                    <f:case value="wide"><f:variable name="screenClass" value="max-sm:hidden" /></f:case>
-                    <f:defaultCase><f:variable name="screenClass" value="" /></f:defaultCase>
-                </f:switch>
-                <f:if condition="{item.page}">
-                    <f:then>
-                        <li class="{screenClass}">
-                            <f:if condition="{item.page} == {currentPage}">
-                                <f:then>
-                                    <span class="inline-flex size-9 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground" aria-current="page">
-                                        {item.page}<span class="sr-only"> &ndash; {f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.currentPage', arguments: {page: item.page, totalPages: totalPages})}</span>
-                                    </span>
-                                </f:then>
-                                <f:else>
-                                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: item.page, with: linkArguments)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: item.page, totalPages: totalPages})}">{item.page}</a>
-                                </f:else>
-                            </f:if>
-                        </li>
-                    </f:then>
-                    <f:else>
-                        <li class="{screenClass}" aria-hidden="true"><span class="{ellipsisClass}">&#8230;</span></li>
-                    </f:else>
+                <f:variable name="url" value="" />
+                <f:if condition="{item.page} && {item.page} != {currentPage}">
+                    <f:variable name="url" value="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: item.page, with: linkArguments)}', addQueryString: addQueryString)}" />
                 </f:if>
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" page="{item.page}" screen="{item.screen}" href="{url}" />
             </f:for>
-
             <f:if condition="{nextPage} && {nextPage} > {currentPage}">
-                <li>
-                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: nextPage, with: linkArguments)}', addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
-                        <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
-                        <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
-                    </a>
-                </li>
+                <d:molecule.paginationItem currentPage="{currentPage}" totalPages="{totalPages}" step="next" href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: nextPage, with: linkArguments)}', addQueryString: addQueryString)}" />
             </f:if>
         </ul>
     </nav>

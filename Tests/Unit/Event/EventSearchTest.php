@@ -40,7 +40,7 @@ final class EventSearchTest extends TestCase
     {
         foreach (['SfEventMgt/Partials/Event/ListItem.fluid.html', 'Jobapplications/Partials/Posting/ListItem.html', 'TtAddress/Partials/ListItem.html'] as $file) {
             $template = (string)file_get_contents(self::ROOT . 'Resources/Private/Extensions/' . $file);
-            self::assertStringContainsString('d-card-link', $template, $file);
+            self::assertStringContainsString('<d:molecule.recordCard', $template, $file);
             self::assertSame(1, substr_count($template, 'variant="title"'), $file);
             self::assertSame(1, substr_count($template, '<d:atom.link'), $file . ': the card is one link');
         }

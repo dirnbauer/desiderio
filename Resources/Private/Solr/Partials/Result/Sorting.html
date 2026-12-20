@@ -8,19 +8,9 @@
 <f:argument name="resultSet" type="object"/>
 
 <f:section name="Sorting">
-    <details id="tx-solr-sorting" class="group/sorting relative">
-        <f:variable name="sortClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>
-        <summary class="{sortClass -> f:format.trim()} cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <f:translate key="solr.sortBy" domain="desiderio.labels">Sort by</f:translate>
-            <span class="transition-transform group-open/sorting:rotate-180" aria-hidden="true"><d:atom.icon name="chevron-down" size="sm" /></span>
-        </summary>
-
-        <f:comment>
-            A menu surface (01-menu-surface.css): d-menu-popover paints the
-            panel and d-menu-row its rows, so the menu follows the site's menu
-            colour and menu accent like the header's menus.
-        </f:comment>
-        <div class="d-menu-surface d-menu-popover absolute left-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] overflow-hidden p-1 sm:right-0 sm:left-auto">
+    <d:molecule.linkMenu id="tx-solr-sorting">
+        <f:fragment name="label"><f:translate key="solr.sortBy" domain="desiderio.labels">Sort by</f:translate></f:fragment>
+        <f:fragment name="options">
             <f:variable name="rowClass" value="d-menu-row solr-ajaxified flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors" />
             <f:for each="{resultSet.sortings}" as="sorting">
                 <f:if condition="{sorting.isResetOption}">
@@ -42,8 +32,7 @@
                     </f:else>
                 </f:if>
             </f:for>
-        </div>
-    </details>
+        </f:fragment>
+    </d:molecule.linkMenu>
 </f:section>
-
 </html>

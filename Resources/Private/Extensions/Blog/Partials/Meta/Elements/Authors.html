@@ -8,14 +8,13 @@
 <f:variable name="titleLink"><d:atom.controlClass slot="linkTitle" /></f:variable>
 
 <f:variable name="name" value="authors" />
-<f:variable name="icon"><d:atom.icon name="user" size="xs"/></f:variable>
 <f:variable name="prefix"><f:translate extensionName="Blog" key="meta.authors.author" /></f:variable>
 
 <f:if condition="{post.authors}">
     <f:if condition="{post.authors -> f:count()} > 1">
         <f:variable name="prefix"><f:translate extensionName="Blog" key="meta.authors.authors" /></f:variable>
     </f:if>
-    <f:render partial="Meta/Rendering/Item" arguments="{name: name, icon: icon, prefix: prefix}" contentAs="content">
+    <d:molecule.factList layout="row"><d:molecule.fact kind="author" label="{prefix}">
         <ul role="list" class="inline-flex min-w-0 flex-wrap items-center gap-1.5">
             <f:for each="{post.authors}" as="author">
                 <li class="inline-flex min-w-0 items-center gap-1.5" data-blog-author="{author.uid}">
@@ -23,7 +22,7 @@
                 </li>
             </f:for>
         </ul>
-    </f:render>
+    </d:molecule.fact></d:molecule.factList>
 </f:if>
 
 <f:section name="ProfileLink">

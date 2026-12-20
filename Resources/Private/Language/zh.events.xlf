@@ -511,10 +511,46 @@
         <target>候补名单</target>
       </segment>
     </unit>
+    <unit id="state.past">
+      <segment state="final">
+        <source>Past events</source>
+        <target>已结束的活动</target>
+      </segment>
+    </unit>
+    <unit id="state.unconfirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved once the registration is confirmed.</source>
+        <target>报名确认后，您的席位才会保留。</target>
+      </segment>
+    </unit>
+    <unit id="state.confirmed.hint">
+      <segment state="final">
+        <source>Your place is reserved.</source>
+        <target>您的席位已保留。</target>
+      </segment>
+    </unit>
+    <unit id="state.waitlist.hint">
+      <segment state="final">
+        <source>The event is fully booked. You do not have a place yet.</source>
+        <target>活动名额已满，您目前还没有席位。</target>
+      </segment>
+    </unit>
+    <unit id="state.past.hint">
+      <segment state="final">
+        <source>You can still look up your details here.</source>
+        <target>您仍可在此查看自己的报名信息。</target>
+      </segment>
+    </unit>
     <unit id="cancel">
       <segment state="final">
         <source>Cancel registration</source>
         <target>取消报名</target>
+      </segment>
+    </unit>
+    <unit id="cancel.until">
+      <segment state="final">
+        <source>You can cancel until {start, date,MMMM d, y}.</source>
+        <target>您可以在{start, date,y年M月d日}之前取消。</target>
       </segment>
     </unit>
     <unit id="verify.confirm.heading">
@@ -563,6 +599,12 @@
       <segment state="final">
         <source>You have not registered for an event yet.</source>
         <target>您尚未报名任何活动。</target>
+      </segment>
+    </unit>
+    <unit id="registrations.people">
+      <segment state="final">
+        <source>{name} and {count, plural, one {# other person} other {# other people}}</source>
+        <target>{name}及另外 {count} 人</target>
       </segment>
     </unit>
     <unit id="registrations.event">

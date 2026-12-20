@@ -28,11 +28,15 @@ final class EventViewHelpersTest extends TestCase
      */
     public static function prices(): iterable
     {
-        yield 'whole amount without decimals' => [1190.0, 'USD', 'en-US', '$1,190'];
+        yield 'whole amount with two decimals' => [1190.0, 'USD', 'en-US', '$1,190.00'];
         yield 'cents' => [12.5, 'USD', 'en-US', '$12.50'];
-        yield 'notation of the page language' => [60.0, 'USD', 'hu-HU', "60\u{00A0}USD"];
-        yield 'currency as typed by the editor' => [890.0, 'Euro', 'en-US', "890\u{00A0}Euro"];
-        yield 'no currency' => [890.0, '', 'en-US', '890'];
+        yield 'German: the currency follows the number' => [1620.0, 'USD', 'de-DE', "1.620,00\u{00A0}$"];
+        yield 'Austrian German like German' => [1620.0, 'USD', 'de-AT', "1.620,00\u{00A0}$"];
+        yield 'Swiss German keeps its own notation' => [620.0, 'CHF', 'de-CH', "CHF\u{00A0}620.00"];
+        yield 'Chinese' => [620.0, 'CNY', 'zh-CN', '¥620.00'];
+        yield 'Hungarian' => [60.0, 'USD', 'hu-HU', "60,00\u{00A0}USD"];
+        yield 'currency as typed by the editor' => [890.0, 'Euro', 'en-US', "890.00\u{00A0}Euro"];
+        yield 'no currency' => [890.0, '', 'en-US', '890.00'];
     }
 
     #[Test]

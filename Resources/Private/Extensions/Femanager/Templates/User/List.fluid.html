@@ -11,35 +11,39 @@
         <f:render partial="User/Searchform" arguments="{filter: filter, settings: settings}" />
 
         <f:variable name="count" value="{users -> f:count()}" />
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground" role="status">
-            <f:if condition="{count}">
-                <f:then><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.count" arguments="{count: count}" /></f:then>
-                <f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.empty" /></f:else>
-            </f:if>
-            <f:if condition="{filter.searchword}"><d:atom.link href="{f:uri.action(action: 'list')}" variant="underline"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search.reset" /></d:atom.link></f:if>
-        </div>
-
         <f:if condition="{count}">
-            <ul class="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-                <f:for each="{users}" as="user">
-                    <d:molecule.card tag="li">
-                        <d:molecule.cardContent>
-                            <div class="flex items-start gap-4">
+            <f:then>
+                <d:molecule.resultBar>
+                    <f:fragment name="count"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.count" arguments="{count: count}" /></f:fragment>
+                    <f:fragment name="controls"><f:render section="Reset" arguments="{filter: filter}" /></f:fragment>
+                </d:molecule.resultBar>
+                <d:layout.recordGrid>
+                    <f:for each="{users}" as="user">
+                        <d:molecule.recordCard tag="li" headingTag="h3">
+                            <f:fragment name="badges">
                                 <f:render partial="User/Avatar" arguments="{user: user}" />
-                                <div class="min-w-0 space-y-1">
-                                    <h3 class="text-base font-medium">
-                                        <f:link.action action="show" arguments="{user: user, hash: '{showHashes.{user.uid}}'}" class="{f:render(partial: 'Member/TitleLinkClass') -> f:format.trim()}">{user.firstName} {user.lastName}</f:link.action>
-                                    </h3>
-                                    <f:if condition="{user.company}"><p>{user.company}</p></f:if>
-                                    <f:if condition="{user.city}"><p class="text-muted-foreground">{user.city}</p></f:if>
-                                    <f:render partial="User/Badge" arguments="{user: user}" />
-                                </div>
-                            </div>
-                        </d:molecule.cardContent>
-                    </d:molecule.card>
-                </f:for>
-            </ul>
+                                <f:render partial="User/Badge" arguments="{user: user}" />
+                            </f:fragment>
+                            <f:fragment name="title">
+                                <d:atom.link variant="title" href="{f:uri.action(action: 'show', arguments: {user: user, hash: '{showHashes.{user.uid}}'})}">{user -> f:render.text(field: 'first_name')} {user -> f:render.text(field: 'last_name')}</d:atom.link>
+                            </f:fragment>
+                            <f:fragment name="facts">
+                                <d:molecule.factList layout="row">
+                                    <d:molecule.fact kind="organisation">{user -> f:render.text(field: 'company')}</d:molecule.fact>
+                                    <d:molecule.fact kind="place">{user -> f:render.text(field: 'city')}</d:molecule.fact>
+                                </d:molecule.factList>
+                            </f:fragment>
+                        </d:molecule.recordCard>
+                    </f:for>
+                </d:layout.recordGrid>
+            </f:then>
+            <f:else>
+                <d:molecule.emptyState><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.empty" /> <f:render section="Reset" arguments="{filter: filter}" /></d:molecule.emptyState>
+            </f:else>
         </f:if>
     </d:layout.stack>
+</f:section>
+<f:section name="Reset">
+    <f:if condition="{filter.searchword}"><d:atom.link href="{f:uri.action(action: 'list')}" variant="underline"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:list.search.reset" /></d:atom.link></f:if>
 </f:section>
 </html>

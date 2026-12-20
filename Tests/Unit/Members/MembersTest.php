@@ -91,6 +91,29 @@ final class MembersTest extends TestCase
         self::assertSame([], array_values(array_diff($matches[1], array_keys($this->segments('members.xlf')))));
     }
 
+    /**
+     * Registration and profile share one set of groups. A field in no group
+     * still has to show: it belongs to the group of the others.
+     */
+    #[Test]
+    public function registrationAndProfileShareTheGroupsOfFields(): void
+    {
+        foreach (['New/New', 'Edit/Edit'] as $template) {
+            self::assertStringContainsString('partial="Member/Sections"', $this->read('Resources/Private/Extensions/Femanager/Templates/' . $template . '.fluid.html'));
+        }
+
+        $sections = $this->read('Resources/Private/Extensions/Femanager/Partials/Member/Sections.fluid.html');
+        self::assertSame(1, preg_match("/others: 1, names: \\{([^}]+)\\}/", $sections, $known));
+        preg_match_all("/'([A-Za-z]+)'/", $known[1], $known);
+        $grouped = [];
+        preg_match_all("/(?:names: |contactFields\" value=\")\\{(0: '[^}]+)\\}/", str_replace('others: 1, names:', '', $sections), $groups);
+        foreach ($groups[1] as $group) {
+            preg_match_all("/'([A-Za-z]+)'/", $group, $names);
+            $grouped = [...$grouped, ...$names[1]];
+        }
+        self::assertEqualsCanonicalizing($known[1], array_values(array_unique($grouped)));
+    }
+
     private function read(string $file): string
     {
         return (string)file_get_contents(self::ROOT . $file);

@@ -3,7 +3,7 @@
 Build a landing page in TYPO3, give a campaign its own colours, and keep the
 same content when the design changes. Desiderio brings a shadcn/ui-inspired
 design system to TYPO3 14.3. Editors work with **244 Desiderio Content Blocks**.
-Developers compose the same **66 Fluid components** in their own templates.
+Developers compose the same **76 Fluid components** in their own templates.
 
 [Explore the live demo](https://typo3-lab.webconsulting.at/) ·
 [Browse the content elements](https://typo3-lab.webconsulting.at/content-types/) ·
@@ -146,7 +146,7 @@ passes the link to the button and keeps the label editable.
 Change `size` or add `variant="outline"` to reuse the
 [button](Resources/Private/Components/Atom/Button/Button.fluid.html)
 with a different appearance. The [component library](Resources/Private/Components)
-contains 19 atoms, 39 molecules, four layouts and four organisms.
+contains 19 atoms, 47 molecules, six layouts and four organisms.
 
 [Add a content element](Documentation/Developer/AddingContentElements.rst) ·
 [Component conventions](Documentation/Developer/AtomicDesign.rst) ·

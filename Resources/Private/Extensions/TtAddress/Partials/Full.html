@@ -22,19 +22,130 @@
         <f:if condition="{profile.industry}">
             <div><d:atom.badge variant="secondary">{profile.industry}</d:atom.badge></div>
         </f:if>
-        <d:atom.typography tag="{headingTag}" variant="h1" class="text-balance leading-tight">{displayName}</d:atom.typography>
+        <d:atom.typography tag="{headingTag}" variant="h1" class="text-balance leading-tight"><f:render partial="DisplayName" arguments="{address: address, displayName: displayName}"/></d:atom.typography>
         <f:if condition="{address.position} || {organization}">
-            <p class="text-lg text-muted-foreground">{address.position}<f:if condition="{address.position} && {organization}">, </f:if><f:if condition="{organization}"><span class="font-medium text-foreground">{organization}</span></f:if></p>
+            <p class="text-lg text-muted-foreground">{address -> f:render.text(field: 'position')}<f:if condition="{address.position} && {organization}">, </f:if><f:if condition="{organization}"><span class="font-medium text-foreground">{address -> f:render.text(field: 'company')}</span></f:if></p>
         </f:if>
-        <f:if condition="{address.description}">
-            <div class="prose max-w-3xl"><f:format.html>{address.description}</f:format.html></div>
+        <f:if condition="{embedded} && {address.description}">
+            <div class="prose max-w-3xl">{address -> f:render.text(field: 'description')}</div>
         </f:if>
     </header>
 
+    <f:if condition="{embedded}">
+        <f:then>
+            <f:render section="picture" arguments="{address: address}"/>
+            <f:render section="embeddedCards" arguments="{_all}"/>
+            <f:render section="locationAndServices" arguments="{_all}"/>
+        </f:then>
+        <f:else>
+            <d:layout.recordDetail>
+                <f:fragment name="aside">
+                    <d:molecule.card tag="aside">
+                        <d:molecule.cardHeader>
+                            <d:atom.typography tag="h2" variant="unstyled" class="{cardTitleClass -> f:format.trim()}"><f:translate key="contact" domain="desiderio.addresses"/></d:atom.typography>
+                        </d:molecule.cardHeader>
+                        <d:molecule.cardContent>
+                            <d:molecule.factList layout="aside">
+                                <f:if condition="{address.address} || {address.city}">
+                                    <d:molecule.fact kind="place" variant="boxed" label="{f:translate(key: 'location', domain: 'desiderio.addresses')}">
+                                        <address class="not-italic"><f:render section="postalAddress" arguments="{address: address, profile: profile}"/></address>
+                                    </d:molecule.fact>
+                                </f:if>
+                                <f:if condition="{address.phone}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'phone', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedPhone}" class="inline-block min-h-6">{address -> f:render.text(field: 'phone')}</d:atom.link></d:molecule.fact></f:if>
+                                <f:if condition="{address.mobile}"><d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'mobile', domain: 'desiderio.addresses')}"><d:atom.link href="tel:{address.cleanedMobile}" class="inline-block min-h-6">{address -> f:render.text(field: 'mobile')}</d:atom.link></d:molecule.fact></f:if>
+                                <d:molecule.fact kind="phone" variant="boxed" label="{f:translate(key: 'fax', domain: 'desiderio.addresses')}">{address -> f:render.text(field: 'fax')}</d:molecule.fact>
+                                <f:if condition="{address.email}"><d:molecule.fact kind="mail" variant="boxed"><f:link.email email="{address.email}" class="inline-block min-h-6 text-link underline underline-offset-4"/></d:molecule.fact></f:if>
+                                <f:if condition="{address.www}"><d:molecule.fact kind="online" variant="boxed" label="{f:translate(key: 'website', domain: 'desiderio.addresses')}"><d:atom.link typolink="{address.www}" class="inline-block min-h-6">{address.wwwSimplified}</d:atom.link></d:molecule.fact></f:if>
+                                <f:if condition="{profile.openingHoursLines} || {profile.languages} || {profile.companySize}">
+                                    <d:molecule.fact kind="time" variant="boxed" label="{f:translate(key: 'field.openingHours', domain: 'desiderio.addresses')}">
+                                        <f:render section="hours" arguments="{profile: profile}"/>
+                                    </d:molecule.fact>
+                                </f:if>
+                                <f:if condition="{profile.languages}"><d:molecule.fact kind="language" variant="boxed" label="{f:translate(key: 'field.languages', domain: 'desiderio.addresses')}">{profile.languages -> f:join(separator: ', ')}</d:molecule.fact></f:if>
+                                <f:if condition="{profile.companySize}"><d:molecule.fact kind="people" variant="boxed" label="{f:translate(key: 'field.companySize', domain: 'desiderio.addresses')}"><f:translate key="companySize.{profile.companySize}" domain="desiderio.addresses"/></d:molecule.fact></f:if>
+                            </d:molecule.factList>
+                            <f:if condition="{profile.mapUrl} && !{profile.mapEmbedUrl}">
+                                <d:atom.link href="{profile.mapUrl}" external="{true}" class="min-h-6 w-fit font-medium"><f:translate key="map" domain="desiderio.addresses"/></d:atom.link>
+                            </f:if>
+                            <f:render section="social" arguments="{address: address}"/>
+                        </d:molecule.cardContent>
+                    </d:molecule.card>
+                </f:fragment>
+                <f:fragment name="main">
+                    <d:layout.stack gap="xl">
+                        <f:render section="picture" arguments="{address: address}"/>
+                        <f:if condition="{address.description}">
+                            <div class="prose max-w-3xl">{address -> f:render.text(field: 'description')}</div>
+                        </f:if>
+                        <f:render section="locationAndServices" arguments="{_all}"/>
+                    </d:layout.stack>
+                </f:fragment>
+            </d:layout.recordDetail>
+        </f:else>
+    </f:if>
+
+    <f:if condition="!{embedded}">
+        <f:render partial="BackLink" arguments="{settings: settings}"/>
+        <f:if condition="{settings.structuredData.enabled}">
+            <f:variable name="imageUrl"><f:if condition="{address.firstImage}"><f:uri.image image="{address.firstImage}" width="1200" absolute="1"/></f:if></f:variable>
+            <f:variable name="websiteUrl"><f:if condition="{address.www}"><f:uri.typolink parameter="{address.www}" absolute="1"/></f:if></f:variable>
+            <di:addressStructuredData profile="{profile}" values="{
+                name: displayName,
+                jobTitle: address.position,
+                description: address.description,
+                url: websiteUrl,
+                telephone: '{f:if(condition: address.phone, then: address.phone, else: address.mobile)}',
+                email: address.email,
+                image: imageUrl,
+                streetAddress: address.address,
+                postalCode: address.zip,
+                addressLocality: address.city,
+                addressRegion: address.region
+            }"/>
+        </f:if>
+    </f:if>
+</d:layout.stack>
+
+<f:section name="picture">
     <f:if condition="{address.firstImage}">
         <d:atom.image image="{address.firstImage}" alt="{address.firstImage.originalResource.alternative}" width="640" class="max-w-md rounded-xl"/>
     </f:if>
+</f:section>
 
+<f:section name="hours">
+    <f:if condition="{profile.openingHoursLines}">
+        <f:then>
+            <dl class="grid gap-2">
+                <f:for each="{profile.openingHoursLines}" as="line">
+                    <div class="flex flex-wrap justify-between gap-x-4">
+                        <dt>{line.days}</dt>
+                        <dd class="tabular-nums">{line.times}</dd>
+                    </div>
+                </f:for>
+            </dl>
+        </f:then>
+        <f:else><p><f:translate key="byAppointment" domain="desiderio.addresses"/></p></f:else>
+    </f:if>
+</f:section>
+
+<f:section name="locationAndServices">
+    <f:if condition="{profile.mapEmbedUrl}">
+        <f:render section="map" arguments="{address: address, profile: profile, tag: sectionTag, place: '{f:if(condition: organization, then: organization, else: displayName)}'}"/>
+    </f:if>
+
+    <f:if condition="{profile.services}">
+        <section class="flex flex-col gap-3">
+            <d:atom.typography tag="{sectionTag}" variant="h3"><f:translate key="field.services" domain="desiderio.addresses"/></d:atom.typography>
+            <ul role="list" class="flex flex-wrap gap-2">
+                <f:for each="{profile.services}" as="service">
+                    <li><d:atom.badge variant="outline">{service}</d:atom.badge></li>
+                </f:for>
+            </ul>
+        </section>
+    </f:if>
+</f:section>
+
+<f:section name="embeddedCards">
     <div class="grid gap-4 md:grid-cols-2">
         <d:molecule.card tag="section">
             <d:molecule.cardHeader>
@@ -70,19 +181,7 @@
                     <f:render section="cardTitle" arguments="{tag: sectionTag, class: cardTitleClass, icon: 'clock', key: 'field.openingHours'}"/>
                 </d:molecule.cardHeader>
                 <d:molecule.cardContent class="text-sm"><div class="flex flex-col gap-4">
-                    <f:if condition="{profile.openingHoursLines}">
-                        <f:then>
-                            <dl class="grid gap-2">
-                                <f:for each="{profile.openingHoursLines}" as="line">
-                                    <div class="flex flex-wrap justify-between gap-x-4">
-                                        <dt>{line.days}</dt>
-                                        <dd class="tabular-nums">{line.times}</dd>
-                                    </div>
-                                </f:for>
-                            </dl>
-                        </f:then>
-                        <f:else><p><f:translate key="byAppointment" domain="desiderio.addresses"/></p></f:else>
-                    </f:if>
+                    <f:render section="hours" arguments="{profile: profile}"/>
                     <dl class="grid gap-2 border-t border-border pt-4">
                         <f:if condition="{profile.languages}">
                             <div class="grid gap-1">
@@ -101,43 +200,7 @@
             </d:molecule.card>
         </f:if>
     </div>
-
-    <f:if condition="{profile.mapEmbedUrl}">
-        <f:render section="map" arguments="{address: address, profile: profile, tag: sectionTag, place: '{f:if(condition: organization, then: organization, else: displayName)}'}"/>
-    </f:if>
-
-    <f:if condition="{profile.services}">
-        <section class="flex flex-col gap-3">
-            <d:atom.typography tag="{sectionTag}" variant="h3"><f:translate key="field.services" domain="desiderio.addresses"/></d:atom.typography>
-            <ul role="list" class="flex flex-wrap gap-2">
-                <f:for each="{profile.services}" as="service">
-                    <li><d:atom.badge variant="outline">{service}</d:atom.badge></li>
-                </f:for>
-            </ul>
-        </section>
-    </f:if>
-
-    <f:if condition="!{embedded}">
-        <f:render partial="BackLink" arguments="{settings: settings}"/>
-        <f:if condition="{settings.structuredData.enabled}">
-            <f:variable name="imageUrl"><f:if condition="{address.firstImage}"><f:uri.image image="{address.firstImage}" width="1200" absolute="1"/></f:if></f:variable>
-            <f:variable name="websiteUrl"><f:if condition="{address.www}"><f:uri.typolink parameter="{address.www}" absolute="1"/></f:if></f:variable>
-            <di:addressStructuredData profile="{profile}" values="{
-                name: displayName,
-                jobTitle: address.position,
-                description: address.description,
-                url: websiteUrl,
-                telephone: '{f:if(condition: address.phone, then: address.phone, else: address.mobile)}',
-                email: address.email,
-                image: imageUrl,
-                streetAddress: address.address,
-                postalCode: address.zip,
-                addressLocality: address.city,
-                addressRegion: address.region
-            }"/>
-        </f:if>
-    </f:if>
-</d:layout.stack>
+</f:section>
 
 <f:section name="cardTitle">
     <f:comment>The tag depends on where the address stands, so d:atom.typography writes it.</f:comment>
@@ -148,10 +211,10 @@
 </f:section>
 
 <f:section name="postalAddress">
-    <f:if condition="{address.address}">{address.address -> f:format.nl2br()}<br/></f:if>
-    <f:if condition="{address.building} || {address.room}">{address.building}<f:if condition="{address.building} && {address.room}">, </f:if>{address.room}<br/></f:if>
-    {address.zip} {address.city}<br/>
-    <f:if condition="{address.region} && {address.region} != {address.city}">{address.region}<br/></f:if>
+    <f:if condition="{address.address}">{address -> f:render.text(field: 'address')}<br/></f:if>
+    <f:if condition="{address.building} || {address.room}">{address -> f:render.text(field: 'building')}<f:if condition="{address.building} && {address.room}">, </f:if>{address -> f:render.text(field: 'room')}<br/></f:if>
+    {address -> f:render.text(field: 'zip')} {address -> f:render.text(field: 'city')}<br/>
+    <f:if condition="{address.region} && {address.region} != {address.city}">{address -> f:render.text(field: 'region')}<br/></f:if>
     {profile.country}
 </f:section>
 

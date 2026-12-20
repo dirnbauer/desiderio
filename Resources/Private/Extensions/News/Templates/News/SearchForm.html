@@ -8,35 +8,29 @@
 <f:layout name="General" />
 
 <f:section name="content">
-    <div class="news-search-form">
-        <d:molecule.card>
-            <f:variable name="searchTitle" value="{f:translate(key: 'search-start')}"/>
-            <f:render partial="General/CardHeader" arguments="{icon: 'search', title: searchTitle}"/>
-            <d:molecule.cardContent>
-                <n:searchForm object="{search}" name="search" pageUid="{settings.listPid}" method="get">
-                    <f:variable name="inputClass"><d:atom.controlClass slot="input"/></f:variable>
-                    <fieldset class="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-                        <d:molecule.field>
-                            <d:atom.label for="news-subject"><f:translate key="search-subject" /></d:atom.label>
-                            <f:form.textfield id="news-subject" property="subject" class="{inputClass -> f:format.trim()}"/>
-                        </d:molecule.field>
-                        <d:molecule.field>
-                            <d:atom.label for="news-minimumDate"><f:translate key="search-minimumDate" /></d:atom.label>
-                            <f:form.textfield id="news-minimumDate" property="minimumDate" type="date" class="{inputClass -> f:format.trim()}"/>
-                        </d:molecule.field>
-                        <d:molecule.field>
-                            <d:atom.label for="news-maximumDate"><f:translate key="search-maximumDate" /></d:atom.label>
-                            <f:form.textfield id="news-maximumDate" property="maximumDate" type="date" class="{inputClass -> f:format.trim()}"/>
-                        </d:molecule.field>
-                        <d:atom.button type="submit">
-                            <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="search" size="xs"/></span>
-                            <span>{searchTitle}</span>
-                        </d:atom.button>
-                    </fieldset>
-                </n:searchForm>
-            </d:molecule.cardContent>
-        </d:molecule.card>
-    </div>
+    <search class="news-search-form">
+        <f:variable name="searchTitle" value="{f:translate(key: 'search-start')}"/>
+        <n:searchForm object="{search}" name="search" pageUid="{settings.listPid}" method="get">
+            <f:variable name="inputClass"><d:atom.controlClass slot="input"/></f:variable>
+            <fieldset class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_12rem_12rem_auto] items-end">
+                <d:molecule.field>
+                    <d:atom.label for="news-subject"><f:translate key="search-subject" /></d:atom.label>
+                    <f:form.textfield id="news-subject" property="subject" class="{inputClass -> f:format.trim()}"/>
+                </d:molecule.field>
+                <d:molecule.field>
+                    <d:atom.label for="news-minimumDate"><f:translate key="search-minimumDate" /></d:atom.label>
+                    <f:form.textfield id="news-minimumDate" property="minimumDate" type="date" class="{inputClass -> f:format.trim()}"/>
+                </d:molecule.field>
+                <d:molecule.field>
+                    <d:atom.label for="news-maximumDate"><f:translate key="search-maximumDate" /></d:atom.label>
+                    <f:form.textfield id="news-maximumDate" property="maximumDate" type="date" class="{inputClass -> f:format.trim()}"/>
+                </d:molecule.field>
+                <d:atom.button type="submit">
+                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="search" size="sm"/></span>
+                    <span>{searchTitle}</span>
+                </d:atom.button>
+            </fieldset>
+        </n:searchForm>
+    </search>
 </f:section>
-
 </html>

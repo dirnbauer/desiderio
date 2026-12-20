@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:slot name="header" />
+<div data-slot="record-detail" class="grid gap-8 {class} lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+    <div class="min-w-0 lg:order-2"><f:slot name="aside" /></div>
+    <div class="min-w-0"><f:slot name="main" /></div>
+</div>
+</html>

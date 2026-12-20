@@ -9,13 +9,13 @@
 <d:molecule.card>
     <d:molecule.cardContent>
         <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
-        <dl class="grid gap-4">
-            <f:render partial="Event/Fact" arguments="{icon: 'calendar', fact: 'date', event: event, short: 1}" />
+        <d:molecule.factList class="gap-4!">
+            <f:render partial="Event/Fact" arguments="{fact: 'date', event: event, short: 1}" />
             <f:if condition="{event.location}">
-                <f:render partial="Event/Fact" arguments="{icon: 'map-pin', fact: 'place', event: event, short: 1}" />
+                <f:render partial="Event/Fact" arguments="{fact: 'place', event: event, short: 1}" />
             </f:if>
-            <f:render partial="Event/Fact" arguments="{icon: 'tag', fact: 'price', event: event, short: 1}" />
-        </dl>
+            <f:render partial="Event/Fact" arguments="{fact: 'price', event: event, short: 1}" />
+        </d:molecule.factList>
     </d:molecule.cardContent>
 </d:molecule.card>
 </html>

@@ -6,6 +6,7 @@
 
 <f:argument name="newsItem" type="GeorgRinger\News\Domain\Model\News" optional="true"/>
 <f:argument name="settings" type="array" optional="true"/>
+<f:argument name="static" type="bool" optional="{true}" default="{false}"/>
 <f:argument name="showLabels" type="bool" optional="{true}" default="{false}"/>
 
 <f:if condition="{newsItem.categories} || {newsItem.tags}">
@@ -43,13 +44,13 @@
     <f:for each="{newsItem.categories}" as="category">
         <li data-news-category="{category.uid}">
             <meta itemprop="articleSection" content="{category.title}"/>
-            <f:render section="CategoryBadge" arguments="{category: category}"/>
+            <f:render section="CategoryBadge" arguments="{category: category, static: static}"/>
         </li>
     </f:for>
 </f:section>
 
 <f:section name="CategoryBadge">
-    <f:if condition="{category.shortcut}">
+    <f:if condition="{category.shortcut} && !{static}">
         <f:then>
             <d:atom.link typolink="{category.shortcut}" variant="unstyled" class="!no-underline">
                 <f:render section="CategoryLabel" arguments="{category: category}"/>
@@ -72,7 +73,7 @@
     <f:for each="{newsItem.tags}" as="tag">
         <li data-news-tag="{tag.uid}">
             <meta itemprop="keywords" content="{tag.title}"/>
-            <f:if condition="{settings.listPid}">
+            <f:if condition="{settings.listPid} && !{static}">
                 <f:variable name="tagUrl" value="{f:uri.page(pageUid: settings.listPid, additionalParams: {tx_news_pi1: {overwriteDemand: {tags: tag}}})}"/>
             </f:if>
             <d:atom.badge variant="outline" href="{tagUrl}" attributes="{title: tag.title}" class="!no-underline">

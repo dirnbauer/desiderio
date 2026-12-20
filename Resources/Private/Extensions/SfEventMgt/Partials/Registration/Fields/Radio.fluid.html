@@ -15,11 +15,12 @@
 <f:variable name="inputClass"><d:atom.controlClass slot="radioInput" /></f:variable>
 <f:variable name="markClass"><d:atom.controlClass slot="radioDot" /></f:variable>
 <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="gridClass"><d:atom.controlClass slot="optionGrid" /></f:variable>
 <d:molecule.fieldSet>
     <d:molecule.fieldLegend mandatory="{required}">{field.title}</d:molecule.fieldLegend>
-    <div data-slot="radio-group" class="grid gap-3">
+    <div data-slot="radio-group" class="{gridClass -> f:format.trim()}">
         <f:for each="{field.settingsForOption}" as="option" iteration="i">
-            <d:molecule.optionLabel for="event-field-{field.uid}-{i.cycle}">
+            <d:molecule.optionLabel variant="card" for="event-field-{field.uid}-{i.cycle}">
                 <d:molecule.radioControl>
                     <f:form.radio id="event-field-{field.uid}-{i.cycle}" property="fields.{field.uid}" value="{option.value}" checked="{e:registration.field.prefillMultiValueField(registrationField: field, currentValue: option.value)}" aria="{aria}" class="{inputClass -> f:format.trim()}" />
                     <span class="{markClass -> f:format.trim()}"></span>

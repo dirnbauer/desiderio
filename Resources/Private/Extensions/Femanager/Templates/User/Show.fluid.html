@@ -13,7 +13,7 @@
                 <div class="flex items-center gap-4">
                     <f:render partial="User/Avatar" arguments="{user: user, size: 'xl'}" />
                     <div class="min-w-0 space-y-1">
-                        <d:atom.typography tag="h2" variant="h3">{user.title} {user.firstName} {user.lastName}</d:atom.typography>
+                        <d:atom.typography tag="h2" variant="h3">{user -> f:render.text(field: 'title')} {user -> f:render.text(field: 'first_name')} {user -> f:render.text(field: 'last_name')}</d:atom.typography>
                         <f:render partial="User/Badge" arguments="{user: user}" />
                     </div>
                 </div>
@@ -22,7 +22,12 @@
             <f:else><p><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.empty" /></p></f:else>
         </f:if>
         <f:if condition="{data.CType} == 'femanager_list'">
-            <d:molecule.actionGroup><d:atom.button variant="outline" href="{f:uri.action(action: 'list')}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.back" /></d:atom.button></d:molecule.actionGroup>
+            <d:molecule.actionGroup>
+                <d:atom.button variant="outline" href="{f:uri.action(action: 'list')}">
+                    <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-left" size="xs" /></span>
+                    <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:detail.back" /></span>
+                </d:atom.button>
+            </d:molecule.actionGroup>
         </f:if>
     </d:layout.stack>
 </f:section>

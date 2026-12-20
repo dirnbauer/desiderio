@@ -44,18 +44,18 @@
                         </blogvh:link.category>
                     </f:if>
                 </f:for>
-                <time datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(pattern: 'MEDIUMDATE', date: post.publishDate)}</time>
+                <d:molecule.factList layout="row"><d:molecule.fact kind="date"><time datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(pattern: 'MEDIUMDATE', date: post.publishDate)}</time></d:molecule.fact></d:molecule.factList>
             </div>
 
             <d:atom.typography tag="h2" variant="h3" class="desiderio-blog-modern-card__title" attributes="{itemprop: 'headline'}">
-                <blogvh:link.post post="{post}" class="desiderio-blog-modern-card__link">{post.title}</blogvh:link.post>
+                <blogvh:link.post post="{post}" class="desiderio-blog-modern-card__link"><span>{post -> f:render.text(field: 'title')}</span></blogvh:link.post>
             </d:atom.typography>
 
             <f:if condition="{post.abstract} || {post.description}">
                 <p class="desiderio-blog-modern-card__excerpt" itemprop="description">
                     <f:if condition="{post.abstract}">
-                        <f:then>{post.abstract}</f:then>
-                        <f:else>{post.description}</f:else>
+                        <f:then>{post -> f:render.text(field: 'abstract')}</f:then>
+                        <f:else>{post -> f:render.text(field: 'description')}</f:else>
                     </f:if>
                 </p>
             </f:if>

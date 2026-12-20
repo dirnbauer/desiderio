@@ -4,20 +4,12 @@
 
 .d-solr-create {
     color: var(--foreground);
-    background: var(--background);
 }
 
-@supports (color: color-mix(in oklch, black, white)) {
-    .d-solr-create {
-        background: color-mix(in oklch, var(--muted) 55%, var(--background));
-    }
-}
-
+/* No surface of its own: the search stands on the page and shares the edges
+   of the heading above it. Only results and controls have a frame. */
 .d-solr-create__viewport {
     width: 100%;
-    max-width: 88rem;
-    margin-inline: auto;
-    padding: clamp(1rem, 2vw, 2rem);
 }
 
 .d-solr-create__grid {
@@ -36,7 +28,6 @@
     background: var(--sidebar);
     border: 1px solid var(--sidebar-border);
     border-radius: min(calc(var(--radius) * 2.6), 24px);
-    box-shadow: var(--shadow-lg);
 }
 
 .d-solr-filters__summary {
@@ -69,6 +60,7 @@
     transform: rotate(225deg);
 }
 
+.d-solr-create__sidebar:focus-visible,
 .d-solr-filters__summary:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -86,8 +78,7 @@
     gap: 1rem;
 }
 
-.d-solr-search__command-row,
-.d-solr-results-toolbar {
+.d-solr-search__command-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -100,10 +91,6 @@
     min-width: min(100%, 18rem);
 }
 
-.d-solr-search__sort {
-    flex: 0 0 auto;
-}
-
 .d-solr-status-card,
 .d-solr-active-facets {
     color: var(--card-foreground);
@@ -113,8 +100,13 @@
     box-shadow: var(--shadow-sm);
 }
 
+/* The bar is the frame of the search field; the card around it adds none. */
 .d-solr-command {
-    padding: 0.5rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     /* Suggestions extend past the shared card's bounds. */
     overflow: visible;
 }
@@ -242,11 +234,11 @@
     background: var(--muted);
 }
 
-.d-solr-results-toolbar {
-    padding-block: 0.25rem;
+.d-solr-results-list {
+    display: grid;
+    gap: 1.5rem;
 }
 
-.d-solr-results-list,
 .d-solr-results-group-list,
 .d-solr-results-group,
 .d-solr-results-group__items {
@@ -268,126 +260,9 @@
     font-weight: 500;
 }
 
-.d-solr-result-card {
-    padding: 1.25rem;
-    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-}
-
-.d-solr-result-card:hover {
-    background: color-mix(in oklch, var(--card) 86%, var(--muted));
-}
-
 .d-solr-result-card.results-elevated {
     border: 1px solid var(--primary);
     box-shadow: var(--shadow-md);
-}
-
-.d-solr-result-card__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-}
-
-.d-solr-result-card__title-group {
-    min-width: 0;
-}
-
-.d-solr-result-card__title {
-    color: var(--foreground);
-    font-family: var(--font-heading);
-    font-size: clamp(1rem, 1vw + 0.85rem, 1.25rem);
-    font-weight: 600;
-    line-height: 1.35;
-}
-
-.d-solr-result-card__title a {
-    color: inherit;
-}
-
-.d-solr-result-card__title a:hover {
-    color: var(--d-link, var(--primary));
-}
-
-.d-solr-result-card__url {
-    overflow: hidden;
-    max-width: 100%;
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.d-solr-result-card__body {
-    /* min-width: 0 lets the nowrap URL line truncate instead of stretching the card. */
-    min-width: 0;
-    display: grid;
-    gap: 0.75rem;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
-}
-
-.d-solr-result-card__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.125rem 0.5rem;
-    margin: 0;
-    padding: 0;
-    color: var(--foreground);
-    list-style: none;
-}
-
-.d-solr-result-card__facts li:not(:last-child)::after {
-    content: "·";
-    margin-inline-start: 0.5rem;
-    color: var(--muted-foreground);
-}
-
-.d-solr-result-card__content {
-    line-height: 1.65;
-}
-
-.d-solr-result-card__file,
-.d-solr-result-card__debug {
-    display: grid;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    color: var(--card-foreground);
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: min(calc(var(--radius) * 1.8), 16px);
-}
-
-.d-solr-result-card__file-list {
-    display: grid;
-    gap: 0.25rem;
-}
-
-.d-solr-per-page {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.d-solr-per-page__label {
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-#tx-solr-sorting summary {
-    min-height: 2rem;
-    color: var(--foreground);
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: min(calc(var(--radius) * 1.8), 16px);
-    font-size: 0.875rem;
-}
-
-.d-solr-per-page__select {
-    min-width: 4.5rem;
-    cursor: pointer;
 }
 
 .d-solr-create__sidebar .d-solr-suggest--facet {
@@ -425,11 +300,22 @@
     .d-solr-create__grid:not(.d-solr-create__grid--single) {
         grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr);
         align-items: start;
+        column-gap: 2rem;
     }
 
+    /* Beside the results the filters are a plain column. The negative margin
+       takes back the padding of the option rows, so the boxes stand on the
+       left edge of the page text. */
     .d-solr-create__sidebar {
         position: sticky;
         top: 5rem;
+        margin-inline-start: -0.5rem;
+        padding: 0 0.25rem 0.25rem 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
         /* More filters than fit the window scroll inside the sidebar. */
         max-height: calc(100vh - 6rem);
         overflow-y: auto;
@@ -451,21 +337,6 @@
         .d-solr-filters[open] > .d-solr-filters__body {
             padding-block-start: 0;
         }
-    }
-}
-
-@media (max-width: 640px) {
-    .d-solr-create__viewport {
-        padding-inline: 0.75rem;
-    }
-
-    .d-solr-per-page {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .d-solr-per-page__select {
-        width: 100%;
     }
 }
 

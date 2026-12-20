@@ -1,19 +1,29 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:dv="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 <f:layout name="Default" />
 <f:section name="main">
     <f:page.title>{registration.event.title}</f:page.title>
     <d:layout.stack gap="lg" class="max-w-3xl">
-        <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{registration.event.title}</d:atom.typography>
-        <f:render partial="Registration/Summary" arguments="{event: registration.event, registration: registration}" />
+        <header class="flex flex-col gap-4">
+            <div class="flex flex-wrap gap-1.5"><f:render partial="Registration/State" arguments="{registration: registration}" /></div>
+            <d:atom.typography tag="h1" variant="h1" class="text-balance leading-tight">{registration.event.title}</d:atom.typography>
+            <f:for each="{dv:event.registrationGroups(registrations: {0: registration})}" as="group">
+                <p class="text-muted-foreground"><f:translate domain="desiderio.events" key="state.{group.key}.hint" /></p>
+            </f:for>
+        </header>
+        <f:render partial="Registration/Summary" arguments="{event: registration.event, registration: registration, short: 1}" />
+        <f:render partial="UserRegistration/CancelHint" arguments="{event: registration.event}" />
         <f:render partial="UserRegistration/Actions" arguments="{registration: registration, event: registration.event, settings: settings}" />
-        <p><d:atom.link variant="action" href="{f:uri.action(action: 'list', controller: 'UserRegistration', pluginName: 'Piuserreg')}">
-            <span aria-hidden="true"><d:atom.icon name="arrow-left" size="xs" /></span>
-            <span><f:translate domain="desiderio.events" key="registrations.back" /></span>
-        </d:atom.link></p>
+        <d:molecule.actionGroup>
+            <d:atom.button variant="outline" href="{f:uri.action(action: 'list', controller: 'UserRegistration', pluginName: 'Piuserreg')}">
+                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="arrow-left" size="xs" /></span>
+                <span><f:translate domain="desiderio.events" key="registrations.back" /></span>
+            </d:atom.button>
+        </d:molecule.actionGroup>
     </d:layout.stack>
 </f:section>
 </html>

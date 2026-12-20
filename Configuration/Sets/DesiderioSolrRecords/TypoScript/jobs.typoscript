@@ -91,6 +91,10 @@ plugin.tx_solr.index.queue.jobs {
     facts_stringM = USER
     facts_stringM {
       userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      kinds.10 = organisation
+      kinds.20 = place
+      kinds.30 = employment
+      kinds.40 = online
       10 = TEXT
       10.field = tx_desiderio_employer
       20 = SOLR_RELATION

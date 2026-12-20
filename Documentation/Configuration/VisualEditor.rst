@@ -9,6 +9,36 @@ Visual Editor
 Desiderio is built for inline frontend editing with
 ``friendsoftypo3/visual-editor`` and the Visual Editor enhancements package.
 
+..  _configuration-visual-editor-records:
+
+Editing extension records
+=========================
+
+Open the list in **Web > Edit**. Click a title to edit it in place. To open
+the detail view in the editor, hold **Ctrl** (on macOS, **Command**) while
+clicking the title, or use the middle mouse button. Save to update the
+underlying record wherever it appears.
+
+The templates use Visual Editor 1.12's ``f:render.text`` with the Extbase
+object and the database column name. Editors need write access to the record
+in its storage folder, its language and the relevant fields. The member
+directory also requires a frontend login.
+
+* Events and jobs expose titles and their main text sections, including
+  rich text. Cards also expose the event teaser or job division.
+* Addresses expose individual name fields, company, position and location.
+  The member directory exposes profile text such as name, company and city.
+* Glossary terms expose the name and short explanation. The detail page
+  also edits synonyms and the individual definitions.
+* News exposes the headline and author. Edit the full teaser and article
+  body on the detail page. Cropped excerpts are display only.
+* Blog titles and summaries belong to the post page. The body uses the
+  page's content elements.
+
+Use the backend record form for dates, relations and other fields without
+an inline editor. Search results from Solr are index entries. Open the
+source record to edit them.
+
 ..  _configuration-visual-editor-middleware:
 
 Plugin request sanitizing

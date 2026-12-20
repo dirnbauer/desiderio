@@ -9,21 +9,25 @@
 <f:argument name="user" type="object" />
 <f:argument name="fields" type="string" />
 
-<dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[max-content_minmax(0,1fr)]">
+<f:variable name="kinds" value="{company: 'organisation', address: 'place', zip: 'place', city: 'place', country: 'place', telephone: 'phone', email: 'mail', www: 'online', username: 'person'}" />
+<d:molecule.factList layout="grid">
     <f:for each="{femanager:misc.explode(string: fields)}" as="field">
         <f:variable name="value" value="{user.{field}}" />
         <f:if condition="{value}">
-            <dt class="text-muted-foreground"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.{field}" /></dt>
-            <dd class="min-w-0 break-words font-medium">
+            <d:molecule.fact kind="{kinds.{field}}" variant="boxed" label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/members.xlf:field.{field}')}">
                 <f:switch expression="{field}">
                     <f:case value="email"><d:atom.link href="mailto:{value}">{value}</d:atom.link></f:case>
                     <f:case value="telephone"><d:atom.link href="{value}" variant="phone" class="text-link underline-offset-4 hover:underline">{value}</d:atom.link></f:case>
                     <f:case value="www"><f:link.typolink parameter="{value}" additionalAttributes="{rel: 'nofollow ugc'}" class="text-link underline-offset-4 hover:underline">{value}</f:link.typolink></f:case>
                     <f:case value="country"><f:variable name="countries" value="{di:member.countryOptions()}" />{f:if(condition: '{countries.{value}}', then: '{countries.{value}}', else: value)}</f:case>
+                    <f:case value="company">{user -> f:render.text(field: 'company')}</f:case>
+                    <f:case value="address">{user -> f:render.text(field: 'address')}</f:case>
+                    <f:case value="zip">{user -> f:render.text(field: 'zip')}</f:case>
+                    <f:case value="city">{user -> f:render.text(field: 'city')}</f:case>
                     <f:defaultCase>{value}</f:defaultCase>
                 </f:switch>
-            </dd>
+            </d:molecule.fact>
         </f:if>
     </f:for>
-</dl>
+</d:molecule.factList>
 </html>

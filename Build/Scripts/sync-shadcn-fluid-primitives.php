@@ -791,10 +791,15 @@ function composeControlClassMap(array $recipes): array
         'linkRow' => 'flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm !no-underline outline-none transition-colors hover:bg-muted hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40',
         'linkTitle' => 'rounded-md text-foreground !no-underline outline-none transition-colors hover:text-link focus-visible:ring-3 focus-visible:ring-ring/40',
         'optionLabel' => normalizeClass($fieldHorizontal . ' cursor-pointer items-center gap-3'),
+        // The group around option cards: two columns from sm on, three cards share one
+        // row. A single option keeps the full width.
+        'optionGrid' => 'grid gap-2 sm:has-[>:nth-child(2)]:grid-cols-2 sm:has-[>:nth-child(3):last-child]:grid-cols-3',
+        // The same for options of one or two words, also side by side on a phone.
+        'optionGridCompact' => 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2',
         'optionText' => normalizeClass($recipes['label'] . ' min-w-0 text-foreground'),
         'panel' => 'rounded-md border border-border bg-muted/30 p-3 text-sm text-muted-foreground',
         'panelContent' => 'rounded-md border border-border bg-muted/30 p-4 text-xs/relaxed text-muted-foreground',
-        'radioDot' => 'pointer-events-none absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background opacity-0 transition-opacity peer-checked:opacity-100',
+        'radioDot' => 'pointer-events-none absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background opacity-0 transition-opacity peer-checked:opacity-100 forced-colors:bg-[Highlight]',
         'radioInput' => $radio,
         'select' => $select,
         'selectIcon' => 'pointer-events-none absolute end-2 top-1/2 size-4 -translate-y-1/2 text-muted-foreground opacity-70',
@@ -982,14 +987,47 @@ function renderFieldLegend(string $header): string
         . '</legend>' . "\n";
 }
 
+/**
+ * shadcn's "Choice Card" (Field docs: FieldLabel around a Field) on one native
+ * label. Radix marks the control with data-checked; a native input has
+ * :checked, so the state needs no script and also covers the back button and a
+ * server-side selection. The selected border is the full --primary: the 30% of
+ * the recipe miss the 3:1 of WCAG 1.4.11. The named group and ring-0 turn
+ * off the focus ring of the control, so the card alone shows it.
+ */
+function optionCardClass(): string
+{
+    return implode(' ', [
+        'group/field-label relative flex w-full min-w-0 cursor-pointer flex-row items-center gap-3 rounded-md border border-border p-3',
+        'transition-colors motion-reduce:transition-none has-[>[data-slot=field-content]]:items-start',
+        'not-has-[:checked,:disabled]:hover:bg-muted/50',
+        'has-checked:border-primary has-checked:bg-primary/5 dark:has-checked:bg-primary/10',
+        'not-has-checked:has-aria-invalid:border-destructive',
+        'has-focus-visible:border-ring has-focus-visible:ring-[length:max(2px,var(--d-ring-width))] has-focus-visible:ring-ring/50 [&_input]:focus-visible:ring-0!',
+        'has-disabled:cursor-not-allowed has-disabled:bg-muted/50 has-disabled:*:data-[slot=label]:opacity-50 has-disabled:*:data-[slot=field-content]:opacity-50',
+        'forced-colors:has-checked:border-[Highlight] forced-colors:has-focus-visible:outline-2 forced-colors:has-focus-visible:outline-offset-2',
+    ]);
+}
+
 function renderOptionLabel(array $recipes, string $header): string
 {
     $classes = composeControlClassMap($recipes);
 
     return $header
         . '<f:argument name="for" type="string" optional="{true}" />' . "\n"
+        . '<f:comment>' . "\n"
+        . '    `card` is the shadcn choice card: border, tint when selected, the whole card is the click target.' . "\n"
+        . '    For an option of a group. A single consent checkbox keeps the default.' . "\n"
+        . '</f:comment>' . "\n"
+        . '<f:argument name="variant" type="string" optional="{true}" default="default" />' . "\n"
         . '<f:argument name="class" type="string" optional="{true}" default="" />' . "\n\n"
-        . sprintf('<label for="{for}" data-slot="field" data-orientation="horizontal" class="%s {class}">', attr($classes['optionLabel'])) . "\n"
+        . '<f:variable name="variantClass">' . "\n"
+        . '    <f:switch expression="{variant}">' . "\n"
+        . sprintf('        <f:case value="card">%s</f:case>', text(optionCardClass())) . "\n"
+        . sprintf('        <f:defaultCase>%s</f:defaultCase>', text($classes['optionLabel'])) . "\n"
+        . '    </f:switch>' . "\n"
+        . '</f:variable>' . "\n\n"
+        . '<label for="{for}" data-slot="field" data-orientation="horizontal" data-variant="{variant}" class="{variantClass -> f:format.trim()} {class}">' . "\n"
         . '    <f:slot />' . "\n"
         . '</label>' . "\n";
 }

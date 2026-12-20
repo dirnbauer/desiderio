@@ -9,11 +9,11 @@
 <f:argument name="settings" type="array" optional="true"/>
 
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
-    <span class="entry-date">
+    <d:molecule.factList layout="row" class="entry-date"><d:molecule.fact kind="date">
         <blogvh:link.post post="{post}" rel="bookmark" class="text-muted-foreground !no-underline transition-colors hover:text-link">
             <time datetime="{f:format.date(format: 'c', date: post.publishDate)}" itemprop="datePublished">{f:format.date(format: '{settings.lists.posts.dateFormat}', date: post.publishDate)}</time>
         </blogvh:link.post>
-    </span>
+    </d:molecule.fact></d:molecule.factList>
     <f:if condition="{post.categories}">
         <span aria-hidden="true">·</span>
         <span class="inline-flex flex-wrap items-center gap-1">

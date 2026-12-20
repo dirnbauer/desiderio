@@ -10,7 +10,7 @@
     <f:if condition="{settings.header}">
         <d:atom.typography tag="h2" variant="h3" class="mb-4">{settings.header}</d:atom.typography>
     </f:if>
-    <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <d:layout.recordGrid>
         <f:for each="{contacts}" as="contact">
             <li class="min-w-0">
                 <d:molecule.card class="h-full">
@@ -18,7 +18,7 @@
                 </d:molecule.card>
             </li>
         </f:for>
-    </ul>
+    </d:layout.recordGrid>
 </f:section>
 
 </html>

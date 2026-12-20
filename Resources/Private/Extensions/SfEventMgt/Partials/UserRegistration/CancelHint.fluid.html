@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="event" type="object" />
+<f:comment>Until when a member can cancel, or why there is no button for it. Nothing once the event has started.</f:comment>
+<f:if condition="!{event.isStarted}">
+    <f:if condition="{event.cancellationPossible}">
+        <f:then><d:molecule.factList><d:molecule.fact kind="deadline"><f:translate domain="desiderio.events" key="cancel.until" arguments="{start: '{f:if(condition: event.cancelDeadline, then: event.cancelDeadline, else: event.startdate)}'}" /></d:molecule.fact></d:molecule.factList></f:then>
+        <f:else if="{event.enableCancel}"><p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="event.message.cancel_failed_deadline_expired" /></p></f:else>
+        <f:else><p class="text-sm text-muted-foreground"><f:translate domain="desiderio.events" key="event.message.cancel_failed_cancel_disabled" /></p></f:else>
+    </f:if>
+</f:if>
+</html>

@@ -15,20 +15,14 @@
         <div class="font-medium text-foreground">{contact.firstName} {contact.lastName}</div>
         <f:if condition="{contact.division}"><div class="text-muted-foreground">{contact.division}</div></f:if>
         <f:if condition="{contact.email} || {contact.phone}">
-            <dl class="mt-2 grid gap-1">
+            <d:molecule.factList class="mt-2">
                 <f:if condition="{contact.email}">
-                    <div class="flex flex-wrap gap-x-2">
-                        <dt class="text-muted-foreground"><f:translate domain="desiderio.jobs" key="contact.email" /></dt>
-                        <dd class="min-w-0 break-words"><d:atom.link href="mailto:{contact.email}">{contact.email}</d:atom.link></dd>
-                    </div>
+                    <d:molecule.fact kind="mail"><d:atom.link href="mailto:{contact.email}">{contact.email}</d:atom.link></d:molecule.fact>
                 </f:if>
                 <f:if condition="{contact.phone}">
-                    <div class="flex flex-wrap gap-x-2">
-                        <dt class="text-muted-foreground"><f:translate domain="desiderio.jobs" key="contact.phone" /></dt>
-                        <dd><d:atom.link href="tel:{f:replace(value: contact.phone, search: {0: ' ', 1: '(', 2: ')', 3: '-', 4: '/'}, replace: {0: '', 1: '', 2: '', 3: '', 4: ''})}">{contact.phone}</d:atom.link></dd>
-                    </div>
+                    <d:molecule.fact kind="phone"><d:atom.link href="tel:{f:replace(value: contact.phone, search: {0: ' ', 1: '(', 2: ')', 3: '-', 4: '/'}, replace: {0: '', 1: '', 2: '', 3: '', 4: ''})}">{contact.phone}</d:atom.link></d:molecule.fact>
                 </f:if>
-            </dl>
+            </d:molecule.factList>
         </f:if>
     </div>
 </div>

@@ -10,8 +10,9 @@
             <f:variable name="inputClass"><d:atom.controlClass slot="checkboxInput" /></f:variable>
             <f:variable name="markClass"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
             <f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+            <f:variable name="gridClass"><d:atom.controlClass slot="optionGrid" /></f:variable>
 
-            <div id="{element.uniqueIdentifier}" class="grid gap-3" role="group" data-slot="checkbox-group" aria-label="{element.label}">
+            <div id="{element.uniqueIdentifier}" class="{gridClass -> f:format.trim()}" role="group" data-slot="checkbox-group" aria-label="{element.label}">
                 <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
                     <f:if condition="{element.properties.elementDescription}">
                         <f:variable name="aria" value="{describedby: '{element.uniqueIdentifier}-desc'}" />
@@ -20,7 +21,7 @@
                         <f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" />
                     </f:if>
 
-                    <d:molecule.optionLabel for="{element.uniqueIdentifier}-{idIterator.index}">
+                    <d:molecule.optionLabel variant="{f:if(condition: '{idIterator.total} > 1', then: 'card', else: 'default')}" for="{element.uniqueIdentifier}-{idIterator.index}">
                         <d:molecule.checkboxControl>
                             <f:form.checkbox
                                 property="{element.identifier}"

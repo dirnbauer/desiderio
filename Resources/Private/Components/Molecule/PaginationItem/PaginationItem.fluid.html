@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="page" type="integer" optional="{true}" default="{0}" />
+<f:argument name="currentPage" type="integer" />
+<f:argument name="totalPages" type="integer" />
+<f:argument name="href" type="string" optional="{true}" default="" />
+<f:argument name="step" type="string" optional="{true}" default="" />
+<f:argument name="screen" type="string" optional="{true}" default="" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+
+<f:variable name="linkClass" value="inline-flex !no-underline size-9 items-center justify-center rounded-md border border-border bg-background text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
+<f:variable name="stepClass" value="relative inline-flex !no-underline h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-border bg-background text-sm sm:px-3 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
+<f:variable name="ellipsisClass" value="inline-flex size-9 items-center justify-center text-sm text-muted-foreground" />
+
+<f:switch expression="{screen}">
+    <f:case value="narrow"><f:variable name="screenClass" value="sm:hidden" /></f:case>
+    <f:case value="wide"><f:variable name="screenClass" value="max-sm:hidden" /></f:case>
+    <f:defaultCase><f:variable name="screenClass" value="" /></f:defaultCase>
+</f:switch>
+<li class="{screenClass}">
+    <f:if condition="{step} == 'prev'">
+        <f:then>
+            <a href="{href}" rel="prev" class="{stepClass} {class}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
+                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
+                <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
+            </a>
+        </f:then>
+        <f:else if="{step} == 'next'">
+            <a href="{href}" rel="next" class="{stepClass} {class}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
+                <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
+                <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
+            </a>
+        </f:else>
+        <f:else if="!{page}"><span class="{ellipsisClass}" aria-hidden="true">&#8230;</span></f:else>
+        <f:else if="{page} == {currentPage}">
+            <span class="inline-flex size-9 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground" aria-current="page">
+                {page}<span class="sr-only"> &ndash; {f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.currentPage', arguments: {page: page, totalPages: totalPages})}</span>
+            </span>
+        </f:else>
+        <f:else>
+            <a href="{href}" class="{linkClass} {class}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: page, totalPages: totalPages})}">{page}</a>
+        </f:else>
+    </f:if>
+</li>
+</html>

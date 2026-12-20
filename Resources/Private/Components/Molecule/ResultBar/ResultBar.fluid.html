@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="class" type="string" optional="{true}" default="" />
+
+<div data-slot="result-bar" class="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground {class}">
+    <div role="status"><f:slot name="count" /></div>
+    <f:slot name="controls" />
+</div>
+</html>

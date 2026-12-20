@@ -6,6 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.2] — 2026-12-20
+
+### Fixed
+
+- Solr filters now reveal the remaining options when you select “Show more”.
+  The desktop sidebar leaves room for keyboard focus outlines and shows a
+  clearer scrollbar.
+
 ## [4.45.1] — 2026-12-20
 
 ### Added

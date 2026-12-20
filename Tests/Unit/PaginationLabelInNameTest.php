@@ -20,7 +20,7 @@ final class PaginationLabelInNameTest extends TestCase
     public static function pairs(): array
     {
         $pairs = [];
-        foreach (['de', 'zh', 'hu'] as $language) {
+        foreach (['en', 'de', 'zh', 'hu'] as $language) {
             $pairs[$language . ' previous'] = [$language, 'pagination.previous', 'pagination.aria.previous'];
             $pairs[$language . ' next'] = [$language, 'pagination.next', 'pagination.aria.next'];
         }
@@ -31,22 +31,24 @@ final class PaginationLabelInNameTest extends TestCase
     #[DataProvider('pairs')]
     public function testTheNameContainsTheVisibleText(string $language, string $visibleId, string $nameId): void
     {
-        $file = dirname(__DIR__, 2) . '/Resources/Private/Language/' . $language . '.locallang.xlf';
-        $visible = self::target($file, $visibleId);
-        $name = self::target($file, $nameId);
-        if ($visible === null || $name === null) {
-            self::markTestSkipped($language . ' has no translation of ' . $visibleId);
-        }
+        $visible = self::label($language, 'labels.xlf', $visibleId);
+        $name = self::label($language, 'locallang.xlf', $nameId);
         self::assertStringContainsString(mb_strtolower($visible), mb_strtolower($name));
     }
 
-    private static function target(string $file, string $id): ?string
+    private static function label(string $language, string $catalogue, string $id): string
     {
-        $xml = (string)file_get_contents($file);
-        if (preg_match('#<unit id="' . preg_quote($id, '#') . '">.*?<target>(.*?)</target>#s', $xml, $match) !== 1) {
-            return null;
-        }
+        $file = ($language === 'en' ? '' : $language . '.') . $catalogue;
+        $element = $language === 'en' ? 'source' : 'target';
+        $xml = simplexml_load_file(dirname(__DIR__, 2) . '/Resources/Private/Language/' . $file);
+        self::assertNotFalse($xml, $file);
+        $xml->registerXPathNamespace('x', 'urn:oasis:names:tc:xliff:document:2.0');
+        $labels = $xml->xpath('//x:unit[@id="' . $id . '"]/x:segment/x:' . $element);
+        self::assertIsArray($labels);
+        self::assertCount(1, $labels, $file . ' ' . $id);
+        $label = trim((string)$labels[0]);
+        self::assertNotSame('', $label, $file . ' ' . $id);
 
-        return html_entity_decode($match[1], ENT_QUOTES | ENT_XML1, 'UTF-8');
+        return $label;
     }
 }

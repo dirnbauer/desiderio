@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.7] — 2026-12-20
+
+### Fixed
+
+- A link button that opens a new tab renders without custom attributes.
+  This restores the map panel on address pages and in the element library.
+
 ## [4.45.6] — 2026-12-20
 
 ### Changed

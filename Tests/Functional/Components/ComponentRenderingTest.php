@@ -121,8 +121,12 @@ final class ComponentRenderingTest extends FunctionalTestCase
     #[Test]
     public function linkButtonsEmitOneRelationshipForCalendarStepsAndNewTabs(): void
     {
-        foreach (['' => 'next nofollow', '_blank' => 'noopener noreferrer'] as $target => $expected) {
-            $args = ['href' => '/calendar/2027/1/', 'target' => $target, 'attributes' => ['rel' => 'next nofollow']];
+        $calendar = ['href' => '/calendar/2027/1/', 'attributes' => ['rel' => 'next nofollow']];
+        foreach ([
+            [$calendar, 'next nofollow'],
+            [$calendar + ['target' => '_blank'], 'noopener noreferrer'],
+            [['href' => 'https://www.openstreetmap.org/', 'target' => '_blank'], 'noopener noreferrer'],
+        ] as [$args, $expected]) {
             $view = new TemplateView($this->get(RenderingContextFactory::class)->create([], $this->frontendRequest()));
             $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($this->callSite('atom.button', $args, ['default' => 'January']));
             $view->assignMultiple($args);

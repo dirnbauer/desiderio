@@ -20,6 +20,22 @@ plugin.tx_solr.index.queue.events {
       20.noTrimWrap = || |
       30 = TEXT
       30.field = program
+      30.noTrimWrap = || |
+      # Suggestions know only the words of title and content, so the place
+      # belongs here as well as in the keywords.
+      40 = SOLR_RELATION
+      40.localField = location
+      40.stdWrap.noTrimWrap = || |
+      50 = SOLR_RELATION
+      50.localField = location
+      50.foreignLabelField = city
+      50.stdWrap.noTrimWrap = || |
+      60 = USER
+      60.userFunc = Webconsulting\Desiderio\Solr\IndexField->countryNames
+      60.separator = ,
+      60.10 = SOLR_RELATION
+      60.10.localField = location
+      60.10.foreignLabelField = country
     }
 
     # The words a visitor may type: categories, venue, city and country.
@@ -125,6 +141,9 @@ plugin.tx_solr.index.queue.events {
   }
 }
 plugin.tx_solr.logging.indexing.queue.events = 1
+
+# The search field of the events plugin suggests events while a visitor types.
+plugin.tx_sfeventmgt.settings.search.suggest = 1
 
 plugin.tx_solr.search.faceting.facets {
   country < lib.desiderioSolr.facets.country

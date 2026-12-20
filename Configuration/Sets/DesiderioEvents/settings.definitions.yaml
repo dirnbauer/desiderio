@@ -9,6 +9,12 @@ settings:
     type: int
     default: 2
     category: desiderio.events
+  desiderio.events.searchItemsPerPage:
+    label: 'Events per page in the search'
+    description: 'Number of events on one page of the search results. 0 shows all on one page.'
+    type: int
+    default: 9
+    category: desiderio.events
   desiderio.events.registrationFields:
     label: 'Fields of the registration form'
     description: 'Comma list, in the order of the form. First name, last name, e-mail and every field the plugin marks as required are always shown. Available: firstname, lastname, email, company, title, gender, address, zip, city, country, phone, dateOfBirth, notes.'

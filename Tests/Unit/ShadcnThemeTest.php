@@ -358,7 +358,7 @@ final class ShadcnThemeTest extends TestCase
         self::assertStringContainsString("data-d-solr-type-label-addresses: '{f:translate(key: \\'solr.contentType.addresses\\'", $formTemplate);
         self::assertStringContainsString('tx_news_domain_model_news: input.dataset.dSolrTypeLabelNews', $javascript);
         self::assertStringContainsString('tt_address: input.dataset.dSolrTypeLabelAddresses', $javascript);
-        self::assertStringContainsString('resultType: this.getContentTypeLabel(document.type)', $javascript);
+        self::assertStringContainsString('this.getContentTypeLabel(document.type)', $javascript);
     }
 
     public function testGeneratedTailwindCssContainsShadcnUtilities(): void

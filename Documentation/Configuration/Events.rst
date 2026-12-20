@@ -34,6 +34,9 @@ Settings
         - Meaning
     *   - ``desiderio.events.listHeadingLevel``
         - Heading level of the event titles in lists, 2 to 4. Default: 2.
+    *   - ``desiderio.events.searchItemsPerPage``
+        - Events on one page of the search results. Default: 9. 0 shows all on
+          one page.
     *   - ``desiderio.events.registrationFields``
         - Fields of the registration form in their order. First name, last name,
           e-mail and every required field always show.
@@ -57,6 +60,18 @@ together. The filters are links and work without JavaScript.
 The event record has no field for "cancelled", "hybrid" and "online". The three
 categories above carry this. They set the badge of the event and the status and
 attendance mode in the structured data.
+
+..  _configuration-events-search:
+
+Search
+======
+
+The search of the plugin runs on the database and needs no search server. It
+looks in title, teaser, description, programme, venue and city.
+
+With EXT:solr and the set ``webconsulting/desiderio-solr-records`` the field also
+suggests up to five events while a visitor types. A suggestion opens the event. Reindex the
+events once after the set is added. Without Solr the form works as before.
 
 ..  _configuration-events-mails:
 

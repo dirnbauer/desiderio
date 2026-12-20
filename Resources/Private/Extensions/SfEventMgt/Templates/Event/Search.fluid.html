@@ -6,13 +6,27 @@
 <f:layout name="Default" />
 <f:section name="main">
     <f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+    <f:comment>
+        The set webconsulting/desiderio-solr-records turns the suggestions on.
+        They come from Solr, limited to events; the search itself stays with
+        the extension and works without Solr and without JavaScript.
+    </f:comment>
+    <f:variable name="formData" value="{}" />
+    <f:if condition="{settings.search.suggest}">
+        <f:variable name="formData" value="{
+            data-suggest: '{f:uri.page(pageType: 7384, additionalParams: {tx_solr: {additionalFilters: {type: \'type:tx_sfeventmgt_domain_model_event\'}}})}',
+            data-suggest-results: 'documents',
+            data-suggest-allow-empty: 'true',
+            data-suggest-header: '{f:translate(domain: \'desiderio.search\', key: \'contentType.events\')}'
+        }" />
+    </f:if>
     <d:layout.stack gap="lg">
         <search>
-            <f:form name="searchDemand" object="{searchDemand}" class="desiderio-form">
+            <f:form name="searchDemand" object="{searchDemand}" class="desiderio-form" additionalAttributes="{formData}">
                 <div class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_12rem_12rem_auto]">
                     <d:molecule.field role="" class="sm:col-span-2 lg:col-span-1">
                         <d:molecule.fieldLabel for="event-search"><f:translate domain="desiderio.events" key="search.term" /></d:molecule.fieldLabel>
-                        <f:form.textfield property="search" id="event-search" type="search" data-slot="input" class="{inputClass -> f:format.trim()}" />
+                        <f:form.textfield property="search" id="event-search" type="search" data-slot="input" class="{inputClass -> f:format.trim()}" additionalAttributes="{data-d-solr-suggest: ''}" />
                     </d:molecule.field>
                     <d:molecule.field role="">
                         <d:molecule.fieldLabel for="event-search-start"><f:translate domain="desiderio.events" key="search.from" /></d:molecule.fieldLabel>
@@ -36,10 +50,13 @@
         <f:if condition="{events -> f:count()}">
             <f:then>
                 <ul role="list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <f:for each="{events}" as="event">
+                    <f:for each="{f:if(condition: pagination, then: pagination.paginator.paginatedItems, else: events)}" as="event">
                         <f:render partial="Event/ListItem" arguments="{event: event, settings: settings}" />
                     </f:for>
                 </ul>
+                <f:if condition="{pagination}">
+                    <f:render partial="Event/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator, actionName: 'search', linkArguments: pagination.linkArguments}" />
+                </f:if>
             </f:then>
             <f:else>
                 <d:molecule.alert role="status">

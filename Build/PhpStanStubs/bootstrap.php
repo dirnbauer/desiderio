@@ -6,6 +6,7 @@ require_once __DIR__ . '/FriendlyCaptchaConfiguration.php';
 require_once __DIR__ . '/FriendlyCaptchaFormValidator.php';
 require_once __DIR__ . '/BeforeApplicationProcessedEvent.php';
 require_once __DIR__ . '/BeforeMailSendEvent.php';
+require_once __DIR__ . '/ModifySearchViewVariablesEvent.php';
 if (!class_exists(\Solarium\Core\Client\Request::class)) {
     require_once __DIR__ . '/Solarium.php';
 }

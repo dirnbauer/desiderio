@@ -80,7 +80,8 @@ final class IndexField
     }
 
     /**
-     * Names of the countries in `value`, in the language of the index.
+     * Names of the countries in `value`, in the language of the index. With
+     * `separator` they are one text, for a field that is read as a whole.
      *
      * @param array<array-key, mixed> $configuration
      */
@@ -89,10 +90,13 @@ final class IndexField
     {
         $locale = $this->locale();
 
-        return $this->json(array_map(
+        $names = array_map(
             fn(string $value): string => $this->options->countryName($value, $locale),
             $this->values($configuration),
-        ));
+        );
+        $separator = $configuration['separator'] ?? null;
+
+        return is_string($separator) ? implode($separator . ' ', array_unique($names)) : $this->json($names);
     }
 
     /**

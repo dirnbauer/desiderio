@@ -16,6 +16,12 @@ plugin.tx_sfeventmgt {
       online = {$desiderio.events.categories.online}
     }
 
+    search {
+      # The extension looks in title and teaser only.
+      fields = title, teaser, description, program, location.title, location.city
+      itemsPerPage = {$desiderio.events.searchItemsPerPage}
+    }
+
     registration {
       # Fields of the form in their order. Required fields show in any case.
       formFields = {$desiderio.events.registrationFields}

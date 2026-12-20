@@ -5,6 +5,8 @@
 >
 <f:argument name="pagination" type="object" optional="{true}" />
 <f:argument name="paginator" type="object" optional="{true}" />
+<f:argument name="actionName" type="string" optional="{true}" default="" />
+<f:argument name="linkArguments" type="array" optional="{true}" default="{}" />
 <f:comment>Page links keep the chosen filters: Molecule/Pagination adds the query string.</f:comment>
 <d:molecule.pagination
     pages="{pagination.allPageNumbers}"
@@ -15,5 +17,7 @@
     nextPage="{pagination.nextPageNumber}"
     hasLessPages="{pagination.hasLessPages}"
     hasMorePages="{pagination.hasMorePages}"
+    actionName="{actionName}"
+    linkArguments="{linkArguments}"
 />
 </html>

@@ -8,11 +8,18 @@
     every Extbase plugin. Pass the name of the plugin's page argument through
     `pageArgument` when it is not `currentPage`, and the controller action
     through `actionName` when the list is not the default action.
+    `linkArguments` are further plugin arguments for every link, such as the
+    words of a search that was sent as POST.
 
     Callers hand over the numbers of the core PaginationInterface
     (allPageNumbers / displayPageNumbers, currentPageNumber, first/last,
     previous/next, hasLessPages/hasMorePages) rather than the pagination
     object itself, so one component serves both extensions' pagination types.
+
+    di:pageWindow picks the numbers from currentPage and lastPage, so every
+    list shows the same short row and a phone keeps it on one line. `pages`
+    only counts when lastPage is missing; firstPage, hasLessPages and
+    hasMorePages are still accepted but change nothing.
 
     EXT:solr keeps its own partial: its page URLs come from
     s:uri.paginate.resultPage(), a ViewHelper this component cannot reference
@@ -28,63 +35,58 @@
 <f:argument name="hasMorePages" type="bool" optional="{true}" default="{false}" />
 <f:argument name="actionName" type="string" optional="{true}" default="" />
 <f:argument name="pageArgument" type="string" optional="{true}" default="currentPage" />
+<f:argument name="linkArguments" type="array" optional="{true}" default="{}" />
 <f:argument name="addQueryString" type="string" optional="{true}" default="untrusted" />
 <f:argument name="class" type="string" optional="{true}" default="" />
 
 <f:variable name="totalPages" value="{f:if(condition: lastPage, then: lastPage, else: '{pages -> f:count()}')}" />
-<f:variable name="linkClass" value="inline-flex no-underline size-9 items-center justify-center rounded-md border border-border bg-background text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
-<f:variable name="stepClass" value="inline-flex no-underline h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
+<f:variable name="linkClass" value="inline-flex !no-underline size-9 items-center justify-center rounded-md border border-border bg-background text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
+<f:variable name="stepClass" value="relative inline-flex !no-underline h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-border bg-background text-sm sm:px-3 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-(length:--d-ring-width) focus-visible:ring-ring/50" />
 <f:variable name="ellipsisClass" value="inline-flex size-9 items-center justify-center text-sm text-muted-foreground" />
 
-<f:if condition="{pages -> f:count()} > 1">
+<f:if condition="{totalPages} > 1">
     <nav data-slot="pagination" class="d-pagination {class -> f:format.trim()}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.label', arguments: {totalPages: totalPages})}">
         <ul role="list" class="flex flex-wrap items-center gap-1">
             <f:if condition="{previousPage} && {previousPage} < {currentPage}">
                 <li>
-                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: previousPage)}', addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
+                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: previousPage, with: linkArguments)}', addQueryString: addQueryString)}" rel="prev" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.previous')}">
                         <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="chevron-left" size="xs" /></span>
-                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
+                        <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.previous" /></span>
                     </a>
                 </li>
             </f:if>
 
-            <f:if condition="{hasLessPages}">
-                <f:if condition="{firstPage}">
-                    <li>
-                        <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: firstPage)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: firstPage, totalPages: totalPages})}">{firstPage}</a>
-                    </li>
+            <f:for each="{di:pageWindow(current: currentPage, total: totalPages)}" as="item">
+                <f:switch expression="{item.screen}">
+                    <f:case value="narrow"><f:variable name="screenClass" value="sm:hidden" /></f:case>
+                    <f:case value="wide"><f:variable name="screenClass" value="max-sm:hidden" /></f:case>
+                    <f:defaultCase><f:variable name="screenClass" value="" /></f:defaultCase>
+                </f:switch>
+                <f:if condition="{item.page}">
+                    <f:then>
+                        <li class="{screenClass}">
+                            <f:if condition="{item.page} == {currentPage}">
+                                <f:then>
+                                    <span class="inline-flex size-9 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground" aria-current="page">
+                                        {item.page}<span class="sr-only"> &ndash; {f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.currentPage', arguments: {page: item.page, totalPages: totalPages})}</span>
+                                    </span>
+                                </f:then>
+                                <f:else>
+                                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: item.page, with: linkArguments)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: item.page, totalPages: totalPages})}">{item.page}</a>
+                                </f:else>
+                            </f:if>
+                        </li>
+                    </f:then>
+                    <f:else>
+                        <li class="{screenClass}" aria-hidden="true"><span class="{ellipsisClass}">&#8230;</span></li>
+                    </f:else>
                 </f:if>
-                <li><span class="{ellipsisClass}" aria-hidden="true">&#8230;</span></li>
-            </f:if>
-
-            <f:for each="{pages}" as="page">
-                <li>
-                    <f:if condition="{page} == {currentPage}">
-                        <f:then>
-                            <span class="inline-flex size-9 items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground" aria-current="page">
-                                {page}<span class="sr-only"> &ndash; {f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.currentPage', arguments: {page: page, totalPages: totalPages})}</span>
-                            </span>
-                        </f:then>
-                        <f:else>
-                            <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: page)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: page, totalPages: totalPages})}">{page}</a>
-                        </f:else>
-                    </f:if>
-                </li>
             </f:for>
-
-            <f:if condition="{hasMorePages}">
-                <li><span class="{ellipsisClass}" aria-hidden="true">&#8230;</span></li>
-                <f:if condition="{lastPage}">
-                    <li>
-                        <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: lastPage)}', addQueryString: addQueryString)}" class="{linkClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.goToPage', arguments: {page: lastPage, totalPages: totalPages})}">{lastPage}</a>
-                    </li>
-                </f:if>
-            </f:if>
 
             <f:if condition="{nextPage} && {nextPage} > {currentPage}">
                 <li>
-                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: nextPage)}', addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
-                        <span><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
+                    <a href="{f:uri.action(action: actionName, arguments: '{di:pair(name: pageArgument, value: nextPage, with: linkArguments)}', addQueryString: addQueryString)}" rel="next" class="{stepClass}" aria-label="{f:translate(key: 'LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:pagination.aria.next')}">
+                        <span class="max-sm:sr-only"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:pagination.next" /></span>
                         <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="chevron-right" size="xs" /></span>
                     </a>
                 </li>

@@ -1084,6 +1084,11 @@ document.addEventListener('DOMContentLoaded', () => {
       this.maxSuggestions = parseInt(form.dataset.suggestMaxItems, 10) || 10;
       this.queryParam = form.dataset.suggestParam || 'tx_solr[queryString]';
       this.contentTypeLabels = createContentTypeLabels(this.input);
+      // A search form of a plugin (events): records only, because its own
+      // search may not find every word of the index, and a search without a
+      // word is valid when the form has other fields.
+      this.documentsOnly = form.dataset.suggestResults === 'documents';
+      this.allowEmpty = form.dataset.suggestAllowEmpty === 'true';
       this.timer = null;
       this.abortController = null;
       this.activeIndex = -1;
@@ -1129,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     onSubmit(event) {
-      if (this.input.value.trim() !== '') return;
+      if (this.allowEmpty || this.input.value.trim() !== '') return;
 
       event.preventDefault();
       this.input.focus();
@@ -1185,7 +1190,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.items = [];
       this.activeIndex = -1;
 
-      const suggestions = Object.entries(data?.suggestions || {})
+      const suggestions = Object.entries(this.documentsOnly ? {} : data?.suggestions || {})
         .slice(0, this.maxSuggestions)
         .map(([label, count]) => ({
           type: 'term',
@@ -1199,7 +1204,7 @@ document.addEventListener('DOMContentLoaded', () => {
           label: document.title,
           link: document.link,
           content: document.content || '',
-          resultType: this.getContentTypeLabel(document.type),
+          resultType: this.documentsOnly ? '' : this.getContentTypeLabel(document.type),
         }));
 
       suggestions.forEach(item => this.appendOption(item, query));
@@ -1295,6 +1300,8 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         this.choose(this.items[this.activeIndex].item);
       } else if (event.key === 'Escape') {
+        // Only close the list: Chrome and Safari would also empty the field.
+        event.preventDefault();
         this.close();
       }
     }

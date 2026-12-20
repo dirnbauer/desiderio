@@ -27,6 +27,24 @@ Developers compose the same **76 Fluid components** in their own templates.
   server. JavaScript adds interactions such as menus and chart controls.
   No client-side component framework is required.
 
+## Build lists, detail pages and search for your own extension
+
+**Reuse the same ten Fluid components for Extbase records and Solr results.**
+Your extension supplies the text, labels and URLs. Desiderio handles the
+responsive layout, cards, icons, filters, empty states and pagination.
+
+For example, the [event list](Resources/Private/Extensions/SfEventMgt/Partials/Event/ListItem.fluid.html)
+and [Solr results](Resources/Private/Solr/Partials/Result/Document.html) both use
+`d:molecule.recordCard`. For a new venue directory, pass the city to
+`d:molecule.fact` with `kind="place"` to show the same map pin in the
+directory, on the venue page and in search results.
+
+- [Design concept](https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/docs/plans/2026-12-20-record-views-one-design.md)
+  explains how the ten components fit together and when to use each one.
+- [Developer guide with a Fluid example](Documentation/Developer/RecordViews.rst)
+  shows how to build your first card, add a detail panel and map Solr fields
+  to the same icons.
+
 ## Install in a TYPO3 project
 
 Start with a Composer-based TYPO3 project (`^14.3.6`) running PHP `^8.4`.

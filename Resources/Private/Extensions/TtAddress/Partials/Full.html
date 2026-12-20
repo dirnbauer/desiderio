@@ -39,7 +39,7 @@
             <d:molecule.cardHeader>
                 <f:render section="cardTitle" arguments="{tag: sectionTag, class: cardTitleClass, icon: 'map-pin', key: 'contact'}"/>
             </d:molecule.cardHeader>
-            <d:molecule.cardContent class="flex flex-col gap-4 text-sm">
+            <d:molecule.cardContent class="text-sm"><div class="flex flex-col gap-4">
                 <f:if condition="{address.address} || {address.city}">
                     <address class="not-italic leading-6">
                         <f:if condition="{address.address}">{address.address -> f:format.nl2br()}<br/></f:if>
@@ -65,7 +65,7 @@
                     <f:if condition="{address.www}"><f:render section="contactRow" arguments="{key: 'website', typolink: address.www, text: address.wwwSimplified}"/></f:if>
                 </dl>
                 <f:render section="social" arguments="{address: address}"/>
-            </d:molecule.cardContent>
+            </div></d:molecule.cardContent>
         </d:molecule.card>
 
         <f:if condition="{profile.openingHoursLines} || {profile.languages} || {profile.companySize}">
@@ -73,7 +73,7 @@
                 <d:molecule.cardHeader>
                     <f:render section="cardTitle" arguments="{tag: sectionTag, class: cardTitleClass, icon: 'clock', key: 'field.openingHours'}"/>
                 </d:molecule.cardHeader>
-                <d:molecule.cardContent class="flex flex-col gap-4 text-sm">
+                <d:molecule.cardContent class="text-sm"><div class="flex flex-col gap-4">
                     <f:if condition="{profile.openingHoursLines}">
                         <f:then>
                             <dl class="grid gap-2">
@@ -101,7 +101,7 @@
                             </div>
                         </f:if>
                     </dl>
-                </d:molecule.cardContent>
+                </div></d:molecule.cardContent>
             </d:molecule.card>
         </f:if>
     </div>

@@ -183,3 +183,36 @@ iframe[data-d-frame-focus] {
     .d-dismiss:hover { color: var(--foreground); background: color-mix(in oklch, var(--muted) 72%, transparent); }
 }
 .d-dismiss:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* A card that leads to one page (event, job, address): the title link covers
+   the whole card, so a click anywhere opens it, while a screen reader still
+   hears one link with a short name. */
+.d-card-link {
+    position: relative;
+}
+
+.d-card-link [data-slot="link"][data-variant="title"]::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .d-card-link[data-slot="card"]:has([data-variant="title"]):hover {
+        box-shadow:
+            0 0 0 1px color-mix(in oklch, var(--primary) 70%, transparent),
+            var(--shadow-md, 0 8px 24px -12px rgb(0 0 0 / 0.25));
+    }
+}
+
+/* Keyboard focus rings the card, not only its title. An outline also shows
+   in forced colours, which drop every box-shadow. */
+.d-card-link:has([data-variant="title"]:focus-visible) {
+    outline: max(2px, var(--d-ring-width, 2px)) solid var(--ring);
+    outline-offset: 2px;
+}
+
+.d-card-link [data-slot="link"][data-variant="title"]:focus-visible {
+    box-shadow: none;
+}

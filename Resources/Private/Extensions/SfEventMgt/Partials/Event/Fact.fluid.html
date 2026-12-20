@@ -8,10 +8,12 @@
 <f:argument name="fact" type="string" description="date, place, price, size, deadline or organiser: the section below and the label facts.<fact>" />
 <f:argument name="event" type="object" />
 <f:argument name="short" type="bool" optional="{true}" default="{false}" description="One line only, for the box beside the registration form" />
-<f:comment>One line of a dl: icon, term, value.</f:comment>
-<div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-    <span class="row-span-2 mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
-    <dt class="text-muted-foreground"><f:translate domain="desiderio.events" key="facts.{fact}" /></dt>
+<f:comment>One line of a dl: icon, term, value. The same look as Posting/Fact of EXT:jobapplications.</f:comment>
+<div class="relative flex min-h-9 min-w-0 flex-col self-start justify-center gap-0.5 pl-12 text-sm">
+    <dt class="text-xs text-muted-foreground">
+        <span class="absolute top-0 left-0 grid size-9 place-items-center rounded-md border border-border bg-muted text-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
+        <f:translate domain="desiderio.events" key="facts.{fact}" />
+    </dt>
     <dd class="min-w-0 font-medium break-words text-foreground"><f:render section="{fact}{f:if(condition: short, then: 'Short')}" arguments="{event: event}" /></dd>
 </div>
 
@@ -80,11 +82,11 @@
 
 <f:section name="organiser">
     <f:if condition="{event.organisator.link}">
-        <f:then><f:link.typolink parameter="{event.organisator.link}">{event.organisator.name}</f:link.typolink></f:then>
+        <f:then><f:link.typolink parameter="{event.organisator.link}" class="inline-block min-h-6">{event.organisator.name}</f:link.typolink></f:then>
         <f:else>{event.organisator.name}</f:else>
     </f:if>
     <span class="mt-0.5 block font-normal text-muted-foreground">
-        <f:if condition="{event.organisator.email}"><f:link.email email="{event.organisator.email}" /></f:if>
+        <f:if condition="{event.organisator.email}"><f:link.email email="{event.organisator.email}" class="inline-block min-h-6" /></f:if>
         <f:if condition="{event.organisator.phone}"><br />{event.organisator.phone}</f:if>
     </span>
 </f:section>

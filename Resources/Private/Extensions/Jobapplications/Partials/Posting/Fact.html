@@ -7,16 +7,34 @@
 <f:argument name="icon" type="string" />
 <f:argument name="label" type="string" description="Key in jobs.xlf" />
 <f:argument name="value" type="string" optional="{true}" default="" />
-<f:argument name="compact" type="bool" optional="{true}" default="{false}" description="The label is read out, not shown" />
+<f:argument name="compact" type="bool" optional="{true}" default="{false}" description="Small, for a card or a line" />
+<f:argument name="hideLabel" type="bool" optional="{true}" default="{false}" description="The label is read out, not shown" />
 
+<f:comment>
+    The same look as Event/Fact of EXT:sf_event_mgt. In a dl, dt and dd may sit
+    in one div, not in two nested ones, so the icon stands inside the dt.
+</f:comment>
 <f:if condition="{value -> f:format.trim()}">
-    <div class="flex items-start gap-2">
-        <span class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
-        <div class="min-w-0">
-            <dt class="{f:if(condition: compact, then: 'sr-only', else: 'text-xs text-muted-foreground')}"><f:translate domain="desiderio.jobs" key="{label}" /></dt>
-            <dd class="text-sm">{value -> f:format.trim()}</dd>
-        </div>
-    </div>
+    <f:if condition="{compact}">
+        <f:then>
+            <div class="relative min-w-0 self-start pl-6 text-sm">
+                <dt class="text-xs text-muted-foreground">
+                    <span class="absolute top-0.5 left-0" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
+                    <span class="{f:if(condition: hideLabel, then: 'sr-only')}"><f:translate domain="desiderio.jobs" key="{label}" /></span>
+                </dt>
+                <dd class="break-words text-foreground">{value -> f:format.trim()}</dd>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="relative flex min-h-9 min-w-0 flex-col self-start justify-center gap-0.5 pl-12 text-sm">
+                <dt class="text-xs text-muted-foreground">
+                    <span class="absolute top-0 left-0 grid size-9 place-items-center rounded-md border border-border bg-muted text-foreground" aria-hidden="true"><d:atom.icon name="{icon}" size="sm" /></span>
+                    <f:translate domain="desiderio.jobs" key="{label}" />
+                </dt>
+                <dd class="font-medium break-words text-foreground">{value -> f:format.trim()}</dd>
+            </div>
+        </f:else>
+    </f:if>
 </f:if>
 
 </html>

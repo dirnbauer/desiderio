@@ -12,24 +12,26 @@
 <f:variable name="displayName" value="{f:if(condition: address.fullName, then: address.fullName, else: address.name)}"/>
 <f:variable name="organization" value="{f:if(condition: '{address.company} != {displayName}', then: address.company)}"/>
 
-<d:molecule.card tag="article" class="relative h-full min-w-0">
-    <d:molecule.cardContent class="flex h-full flex-col gap-3">
+<d:molecule.card tag="article" class="d-card-link h-full min-w-0">
+    <d:molecule.cardContent class="h-full"><div class="flex h-full flex-col gap-4">
         <f:if condition="{profile.industry}">
             <div><d:atom.badge variant="secondary">{profile.industry}</d:atom.badge></div>
         </f:if>
-        <d:atom.typography tag="h2" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
-            <d:atom.link href="{f:uri.action(action: 'show', controller: 'Address', extensionName: 'TtAddress', pluginName: 'ListView', pageUid: settings.singlePid, arguments: {address: address})}" variant="title">{displayName}</d:atom.link>
-        </d:atom.typography>
-        <f:if condition="{address.position} || {organization}">
-            <p class="text-sm text-muted-foreground">{address.position}<f:if condition="{address.position} && {organization}">, </f:if>{organization}</p>
-        </f:if>
+        <div class="flex flex-col gap-1">
+            <d:atom.typography tag="h2" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
+                <d:atom.link href="{f:uri.action(action: 'show', controller: 'Address', extensionName: 'TtAddress', pluginName: 'ListView', pageUid: settings.singlePid, arguments: {address: address})}" variant="title">{displayName}</d:atom.link>
+            </d:atom.typography>
+            <f:if condition="{address.position} || {organization}">
+                <p class="text-sm leading-6 text-muted-foreground">{address.position}<f:if condition="{address.position} && {organization}">, </f:if>{organization}</p>
+            </f:if>
+        </div>
         <f:if condition="{address.city} || {profile.country}">
-            <p class="mt-auto flex items-center gap-1.5 text-sm text-muted-foreground">
-                <d:atom.icon name="map-pin" size="xs"/>
+            <p class="mt-auto flex items-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
+                <d:atom.icon name="map-pin" size="sm"/>
                 <span>{address.city}<f:if condition="{address.city} && {profile.country}">, </f:if>{profile.country}</span>
             </p>
         </f:if>
-    </d:molecule.cardContent>
+    </div></d:molecule.cardContent>
 </d:molecule.card>
 
 </html>

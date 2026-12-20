@@ -20,9 +20,9 @@
                 <header class="mb-6 flex flex-col gap-3">
                     <d:atom.typography tag="h2" variant="h3" class="text-balance"><f:translate domain="desiderio.jobs" key="form.heading" arguments="{title: posting.title}" /></d:atom.typography>
                     <dl class="flex flex-wrap gap-x-6 gap-y-2">
-                        <f:render partial="Posting/Fact" arguments="{icon: 'building', label: 'field.employer', value: employer.name, compact: true}" />
-                        <f:render partial="Posting/Fact" arguments="{icon: 'map-pin', label: 'job.location', value: places, compact: true}" />
-                        <f:render partial="Posting/Fact" arguments="{icon: 'clock', label: 'job.employmentType', value: types, compact: true}" />
+                        <f:render partial="Posting/Fact" arguments="{icon: 'building', label: 'field.employer', value: employer.name, compact: true, hideLabel: true}" />
+                        <f:render partial="Posting/Fact" arguments="{icon: 'map-pin', label: 'job.location', value: places, compact: true, hideLabel: true}" />
+                        <f:render partial="Posting/Fact" arguments="{icon: 'clock', label: 'job.employmentType', value: types, compact: true, hideLabel: true}" />
                     </dl>
                 </header>
             </f:then>

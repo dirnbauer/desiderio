@@ -49,9 +49,11 @@
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
             <aside class="lg:order-2" aria-labelledby="event-{event.uid}-facts">
                 <d:molecule.card class="lg:sticky lg:top-24">
+                    <d:molecule.cardHeader>
+                        <h2 id="event-{event.uid}-facts" data-slot="card-title" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.events" key="facts.heading" /></h2>
+                    </d:molecule.cardHeader>
                     <d:molecule.cardContent>
-                        <h2 id="event-{event.uid}-facts" class="cn-font-heading text-lg font-semibold"><f:translate domain="desiderio.events" key="facts.heading" /></h2>
-                        <dl class="grid gap-4">
+                        <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                             <f:render partial="Event/Fact" arguments="{icon: 'calendar', fact: 'date', event: event}" />
                             <f:if condition="{event.location}">
                                 <f:render partial="Event/Fact" arguments="{icon: 'map-pin', fact: 'place', event: event}" />
@@ -67,19 +69,19 @@
                                 <f:render partial="Event/Fact" arguments="{icon: 'building', fact: 'organiser', event: event}" />
                             </f:if>
                         </dl>
-                        <div class="grid gap-2">
-                            <f:if condition="{registrationUrl}">
-                                <f:if condition="{event.maxParticipants} > 0 && {event.freePlaces} <= 0">
-                                    <f:then><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register.waitlist" /></d:atom.button></f:then>
-                                    <f:else><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register" /></d:atom.button></f:else>
-                                </f:if>
-                            </f:if>
-                            <d:atom.button href="{f:uri.action(action: 'icalDownload', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" variant="outline" class="w-full" attributes="{rel: 'nofollow'}">
-                                <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="download" size="sm" /></span>
-                                <span><f:translate domain="desiderio.events" key="ical" /></span>
-                            </d:atom.button>
-                        </div>
                     </d:molecule.cardContent>
+                    <d:molecule.cardFooter class="flex-col gap-2 !rounded-t-none">
+                        <f:if condition="{registrationUrl}">
+                            <f:if condition="{event.maxParticipants} > 0 && {event.freePlaces} <= 0">
+                                <f:then><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register.waitlist" /></d:atom.button></f:then>
+                                <f:else><d:atom.button href="{registrationUrl}" class="w-full"><f:translate domain="desiderio.events" key="register" /></d:atom.button></f:else>
+                            </f:if>
+                        </f:if>
+                        <d:atom.button href="{f:uri.action(action: 'icalDownload', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" variant="outline" class="w-full" attributes="{rel: 'nofollow'}">
+                            <span data-icon="inline-start" aria-hidden="true"><d:atom.icon name="download" size="sm" /></span>
+                            <span><f:translate domain="desiderio.events" key="ical" /></span>
+                        </d:atom.button>
+                    </d:molecule.cardFooter>
                 </d:molecule.card>
             </aside>
 
@@ -152,7 +154,7 @@
 <f:section name="Speaker">
     <li class="flex min-w-0 gap-3 rounded-xl border border-border p-4">
         <f:if condition="{speaker.image}">
-            <f:then><d:atom.image image="{speaker.image}" alt="" width="96" class="size-12 shrink-0 rounded-full object-cover" /></f:then>
+            <f:then><d:atom.image image="{speaker.image}" alt="" width="96" class="size-12 shrink-0 !rounded-full object-cover" /></f:then>
             <f:else><span class="grid size-12 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground" aria-hidden="true"><d:atom.icon name="user" /></span></f:else>
         </f:if>
         <div class="min-w-0 text-sm">

@@ -14,36 +14,29 @@
 <f:variable name="types"><f:render partial="Posting/EmploymentTypes" arguments="{posting: posting}" /></f:variable>
 <f:variable name="salary"><f:render partial="Posting/Salary" arguments="{posting: posting, settings: settings}" /></f:variable>
 
-<d:molecule.card tag="article" class="h-full min-w-0 border-border/80 transition-colors hover:border-primary/40">
+<d:molecule.card tag="article" class="d-card-link h-full min-w-0">
     <f:if condition="{posting.listViewImage}">
-        <d:atom.image image="{posting.listViewImage}" alt="{posting.listViewImage.originalResource.alternative}" width="900" class="aspect-[4/3] w-full object-cover" />
+        <d:atom.image image="{posting.listViewImage}" alt="{posting.listViewImage.originalResource.alternative}" width="900" class="aspect-[16/9] w-full object-cover" />
     </f:if>
-    <d:molecule.cardContent class="h-full py-4"><div class="flex h-full flex-col gap-4">
-        <header class="flex flex-col gap-3">
-            <f:if condition="{posting.division} || {posting.homeoffice}">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <f:if condition="{posting.division}"><d:atom.badge variant="secondary">{posting.division}</d:atom.badge></f:if>
-                    <f:if condition="{posting.homeoffice}"><d:atom.badge variant="outline"><f:translate domain="desiderio.jobs" key="job.remote" /></d:atom.badge></f:if>
-                </div>
-            </f:if>
+    <d:molecule.cardContent class="h-full"><div class="flex h-full flex-col gap-4">
+        <f:if condition="{posting.division} || {posting.homeoffice}">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <f:if condition="{posting.division}"><d:atom.badge variant="secondary">{posting.division}</d:atom.badge></f:if>
+                <f:if condition="{posting.homeoffice}"><d:atom.badge variant="outline"><f:translate domain="desiderio.jobs" key="job.remote" /></d:atom.badge></f:if>
+            </div>
+        </f:if>
+        <div class="flex flex-col gap-1">
             <d:atom.typography tag="h3" variant="h4" class="text-balance text-lg leading-snug tracking-normal">
                 <d:atom.link href="{detailUrl}" variant="title">{posting.title}</d:atom.link>
             </d:atom.typography>
-        </header>
-        <dl class="grid gap-2">
-            <f:render partial="Posting/Fact" arguments="{icon: 'building', label: 'field.employer', value: employer.name, compact: true}" />
+            <f:if condition="{employer.name}"><p class="text-sm leading-6 text-muted-foreground">{employer.name}</p></f:if>
+        </div>
+        <dl class="grid gap-x-4 gap-y-3 border-t border-border pt-4 sm:grid-cols-2">
             <f:render partial="Posting/Fact" arguments="{icon: 'map-pin', label: 'job.location', value: places, compact: true}" />
             <f:render partial="Posting/Fact" arguments="{icon: 'clock', label: 'job.employmentType', value: types, compact: true}" />
             <f:render partial="Posting/Fact" arguments="{icon: 'briefcase', label: 'job.careerLevel', value: posting.careerLevel, compact: true}" />
             <f:render partial="Posting/Fact" arguments="{icon: 'tag', label: 'job.salary', value: salary, compact: true}" />
         </dl>
-        <d:molecule.actionGroup class="mt-auto text-sm">
-            <d:atom.link href="{detailUrl}" variant="action" class="min-h-6">
-                <span><f:translate domain="desiderio.jobs" key="job.view" /></span>
-                <span class="sr-only">{posting.title}</span>
-                <span data-icon="inline-end" aria-hidden="true"><d:atom.icon name="arrow-right" size="xs" /></span>
-            </d:atom.link>
-        </d:molecule.actionGroup>
     </div></d:molecule.cardContent>
 </d:molecule.card>
 

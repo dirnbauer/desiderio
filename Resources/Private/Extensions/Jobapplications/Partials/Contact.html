@@ -9,7 +9,7 @@
 
 <div class="flex items-start gap-3">
     <f:if condition="{showPhoto} && {contact.photo}">
-        <d:atom.image image="{contact.photo}" alt="" width="112c" height="112c" class="size-14 shrink-0 rounded-full object-cover" />
+        <d:atom.image image="{contact.photo}" alt="" width="112c" height="112c" class="size-14 shrink-0 !rounded-full object-cover" />
     </f:if>
     <div class="min-w-0 text-sm">
         <div class="font-medium text-foreground">{contact.firstName} {contact.lastName}</div>

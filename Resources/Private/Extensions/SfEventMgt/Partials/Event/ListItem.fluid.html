@@ -13,11 +13,11 @@
 </f:switch>
 <f:variable name="detailUrl" value="{f:uri.action(action: 'detail', controller: 'Event', extensionName: 'SfEventMgt', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" />
 
-<d:molecule.card tag="li" class="h-full min-w-0 transition-colors hover:border-primary/40">
+<d:molecule.card tag="li" class="d-card-link h-full min-w-0">
     <f:if condition="{event.firstListViewImage}">
         <d:atom.image image="{event.firstListViewImage}" alt="" width="900" class="aspect-[16/9] w-full object-cover" />
     </f:if>
-    <d:molecule.cardContent class="flex h-full flex-col gap-4">
+    <d:molecule.cardContent class="h-full"><div class="flex h-full flex-col gap-4">
         <div class="flex flex-wrap items-center gap-1.5">
             <f:render partial="Event/Status" arguments="{event: event, settings: settings}" />
             <f:if condition="{event.topEvent}">
@@ -33,7 +33,7 @@
             </d:atom.typography>
             <p class="line-clamp-3 text-sm leading-6 text-muted-foreground">{event.teaser}</p>
         </div>
-        <ul role="list" class="mt-auto flex flex-col gap-1.5 text-sm">
+        <ul role="list" class="mt-auto flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
             <li class="flex items-start gap-2">
                 <span class="mt-0.5 text-muted-foreground" aria-hidden="true"><d:atom.icon name="calendar" size="sm" /></span>
                 <time datetime="{event.startdate -> f:format.date(format: 'Y-m-d')}"><f:render partial="Event/DateRange" arguments="{event: event}" /></time>
@@ -49,6 +49,6 @@
                 <span><f:render partial="Event/Price" arguments="{event: event}" /></span>
             </li>
         </ul>
-    </d:molecule.cardContent>
+    </div></d:molecule.cardContent>
 </d:molecule.card>
 </html>

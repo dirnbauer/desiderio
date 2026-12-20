@@ -10,7 +10,7 @@
     <f:flashMessages />
     <f:if condition="{postings -> f:count()} || {isFiltering}">
         <f:then>
-            <d:layout.stack gap="lg">
+            <d:layout.stack gap="xl">
                 <f:render partial="Posting/Filter" arguments="{filterOptions: filterOptions, constraint: constraint}" />
                 <section aria-labelledby="job-list-heading" class="flex flex-col gap-6">
                     <header class="flex flex-col gap-1">

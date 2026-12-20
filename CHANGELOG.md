@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.5] — 2026-12-20
+
+### Changed
+
+- Address search results show the industry and services as badges that wrap
+  on narrow screens. The cards omit the URL and the repeated industry label.
+
 ## [4.45.4] — 2026-12-20
 
 ### Fixed

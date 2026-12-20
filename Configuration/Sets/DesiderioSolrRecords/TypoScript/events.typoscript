@@ -22,10 +22,25 @@ plugin.tx_solr.index.queue.events {
       30.field = program
     }
 
-    keywords = SOLR_RELATION
+    # The words a visitor may type: categories, venue, city and country.
+    keywords = USER
     keywords {
-      localField = category
-      multiValue = 1
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = SOLR_RELATION
+      10 {
+        localField = category
+        multiValue = 1
+      }
+      20 = SOLR_RELATION
+      20.localField = location
+      30 = SOLR_RELATION
+      30.localField = location
+      30.foreignLabelField = city
+      40 = USER
+      40.userFunc = Webconsulting\Desiderio\Solr\IndexField->countryNames
+      40.10 = SOLR_RELATION
+      40.10.localField = location
+      40.10.foreignLabelField = country
     }
 
     # The branches of the category tree, each with a facet of its own. `parent`

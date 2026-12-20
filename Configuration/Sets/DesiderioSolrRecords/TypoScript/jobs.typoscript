@@ -28,20 +28,30 @@ plugin.tx_solr.index.queue.jobs {
       50.field = company_description
     }
 
-    keywords = SOLR_MULTIVALUE
+    # The words a visitor may type: department, level, employer, city and country.
+    keywords = USER
     keywords {
-      stdWrap.cObject = COA
-      stdWrap.cObject {
-        10 = TEXT
-        10.field = division
-        10.noTrimWrap = ||,|
-        20 = TEXT
-        20.field = career_level
-        20.noTrimWrap = ||,|
-        30 = TEXT
-        30.field = tx_desiderio_employer
+      userFunc = Webconsulting\Desiderio\Solr\IndexField->facts
+      10 = TEXT
+      10.field = division
+      20 = TEXT
+      20.field = career_level
+      30 = TEXT
+      30.field = tx_desiderio_employer
+      40 = SOLR_RELATION
+      40 {
+        localField = locations
+        foreignLabelField = address_city
+        multiValue = 1
       }
-      separator = ,
+      50 = USER
+      50.userFunc = Webconsulting\Desiderio\Solr\IndexField->countryNames
+      50.10 = SOLR_RELATION
+      50.10 {
+        localField = locations
+        foreignLabelField = address_country
+        multiValue = 1
+      }
     }
     category_stringM = SOLR_RELATION
     category_stringM {

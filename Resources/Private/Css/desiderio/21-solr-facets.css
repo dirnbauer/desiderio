@@ -32,16 +32,9 @@
     list-style: none;
 }
 
-.d-facet-group__options .tx-solr-facet-hidden {
-    display: none;
-}
-
-/* Without JavaScript nothing can open the rest of a long list: show it all. */
+/* EXT:solr collapses options with inline display:none and expands them by
+   clearing it. The marker class stays on the rows in both states. */
 @media (scripting: none) {
-    .d-facet-group__options .tx-solr-facet-hidden {
-        display: block;
-    }
-
     .d-facet-group__options .tx-solr-facet-show-all {
         display: none;
     }

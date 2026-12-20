@@ -303,22 +303,49 @@
         column-gap: 2rem;
     }
 
-    /* Beside the results the filters are a plain column. The negative margin
-       takes back the padding of the option rows, so the boxes stand on the
-       left edge of the page text. */
+    /* Leave room for focus rings inside the scrollport and keep checkboxes
+       aligned with the page text (the rows add another 0.5rem). */
     .d-solr-create__sidebar {
+        --filter-top: calc(var(--d-header-height, 4rem) + 1rem);
         position: sticky;
-        top: 5rem;
-        margin-inline-start: -0.5rem;
-        padding: 0 0.25rem 0.25rem 0;
+        top: var(--filter-top);
+        margin-inline-start: -0.75rem;
+        padding: 0.25rem;
         background: transparent;
         border: 0;
         border-radius: 0;
         scrollbar-width: thin;
-        scrollbar-color: var(--border) transparent;
+        scrollbar-color: var(--muted-foreground) var(--border);
         /* More filters than fit the window scroll inside the sidebar. */
-        max-height: calc(100vh - 6rem);
+        max-height: calc(100dvh - var(--filter-top) - 1rem);
         overflow-y: auto;
+    }
+
+    /* An explicit width keeps the track visible on overlay-scrollbar systems.
+       Non-auto standard properties would override these pseudo-elements. */
+    @supports selector(::-webkit-scrollbar) {
+        .d-solr-create__sidebar {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+        }
+
+        .d-solr-create__sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .d-solr-create__sidebar::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 999px;
+        }
+
+        .d-solr-create__sidebar::-webkit-scrollbar-thumb {
+            background: var(--muted-foreground);
+            border-radius: 999px;
+        }
+
+        .d-solr-create__sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--foreground);
+        }
     }
 
     /* Beside the results the filters need no button. A browser without

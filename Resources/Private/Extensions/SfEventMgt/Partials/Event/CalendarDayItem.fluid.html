@@ -5,19 +5,20 @@
 >
 <f:argument name="day" type="array" />
 <f:argument name="settings" type="array" />
-<td class="h-24 border-b border-border p-2 align-top {f:if(condition: day.isCurrentMonth, else: 'bg-muted/40')}">
-    <f:if condition="{day.isCurrentDay}">
-        <f:then><d:atom.badge attributes="{aria-current: 'date'}">{day.day}</d:atom.badge></f:then>
-        <f:else><span class="text-xs text-muted-foreground">{day.day}</span></f:else>
-    </f:if>
+<td class="{f:if(condition: day.isCurrentMonth, else: 'd-event-calendar__outside')}">
+    <f:variable name="dayLabel" value="{f:translate(domain: 'desiderio.events', key: 'date.day', arguments: {start: day.timestamp})}" />
+    <f:variable name="current" value="{f:if(condition: day.isCurrentDay, then: 'date', else: 'false')}" />
     <f:if condition="{day.events}">
-        <ul role="list" class="mt-1 flex flex-col gap-1">
-            <f:for each="{day.events}" as="event">
-                <li>
-                    <d:atom.link variant="title" href="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event})}" class="block bg-secondary px-2 py-1 text-xs leading-snug font-medium break-words">{event.title}</d:atom.link>
-                </li>
-            </f:for>
-        </ul>
+        <f:then>
+            <f:variable name="target" value="#event-calendar-agenda" />
+            <f:variable name="description" value="{f:translate(domain: 'desiderio.events', key: 'list.count', arguments: {count: '{day.events -> f:count()}'})}" />
+            <f:if condition="{day.events -> f:count()} == 1">
+                <f:variable name="target" value="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: day.events.0})}" />
+                <f:variable name="description" value="{day.events.0.title}" />
+            </f:if>
+            <d:atom.link variant="unstyled" href="{target}" title="{description}" attributes="{aria-current: current, aria-label: '{dayLabel} – {description}'}">{day.day}</d:atom.link>
+        </f:then>
+        <f:else><time datetime="{day.timestamp -> f:format.date(format: 'Y-m-d')}" aria-current="{current}">{day.day}</time></f:else>
     </f:if>
 </td>
 </html>

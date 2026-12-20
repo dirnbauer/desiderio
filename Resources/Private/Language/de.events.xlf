@@ -187,10 +187,16 @@
         <target>Monat wählen</target>
       </segment>
     </unit>
+    <unit id="calendar.today">
+      <segment state="final">
+        <source>Today</source>
+        <target>Heute</target>
+      </segment>
+    </unit>
     <unit id="calendar.empty">
       <segment state="final">
-        <source>There is no event in this month.</source>
-        <target>In diesem Monat gibt es keine Veranstaltung.</target>
+        <source>No events this month</source>
+        <target>Keine Veranstaltungen in diesem Monat</target>
       </segment>
     </unit>
     <unit id="calendar.week">

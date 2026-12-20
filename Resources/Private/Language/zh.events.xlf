@@ -187,10 +187,16 @@
         <target>选择月份</target>
       </segment>
     </unit>
+    <unit id="calendar.today">
+      <segment state="final">
+        <source>Today</source>
+        <target>今天</target>
+      </segment>
+    </unit>
     <unit id="calendar.empty">
       <segment state="final">
-        <source>There is no event in this month.</source>
-        <target>本月没有活动。</target>
+        <source>No events this month</source>
+        <target>本月暂无活动</target>
       </segment>
     </unit>
     <unit id="calendar.week">

@@ -156,9 +156,14 @@
         <source>Choose a month</source>
       </segment>
     </unit>
+    <unit id="calendar.today">
+      <segment>
+        <source>Today</source>
+      </segment>
+    </unit>
     <unit id="calendar.empty">
       <segment>
-        <source>There is no event in this month.</source>
+        <source>No events this month</source>
       </segment>
     </unit>
     <unit id="calendar.week">

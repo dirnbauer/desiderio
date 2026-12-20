@@ -187,10 +187,16 @@
         <target>Hónap kiválasztása</target>
       </segment>
     </unit>
+    <unit id="calendar.today">
+      <segment state="final">
+        <source>Today</source>
+        <target>Ma</target>
+      </segment>
+    </unit>
     <unit id="calendar.empty">
       <segment state="final">
-        <source>There is no event in this month.</source>
-        <target>Ebben a hónapban nincs rendezvény.</target>
+        <source>No events this month</source>
+        <target>Ebben a hónapban nincs rendezvény</target>
       </segment>
     </unit>
     <unit id="calendar.week">

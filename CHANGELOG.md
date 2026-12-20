@@ -6,6 +6,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.6] — 2026-12-20
+
+### Changed
+
+- The event calendar pairs a compact month grid with an agenda. Every day
+  of a conference links to it, and its complete date range appears once.
+  A Today button returns to the current month.
+
+### Fixed
+
+- Calendar navigation keeps its link relationships on shadcn buttons.
+- The content audit recognizes container breakpoints. The map uses the shared
+  spacing scale. Component fixtures cover facts, filter rows and page links.
+
 ## [4.45.5] — 2026-12-20
 
 ### Changed

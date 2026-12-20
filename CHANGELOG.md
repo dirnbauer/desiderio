@@ -6,6 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.3] — 2026-12-20
+
+### Fixed
+
+- Address autocomplete suggests cities and companies. Reindex the addresses
+  queue to populate the Solr subtitle field.
+- Map panels follow the active colour scheme and stack in narrow columns.
+- File counts and form navigation use the language of the page.
+
 ## [4.45.2] — 2026-12-20
 
 ### Fixed

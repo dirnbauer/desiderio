@@ -2,6 +2,7 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -41,15 +42,10 @@
             </d:molecule.cardHeader>
             <d:molecule.cardContent class="text-sm"><div class="flex flex-col gap-4">
                 <f:if condition="{address.address} || {address.city}">
-                    <address class="not-italic leading-6">
-                        <f:if condition="{address.address}">{address.address -> f:format.nl2br()}<br/></f:if>
-                        <f:if condition="{address.building} || {address.room}">{address.building}<f:if condition="{address.building} && {address.room}">, </f:if>{address.room}<br/></f:if>
-                        {address.zip} {address.city}<br/>
-                        <f:if condition="{address.region} && {address.region} != {address.city}">{address.region}<br/></f:if>
-                        {profile.country}
-                    </address>
+                    <address class="not-italic leading-6"><f:render section="postalAddress" arguments="{address: address, profile: profile}"/></address>
                 </f:if>
-                <f:if condition="{profile.mapUrl}">
+                <f:comment>Without coordinates there is no map box below, so the card keeps a link to the map.</f:comment>
+                <f:if condition="{profile.mapUrl} && !{profile.mapEmbedUrl}">
                     <d:atom.link href="{profile.mapUrl}" external="{true}" class="min-h-6 w-fit font-medium"><f:translate key="map" domain="desiderio.addresses"/></d:atom.link>
                 </f:if>
                 <dl class="grid gap-2">
@@ -106,6 +102,10 @@
         </f:if>
     </div>
 
+    <f:if condition="{profile.mapEmbedUrl}">
+        <f:render section="map" arguments="{address: address, profile: profile, tag: sectionTag, place: '{f:if(condition: organization, then: organization, else: displayName)}'}"/>
+    </f:if>
+
     <f:if condition="{profile.services}">
         <section class="flex flex-col gap-3">
             <d:atom.typography tag="{sectionTag}" variant="h3"><f:translate key="field.services" domain="desiderio.addresses"/></d:atom.typography>
@@ -144,6 +144,52 @@
     <div class="flex items-center gap-2">
         <d:atom.icon name="{icon}" size="sm"/>
         <d:atom.typography tag="{tag}" variant="unstyled" class="{class -> f:format.trim()}"><f:translate key="{key}" domain="desiderio.addresses"/></d:atom.typography>
+    </div>
+</f:section>
+
+<f:section name="postalAddress">
+    <f:if condition="{address.address}">{address.address -> f:format.nl2br()}<br/></f:if>
+    <f:if condition="{address.building} || {address.room}">{address.building}<f:if condition="{address.building} && {address.room}">, </f:if>{address.room}<br/></f:if>
+    {address.zip} {address.city}<br/>
+    <f:if condition="{address.region} && {address.region} != {address.city}">{address.region}<br/></f:if>
+    {profile.country}
+</f:section>
+
+<f:section name="map">
+    <f:comment>
+        The split layout of the Map Embed element (desiderio/map-embed), with
+        its classes and its stylesheet: the place on a panel in the primary
+        colour beside an OpenStreetMap of the record's coordinates. The
+        identifier is the element's own, so a page with both loads it once.
+    </f:comment>
+    <f:asset.css identifier="d-map-embed" href="{cb:assetPath(name: 'desiderio/map-embed')}/frontend.css"/>
+    <f:variable name="locationLabel"><f:translate key="location" domain="desiderio.addresses"/></f:variable>
+    <div class="map-embed map-embed--split desiderio-address__map">
+        <d:molecule.card tag="section" class="map-embed__card" attributes="{style: '--map-embed-height: 22rem'}">
+            <div class="map-embed__panel">
+                <div class="map-embed__place">
+                    <d:atom.typography tag="p" variant="small" class="map-embed__eyebrow">{locationLabel}</d:atom.typography>
+                    <d:atom.typography tag="{tag}" variant="h2" class="map-embed__title">{place}</d:atom.typography>
+                    <f:if condition="{address.address} || {address.city}">
+                        <address class="map-embed__address"><f:render section="postalAddress" arguments="{address: address, profile: profile}"/></address>
+                    </f:if>
+                </div>
+                <div class="map-embed__foot">
+                    <p class="map-embed__coordinates">
+                        <span class="sr-only"><f:translate key="LLL:EXT:desiderio/ContentBlocks/ContentElements/map-embed/language/labels.xlf:coordinates" default="Coordinates"/>: </span>{profile.mapCoordinates}
+                    </p>
+                    <d:atom.button href="{profile.mapUrl}" target="_blank" variant="secondary" size="lg" class="map-embed__open">
+                        <f:translate key="map" domain="desiderio.addresses"/>
+                        <d:atom.icon name="arrow-right" size="sm"/>
+                        <span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.newTab" default="(opens in a new tab)"/></span>
+                    </d:atom.button>
+                </div>
+            </div>
+            <div class="map-embed__map">
+                <iframe src="{profile.mapEmbedUrl}" class="map-embed__iframe" title="{locationLabel}: {place}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <span class="map-embed__tint" aria-hidden="true"></span>
+            </div>
+        </d:molecule.card>
     </div>
 </f:section>
 

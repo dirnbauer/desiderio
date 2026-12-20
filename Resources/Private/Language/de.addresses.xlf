@@ -157,6 +157,12 @@
         <target>Auf OpenStreetMap ansehen</target>
       </segment>
     </unit>
+    <unit id="location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Standort</target>
+      </segment>
+    </unit>
     <unit id="byAppointment">
       <segment state="final">
         <source>By appointment</source>

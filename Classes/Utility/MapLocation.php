@@ -96,6 +96,33 @@ final class MapLocation
     }
 
     /**
+     * The embed URL of OpenStreetMap for the location, the one its share
+     * dialog writes: a box around the point and, when the point is exact, a
+     * marker. The box is about three tiles wide at the location's zoom and
+     * half as high, so the map shows the streets around the place.
+     *
+     * @param array{lat: float, lng: float, zoom: int, exact: bool} $location
+     */
+    public static function openStreetMapEmbedUrl(array $location): string
+    {
+        $halfWidth = 360 / (2 ** $location['zoom']) * 1.5;
+        // A degree of longitude is shorter away from the equator.
+        $halfHeight = $halfWidth * max(0.1, cos(deg2rad($location['lat']))) / 2;
+        $bbox = sprintf(
+            '%.5f,%.5f,%.5f,%.5f',
+            max(-180.0, $location['lng'] - $halfWidth),
+            max(-90.0, $location['lat'] - $halfHeight),
+            min(180.0, $location['lng'] + $halfWidth),
+            min(90.0, $location['lat'] + $halfHeight),
+        );
+        $url = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlencode($bbox) . '&layer=mapnik';
+        if ($location['exact']) {
+            $url .= '&marker=' . rawurlencode(sprintf('%.5f,%.5f', $location['lat'], $location['lng']));
+        }
+        return $url;
+    }
+
+    /**
      * @return array{0: float, 1: float}|null latitude, longitude
      */
     private static function pair(string $value): ?array

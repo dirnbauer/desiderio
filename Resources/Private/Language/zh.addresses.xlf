@@ -157,6 +157,12 @@
         <target>在 OpenStreetMap 上查看</target>
       </segment>
     </unit>
+    <unit id="location">
+      <segment state="final">
+        <source>Location</source>
+        <target>位置</target>
+      </segment>
+    </unit>
     <unit id="byAppointment">
       <segment state="final">
         <source>By appointment</source>

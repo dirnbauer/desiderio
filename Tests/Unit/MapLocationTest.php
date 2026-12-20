@@ -98,4 +98,26 @@ final class MapLocationTest extends TestCase
             MapLocation::openStreetMapUrl(['lat' => 52.53, 'lng' => 13.39, 'zoom' => 14, 'exact' => false]),
         );
     }
+
+    #[Test]
+    public function embedsOpenStreetMapAroundThePointWithAMarkerOnlyForAnExactPoint(): void
+    {
+        $exact = MapLocation::openStreetMapEmbedUrl(['lat' => 47.8095, 'lng' => 13.055, 'zoom' => 16, 'exact' => true]);
+        self::assertStringStartsWith('https://www.openstreetmap.org/export/embed.html?bbox=', $exact);
+        self::assertStringContainsString('&marker=47.80950%2C13.05500', $exact);
+
+        // The element's own reader finds the point again.
+        $location = MapLocation::fromUrl($exact);
+        self::assertNotNull($location);
+        self::assertTrue($location['exact']);
+        self::assertEqualsWithDelta(47.8095, $location['lat'], 0.00001);
+        self::assertEqualsWithDelta(13.055, $location['lng'], 0.00001);
+
+        $approximate = MapLocation::openStreetMapEmbedUrl(['lat' => 47.8095, 'lng' => 13.055, 'zoom' => 16, 'exact' => false]);
+        self::assertStringNotContainsString('marker=', $approximate);
+        $centre = MapLocation::fromUrl($approximate);
+        self::assertNotNull($centre);
+        self::assertEqualsWithDelta(47.8095, $centre['lat'], 0.00001);
+        self::assertEqualsWithDelta(13.055, $centre['lng'], 0.00001);
+    }
 }

@@ -2350,6 +2350,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // collapse a grid to how many columns is each element's own business
   // (base classes, modifiers, their own breakpoints), so this reads the
   // column count the browser actually laid out instead of keeping a list.
+  // Only below a centred heading: beside a heading at the left edge, or
+  // without one (the lists of extensions), the row reads from the start.
   // It only marks the grid (data-d-lone) and hands over one track's width;
   // 22-modern-base.css centres the card. Without JavaScript the card simply
   // stays where the grid put it.
@@ -2360,6 +2362,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Option lists in a form (radio and checkbox groups) keep their reading
   // order: a centred last option reads like a control of its own.
   const loneGrids = [...document.querySelectorAll(loneGridSelector)].filter(grid => !grid.closest(loneGridSkip) && !grid.closest('form'));
+
+  const hasCentredHeading = grid => {
+    const heading = [...(grid.closest('section, .desiderio-section')?.querySelectorAll('h1, h2, h3') ?? [])]
+      .find(candidate => !grid.contains(candidate));
+    return heading !== undefined && getComputedStyle(heading).textAlign === 'center';
+  };
 
   const balanceGrid = grid => {
     const style = getComputedStyle(grid);
@@ -2378,7 +2386,8 @@ document.addEventListener('DOMContentLoaded', () => {
       && items.length > columns
       && items.length % columns === 1
       && items.every(item => item.tagName === items[0].tagName && item.classList[0] === items[0].classList[0])
-      && !placed;
+      && !placed
+      && hasCentredHeading(grid);
     if (lone) {
       grid.style.setProperty('--d-lone-width', `${items[0].getBoundingClientRect().width}px`);
       grid.dataset.dLone = '';

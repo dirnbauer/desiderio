@@ -4,6 +4,47 @@ All notable changes to **webconsulting/desiderio** are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Events: the search suggests events while a visitor types, when the set
+  `webconsulting/desiderio-solr-records` is active. It also pages its results:
+  `desiderio.events.searchItemsPerPage`, 9 by default, 0 for all on one page.
+- `d:molecule.pagination` takes `linkArguments`, further plugin arguments for
+  every page link.
+- Addresses: visitors choose how many entries a page of the directory shows
+  (`desiderio.addresses.pageSizes`, 20, 50, 100 or 500). `di:pageSize` brings
+  the same menu to any other Extbase list.
+
+### Changed
+
+- Addresses: the directory shows 20 entries per page instead of 12
+  (`desiderio.addresses.itemsPerPage`).
+- Jobs: the cards name each fact, and the page of a job follows the page of an
+  event: facts, buttons and contact in a box beside the text, above it on a
+  phone.
+- Cards of events, jobs and addresses share one layout.
+- A lone last card in a grid moves to the middle only below a centred heading.
+  Otherwise it stays at the start of the row.
+- The pager of all lists shows the first, the last and the pages around the
+  current one instead of every number. On a phone it stays on one line.
+- Cards of events, jobs and addresses open their page with a click anywhere.
+  Hover and keyboard focus mark the whole card.
+- The search of the events plugin also looks in description, programme, venue
+  and city, not only in title and teaser.
+- Suggestions find events by venue, city and country. Reindex the events after
+  the update.
+
+### Fixed
+
+- Bulleted lists: bullet and text have the same position in every browser, and
+  all lines of an item start at the same edge.
+- Search suggestions: Escape closes the list and keeps the typed words.
+- Photos of speakers and contacts are round, like the placeholder without one.
+- The organiser links of an event are large enough to tap.
+- Facts of a job form a valid description list for screen readers.
+
 ## [4.45.0] — 2026-12-20
 
 ### Added

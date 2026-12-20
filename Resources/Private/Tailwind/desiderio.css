@@ -254,11 +254,16 @@
   }
 
   .prose :where(ul, ol):not(:where([class], .desiderio-section *, .not-prose, .not-prose *)) {
-    padding-inline-start: 1.5em;
-    list-style: disc;
+    padding-inline-start: 0.88em;
+    list-style: "\2022\2002" outside;
+  }
+
+  .prose :where(ul > li):not(:where([class], .desiderio-section *, .not-prose, .not-prose *))::marker {
+    font-family: Arial, Helvetica, sans-serif;
   }
 
   .prose :where(ol):not(:where([class], .desiderio-section *, .not-prose, .not-prose *)) {
+    padding-inline-start: 1.5em;
     list-style-type: decimal;
   }
 

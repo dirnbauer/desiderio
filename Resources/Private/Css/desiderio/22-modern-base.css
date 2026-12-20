@@ -931,7 +931,9 @@ body {
    count and marks a grid whose last row holds one card with data-d-lone,
    handing over one track's width. The card then spans the row and centres
    at exactly that width: in the middle column of three, between the two
-   columns of a tablet. Without JavaScript it stays where the grid put it. */
+   columns of a tablet. Only below a centred heading; beside a heading at the
+   left edge, and in the lists of extensions, it stays at the start of the
+   row. Without JavaScript it stays where the grid put it, too. */
 .desiderio-section > .desiderio-container {
     container-name: d-section;
 }

@@ -115,8 +115,14 @@ The address page has schema.org data: `Person` for a record with a first or
 last name, `LocalBusiness` for one with opening hours, otherwise
 `Organization`.
 
-The display mode "map" of the plugin shows the list. The map of EXT:tt_address
-loads its tiles from another server; these templates link to a map instead.
+The plugin's map display mode shows the list. On the detail page, entries
+with coordinates use the split Map Embed layout. Its OpenStreetMap frame can
+be replaced by the host site. Entries without coordinates keep the external
+link when an address is available.
+
+Reindex the ``addresses`` queue after adding city and company to the indexed
+``subTitle``. Solr copies this field into ``spell`` for autocomplete. The result
+snippet continues to use the description.
 
 Events, glossary and jobs
 =========================

@@ -221,8 +221,8 @@
 <f:section name="map">
     <f:comment>
         The split layout of the Map Embed element (desiderio/map-embed), with
-        its classes and its stylesheet: the place on a panel in the primary
-        colour beside an OpenStreetMap of the record's coordinates. The
+        its classes and its stylesheet: the place on a tinted panel
+        beside an OpenStreetMap of the record's coordinates. The
         identifier is the element's own, so a page with both loads it once.
     </f:comment>
     <f:asset.css identifier="d-map-embed" href="{cb:assetPath(name: 'desiderio/map-embed')}/frontend.css"/>
@@ -241,7 +241,7 @@
                     <p class="map-embed__coordinates">
                         <span class="sr-only"><f:translate key="LLL:EXT:desiderio/ContentBlocks/ContentElements/map-embed/language/labels.xlf:coordinates" default="Coordinates"/>: </span>{profile.mapCoordinates}
                     </p>
-                    <d:atom.button href="{profile.mapUrl}" target="_blank" variant="secondary" size="lg" class="map-embed__open">
+                    <d:atom.button href="{profile.mapUrl}" target="_blank" size="lg" class="map-embed__open">
                         <f:translate key="map" domain="desiderio.addresses"/>
                         <d:atom.icon name="arrow-right" size="sm"/>
                         <span class="sr-only"> <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:social.newTab" default="(opens in a new tab)"/></span>

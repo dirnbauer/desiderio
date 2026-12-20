@@ -1145,7 +1145,9 @@ document.addEventListener('DOMContentLoaded', () => {
       window.clearTimeout(this.timer);
 
       const query = this.input.value.trim();
-      if (query.length < this.minChars) {
+      // The CJK analyzer indexes pairs of characters, including city names.
+      const minimum = /^\p{Script=Han}+$/u.test(query) ? Math.min(2, this.minChars) : this.minChars;
+      if (query.length < minimum) {
         this.close();
         return;
       }
@@ -1190,7 +1192,19 @@ document.addEventListener('DOMContentLoaded', () => {
       this.items = [];
       this.activeIndex = -1;
 
-      const suggestions = Object.entries(this.documentsOnly ? {} : data?.suggestions || {})
+      // Solr's spell field has only bigrams for Chinese. Complete those
+      // prefixes from the city facet of this search, including collapsed rows.
+      const terms = new Map(Object.entries(this.documentsOnly ? {} : data?.suggestions || {}));
+      if (!this.documentsOnly && /^\p{Script=Han}+$/u.test(query)) {
+        const cities = this.form.closest('.d-solr-create')?.querySelectorAll('[data-facet-name="city"] [data-facet-item-value]');
+        for (const city of cities || []) {
+          const name = city.dataset.facetItemValue;
+          if (!name.startsWith(query)) continue;
+          if (name !== query) terms.delete(query);
+          terms.set(name, city.querySelector('.d-facet-option__count')?.textContent.trim());
+        }
+      }
+      const suggestions = [...terms]
         .slice(0, this.maxSuggestions)
         .map(([label, count]) => ({
           type: 'term',

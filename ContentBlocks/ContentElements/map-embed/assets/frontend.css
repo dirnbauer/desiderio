@@ -31,9 +31,11 @@
 /*  the map                                                            */
 /* ------------------------------------------------------------------ */
 
-/* Only theme tokens: the panel is --primary with --primary-foreground text,
-   a pair every preset solves for contrast, so no text on it is lightened or
-   mixed. The button is the secondary variant, its own solved pair. */
+/* Use the available column width, including beside an address sidebar. */
+.map-embed--split {
+    container: location / inline-size;
+}
+
 .map-embed__card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -41,9 +43,9 @@
     padding: 0;
 }
 
-@media (min-width: 768px) {
+@container location (min-width: 40rem) {
     .map-embed__card {
-        grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.2fr);
+        grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
     }
 }
 
@@ -54,16 +56,12 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: var(--d-spacing-2xl, 3rem);
-    padding: var(--d-spacing-xl, 2rem);
-    background: var(--primary);
-    color: var(--primary-foreground);
-}
-
-@media (min-width: 768px) {
-    .map-embed__panel {
-        padding: var(--d-spacing-2xl, 3rem) var(--d-spacing-xl, 2rem);
-    }
+    min-width: 0;
+    overflow-wrap: anywhere;
+    gap: clamp(1.25rem, 4cqi, 2rem);
+    padding: clamp(1.25rem, 3.75cqi, 2.25rem);
+    background: linear-gradient(145deg, var(--card), color-mix(in oklab, var(--primary) 9%, var(--card)));
+    color: var(--card-foreground);
 }
 
 /* Contour lines: rings around the lower corner, the way a topographic map
@@ -73,7 +71,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: repeating-radial-gradient(circle at 112% 108%, transparent 0 21px, color-mix(in oklch, var(--primary-foreground) 14%, transparent) 21px 22px);
+    background: repeating-radial-gradient(circle at 112% 108%, transparent 0 21px, color-mix(in oklab, var(--primary) 12%, transparent) 21px 22px);
     -webkit-mask-image: radial-gradient(110% 85% at 100% 100%, black 5%, transparent 72%);
     mask-image: radial-gradient(110% 85% at 100% 100%, black 5%, transparent 72%);
     pointer-events: none;
@@ -81,48 +79,55 @@
 
 .map-embed__place {
     display: grid;
-    gap: var(--d-spacing-md, 1rem);
+    gap: .875rem;
 }
 
 .map-embed .map-embed__panel p.map-embed__eyebrow {
     margin: 0;
-    color: var(--primary-foreground);
+    color: var(--card-foreground);
 }
 
 .map-embed .map-embed__panel p.map-embed__eyebrow::before {
-    background: var(--primary-foreground);
+    background: var(--card-foreground);
 }
 
 .map-embed .map-embed__panel .map-embed__title {
     margin: 0;
-    color: var(--primary-foreground);
-    font-size: var(--d-text-4xl, 2.25rem);
+    color: var(--card-foreground);
+    font-size: clamp(1.5rem, 3.8cqi, 2rem);
     line-height: var(--d-leading-tight, 1.1);
     letter-spacing: var(--d-tracking-display, -0.03em);
     text-wrap: balance;
 }
 
 .map-embed .map-embed__panel .map-embed__address {
-    color: var(--primary-foreground);
-    font-size: var(--d-text-lg, 1.125rem);
+    color: var(--card-foreground);
+    font-size: 1rem;
     line-height: var(--d-leading-relaxed, 1.65);
 }
 
 .map-embed__foot {
     display: grid;
     justify-items: start;
-    gap: var(--d-spacing-md, 1rem);
+    gap: .875rem;
 }
 
 .map-embed .map-embed__panel .map-embed__coordinates {
     margin: 0;
-    color: var(--primary-foreground);
+    color: color-mix(in oklab, var(--card-foreground) 75%, var(--card));
     font-family: var(--font-mono, var(--d-font-mono));
     font-size: var(--d-text-sm, 0.875rem);
     letter-spacing: var(--d-tracking-wide, 0.05em);
     font-variant-numeric: tabular-nums;
 }
 
+.map-embed .map-embed__open {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: .625rem;
+}
 .map-embed__open svg {
     transition: translate var(--d-motion-fast) var(--d-ease);
 }
@@ -139,10 +144,11 @@
 
 .map-embed__map {
     position: relative;
-    min-height: 20rem;
+    min-width: 0;
+    min-height: clamp(17rem, 66cqi, 23rem);
 }
 
-@media (min-width: 768px) {
+@container location (min-width: 40rem) {
     .map-embed__map {
         min-height: min(var(--map-embed-height, 26rem), 70vh);
     }

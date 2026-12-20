@@ -8,6 +8,16 @@ plugin.tx_solr.index.queue.addresses {
 
   fields {
     title = name
+    # Solr copies subTitle into the spell field used for autocomplete.
+    # Keep the description intact for the result snippet.
+    subTitle = COA
+    subTitle {
+      10 = TEXT
+      10.field = company
+      10.noTrimWrap = || |
+      20 = TEXT
+      20.field = city
+    }
 
     # The text of the result. E-mail addresses and telephone numbers are on the
     # detail page only.

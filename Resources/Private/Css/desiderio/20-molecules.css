@@ -222,18 +222,3 @@ iframe[data-d-frame-focus] {
 .d-card-link [data-slot="link"][data-variant="title"]:focus-visible {
     box-shadow: none;
 }
-
-/* The address detail shares its width with the contact panel. */
-@media (min-width: 768px) {
-    [data-slot="record-detail"] .desiderio-address__map .map-embed__card {
-        grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.65fr);
-    }
-}
-
-[data-slot="record-detail"] .desiderio-address__map .map-embed__open {
-    max-width: 100%;
-    height: auto;
-    min-height: 2.5rem;
-    padding-block: 0.5rem;
-    white-space: normal;
-}

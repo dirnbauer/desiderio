@@ -279,10 +279,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // Editor previews must leave the visitor's saved colour preference intact.
+  document.addEventListener('desiderio:preview-scheme', event => {
+    applyTheme(event.detail || storedTheme() || siteTheme());
+  });
   applyTheme(storedTheme() || siteTheme());
 
   media.addEventListener?.('change', () => {
-    if ((storedTheme() || siteTheme()) === 'system') {
+    if (html.dataset.theme === 'system') {
       applyTheme('system');
     }
   });
@@ -292,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const next = html.classList.contains('dark') ? 'light' : 'dark';
       store.set('d-theme', next);
       applyTheme(next);
+      document.dispatchEvent(new CustomEvent('desiderio:scheme', { detail: next }));
     });
   });
 
@@ -300,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const next = btn.dataset.dThemeOption || 'system';
       store.set('d-theme', next);
       applyTheme(next);
+      document.dispatchEvent(new CustomEvent('desiderio:scheme', { detail: next }));
       const root = btn.closest('[data-d-theme-switch]');
       if (root && root.tagName.toLowerCase() === 'details') {
         root.open = false;
@@ -340,13 +346,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reset) reset.disabled = !changed;
     };
 
+    document.addEventListener('desiderio:preview-menu', sync);
+    const changed = () => {
+      sync();
+      document.dispatchEvent(new Event('desiderio:menu'));
+    };
     controls.forEach(control => {
       control.addEventListener('change', () => {
         // Only a value the control offers reaches the attribute.
         if ([...control.options].some(option => option.value === control.value)) {
           body.dataset[control.dataset.dMenuLabControl] = control.value;
         }
-        sync();
+        changed();
       });
     });
 
@@ -354,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // The button disables itself; the first control takes the focus it held.
       controls[0]?.focus({ preventScroll: true });
       Object.assign(body.dataset, site);
-      sync();
+      changed();
     });
 
     lab.querySelector('[data-d-menu-lab-controls]')?.removeAttribute('hidden');

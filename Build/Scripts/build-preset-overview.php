@@ -749,7 +749,7 @@ $text = [
     'labBoldText' => label('menuLab.term.bold.text', 'The highlighted item takes the primary colour instead of the accent tint.'),
     'labNote' => label(
         'menuLab.note',
-        'Set them for a site with <code>desiderio.shadcn.menuColor</code> and <code>desiderio.shadcn.menuAccent</code> in the site settings. Both default to <code>preset</code>: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.'
+        'Set them for a site with <code>desiderio.shadcn.menuColor</code> and <code>desiderio.shadcn.menuAccent</code> in the site settings. With <code>preset</code>, each theme supplies its own pair. The ten house themes cover all eight combinations. Changes here apply to this page until you save them in the theme editor.'
     ),
     'itemAccount' => label('menuLab.item.account', 'My account'),
     'itemProfile' => label('menuLab.item.profile', 'Profile'),

@@ -28,7 +28,7 @@
     </unit>
     <unit id="settings.description.desiderio.shadcn.menuColor">
       <segment>
-        <source>Surface of the menus: header dropdowns and their flyouts, the home-page mega menu, the language and colour-scheme menus. The options of the create page on ui.shadcn.com. "Inverted" paints the menus in the preset's dark colours on a light page; "translucent" lets the page show through a blurred, 70% opaque surface. "From the preset" uses the value stored in the preset's create code; house presets use "Default".</source>
+        <source>Surface of the menus: header dropdowns and their flyouts, the home-page mega menu, the language and colour-scheme menus. The options of the create page on ui.shadcn.com. "Inverted" paints the menus in the preset's dark colours on a light page; "translucent" lets the page show through a blurred, 70% opaque surface. "From the preset" uses the active preset’s own setting.</source>
       </segment>
     </unit>
     <unit id="settings.desiderio.shadcn.menuColor.preset">
@@ -63,7 +63,7 @@
     </unit>
     <unit id="settings.description.desiderio.shadcn.menuAccent">
       <segment>
-        <source>Highlight of the hovered, focused and current menu entry. "Subtle" uses the theme's accent colour, "Bold" the primary colour. Applies to the menus only, not to the accent of content elements. "From the preset" uses the value stored in the preset's create code; house presets use "Subtle".</source>
+        <source>Highlight of the hovered, focused and current menu entry. "Subtle" uses the theme's accent colour, "Bold" the primary colour. Applies to the menus only, not to the accent of content elements. "From the preset" uses the active preset’s own setting.</source>
       </segment>
     </unit>
     <unit id="settings.desiderio.shadcn.menuAccent.preset">

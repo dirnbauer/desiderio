@@ -16,8 +16,8 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  * The site settings desiderio.shadcn.menuColor and desiderio.shadcn.menuAccent
  * default to "preset": the values encoded in the active preset's create code
  * (b4hb38Fyj carries "inverted", b6G5977cw "default-translucent"). House
- * presets and "custom" are not create codes and resolve to shadcn's
- * defaults, "default" and "subtle". Any other value of a setting is taken as
+ * presets carry their own pairs below. "custom" falls back to
+ * "default" and "subtle". Any other value of a setting is taken as
  * an explicit choice.
  *
  * The resolved pair reaches the page as data-menu-color / data-menu-accent on
@@ -39,6 +39,19 @@ final class MenuAppearance
         'aurora', 'marine', 'forest', 'ember', 'bloom', 'lagoon', 'gold', 'midnight', 'blossom', 'citrus',
     ];
 
+    private const array HOUSE_MENUS = [
+        'aurora' => ['default-translucent', 'bold'],
+        'marine' => ['default', 'bold'],
+        'forest' => ['inverted', 'subtle'],
+        'ember' => ['inverted', 'bold'],
+        'bloom' => ['default-translucent', 'subtle'],
+        'lagoon' => ['default', 'subtle'],
+        'gold' => ['inverted-translucent', 'subtle'],
+        'midnight' => ['inverted-translucent', 'bold'],
+        'blossom' => ['default', 'bold'],
+        'citrus' => ['inverted', 'bold'],
+    ];
+
     private ?ContentObjectRenderer $cObj = null;
 
     public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
@@ -52,11 +65,17 @@ final class MenuAppearance
     public static function resolve(string $preset, string $menuColor = self::PRESET, string $menuAccent = self::PRESET): array
     {
         $preset = trim($preset);
-        $decoded = in_array($preset, self::HOUSE_PRESETS, true) ? [] : (ShadcnPresetCode::decode($preset) ?? []);
+        if (isset(self::HOUSE_MENUS[$preset])) {
+            [$color, $accent] = self::HOUSE_MENUS[$preset];
+        } else {
+            $decoded = ShadcnPresetCode::decode($preset);
+            $color = $decoded['menuColor'] ?? null;
+            $accent = $decoded['menuAccent'] ?? null;
+        }
 
         return [
-            'menuColor' => self::pick($menuColor, ShadcnPresetCode::MENU_COLORS, $decoded['menuColor'] ?? null),
-            'menuAccent' => self::pick($menuAccent, ShadcnPresetCode::MENU_ACCENTS, $decoded['menuAccent'] ?? null),
+            'menuColor' => self::pick($menuColor, ShadcnPresetCode::MENU_COLORS, $color),
+            'menuAccent' => self::pick($menuAccent, ShadcnPresetCode::MENU_ACCENTS, $accent),
         ];
     }
 

@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -85,6 +86,11 @@
         </f:comment>
         <f:if condition="{site.configuration.settings.desiderio.footer.trademarkNotice}">
             <p class="desiderio-footer__trademark" data-trademark-notice><small>{f:translate(extensionName: 'desiderio', key: 'footer.trademarkNotice')}</small></p>
+        </f:if>
+        <f:if condition="{site.configuration.settings.desiderio.theme.editor}">
+            <f:asset.css identifier="desiderioThemeEditor" href="EXT:desiderio/Resources/Public/Css/theme-editor.css"/>
+            <f:asset.script identifier="desiderioThemeEditor" src="EXT:desiderio/Resources/Public/Js/theme-editor.js" type="module"/>
+            <div class="d-theme-editor" data-theme-site="{site.identifier}" data-theme-editor="{di:themeEditor() -> f:format.json()}"></div>
         </f:if>
     </d:layout.container>
 </footer>

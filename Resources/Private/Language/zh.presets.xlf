@@ -471,8 +471,8 @@
     </unit>
     <unit id="menuLab.note">
       <segment state="final">
-        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
-        <target>在站点设置中通过 &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; 和 &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; 为站点设定这两项。两者默认均为 &lt;code&gt;preset&lt;/code&gt;：来自 create 页面的预设自带一组取值，自有预设则使用“默认 / 实色”和“柔和”。您在此处的选择在离开页面前一直有效。</target>
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. With &lt;code&gt;preset&lt;/code&gt;, each theme supplies its own pair. The ten house themes cover all eight combinations. Changes here apply to this page until you save them in the theme editor.</source>
+        <target>在站点设置中通过 &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; 和 &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; 为站点设定这两项。设为 &lt;code&gt;preset&lt;/code&gt; 时，每个主题使用自己的搭配。十个自有主题涵盖全部八种组合。在主题编辑器中保存前，更改仅对本页生效。</target>
       </segment>
     </unit>
     <unit id="menuLab.item.account">

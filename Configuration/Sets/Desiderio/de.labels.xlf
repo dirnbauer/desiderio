@@ -33,8 +33,8 @@
     </unit>
     <unit id="settings.description.desiderio.shadcn.menuColor">
       <segment state="final">
-        <source>Surface of the menus: header dropdowns and their flyouts, the home-page mega menu, the language and colour-scheme menus. The options of the create page on ui.shadcn.com. "Inverted" paints the menus in the preset's dark colours on a light page; "translucent" lets the page show through a blurred, 70% opaque surface. "From the preset" uses the value stored in the preset's create code; house presets use "Default".</source>
-        <target>Fläche der Menüs: Aufklappmenüs der Kopfzeile mit ihren Untermenüs, das Mega-Menü der Startseite, Sprach- und Farbschema-Menü. Die Optionen der Create-Seite auf ui.shadcn.com. „Invertiert“ zeigt die Menüs auf einer hellen Seite in den dunklen Farben des Presets; „transluzent“ lässt die Seite durch eine unscharfe, zu 70 % deckende Fläche scheinen. „Aus dem Preset“ verwendet den Wert aus dem Create-Code des Presets; Haus-Presets verwenden „Standard“.</target>
+        <source>Surface of the menus: header dropdowns and their flyouts, the home-page mega menu, the language and colour-scheme menus. The options of the create page on ui.shadcn.com. "Inverted" paints the menus in the preset's dark colours on a light page; "translucent" lets the page show through a blurred, 70% opaque surface. "From the preset" uses the active preset’s own setting.</source>
+        <target>Fläche der Menüs: Aufklappmenüs der Kopfzeile mit ihren Untermenüs, das Mega-Menü der Startseite, Sprach- und Farbschema-Menü. Die Optionen der Create-Seite auf ui.shadcn.com. „Invertiert“ zeigt die Menüs auf einer hellen Seite in den dunklen Farben des Presets; „transluzent“ lässt die Seite durch eine unscharfe, zu 70 % deckende Fläche scheinen. „Aus dem Preset“ übernimmt die Einstellung des aktiven Presets.</target>
       </segment>
     </unit>
     <unit id="settings.desiderio.shadcn.menuColor.preset">
@@ -75,8 +75,8 @@
     </unit>
     <unit id="settings.description.desiderio.shadcn.menuAccent">
       <segment state="final">
-        <source>Highlight of the hovered, focused and current menu entry. "Subtle" uses the theme's accent colour, "Bold" the primary colour. Applies to the menus only, not to the accent of content elements. "From the preset" uses the value stored in the preset's create code; house presets use "Subtle".</source>
-        <target>Hervorhebung des Menüeintrags unter der Maus, mit dem Fokus und der aktuellen Seite. „Dezent“ verwendet die Akzentfarbe des Themes, „Kräftig“ die Primärfarbe. Gilt nur für die Menüs, nicht für den Akzent der Inhaltselemente. „Aus dem Preset“ verwendet den Wert aus dem Create-Code des Presets; Haus-Presets verwenden „Dezent“.</target>
+        <source>Highlight of the hovered, focused and current menu entry. "Subtle" uses the theme's accent colour, "Bold" the primary colour. Applies to the menus only, not to the accent of content elements. "From the preset" uses the active preset’s own setting.</source>
+        <target>Hervorhebung des Menüeintrags unter der Maus, mit dem Fokus und der aktuellen Seite. „Dezent“ verwendet die Akzentfarbe des Themes, „Kräftig“ die Primärfarbe. Gilt nur für die Menüs, nicht für den Akzent der Inhaltselemente. „Aus dem Preset“ übernimmt die Einstellung des aktiven Presets.</target>
       </segment>
     </unit>
     <unit id="settings.desiderio.shadcn.menuAccent.preset">

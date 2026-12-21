@@ -338,6 +338,13 @@ settings:
     category: desiderio.theme
 
   # --------------------------------------------------------------- Theme
+  desiderio.theme.editor:
+    label: 'Show the theme editor in the footer'
+    description: 'Let visitors preview, save and export personal themes in this browser.'
+    type: bool
+    default: false
+    category: desiderio.theme
+
   desiderio.shadcn.preset:
     label: 'Theme preset'
     description: 'The site theme. Switching this repaints the whole site — colours, corner radius, and control density — at runtime through the data-shadcn-preset body attribute, with no rebuild. Values are preset ids from the create page on ui.shadcn.com plus the bundled house presets. Run npm run shadcn:sync-fluid only to also adopt a different structural style recipe (focus ring, transitions, base classes).'
@@ -395,9 +402,8 @@ settings:
 
   # The two menu options of the create page on ui.shadcn.com. Labels,
   # descriptions and option names come from labels.xlf / de.labels.xlf next
-  # to this file. "preset" reads the value from the active preset's create
-  # code (Classes/Theme/MenuAppearance.php); house presets resolve to
-  # default + subtle.
+  # to this file. "preset" reads the value from the active preset
+  # (Classes/Theme/MenuAppearance.php).
   desiderio.shadcn.menuColor:
     type: string
     enum:
@@ -427,10 +433,47 @@ settings:
       preset: 'Use shadcn preset'
       inter: 'Inter'
       geist: 'Geist'
+      nunito: 'Nunito Sans'
+      mono: 'JetBrains Mono'
       system: 'System UI'
       serif: 'Serif (override)'
     default: preset
     category: desiderio.typography
+
+  desiderio.typography.fontHeading:
+    label: 'Heading font'
+    type: string
+    enum:
+      preset: 'Use shadcn preset'
+      inherit: 'Body font'
+      inter: 'Inter'
+      geist: 'Geist'
+      nunito: 'Nunito Sans'
+      mono: 'JetBrains Mono'
+      serif: 'Serif'
+    default: preset
+    category: desiderio.typography
+
+  desiderio.layout.controls:
+    label: 'Control size'
+    type: string
+    enum: {preset: Preset, compact: Compact, regular: Regular, large: Large}
+    default: preset
+    category: desiderio.layout
+
+  desiderio.layout.focusRing:
+    label: 'Focus ring'
+    type: string
+    enum: {preset: Preset, thin: '1 px', medium: '2 px', thick: '3 px'}
+    default: preset
+    category: desiderio.layout
+
+  desiderio.layout.elevation:
+    label: 'Surface shadow'
+    type: string
+    enum: {preset: Preset, none: None, sm: Small, md: Medium, lg: Large}
+    default: preset
+    category: desiderio.layout
 
   # --------------------------------------------------------------- Styleguide
   desiderio.styleguide.enabled:

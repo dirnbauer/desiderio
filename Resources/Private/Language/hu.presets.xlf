@@ -471,8 +471,8 @@
     </unit>
     <unit id="menuLab.note">
       <segment state="final">
-        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
-        <target>Webhelyenként a webhely-beállításokban, a &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; és a &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; értékkel állíthatja be őket. Mindkettő alapértéke &lt;code&gt;preset&lt;/code&gt;: a create oldalról származó előbeállítás saját értékpárt hoz magával, a saját előbeállítások az Alapértelmezett / Tömör és a Finom értéket használják. Az itt választott beállítás addig érvényes, amíg el nem hagyja az oldalt.</target>
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. With &lt;code&gt;preset&lt;/code&gt;, each theme supplies its own pair. The ten house themes cover all eight combinations. Changes here apply to this page until you save them in the theme editor.</source>
+        <target>Webhelyenként a webhely-beállításokban, a &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; és a &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; értékével állíthatja be őket. A &lt;code&gt;preset&lt;/code&gt; beállítással minden téma a saját párosítását használja. A tíz saját téma mind a nyolc kombinációt bemutatja. A módosítások csak erre az oldalra érvényesek, amíg nem menti őket a témaszerkesztőben.</target>
       </segment>
     </unit>
     <unit id="menuLab.item.account">

@@ -102,6 +102,11 @@
         <source>Subtle</source>
       </segment>
     </unit>
+    <unit id="menu.accent.bold">
+      <segment>
+        <source>Bold</source>
+      </segment>
+    </unit>
     <unit id="preset.marine.character">
       <segment>
         <source>Geist over a plain blue, with the roomiest controls and the deepest card elevation. Everything sits a little further apart than elsewhere.</source>
@@ -170,6 +175,11 @@
     <unit id="preset.gold.use">
       <segment>
         <source>Premium, hospitality and membership sites.</source>
+      </segment>
+    </unit>
+    <unit id="menu.color.inverted-translucent">
+      <segment>
+        <source>Inverted / Translucent</source>
       </segment>
     </unit>
     <unit id="preset.midnight.character">
@@ -379,7 +389,7 @@
     </unit>
     <unit id="menuLab.note">
       <segment>
-        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. With &lt;code&gt;preset&lt;/code&gt;, each theme supplies its own pair. The ten house themes cover all eight combinations. Changes here apply to this page until you save them in the theme editor.</source>
       </segment>
     </unit>
     <unit id="menuLab.item.account">
@@ -425,16 +435,6 @@
     <unit id="matrix.note">
       <segment>
         <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
-      </segment>
-    </unit>
-    <unit id="menu.color.inverted-translucent">
-      <segment>
-        <source>Inverted / Translucent</source>
-      </segment>
-    </unit>
-    <unit id="menu.accent.bold">
-      <segment>
-        <source>Bold</source>
       </segment>
     </unit>
   </file>

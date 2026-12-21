@@ -78,12 +78,25 @@ final class NavigationMenusTest extends TestCase
 
         $theme = (string)file_get_contents(self::ROOT . '/Resources/Public/Css/shadcn-theme.css');
         self::assertSame(1, preg_match('/=== BEGIN Desiderio house presets.*?=== END Desiderio house presets ===/s', $theme, $section));
-        preg_match_all('/^body\[data-shadcn-preset="([^"]+)"\]/m', $section[0], $house);
+        preg_match_all('/^body\[data-shadcn-preset="([^"]+)"\]/m', $section[0] ?? '', $house);
         self::assertSame($house[1], MenuAppearance::HOUSE_PRESETS, 'MenuAppearance::HOUSE_PRESETS must list the generated house presets.');
 
-        foreach (MenuAppearance::HOUSE_PRESETS as $preset) {
-            self::assertSame(['menuColor' => 'default', 'menuAccent' => 'subtle'], MenuAppearance::resolve($preset), $preset);
+        // House IDs that look like create codes still get their own accents.
+        self::assertSame(['menuColor' => 'default-translucent', 'menuAccent' => 'bold'], MenuAppearance::resolve('aurora'));
+        self::assertSame(['menuColor' => 'default', 'menuAccent' => 'bold'], MenuAppearance::resolve('blossom'));
+    }
+
+    public function testHouseThemesCoverAllPairsAndKeepIndependentOverrides(): void
+    {
+        $pairs = array_map(MenuAppearance::resolve(...), MenuAppearance::HOUSE_PRESETS);
+        foreach (ShadcnPresetCode::MENU_COLORS as $color) {
+            foreach (ShadcnPresetCode::MENU_ACCENTS as $accent) {
+                self::assertContains(['menuColor' => $color, 'menuAccent' => $accent], $pairs);
+            }
         }
+        self::assertSame(['menuColor' => 'default', 'menuAccent' => 'subtle'], MenuAppearance::resolve('b0'));
+        self::assertSame(['menuColor' => 'inverted-translucent', 'menuAccent' => 'subtle'], MenuAppearance::resolve('midnight', 'preset', 'subtle'));
+        self::assertSame(['menuColor' => 'default', 'menuAccent' => 'bold'], MenuAppearance::resolve('midnight', 'default'));
     }
 
     public function testThePresetSuppliesTheMenuOptionsUnlessASettingChoosesThem(): void
@@ -91,7 +104,7 @@ final class NavigationMenusTest extends TestCase
         self::assertSame(['menuColor' => 'inverted', 'menuAccent' => 'subtle'], MenuAppearance::resolve('b4hb38Fyj'));
         self::assertSame(['menuColor' => 'default-translucent', 'menuAccent' => 'subtle'], MenuAppearance::resolve('b6G5977cw', 'preset', 'preset'));
         self::assertSame(['menuColor' => 'default', 'menuAccent' => 'bold'], MenuAppearance::resolve('b1FSk5ls0'));
-        // House presets are no create codes: shadcn's defaults.
+        // Lagoon keeps the neutral pair.
         self::assertSame(['menuColor' => 'default', 'menuAccent' => 'subtle'], MenuAppearance::resolve('lagoon'));
         self::assertSame(['menuColor' => 'default', 'menuAccent' => 'subtle'], MenuAppearance::resolve(''));
         // An explicit choice wins over the preset, an unknown value falls back to it.

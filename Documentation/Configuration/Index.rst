@@ -51,8 +51,7 @@ Core site settings
         - ``preset``
         - Menu colour of the create page on ui.shadcn.com: ``default``,
           ``inverted``, ``default-translucent`` or ``inverted-translucent``.
-          ``preset`` reads it from the active preset's create code; house
-          presets use ``default``. See :ref:`configuration-menus`.
+          ``preset`` follows the active theme. See :ref:`configuration-menus`.
     *   - ``desiderio.shadcn.menuAccent``
         - ``preset``
         - Menu accent of the create page: ``subtle`` or ``bold``; ``preset``
@@ -76,7 +75,22 @@ Core site settings
         - ``preset``, ``none``, ``sm``, ``md``, ``lg``, or ``full``.
     *   - ``desiderio.typography.fontSans``
         - ``preset``
-        - Uses the selected preset font unless overridden.
+        - ``preset``, ``inter``, ``geist``, ``nunito``, ``mono``, ``system`` or ``serif``.
+    *   - ``desiderio.typography.fontHeading``
+        - ``preset``
+        - ``preset``, ``inherit`` (body font), ``inter``, ``geist``, ``nunito``, ``mono`` or ``serif``.
+    *   - ``desiderio.layout.controls``
+        - ``preset``
+        - ``preset``, ``compact``, ``regular`` or ``large``.
+    *   - ``desiderio.layout.focusRing``
+        - ``preset``
+        - ``preset``, ``thin`` (1 px), ``medium`` (2 px) or ``thick`` (3 px).
+    *   - ``desiderio.layout.elevation``
+        - ``preset``
+        - Surface shadow. Choose ``preset``, ``none``, ``sm``, ``md`` or ``lg``.
+    *   - ``desiderio.theme.editor``
+        - ``false``
+        - Enables the personal theme editor. See :ref:`configuration-theme-editor`.
     *   - ``desiderio.theme.darkModeDefault``
         - ``system``
         - ``light``, ``dark``, or ``system``.
@@ -129,14 +143,42 @@ that opens over the page: the header's dropdowns and flyouts, the language
 and colour-scheme menus, the submenu of the Dropdown navbar element, Solr's
 sorting menu and Solr's search suggestions. Navigation that sits in the page
 (the other navbar elements, the Mega menu element) is not a menu in this
-sense and keeps its own colours. The
-default ``preset`` decodes them from the preset's create code
-(:file:`Classes/Theme/ShadcnPresetCode.php`): ``b4hb38Fyj`` has inverted
-menus, ``b6G5977cw`` translucent ones, the house presets the defaults.
+sense and keeps its own colours.
 
-The Themes page (page layout *Desiderio themes*) states both values for
-every preset and has the two controls of the create page to try them: they
-change the page you are looking at until you leave it, and nothing else.
+With both settings at ``preset``, imported themes use the pair encoded in
+their create code. Default neutral (``b0``) stays solid and subtle. Olive
+product system uses inverted menus and Lyra mono olive uses translucent
+menus. Desiderio's own themes cover all eight combinations.
+
+..  list-table:: House themes by menu surface and highlight
+    :header-rows: 1
+
+    *   - Menu colour
+        - Subtle
+        - Bold
+    *   - ``default``
+        - Lagoon
+        - Marine, Blossom
+    *   - ``inverted``
+        - Forest
+        - Ember, Citrus
+    *   - ``default-translucent``
+        - Bloom
+        - Aurora
+    *   - ``inverted-translucent``
+        - Gold
+        - Midnight
+
+Each explicit site setting overrides only its own column or row. For
+example, set ``desiderio.shadcn.menuAccent`` to ``bold`` and leave
+``desiderio.shadcn.menuColor`` at ``preset`` to keep each theme's surface.
+To retain the original solid, subtle menus on a house theme, set
+``menuColor`` to ``default`` and ``menuAccent`` to ``subtle``.
+
+The Themes page shows both values in each card and the comparison table.
+Try a pair beside the sample menu, then open a header dropdown. Unsaved
+changes last for the current page.
+
 A menu of your own follows the options when its panel carries the classes
 ``d-menu-surface d-menu-popover`` and its rows read
 ``--d-menu-highlight``, ``--d-menu-highlight-foreground`` and
@@ -198,6 +240,48 @@ themselves on one page) and the generated
 ``Partials/Pages/PresetOverview.fluid.html``. Re-run it after changing a
 preset; ``Tests/Unit/PresetOverviewTest.php`` fails if the committed
 artefacts and ``shadcn-theme.css`` disagree.
+
+..  _configuration-theme-editor:
+
+Create and save a personal theme
+--------------------------------
+
+Enable the editor in the site's :file:`settings.yaml` and flush the TYPO3
+frontend cache. The default installation keeps the editor off.
+
+..  code-block:: yaml
+
+    desiderio.theme.editor: true
+
+#.  Open :guilabel:`Theme editor` in the footer or :guilabel:`Try theme`
+    on a Themes card. Selecting a base applies its palette, icons, menus
+    and type and resets individual layout overrides. The colour scheme
+    stays selected. The samples keep their own colours for comparison.
+#.  Adjust the two menu fields, fonts, icons, corners, controls, focus ring,
+    shadows, spacing, width, divider, header and footer. Close the panel
+    with Escape to try the real navigation. Reopen it to keep editing.
+#.  Enter a name and choose :guilabel:`Save`. The theme now follows you
+    across pages and languages of this site in this browser. Choose it in
+    :guilabel:`My themes` to edit it. Use :guilabel:`Update` to replace it
+    or give it a new name to save a copy.
+#.  Choose :guilabel:`Site theme` to stop applying a personal theme while
+    keeping saved copies. This restores the page's own preset and the
+    visitor's normal colour preference. :guilabel:`Delete` removes the
+    selected copy after confirmation.
+
+Personal themes live in local storage, scoped to the origin and TYPO3 site
+identifier. Clearing browser data removes them. The editor runs on top-level
+pages using a bundled preset and requires browser popover support. If storage
+is unavailable, preview and YAML download still work.
+
+To use a design for everyone, download :guilabel:`YAML` and merge its keys
+into the site's :file:`settings.yaml`, keeping unrelated settings. Flush
+the cache and check the result with :guilabel:`Site theme`. A page preset
+override still takes priority over the site's base palette. The export
+contains explicit menu and icon choices. Set either menu key back to
+``preset`` if it should follow page overrides. The editor combines the
+bundled palettes and runtime settings. It leaves the build-time
+``desiderio.shadcn.style`` recipe and the preset catalogue intact.
 
 ..  _configuration-presets-per-page:
 

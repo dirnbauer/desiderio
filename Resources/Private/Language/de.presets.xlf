@@ -471,8 +471,8 @@
     </unit>
     <unit id="menuLab.note">
       <segment state="final">
-        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. Both default to &lt;code&gt;preset&lt;/code&gt;: a preset from the create page brings its own pair, and the house presets use Default / Solid with Subtle. What you choose here lasts until you leave the page.</source>
-        <target>Für eine Website legen Sie beides mit &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; und &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in den Site-Einstellungen fest. Beide stehen ab Werk auf &lt;code&gt;preset&lt;/code&gt;: Ein Preset von der Create-Seite bringt sein eigenes Paar mit, die hauseigenen Presets verwenden Standard / Deckend mit Dezent. Ihre Auswahl hier gilt, bis Sie die Seite verlassen.</target>
+        <source>Set them for a site with &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; and &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in the site settings. With &lt;code&gt;preset&lt;/code&gt;, each theme supplies its own pair. The ten house themes cover all eight combinations. Changes here apply to this page until you save them in the theme editor.</source>
+        <target>Für eine Website legen Sie beides mit &lt;code&gt;desiderio.shadcn.menuColor&lt;/code&gt; und &lt;code&gt;desiderio.shadcn.menuAccent&lt;/code&gt; in den Site-Einstellungen fest. Mit &lt;code&gt;preset&lt;/code&gt; übernimmt jedes Theme sein eigenes Paar. Die zehn hauseigenen Themes zeigen alle acht Kombinationen. Änderungen gelten nur auf dieser Seite, bis Sie sie im Theme-Editor speichern.</target>
       </segment>
     </unit>
     <unit id="menuLab.item.account">

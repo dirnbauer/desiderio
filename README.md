@@ -116,6 +116,12 @@ To try a different colour on a campaign page, choose **Ember** in that
 page's properties. Its children inherit the orange preset until they
 override it. Translations follow the default-language page.
 
+Set `desiderio.theme.editor: true` to offer **Theme editor** in the footer
+and **Try theme** on each Themes card. Visitors can save named designs in
+their browser or download YAML for a site administrator. **Site theme**
+restores the original page. Leave `desiderio.shadcn.menuColor` and
+`desiderio.shadcn.menuAccent` at `preset` to use each theme's own menu pair.
+
 [All settings](Documentation/Configuration/Index.rst) ·
 [Page templates](Documentation/Configuration/PageTemplates.rst) ·
 [Icon fonts](Documentation/Configuration/IconFonts.rst)

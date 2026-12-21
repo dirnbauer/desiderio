@@ -6,6 +6,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Enable `desiderio.theme.editor` for live theme previews, named browser
+  saves and TYPO3 settings export from the footer and the Themes page.
+- Choose heading fonts, control size, focus ring and surface shadow
+  independently of the preset.
+
+### Changed
+
+- House presets now cover all eight menu and accent combinations. Imported
+  presets keep their encoded values, including Default neutral.
+- Content width and footer style now respond to the existing site settings.
+
 ## [4.45.10] — 2026-12-21
 
 ### Changed

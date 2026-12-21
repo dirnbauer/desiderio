@@ -164,7 +164,7 @@ final class ShowcaseStrategyPages
                 ]),
                 ShowcaseBlocks::block('desiderio_callout', [
                     'header' => 'What happens when the bot goes quiet?',
-                    'content' => '<p>In <a href="https://x.com/eladgil/status/2133665154470683001">his forecast for 2027</a>, <a href="https://blog.eladgil.com/p/ai-10x-in-2027">Elad Gil</a> argues that AI capabilities are growing faster than teams can put them to work. Here is our test for TYPO3. Can another editor open the job tomorrow, see what was saved and finish it without creating a duplicate?</p>',
+                    'content' => '<p><a href="https://x.com/eladgil/status/2133665154470683001">Looking ahead to 2027</a>, <a href="https://blog.eladgil.com/p/ai-10x-in-2027">Elad Gil</a> sees AI advancing faster than teams can adopt it. Could another editor finish this job tomorrow without duplicating drafts?</p>',
                     'variant' => 'note',
                 ]),
                 ShowcaseBlocks::block('desiderio_featurenumbered', [
@@ -174,19 +174,19 @@ final class ShowcaseStrategyPages
                     'items' => [
                         [
                             'title' => 'Offer chat in every view',
-                            'description' => '<p>Select <a href="#in-practice">any element</a> on a page, in a form or in a list. Ask for a change, compare the preview with the original and confirm it there. The usual controls stay available.</p>',
+                            'description' => '<p>Select <a href="#in-practice">any element</a> on pages, forms or lists. Request a change in chat, preview it and confirm. The usual controls stay available.</p>',
                         ],
                         [
                             'title' => '“Do it for the agents.”',
-                            'description' => '<p>Following <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a>, we want an API for every action in the interface. Document inputs, results and errors. A token for saving drafts must never allow publishing.</p>',
+                            'description' => '<p>Following <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a>, we want an API for every action. Document inputs, results and errors. A drafting token must never allow publishing.</p>',
                         ],
                         [
                             'title' => 'Use code for predictable steps',
-                            'description' => '<p>Let code find the 3 translations, check permissions and verify the saved time. Use a model for wording. An agent can <a href="#workflow-vs-agent">investigate discrepancies</a> when the next step depends on what it finds.</p>',
+                            'description' => '<p>Code finds translations, checks permissions and verifies saved times. Models suggest wording. Agents <a href="#workflow-vs-agent">investigate discrepancies</a> when findings determine the next step.</p>',
                         ],
                         [
                             'title' => 'Use bots for updates and routine checks',
-                            'description' => '<p>Have a bot <a href="{{page:software/t3-ops}}">test updates on a copy</a>. Schedule checks for broken links, missing backups and forms that no longer work. Attach a reproducible example to each report.</p>',
+                            'description' => '<p>Have bots <a href="{{page:software/t3-ops}}">test updates on a copy</a> and check links, backups and forms regularly. Include steps to reproduce each failure.</p>',
                         ],
                         [
                             'title' => 'Build bots that survive a restart',
@@ -205,12 +205,12 @@ final class ShowcaseStrategyPages
                             'description' => '<p>Keep job state, permissions and tests in your own system. <a href="#provider-switch">Switch the model behind the API</a> and check that the same rules still apply.</p>',
                         ],
                         [
-                            'title' => 'Build a software factory',
-                            'description' => '<p>Turn each bug into a test. A coding agent proposes a fix. An independent test run and a human review decide whether the <a href="#software-factory">fix can ship</a>.</p>',
+                            'title' => 'Turn corrections into automatic checks',
+                            'description' => '<p>Lauren Tan recommends building rules into code. Give agents a way to <a href="#software-factory">run the application</a> and show that the fix works.</p>',
                         ],
                         [
                             'title' => 'Measure the cost per approved result',
-                            'description' => '<p>Count <a href="#roadmap">retries, review time and corrections</a>. Set a time and spending limit per job. Turn each failure into a test for the next run.</p>',
+                            'description' => '<p>Include <a href="#roadmap">retries, review time and corrections</a>. Limit time and spending per job. Compare the total with the cost of doing it manually.</p>',
                         ],
                     ],
                 ]),
@@ -218,7 +218,7 @@ final class ShowcaseStrategyPages
                 ShowcaseBlocks::block('desiderio_featuretimeline', [
                     'tx_desiderio_anchor' => 'durable-bots',
                     'header' => 'The missing reply from TYPO3',
-                    'subheadline' => 'Our plan for a durable bot is to store progress in a database. After a restart a worker picks up open jobs and checks each result, even if the chat is closed.',
+                    'subheadline' => 'Our durable bot would save progress in a database. After a restart a worker checks open jobs, even with the chat closed.',
                     'items' => [
                         [
                             'step' => '1',
@@ -228,17 +228,17 @@ final class ShowcaseStrategyPages
                         [
                             'step' => '2',
                             'title' => 'Look up the Hungarian draft',
-                            'description' => '<p>Check access again, then look up the key in the workspace. Verify the source revision and the Friday closing time. Only mark the draft complete if it says noon. Leave the other 2 drafts alone.</p>',
+                            'description' => '<p>Recheck permissions. Find the draft by key in the workspace. Verify the source revision and Friday closing time. Leave the other 2 drafts untouched.</p>',
                         ],
                         [
                             'step' => '3',
                             'title' => 'Retry only when safe',
-                            'description' => '<p>Only retry a confirmed missing draft after a temporary failure. The service must reject duplicates. In this example, reuse the key after 1 minute and once more after 5 minutes. Stop if access or the source changes.</p>',
+                            'description' => '<p>Draft missing after a temporary outage? Require duplicate protection. Retry with the same key at minutes 1 and 5. Stop if permissions or sources change.</p>',
                         ],
                         [
                             'step' => '4',
                             'title' => 'Hand the open case to the editor',
-                            'description' => '<p>Wrong time, unknown result or both retries failed? Pause the job and notify the assigned editor. The job shows the error, drafts and last confirmed step. The editor can correct the draft, resume after checking or cancel.</p>',
+                            'description' => '<p>Wrong time, uncertain result or retries exhausted? Pause and send the editor drafts, error and last checkpoint. They can correct, resume or cancel.</p>',
                         ],
                     ],
                 ]),
@@ -304,10 +304,10 @@ final class ShowcaseStrategyPages
 
                 self::v14StrategyTextmedia(
                     'software-factory',
-                    'A software factory for a broken form',
+                    'How can the agent prove the fix works?',
                     'media-left',
-                    'After an update, the contact form accepts an empty email address. Give the team a test it can run again.',
-                    '<ol><li><strong>Reproduce the fault.</strong> The ticket includes a failing example and a valid submission that must still work.</li><li><strong>Prepare a small fix.</strong> A coding agent works on a separate branch. The team’s test system runs both cases and the full set of required checks.</li><li><strong>Review the evidence.</strong> A developer checks the change and the test report. After approval, release the tested version and check the form again.</li><li><strong>Keep a way back.</strong> If the live check fails, stop the rollout and restore the last working version.</li></ol><p>The <a href="https://www.webconsulting.at/en/knowledge-base/6173">software factory example</a> shows why teams share tools, tests and instructions. See more <a href="{{page:developer-tools/software-factories|resources}}">examples from the lab</a>.</p>',
+                    'After an update, the contact form accepts an empty email address. How do we catch the same mistake in the next release?',
+                    '<p>In her <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">talk about Grok Bot at SpaceX</a>, Lauren Tan (@poteto) explains how her team earns trust in agents. Code enforces clear rules. Agents run the application and show what happened. Written instructions cover decisions that need judgment.</p><ol><li><strong>Reproduce the bug.</strong> On a test site, the agent submits the form with and without an email address. Both submissions succeed.</li><li><strong>Enforce the rule.</strong> The agent adds server-side validation and a test for each case.</li><li><strong>Show the result.</strong> The agent repeats both submissions. Screenshots show the error and the confirmation. The test verifies that only the valid message arrived.</li><li><strong>Keep the tests.</strong> Run them before every release. Our team reviews the evidence and approves the change. If the live check fails, restore the previous version.</li></ol><p>More on <a href="https://www.webconsulting.at/en/knowledge-base/6173">software factories</a> and <a href="{{page:dev-tools/software-factories|developer-tools/software-factories|resources}}">examples from the lab</a>.</p>',
                     self::strategyImage('strategy-layer-review-8b07a8c0.webp', 'Page proofs under review', 'Hands ticking printed page proofs next to a wooden stamp, standing for human review before anything goes live.')
                 ),
 
@@ -343,7 +343,7 @@ final class ShowcaseStrategyPages
                     'provider-switch',
                     'Test a change of provider',
                     'media-right',
-                    'Export the task, rules and history. Run the same translation with a second provider in a test workspace. Both runs must produce 3 drafts with the correct time and leave the live site unchanged.',
+                    'Export the job, rules and history for a second provider. Each test workspace should contain 3 correct drafts, with no changes to live pages.',
                     '<p>Try a model on your own servers and one hosted in the EU. Check where each sends the text, stores logs and keeps backups. Use only the data the task needs.</p><p>Repeat the test with an account that cannot read the price list. The system must block access before either model sees a price. A person must still be able to finish the job if both services fail.</p>',
                     self::strategyImage('strategy-own-infrastructure-b72491fc.webp', 'A server cabinet in a bright office', 'A small server cabinet with its door open in a bright office, standing for infrastructure you run yourself.')
                 ),
@@ -355,7 +355,7 @@ final class ShowcaseStrategyPages
                     'items' => [
                         ['step' => 'Now', 'title' => 'Set a baseline', 'content' => '<p>Time a manual translation, including review. Repeat it with a bot in a workspace. Count approved drafts, corrections and total cost per approved draft.</p>'],
                         ['step' => 'Next', 'title' => 'Test the failure cases', 'content' => '<p>Interrupt a save, change the source and withdraw access. Rerun these <a href="https://www.webconsulting.at/en/knowledge-base/6650">failure tests</a> before changing a model, tool or instruction.</p>'],
-                        ['step' => 'By 2030', 'title' => 'Reuse what works across products', 'content' => '<p>Reuse tested actions and approval rules across products. Assign someone to <a href="https://www.webconsulting.at/en/knowledge-base/4159">maintain each bot</a>, remove unused tools and repeat the tests after every change. Clients can export the log.</p>'],
+                        ['step' => 'By 2030', 'title' => 'Reuse what works across products', 'content' => '<p>Share tested actions and approval rules. Assign someone to <a href="https://www.webconsulting.at/en/knowledge-base/4159">maintain each bot</a>, remove unused tools and rerun tests. Let clients export logs.</p>'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_callout', [

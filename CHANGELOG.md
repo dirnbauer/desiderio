@@ -6,6 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.9] — 2026-12-21
+
+### Changed
+
+- The TYPO3 v14 strategy explains how to verify agent work, resume an
+  interrupted translation and test a change of provider. The form example
+  shows how to turn a correction into a repeatable check.
+
 ## [4.45.8] — 2026-12-21
 
 ### Fixed

@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.10] — 2026-12-21
+
+### Changed
+
+- Group the extension examples under the Desiderio menu in the showcase.
+  The demo forms and style guide now have their own pages under Desiderio.
+
 ## [4.45.9] — 2026-12-21
 
 ### Changed

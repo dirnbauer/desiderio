@@ -108,7 +108,7 @@ final class ShowcaseFeaturePagesTest extends TestCase
         foreach ([...ShowcaseFeaturePages::websitePages(), ...ShowcaseFeaturePages::softwarePages()] as $page) {
             if (str_starts_with($page['slug'], '/desiderio/')) {
                 $name = $page['slug'] === '/desiderio/design-system' ? 'desiderio' : basename($page['slug']);
-                self::assertSame(['/features/' . $name], $page['formerSlugs']);
+                self::assertSame(['/features/' . $name], $page['formerSlugs'] ?? null, $page['slug']);
             } else {
                 self::assertArrayNotHasKey('formerSlugs', $page, $page['slug']);
             }

@@ -136,8 +136,10 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
             $this->countRows('tt_content', "deleted = 0 AND CType LIKE 'desiderio_%'")
         );
         self::assertSame($expectedSupportElements, $this->countRows('tt_content', "deleted = 0 AND CType = 'text'"));
+        $extensionsUid = $this->intValue($this->fetchPageBySlug('/desiderio/extensions'), 'uid');
+        self::assertSame(1, $this->countRows('tt_content', "deleted = 0 AND pid = $extensionsUid AND CType = 'menu_subpages'"));
         self::assertSame(
-            $expectedSupportElements,
+            $expectedSupportElements + $this->countShowcaseElements('menu_subpages'),
             $this->countRows('tt_content', "deleted = 0 AND CType NOT LIKE 'desiderio_%'")
         );
     }
@@ -191,7 +193,7 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
         self::assertSame(Command::SUCCESS, $tester->execute(['--parent' => '1', '--skip-powermail' => true, '--skip-news' => true]), $tester->getDisplay());
 
         $contentTypes = $this->fetchPageBySlug('/content-types');
-        self::assertSame('All 244 content elements', $contentTypes['nav_title']);
+        self::assertSame('Content elements', $contentTypes['nav_title']);
         self::assertSame('Content types', $contentTypes['title']);
 
         $heroChapter = $this->fetchPageBySlug('/content-types/hero-landing-intros');

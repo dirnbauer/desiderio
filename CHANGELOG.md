@@ -6,6 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.45.8] — 2026-12-21
+
+### Fixed
+
+- Classic and Modern blog posts preserve the top padding of the first
+  content block. Filled highlights and call-to-action banners now have
+  balanced spacing and rounded corners in the article column.
+
 ## [4.45.7] — 2026-12-20
 
 ### Fixed

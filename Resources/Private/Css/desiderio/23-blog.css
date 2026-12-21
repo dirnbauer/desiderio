@@ -35,8 +35,21 @@
     --d-seam-grow: none;
 }
 
-.desiderio-blog [itemprop="articleBody"] > .desiderio-section:first-of-type {
+/* Only trim the opening gap for plain classic content. A block's padding
+   can also be the space inside its panel or banner. */
+.desiderio-blog [itemprop="articleBody"] > .ce-fsc.bg-background:first-of-type {
     padding-top: 0;
+}
+
+/* Give filled blocks the same inset as the blog panels. Bordered
+   highlights already have their own padded inner box. */
+.desiderio-blog [itemprop="articleBody"] > :is(
+    .content-highlight--muted, .content-highlight--primary,
+    .feature-highlight--muted, .feature-highlight--primary,
+    .cta-banner--muted, .cta-banner--primary, .cta-banner--dark
+) {
+    padding-block: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+    border-radius: calc(var(--radius, 0.625rem) * 2);
 }
 
 .desiderio-blog [itemprop="articleBody"] > .desiderio-section:not(:first-of-type):has(.ce-fsc__headline) {

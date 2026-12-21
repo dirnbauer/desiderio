@@ -96,6 +96,7 @@ function setup(root) {
     return element;
   };
   const open = button(root, 'title', null);
+  open.id = 'theme-editor';
   const panel = node(root, 'div', 'd-editor-panel');
   panel.popover = 'auto';
   panel.id = 'd-theme-panel';
@@ -103,6 +104,16 @@ function setup(root) {
   panel.setAttribute('aria-label', t('title'));
   open.popoverTargetElement = panel;
   open.setAttribute('aria-controls', panel.id);
+  for (const link of document.querySelectorAll('a[href$="#theme-editor"]')) {
+    if (link.href.split('#')[0] !== location.href.split('#')[0] && link.getAttribute('href') !== '#theme-editor') continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', panel.id);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      panel.showPopover({ source: link });
+    });
+  }
   panel.addEventListener('toggle', event => open.setAttribute('aria-expanded', String(event.newState === 'open')));
   const top = node(panel, 'div', 'd-editor-bar');
   node(top, 'strong', '', t('title'));

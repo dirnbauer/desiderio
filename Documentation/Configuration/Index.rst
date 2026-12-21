@@ -253,6 +253,10 @@ frontend cache. The default installation keeps the editor off.
 
     desiderio.theme.editor: true
 
+Link to ``#theme-editor`` on the same page to open the editor directly
+from an article. On a desktop, hover over a navigation item to compare
+the menu with the controls still visible.
+
 #.  Open :guilabel:`Theme editor` in the footer or :guilabel:`Try theme`
     on a Themes card. Selecting a base applies its palette, icons, menus
     and type and resets individual layout overrides. The colour scheme

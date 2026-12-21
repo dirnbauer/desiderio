@@ -6,10 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.0] — 2026-12-21
+
 ### Added
 
 - Enable `desiderio.theme.editor` for live theme previews, named browser
   saves and TYPO3 settings export from the footer and the Themes page.
+  An article can open the same editor with a link to `#theme-editor`.
 - Choose heading fonts, control size, focus ring and surface shadow
   independently of the preset.
 

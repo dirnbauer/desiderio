@@ -61,8 +61,8 @@ final class ShowcaseFeaturePagesTest extends TestCase
         self::assertSame('desiderio_hero', $hub['content'][0]['ctype'] ?? null, 'The hub opens with the sales hero.');
         self::assertCount(count(array_unique($featureSlugs)), $featureSlugs, 'Feature slugs are unique.');
         self::assertSame($featureSlugs, $linked, 'The hub links every feature page once, in page order.');
-        foreach ($featureSlugs as $slug) {
-            self::assertStringStartsWith($hubSlug . '/', $slug);
+        foreach (array_slice($pages, 1) as $page) {
+            self::assertSame('/' . $page['parentSlug'], dirname($page['slug']));
         }
     }
 
@@ -106,7 +106,12 @@ final class ShowcaseFeaturePagesTest extends TestCase
             self::assertSame(['/features/' . substr($page['slug'], strlen('/ai/'))], $page['formerSlugs'] ?? null, $page['slug']);
         }
         foreach ([...ShowcaseFeaturePages::websitePages(), ...ShowcaseFeaturePages::softwarePages()] as $page) {
-            self::assertArrayNotHasKey('formerSlugs', $page, $page['slug']);
+            if (str_starts_with($page['slug'], '/desiderio/')) {
+                $name = $page['slug'] === '/desiderio/design-system' ? 'desiderio' : basename($page['slug']);
+                self::assertSame(['/features/' . $name], $page['formerSlugs']);
+            } else {
+                self::assertArrayNotHasKey('formerSlugs', $page, $page['slug']);
+            }
         }
     }
 
@@ -119,7 +124,7 @@ final class ShowcaseFeaturePagesTest extends TestCase
         foreach (['features' => ShowcaseFeatureDefinitions::categories(), 'ai' => ShowcaseFeatureDefinitions::aiCategories(), 'software' => ShowcaseSoftwareDefinitions::categories()] as $section => $categories) {
             foreach ($categories as $category) {
                 foreach ($category['features'] as $feature) {
-                    $slug = '/' . $section . '/' . $feature['slug'];
+                    $slug = '/' . ShowcaseFeaturePages::featurePath($section, $feature['slug']);
                     $credited[$slug] = isset($feature['credits']);
                     $installed[$slug] = $feature['install'] !== null;
                     $sections[$slug] = array_map(static fn(array $block): string => $block['ctype'], $feature['sections'] ?? []);

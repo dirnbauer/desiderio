@@ -669,7 +669,7 @@ final class PowermailIntegrationTest extends TestCase
         // The lab page lists these forms and those of other extensions (webcon_jev
         // adds five), so its copy names no count that another seeder can make wrong.
         self::assertDoesNotMatchRegularExpression('/\b(six|sechs)\b/i', $source);
-        self::assertStringContainsString("'/desiderio-powermail/' . \$form['slug'] . '/thank-you'", $source);
+        self::assertStringContainsString("'/desiderio/forms/' . \$form['slug'] . '/thank-you'", $source);
         self::assertStringContainsString("'nav_hide' => (int)\$navHide", $source);
         self::assertStringContainsString("'header_layout' => 100", $source);
         self::assertStringContainsString("'mandatory_text' => \$field['mandatory'] ? (", $source);

@@ -36,6 +36,24 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseFeaturePages
 {
+    // The tools catalogue also links to the design system and its integrations.
+    private const array DESIDERIO_PAGES = [
+        'desiderio' => ['desiderio/design-system', 'Design system'],
+        'innesto' => ['desiderio/innesto', 'Innesto'],
+        'blog' => ['desiderio/extensions/blog', 'Blog'],
+        'news' => ['desiderio/extensions/news', 'News'],
+        'solr' => ['desiderio/extensions/solr', 'Solr search'],
+        'powermail' => ['desiderio/extensions/powermail', 'Powermail'],
+    ];
+
+    public static function featurePath(string $section, string $slug): string
+    {
+        if ($section === 'features' && isset(self::DESIDERIO_PAGES[$slug])) {
+            return self::DESIDERIO_PAGES[$slug][0];
+        }
+        return $section . '/' . $slug;
+    }
+
     /**
      * Every section: Features first, then AI, then Software.
      *
@@ -153,7 +171,7 @@ final class ShowcaseFeaturePages
                 'meta' => $feature['product'],
                 'title' => $feature['navTitle'],
                 'excerpt' => '<p>' . $feature['abstract'] . '</p>',
-                'link' => '{{page:' . $section . '/' . $feature['slug'] . '}}',
+                'link' => '{{page:' . self::featurePath($section, $feature['slug']) . '}}',
                 'image' => $feature['hero']['image'],
             ];
         }
@@ -267,16 +285,21 @@ final class ShowcaseFeaturePages
             'bg_style' => 'primary',
         ]);
 
+        $path = self::featurePath($section, $feature['slug']);
         $page = [
             'title' => $feature['title'],
             'navTitle' => $feature['navTitle'],
-            'slug' => '/' . $section . '/' . $feature['slug'],
+            'slug' => '/' . $path,
             'seoTitle' => '',
             'abstract' => $feature['abstract'],
             'description' => $feature['description'],
-            'parentSlug' => $section,
+            'parentSlug' => dirname($path),
             'content' => $content,
         ];
+        if ($section === 'features' && isset(self::DESIDERIO_PAGES[$feature['slug']])) {
+            $page['navTitle'] = self::DESIDERIO_PAGES[$feature['slug']][1];
+            $formerSection = 'features';
+        }
         if ($formerSection !== null) {
             $page['formerSlugs'] = ['/' . $formerSection . '/' . $feature['slug']];
         }

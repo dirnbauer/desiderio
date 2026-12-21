@@ -55,6 +55,7 @@ final class StyleguideShowcasePages
             ShowcaseHubPages::productPage(),
             self::contentTypesHubPage(),
             self::themesPage(),
+            ShowcaseHubPages::extensionsPage(),
             self::technicalFeaturesPage(),
             self::rteCombinationsPage(),
             ShowcaseVisualEditorInlinePage::page(),
@@ -428,12 +429,12 @@ final class StyleguideShowcasePages
     {
         return [
             'title' => 'Themes',
-            'navTitle' => 'All 15 theme presets',
+            'navTitle' => 'Themes',
             'slug' => '/themes',
             'backendLayout' => 'pagets__DesiderioThemes',
             'abstract' => 'All 15 Desiderio theme presets side by side. Each card is shown in its own preset, with its colours, fonts, corner radius, density, focus ring and icons.',
             'description' => 'Compare the 15 Desiderio theme presets: colours, fonts, corner radius and density. Switch them per site or per page tree, without a rebuild.',
-            'parentSlug' => 'product',
+            'parentSlug' => 'desiderio',
             'content' => [
                 ShowcaseBlocks::block('desiderio_contenthighlight', [
                     'header' => 'A new theme needs no rebuild',
@@ -486,11 +487,11 @@ final class StyleguideShowcasePages
     {
         return [
             'title' => 'Technical features',
-            'navTitle' => 'Technology and quality checks',
+            'navTitle' => 'Technology & quality',
             'slug' => '/technical-features',
             'abstract' => 'Every main technical feature of Desiderio in one list: Fluid 5.3 components, translations, the theme engine, CSS, integrations and quality checks.',
             'description' => 'How Desiderio works: typed Fluid 5.3 components, a runtime theme engine, Content Blocks 2.2 and PHPStan level 8. All of it is on GitHub.',
-            'parentSlug' => 'product',
+            'parentSlug' => 'desiderio',
             'content' => [
                 ShowcaseBlocks::block('desiderio_herosaas', [
                     'badge_text' => 'For developers',
@@ -659,11 +660,11 @@ final class StyleguideShowcasePages
     {
         return [
             'title' => 'Content types',
-            'navTitle' => 'All 244 content elements',
+            'navTitle' => 'Content elements',
             'slug' => '/content-types',
             'abstract' => 'All 244 Desiderio content elements in 10 groups. Each one has a backend preview, demo content and accessible markup.',
             'description' => '244 content elements in 10 groups, from heroes and navigation to charts, forms and footers. Each group is shown live in its own theme preset.',
-            'parentSlug' => 'product',
+            'parentSlug' => 'desiderio',
             'content' => [
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'Content types',

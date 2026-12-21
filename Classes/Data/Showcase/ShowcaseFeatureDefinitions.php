@@ -47,14 +47,14 @@ final class ShowcaseFeatureDefinitions
     {
         return [
             'title' => 'Features',
-            'navTitle' => 'Website tools',
+            'navTitle' => 'TYPO3 tools',
             'seoTitle' => 'Website tools for TYPO3 v14',
             'description' => '17 tools for TYPO3 v14 websites: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs, with live screenshots.',
             'abstract' => 'The website tools used in this lab, with live screenshots: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs.',
             'badge' => '17 website tools',
             'header' => 'Ready-made tools for your client sites',
             'subheadline' => 'Design systems, editing, publishing, search, forms, sign-in and payments, each shown working in this TYPO3 v14 lab.',
-            'primaryButton' => ['text' => 'Start with Desiderio', 'link' => '{{page:features/desiderio}}'],
+            'primaryButton' => ['text' => 'Start with Desiderio', 'link' => '{{page:desiderio/design-system}}'],
             'secondaryButton' => ['text' => 'See AI tools', 'link' => '{{page:ai}}'],
             'image' => ShowcaseHeroPhotos::for('features'),
             'cta' => [
@@ -75,7 +75,7 @@ final class ShowcaseFeatureDefinitions
     {
         return [
             'title' => 'AI',
-            'navTitle' => 'AI and agents',
+            'navTitle' => 'AI & agents',
             'seoTitle' => 'AI for TYPO3 v14, with people in charge',
             'description' => '11 AI tools for TYPO3 v14: Netresearch’s AI chat that asks before it writes, model setup, AI form logic, agent skills, MCP and agent protocols.',
             'abstract' => 'The AI tools in this lab, with live screenshots: an AI chat, model setup, AI form logic, skills, MCP, agent protocols and llms.txt.',

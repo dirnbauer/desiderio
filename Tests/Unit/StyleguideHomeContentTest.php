@@ -125,7 +125,7 @@ final class StyleguideHomeContentTest extends TestCase
         $page = ShowcaseHubPages::resourcesPage();
 
         self::assertSame('Lab and resources', $page['title']);
-        self::assertSame('Lab and resources', $page['navTitle']);
+        self::assertSame('Lab', $page['navTitle']);
         self::assertSame('/resources', $page['slug']);
         self::assertSame('desiderio_hero', $page['content'][0]['ctype'], 'The films seeder places the lab film after the hero.');
         $hero = $page['content'][0]['fields'];

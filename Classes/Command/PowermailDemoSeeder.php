@@ -67,26 +67,26 @@ final readonly class PowermailDemoSeeder
         $rootUid = $this->upsertPage(
             $parentPid,
             'Powermail Lab',
-            '/desiderio-powermail-lab',
+            '/desiderio/forms',
             8192,
             $now,
             $pageColumns,
             attributes: [
-                'nav_title' => 'Demo forms with Powermail',
+                'nav_title' => 'Demo forms',
                 'abstract' => 'Powermail forms to try, one per page: contact, newsletter, callback, appointment, support and project requests.',
             ]
         );
         $rootTranslationUid = $this->upsertPage(
             $parentPid,
             'Powermail Labor',
-            '/desiderio-powermail-labor',
+            '/desiderio/forms',
             8193,
             $now,
             $pageColumns,
             $germanLanguageUid,
             $rootUid,
             attributes: [
-                'nav_title' => 'Demo-Formulare mit Powermail',
+                'nav_title' => 'Demo-Formulare',
                 'abstract' => 'Powermail-Formulare zum Ausprobieren, eines pro Seite: Kontakt, Newsletter, Rückruf, Termin, Support und Projektanfrage.',
             ]
         );
@@ -136,7 +136,7 @@ final readonly class PowermailDemoSeeder
             $formPageUid = $this->upsertPage(
                 $rootUid,
                 $form['pageTitleEn'],
-                '/desiderio-powermail/' . $form['slug'],
+                '/desiderio/forms/' . $form['slug'],
                 $sorting,
                 $now,
                 $pageColumns,
@@ -145,7 +145,7 @@ final readonly class PowermailDemoSeeder
             $this->upsertPage(
                 $rootUid,
                 $form['pageTitleDe'],
-                '/desiderio-powermail/' . $form['slug'] . '-de',
+                '/desiderio/forms/' . $form['slug'] . '-de',
                 $sorting + 1,
                 $now,
                 $pageColumns,
@@ -158,7 +158,7 @@ final readonly class PowermailDemoSeeder
             $thankUid = $this->upsertPage(
                 $formPageUid,
                 $form['thankTitleEn'],
-                '/desiderio-powermail/' . $form['slug'] . '/thank-you',
+                '/desiderio/forms/' . $form['slug'] . '/thank-you',
                 $sorting + 128,
                 $now,
                 $pageColumns,
@@ -170,7 +170,7 @@ final readonly class PowermailDemoSeeder
             $this->upsertPage(
                 $formPageUid,
                 $form['thankTitleDe'],
-                '/desiderio-powermail/' . $form['slug'] . '/danke',
+                '/desiderio/forms/' . $form['slug'] . '/danke',
                 $sorting + 129,
                 $now,
                 $pageColumns,
@@ -648,7 +648,7 @@ final readonly class PowermailDemoSeeder
     private function findExistingPageUid(int $pid, string $slug, int $languageUid, int $l10nParent, array $columns): ?int
     {
         // Directly below $pid, or one level deeper: the site menu may move the
-        // lab below a hub page (Resources), and the pages keep their slugs.
+        // lab below a hub page (Desiderio), and the pages keep their slugs.
         $where = [
             '(pid = :pid OR pid IN (SELECT hub.uid FROM pages hub WHERE hub.pid = :pid AND hub.deleted = 0 AND hub.sys_language_uid = 0))',
             'deleted = 0',
@@ -682,9 +682,10 @@ final readonly class PowermailDemoSeeder
      */
     private function findOwnedChildPageUids(?array $languageUids = null): array
     {
-        $where = ['deleted = 0', 'slug LIKE :slug'];
-        $parameters = ['slug' => '/desiderio-powermail/%'];
-        $types = ['slug' => ParameterType::STRING];
+        // Jev manages its own pages below /desiderio/forms/jev/.
+        $where = ['deleted = 0', 'slug LIKE :slug', 'slug NOT LIKE :jev'];
+        $parameters = ['slug' => '/desiderio/forms/%', 'jev' => '/desiderio/forms/jev/%'];
+        $types = ['slug' => ParameterType::STRING, 'jev' => ParameterType::STRING];
         if ($languageUids !== null) {
             $where[] = 'sys_language_uid IN (' . implode(',', $languageUids) . ')';
         }

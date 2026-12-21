@@ -130,15 +130,15 @@ final class SeedStyleguidePagesCommand extends Command
     /**
      * Pages the showcase does not define that belong below a menu hub: slug
      * => [hub slug, sorting below the hub]. The Innesto demo sits below
-     * Product, the news and the Powermail Lab below Resources. Their seeders
+     * Desiderio with the Powermail Lab, and news below Resources. Their seeders
      * find them there (by slug).
      *
      * @var array<string, array{0: string, 1: int}>
      */
     private const array PAGE_PLACEMENT = [
-        '/innesto-demo' => ['product', 4000],
+        '/innesto-demo' => ['desiderio', 4000],
         '/news' => ['resources', 16],
-        '/desiderio-powermail-lab' => ['resources', 32],
+        '/desiderio/forms' => ['desiderio', 80],
     ];
 
     private const array LEGACY_ROOT_PAGE_SLUGS = [
@@ -1979,7 +1979,17 @@ final class SeedStyleguidePagesCommand extends Command
             if (isset($linkTargets[$slug])) {
                 continue;
             }
-            $pageUid = $this->findLivePageUidBelow($rootPid, '/' . $slug);
+            // Older fixtures use the original form keys. Keep them resolvable.
+            $path = match (true) {
+                $slug === 'desiderio-powermail-lab' => 'desiderio/forms',
+                str_starts_with($slug, 'desiderio-powermail/') => 'desiderio/forms/' . substr($slug, strlen('desiderio-powermail/')),
+                str_starts_with($slug, 'desiderio-powermail-jev/') => 'desiderio/forms/jev/' . substr($slug, strlen('desiderio-powermail-jev/')),
+                default => $slug,
+            };
+            $pageUid = $this->findLivePageUidBelow($rootPid, '/' . $path);
+            if ($pageUid === null && $path !== $slug) {
+                $pageUid = $this->findLivePageUidBelow($rootPid, '/' . $slug);
+            }
             if ($pageUid !== null) {
                 $linkTargets[$slug] = $pageUid;
             }

@@ -162,29 +162,34 @@ final class ShowcaseStrategyPages
                         ['value' => '0', 'label' => 'Blind retries', 'stat_description' => 'Check what TYPO3 saved before writing again.'],
                     ],
                 ]),
+                ShowcaseBlocks::block('desiderio_callout', [
+                    'header' => 'What happens when the bot goes quiet?',
+                    'content' => '<p>In <a href="https://x.com/eladgil/status/2133665154470683001">his forecast for 2027</a>, <a href="https://blog.eladgil.com/p/ai-10x-in-2027">Elad Gil</a> argues that AI capabilities are growing faster than teams can put them to work. Here is our test for TYPO3. Can another editor open the job tomorrow, see what was saved and finish it without creating a duplicate?</p>',
+                    'variant' => 'note',
+                ]),
                 ShowcaseBlocks::block('desiderio_featurenumbered', [
                     'tx_desiderio_anchor' => 'top-10',
                     'header' => 'Our strategy in 10 points',
-                    'subheadline' => 'These rules guide all our products. Follow the links for examples, sources and tests.',
+                    'subheadline' => 'These are our design goals. The table below shows what you can try in the lab today.',
                     'items' => [
                         [
-                            'title' => 'Edit each interface element through chat',
-                            'description' => '<p>We want you to be able to select <a href="#in-practice">any element in the interface</a> and edit it in a chat box. That includes headings, images and form fields.</p>',
+                            'title' => 'Offer chat in every view',
+                            'description' => '<p>Select <a href="#in-practice">any element</a> on a page, in a form or in a list. Ask for a change, compare the preview with the original and confirm it there. The usual controls stay available.</p>',
                         ],
                         [
                             'title' => '“Do it for the agents.”',
-                            'description' => '<p>We take <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch’s advice</a> to heart. We want agents to reach every function people use in the interface through an API. Each agent gets a token limited to its task.</p>',
+                            'description' => '<p>Following <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a>, we want an API for every action in the interface. Document inputs, results and errors. A token for saving drafts must never allow publishing.</p>',
                         ],
                         [
                             'title' => 'Use code for predictable steps',
-                            'description' => '<p>A <a href="#workflow-vs-agent">workflow checks invoice totals</a>. An agent investigates a late payment, using each finding to decide where to look next.</p>',
+                            'description' => '<p>Let code find the 3 translations, check permissions and verify the saved time. Use a model for wording. An agent can <a href="#workflow-vs-agent">investigate discrepancies</a> when the next step depends on what it finds.</p>',
                         ],
                         [
-                            'title' => 'Let bots handle routine checks',
-                            'description' => '<p>When an update arrives, have a bot <a href="{{page:software/t3-ops}}">test it on a copy</a>. Bots can also flag broken links, missing image descriptions and overdue backups.</p>',
+                            'title' => 'Use bots for updates and routine checks',
+                            'description' => '<p>Have a bot <a href="{{page:software/t3-ops}}">test updates on a copy</a>. Schedule checks for broken links, missing backups and forms that no longer work. Attach a reproducible example to each report.</p>',
                         ],
                         [
-                            'title' => 'Resume unfinished work after a restart',
+                            'title' => 'Build bots that survive a restart',
                             'description' => '<p>Save progress outside the chat. <a href="#durable-bots">Check the last result</a> before resuming unfinished work. Give unresolved cases to a named person.</p>',
                         ],
                         [
@@ -193,15 +198,15 @@ final class ShowcaseStrategyPages
                         ],
                         [
                             'title' => 'Show where each answer came from',
-                            'description' => '<p>Link to the current source and its revision. Check who can read it. If <a href="#failure-tests">a price changes</a>, seek approval before sending the quote.</p>',
+                            'description' => '<p>Check read access and cite the source revision. When a source changes, flag affected <a href="https://www.webconsulting.at/en/knowledge-base/4020">knowledge base entries</a> and translations for review.</p>',
                         ],
                         [
                             'title' => 'Keep providers interchangeable',
-                            'description' => '<p>Keep control of your data, rules, tests and logs. <a href="#provider-switch">Try the same job with a second model</a> and check where it processes the data.</p>',
+                            'description' => '<p>Keep job state, permissions and tests in your own system. <a href="#provider-switch">Switch the model behind the API</a> and check that the same rules still apply.</p>',
                         ],
                         [
                             'title' => 'Build a software factory',
-                            'description' => '<p>Follow the <a href="#software-factory">same steps from ticket to release</a>. A coding agent such as Devin prepares a patch. A developer reviews it.</p>',
+                            'description' => '<p>Turn each bug into a test. A coding agent proposes a fix. An independent test run and a human review decide whether the <a href="#software-factory">fix can ship</a>.</p>',
                         ],
                         [
                             'title' => 'Measure the cost per approved result',
@@ -213,7 +218,7 @@ final class ShowcaseStrategyPages
                 ShowcaseBlocks::block('desiderio_featuretimeline', [
                     'tx_desiderio_anchor' => 'durable-bots',
                     'header' => 'The missing reply from TYPO3',
-                    'subheadline' => 'Our translation bot would save each step in a database. A durable bot can pick up where it left off after a restart or an approval.',
+                    'subheadline' => 'Our plan for a durable bot is to store progress in a database. After a restart a worker picks up open jobs and checks each result, even if the chat is closed.',
                     'items' => [
                         [
                             'step' => '1',
@@ -223,17 +228,17 @@ final class ShowcaseStrategyPages
                         [
                             'step' => '2',
                             'title' => 'Look up the Hungarian draft',
-                            'description' => '<p>After the timeout, check the workspace for that key. If the draft matches the requested revision, mark it complete. Leave the other 2 drafts alone.</p>',
+                            'description' => '<p>Check access again, then look up the key in the workspace. Verify the source revision and the Friday closing time. Only mark the draft complete if it says noon. Leave the other 2 drafts alone.</p>',
                         ],
                         [
                             'step' => '3',
                             'title' => 'Retry only when safe',
-                            'description' => '<p>Retry a missing draft only if the service prevents duplicates. Reuse the key. Allow 2 delayed retries here. Stop if access or the source changes.</p>',
+                            'description' => '<p>Only retry a confirmed missing draft after a temporary failure. The service must reject duplicates. In this example, reuse the key after 1 minute and once more after 5 minutes. Stop if access or the source changes.</p>',
                         ],
                         [
                             'step' => '4',
                             'title' => 'Hand the open case to the editor',
-                            'description' => '<p>When the result stays unclear or retries run out, pause. Send the editor the drafts, error and last confirmed step. They can resume, finish by hand or discard the drafts.</p>',
+                            'description' => '<p>Wrong time, unknown result or both retries failed? Pause the job and notify the assigned editor. The job shows the error, drafts and last confirmed step. The editor can correct the draft, resume after checking or cancel.</p>',
                         ],
                     ],
                 ]),
@@ -258,13 +263,13 @@ final class ShowcaseStrategyPages
                     'subheadline' => 'Three examples from webconsulting show where people give instructions, where code runs and where the team takes over.',
                     'items' => [
                         [
-                            'title' => 'How a heading could change',
-                            'description' => '<p>Here is the interaction we plan. Select a heading and type “Shorten it to five words” in its chat box. Preview the suggestion in place. Only that heading changes when you confirm.</p><p>Today, <a href="{{page:ai/ai-assistant}}">AI Chat in the lab</a> already knows the current TYPO3 page and asks before writing. Its nr-mcp-agent panel uses Lit and shadcn/ui styles. The tools run through nr-llm. Our <a href="https://www.webconsulting.at/chatbot">website chat</a> uses the AI SDK for React.</p>',
+                            'title' => 'Preview a change in chat',
+                            'description' => '<p>Our plan is to let you select the opening hours and type “Close at noon on Friday.” An <a href="https://www.webconsulting.at/en/knowledge-base/6778">interactive preview</a> shows the old and new times for each language. Select which drafts to save.</p><p>Today, <a href="{{page:ai/ai-assistant}}">AI Chat in the lab</a> already knows the current TYPO3 page and asks before writing. Its nr-mcp-agent panel uses Lit and shadcn/ui styles. The tools run through nr-llm. Our <a href="https://www.webconsulting.at/chatbot">website chat</a> uses the AI SDK for React.</p>',
                             'image' => ShowcaseBlocks::screenshot('feature-ai-assistant-toolbar-733f6769.webp', 'The chat follows you through the backend', 'AI Chat beside the TYPO3 Layout module, with the current page selected as context.', 'Live screenshot from the TYPO3 v14 lab.'),
                         ],
                         [
                             'title' => 'Test an update before release',
-                            'description' => '<p>A dependency bot such as Renovate can propose a new version. In <a href="{{page:software/t3-ops}}">T3 Ops</a>, scripts check the backup, run the update on a staging copy and compare pages before and after.</p><p>If a form fails, hold the release. A developer gets the failing test and the screenshots. A person approves the tested version for release.</p>',
+                            'description' => '<p>In <a href="{{page:software/t3-ops}}">T3 Ops</a>, scripts check the backup, run the update on a staging copy and compare pages before and after.</p><p>If a form fails, hold the release. A developer gets the failing test and the screenshots. A person approves the tested version for release.</p><p>For the next test, have a bot <a href="https://www.webconsulting.at/en/knowledge-base/5532">check form accessibility</a>. Remove a field label on the test site. The report should identify the field. A reviewer then tests keyboard navigation.</p>',
                             'image' => ShowcaseBlocks::screenshot('frontend-feature-t3ops-update-assistant-0c6c3071.webp', 'Review the update on a copy', 'T3 Ops overview of four demo projects, their TYPO3 versions and the pages selected for testing.', 'Screenshot of the T3 Ops demo with fictional sites.'),
                         ],
                         [
@@ -302,7 +307,7 @@ final class ShowcaseStrategyPages
                     'A software factory for a broken form',
                     'media-left',
                     'After an update, the contact form accepts an empty email address. Give the team a test it can run again.',
-                    '<ol><li><strong>Reproduce the fault.</strong> The ticket includes a failing example and a valid submission that must still work.</li><li><strong>Prepare a small fix.</strong> A coding agent such as <a href="https://docs.devin.ai/get-started/devin-intro">Devin</a> works on a separate branch. The team’s test system runs both cases and the full set of required checks.</li><li><strong>Review the evidence.</strong> A developer checks the change and the test report. After approval, release the tested version and check the form again.</li><li><strong>Keep a way back.</strong> If the live check fails, stop the rollout and restore the last working version.</li></ol><p>The <a href="https://www.webconsulting.at/en/knowledge-base/6173">software factory example</a> shows why teams share tools, tests and instructions. See more <a href="{{page:developer-tools/software-factories|resources}}">examples from the lab</a>.</p>',
+                    '<ol><li><strong>Reproduce the fault.</strong> The ticket includes a failing example and a valid submission that must still work.</li><li><strong>Prepare a small fix.</strong> A coding agent works on a separate branch. The team’s test system runs both cases and the full set of required checks.</li><li><strong>Review the evidence.</strong> A developer checks the change and the test report. After approval, release the tested version and check the form again.</li><li><strong>Keep a way back.</strong> If the live check fails, stop the rollout and restore the last working version.</li></ol><p>The <a href="https://www.webconsulting.at/en/knowledge-base/6173">software factory example</a> shows why teams share tools, tests and instructions. See more <a href="{{page:developer-tools/software-factories|resources}}">examples from the lab</a>.</p>',
                     self::strategyImage('strategy-layer-review-8b07a8c0.webp', 'Page proofs under review', 'Hands ticking printed page proofs next to a wooden stamp, standing for human review before anything goes live.')
                 ),
 
@@ -338,7 +343,7 @@ final class ShowcaseStrategyPages
                     'provider-switch',
                     'Test a change of provider',
                     'media-right',
-                    'Keep an export of the source records, instructions, checks and job history. Use it to repeat a completed task with another provider.',
+                    'Export the task, rules and history. Run the same translation with a second provider in a test workspace. Both runs must produce 3 drafts with the correct time and leave the live site unchanged.',
                     '<p>Try a model on your own servers and one hosted in the EU. Check where each sends the text, stores logs and keeps backups. Use only the data the task needs.</p><p>Repeat the test with an account that cannot read the price list. The system must block access before either model sees a price. A person must still be able to finish the job if both services fail.</p>',
                     self::strategyImage('strategy-own-infrastructure-b72491fc.webp', 'A server cabinet in a bright office', 'A small server cabinet with its door open in a bright office, standing for infrastructure you run yourself.')
                 ),
@@ -350,7 +355,7 @@ final class ShowcaseStrategyPages
                     'items' => [
                         ['step' => 'Now', 'title' => 'Set a baseline', 'content' => '<p>Time a manual translation, including review. Repeat it with a bot in a workspace. Count approved drafts, corrections and total cost per approved draft.</p>'],
                         ['step' => 'Next', 'title' => 'Test the failure cases', 'content' => '<p>Interrupt a save, change the source and withdraw access. Rerun these <a href="https://www.webconsulting.at/en/knowledge-base/6650">failure tests</a> before changing a model, tool or instruction.</p>'],
-                        ['step' => 'By 2030', 'title' => 'Reuse what works across products', 'content' => '<p>Share tested actions, approval rules and recovery steps across TYPO3 sites and our other software. Keep a log that clients can inspect and export.</p>'],
+                        ['step' => 'By 2030', 'title' => 'Reuse what works across products', 'content' => '<p>Reuse tested actions and approval rules across products. Assign someone to <a href="https://www.webconsulting.at/en/knowledge-base/4159">maintain each bot</a>, remove unused tools and repeat the tests after every change. Clients can export the log.</p>'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_callout', [

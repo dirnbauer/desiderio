@@ -25,9 +25,10 @@ final class ShowcaseHubPages
     public static function productPage(): array
     {
         return [
-            'title' => 'Product',
-            'navTitle' => 'Elements and themes',
-            'slug' => '/product',
+            'title' => 'Desiderio',
+            'navTitle' => 'Desiderio',
+            'slug' => '/desiderio',
+            'formerSlugs' => ['/product'],
             'seoTitle' => 'The design system for TYPO3 v14',
             'abstract' => 'What is in Desiderio: 244 content elements, 66 typed components, 15 theme presets and templates for the extensions you already use.',
             'description' => 'Desiderio for TYPO3 v14: 244 content elements, 66 typed components, 15 runtime theme presets and templates for Solr, News, Blog and Powermail.',
@@ -99,6 +100,20 @@ final class ShowcaseHubPages
         ];
     }
 
+    /** @return ShowcasePage */
+    public static function extensionsPage(): array
+    {
+        return [
+            'title' => 'TYPO3 extensions styled for Desiderio',
+            'navTitle' => 'Styled extensions',
+            'slug' => '/desiderio/extensions',
+            'parentSlug' => 'desiderio',
+            'abstract' => 'TYPO3 extensions with templates that follow your Desiderio theme.',
+            'description' => 'Explore live examples of TYPO3 extensions with Desiderio templates for publishing, search, forms and member accounts.',
+            'content' => [ShowcaseBlocks::block('menu_subpages', ['header' => 'Explore the extensions'])],
+        ];
+    }
+
     /**
      * The lab: what this TYPO3 installation runs, with the lab overview film
      * after the hero (the films seeder places it there, so the hero stays
@@ -110,7 +125,7 @@ final class ShowcaseHubPages
     {
         return [
             'title' => 'Lab and resources',
-            'navTitle' => 'Lab and resources',
+            'navTitle' => 'Lab',
             'slug' => '/resources',
             'seoTitle' => 'The webconsulting TYPO3 lab and resources',
             'abstract' => 'What this TYPO3 v14 lab runs: Desiderio, Astryx, our software and ten template sites, plus news, demo forms and a usability talk.',

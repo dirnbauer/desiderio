@@ -127,15 +127,15 @@ those attributes to apply the active preset.
 Menus
 =====
 
-The main menu has three levels. A first-level page with subpages is a link
-plus a chevron button that opens its dropdown; label and chevron read as one
-item. A second-level page with subpages opens a flyout beside the dropdown,
-on the left when the right edge of the window is too close. Every chevron is
-a disclosure button: click, :kbd:`Enter` and :kbd:`Space` open it, mouse
-users get hover-open with a safe path into the flyout, :kbd:`Escape` closes
-the innermost level. In the burger menu and in the "More" panel all levels
-expand inline. The menu reads ``levels = 3`` of
-``lib.desiderioPageDataProcessing``.
+The main menu shows three levels by default. To show five levels, set
+``lib.fluidPage.dataProcessing.10.levels = 5`` in the site's TypoScript setup.
+
+The link opens the parent page and the adjacent chevron opens its children.
+On desktop, the first level opens a dropdown. Levels three and four open
+beside their parent, and deeper levels expand inside the last panel.
+In the mobile menu and the "More" panel every level expands inline.
+Click, :kbd:`Enter` or :kbd:`Space` to toggle a submenu. Mouse users can
+also hover over the parent. :kbd:`Escape` closes the innermost open level.
 
 ``desiderio.shadcn.menuColor`` and ``desiderio.shadcn.menuAccent`` are the
 menu options of the create page on ui.shadcn.com and apply to every menu

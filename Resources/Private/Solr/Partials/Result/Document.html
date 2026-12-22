@@ -34,9 +34,6 @@
             </d:atom.link>
         </f:fragment>
         <f:fragment name="text">
-            <f:if condition="{document.type} != 'tt_address' && {document.url}">
-                <p class="truncate text-xs">{document.url}</p>
-            </f:if>
             <p class="result-content"><di:searchSnippet text="{document.content}" query="{resultSet.usedQuery.rawSearchTerm}" maxCharacters="200"/></p>
             <f:if condition="{document.type} == 'tx_solr_file'">
                 <div class="grid gap-2 rounded-md border p-3">

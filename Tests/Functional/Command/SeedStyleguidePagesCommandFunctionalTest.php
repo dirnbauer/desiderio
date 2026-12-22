@@ -189,11 +189,12 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
     public function testSeedWritesMenuNamesAndAbstracts(): void
     {
         $innestoUid = $this->insertPage(1, 'Innesto demo (all elements)', '/innesto-demo');
+        $formsUid = $this->insertPage(1, 'Powermail Lab', '/desiderio/forms');
         $tester = $this->createCommandTester();
         self::assertSame(Command::SUCCESS, $tester->execute(['--parent' => '1', '--skip-powermail' => true, '--skip-news' => true]), $tester->getDisplay());
 
         $contentTypes = $this->fetchPageBySlug('/content-types');
-        self::assertSame('Content elements', $contentTypes['nav_title']);
+        self::assertSame('244 Content elements', $contentTypes['nav_title']);
         self::assertSame('Content types', $contentTypes['title']);
 
         $heroChapter = $this->fetchPageBySlug('/content-types/hero-landing-intros');
@@ -207,8 +208,13 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
 
         $innesto = $this->fetchPageBySlug('/innesto-demo');
         self::assertSame($innestoUid, $this->intValue($innesto, 'uid'));
+        self::assertSame($this->intValue($this->fetchPageBySlug('/desiderio/innesto'), 'uid'), $this->intValue($innesto, 'pid'));
         self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/innesto-demo']['navTitle'], $innesto['nav_title']);
         self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/innesto-demo']['abstract'], $innesto['abstract']);
+
+        $forms = $this->fetchPageBySlug('/desiderio/forms');
+        self::assertSame($formsUid, $this->intValue($forms, 'uid'));
+        self::assertSame($this->intValue($this->fetchPageBySlug('/desiderio/extensions/powermail'), 'uid'), $this->intValue($forms, 'pid'));
     }
 
     /**

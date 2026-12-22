@@ -128,17 +128,15 @@ final class SeedStyleguidePagesCommand extends Command
     ];
 
     /**
-     * Pages the showcase does not define that belong below a menu hub: slug
-     * => [hub slug, sorting below the hub]. The Innesto demo sits below
-     * Desiderio with the Powermail Lab, and news below Resources. Their seeders
-     * find them there (by slug).
+     * Pages owned by other seeders, keyed by their existing slug.
+     * Each demo belongs below its extension page and keeps its URL.
      *
      * @var array<string, array{0: string, 1: int}>
      */
     private const array PAGE_PLACEMENT = [
-        '/innesto-demo' => ['desiderio', 4000],
+        '/innesto-demo' => ['desiderio/innesto', 128],
         '/news' => ['resources', 16],
-        '/desiderio/forms' => ['desiderio', 80],
+        '/desiderio/forms' => ['desiderio/extensions/powermail', 128],
     ];
 
     private const array LEGACY_ROOT_PAGE_SLUGS = [
@@ -772,8 +770,12 @@ final class SeedStyleguidePagesCommand extends Command
         // to them (the strategy page's "Book a call") resolve on the first run.
         $powermailSummary = ['pages' => 0, 'forms' => 0, 'skipped' => true];
         if (!$skipPowermail) {
+            // Reuse the overview at its current depth. PAGE_PLACEMENT moves
+            // it and its translations together after seeding.
+            $formsUid = $pageUpserter->findPageBySlugBelow($parentPid, '/desiderio/forms', $pageColumns);
+            $formsParent = $formsUid === null ? null : $pageUpserter->parentOf($formsUid);
             $powermailSummary = $this->getPowermailDemoSeeder()->seed(
-                $parentPid,
+                $formsParent ?? $parentPid,
                 $powermailStoragePid,
                 $powermailGermanLanguageUid,
                 $now,

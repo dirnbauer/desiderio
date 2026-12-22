@@ -6,6 +6,16 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.2] — 2026-12-22
+
+### Changed
+
+- The site header follows the configured menu depth. Nested demos and search
+  pages can open beside their parent. Levels five and deeper expand inline.
+- The showcase groups Demo forms under Powermail and Innesto demo under
+  Innesto. The content elements menu label includes the count of 244.
+- Solr result cards keep the title link and omit the separate URL line.
+
 ## [4.46.1] — 2026-12-22
 
 ### Fixed

@@ -452,11 +452,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------ */
-  /*  6b. Primary nav submenu disclosure (three levels)                  */
+  /*  6b. Primary nav submenu disclosure                                 */
   /* ------------------------------------------------------------------ */
   // Every page with subpages has a chevron button (APG disclosure
-  // navigation): on level 1 it opens the dropdown, on level 2 a flyout
-  // beside the dropdown (shadcn DropdownMenuSub). Mouse users on the
+  // navigation): it opens a dropdown, then up to two flyouts beside their
+  // parents. Deeper menus expand inline. Mouse users on the
   // horizontal layout also get hover-open with hover intent, and a safe
   // pointer path into a flyout. Escape closes the innermost open level and
   // hands focus back to its button; outside clicks close everything (WCAG
@@ -493,7 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggleOf = item => item.querySelector('[data-d-subnav-toggle]');
     const panelOf = item => item.querySelector('.desiderio-header__subnav');
     const inMore = item => item.closest('[data-d-nav-more-list]') !== null;
-    const isFlyout = item => item.dataset.dNavLevel === '2' && navWideMedia.matches && !inMore(item);
+    const hasFlyout = item => item.dataset.dNavLevel === '2' || item.dataset.dNavLevel === '3';
+    const isFlyout = item => hasFlyout(item) && navWideMedia.matches && !inMore(item);
     const hoverable = item => navHoverMedia.matches && !inMore(item);
 
     const clearPlacement = panel => {
@@ -522,16 +523,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const dropRect = dropdown.getBoundingClientRect();
       const gap = 4;
 
-      let side = 'right';
-      let x = dropRect.right + gap;
-      if (x + origin.width > window.innerWidth - VIEWPORT_EDGE) {
-        if (dropRect.left - gap - origin.width >= VIEWPORT_EDGE) {
-          side = 'left';
-          x = dropRect.left - gap - origin.width;
-        } else {
-          x = Math.max(VIEWPORT_EDGE, window.innerWidth - VIEWPORT_EDGE - origin.width);
-        }
-      }
+      // Continue in the parent's direction so a nested flyout doesn't
+      // cover the previous menu when the first flyout opened to the left.
+      const left = dropRect.left - gap - origin.width;
+      const right = dropRect.right + gap;
+      const maxX = window.innerWidth - VIEWPORT_EDGE - origin.width;
+      const openLeft = left >= VIEWPORT_EDGE && (dropdown.dataset.side === 'left' || right > maxX);
+      const x = openLeft ? left : Math.max(VIEWPORT_EDGE, Math.min(right, maxX));
 
       const style = window.getComputedStyle(panel);
       let y = rowRect.top - parseFloat(style.paddingTop) - parseFloat(style.borderTopWidth);
@@ -540,7 +538,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       panel.style.left = `${Math.round(x - origin.left)}px`;
       panel.style.top = `${Math.round(y - origin.top)}px`;
-      panel.dataset.side = side;
+      // Deeper disclosures grow inside this panel. Keep them scrollable
+      // below the trigger without moving it away from the mouse.
+      panel.style.maxHeight = `${window.innerHeight - VIEWPORT_EDGE - y}px`;
+      panel.dataset.side = openLeft ? 'left' : 'right';
     };
 
     const setOpen = (item, open) => {
@@ -550,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isFlyout(item)) placeFlyout(item);
         return;
       }
-      clearPlacement(item.dataset.dNavLevel === '2' ? panelOf(item) : null);
+      if (hasFlyout(item)) clearPlacement(panelOf(item));
       // A level that closes takes its open levels with it.
       items.forEach(other => {
         if (other !== item && item.contains(other) && other.classList.contains('is-open')) setOpen(other, false);
@@ -695,7 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.cancelAnimationFrame(placeFrame);
       placeFrame = window.requestAnimationFrame(() => {
         items.forEach(item => {
-          if (item.dataset.dNavLevel !== '2') return;
+          if (!hasFlyout(item)) return;
           if (item.classList.contains('is-open') && isFlyout(item)) placeFlyout(item);
           else clearPlacement(panelOf(item));
         });

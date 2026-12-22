@@ -119,6 +119,33 @@ final class ComponentRenderingTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function theHeaderKeepsNestedFlyoutsAndTheirCurrentPage(): void
+    {
+        $request = $this->frontendRequest();
+        $search = ['title' => 'Event search', 'link' => '/events/search/', 'current' => true, 'active' => true];
+        $events = ['title' => 'Events', 'link' => '/events/', 'children' => [$search]];
+        $jobs = ['title' => 'Jobs', 'link' => '/jobs/', 'children' => [['title' => 'Job list', 'link' => '/jobs/list/']]];
+        $extensions = ['title' => 'Extensions', 'link' => '/extensions/', 'children' => [$events, $jobs]];
+        $arguments = [
+            'site' => $request->getAttribute('site'),
+            'breadcrumb' => [],
+            'mainMenu' => [['title' => 'Showcase', 'link' => '/showcase/', 'children' => [$extensions]]],
+        ];
+        $view = new TemplateView($this->get(RenderingContextFactory::class)->create([], $request));
+        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($this->callSite('organism.siteHeader', $arguments, []));
+        $view->assignMultiple($arguments);
+        $html = $view->render();
+
+        self::assertSame(2, substr_count($html, 'data-d-nav-level="3"'));
+        foreach (['1', '1-1', '1-1-1', '1-1-2'] as $path) {
+            self::assertSame(1, substr_count($html, 'aria-controls="desiderio-subnav-' . $path . '"'));
+            self::assertSame(1, substr_count($html, 'id="desiderio-subnav-' . $path . '"'));
+        }
+        self::assertMatchesRegularExpression('/<a [^>]*aria-current="page"[^>]*>\s*Event search\s*<\/a>/', $html);
+        self::assertStringContainsString('href="/jobs/list/"', $html);
+    }
+
+    #[Test]
     public function linkButtonsEmitOneRelationshipForCalendarStepsAndNewTabs(): void
     {
         $calendar = ['href' => '/calendar/2027/1/', 'attributes' => ['rel' => 'next nofollow']];

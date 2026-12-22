@@ -28,9 +28,10 @@ final class SolrFacetTemplateTest extends TestCase
             self::assertStringContainsString($hook, $form);
         }
         $result = (string)file_get_contents($partials . 'Result/Document.html');
-        foreach (['<d:molecule.recordCard layout="row"', 'data-document-id: document.id', 's:uri.result.addSearchWordList', '<di:searchSnippet', '<d:atom.badge'] as $hook) {
+        foreach (['<d:molecule.recordCard layout="row"', 'data-document-id: document.id', 'data-document-url: document.url', 's:uri.result.addSearchWordList(url:document.url', '<di:searchSnippet', '<d:atom.badge'] as $hook) {
             self::assertStringContainsString($hook, $result);
         }
+        self::assertStringNotContainsString('{document.url}', $result, 'Result cards link the title without printing the path.');
         $pagination = (string)file_get_contents($partials . 'Result/Pagination.html');
         $item = (string)file_get_contents(self::ROOT . '/Resources/Private/Components/Molecule/PaginationItem/PaginationItem.fluid.html');
         foreach (['aria-current="page"', 'rel="prev"', 'rel="next"'] as $hook) {
@@ -42,7 +43,7 @@ final class SolrFacetTemplateTest extends TestCase
     }
 
     #[Test]
-    public function addressResultsShowIndustryAndServicesAsBadgesWithoutRepeatingTheIndustryOrPath(): void
+    public function addressResultsShowIndustryAndServicesAsBadgesWithoutRepeatingTheIndustry(): void
     {
         $directory = self::ROOT . '/Resources/Private/Solr/Partials/Result/';
         $result = (string)file_get_contents($directory . 'Document.html');
@@ -50,7 +51,6 @@ final class SolrFacetTemplateTest extends TestCase
         self::assertMatchesRegularExpression('~<d:atom.badge variant="secondary">[^\n]*\{document.addressIndustry_stringS\}</d:atom.badge>~', $result);
         self::assertMatchesRegularExpression('~<f:for each="\{document.addressServices_stringM\}" as="service">\s*<d:atom.badge variant="outline">\{service\}</d:atom.badge>~', $result);
         self::assertStringContainsString("{field.kind} != 'category' || {field.value} != {document.addressIndustry_stringS}", $facts);
-        self::assertStringContainsString("{document.type} != 'tt_address' && {document.url}", $result);
     }
 
     #[Test]

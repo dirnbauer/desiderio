@@ -13,7 +13,7 @@ use Webconsulting\Desiderio\Theme\MenuAppearance;
 use Webconsulting\Desiderio\Theme\ShadcnPresetCode;
 
 /**
- * The three-level header menu and the two menu options of the create page
+ * The header menu and the two menu options of the create page
  * on ui.shadcn.com (menu colour, menu accent).
  */
 final class NavigationMenusTest extends TestCase
@@ -157,17 +157,12 @@ final class NavigationMenusTest extends TestCase
         self::assertStringContainsString('menuAccent = {$desiderio.shadcn.menuAccent}', $setup);
     }
 
-    public function testTheMainMenuHasThreeLevelsWithFlyoutDisclosures(): void
+    public function testTheMainMenuDefaultsToThreeLevelsAndUsesThemedPopovers(): void
     {
         $typoScript = (string)file_get_contents(self::ROOT . '/Configuration/Sets/Desiderio/TypoScript/page.typoscript');
         self::assertMatchesRegularExpression('/as = mainMenu.*?levels = 3/s', $typoScript);
 
         $header = (string)file_get_contents(self::ROOT . '/Resources/Private/Components/Organism/SiteHeader/SiteHeader.fluid.html');
-        self::assertStringContainsString('data-d-nav-sub data-d-nav-level="2"', $header);
-        self::assertStringContainsString('aria-controls="desiderio-subnav-{navIteration.cycle}-{subIteration.cycle}"', $header);
-        self::assertStringContainsString('id="desiderio-subnav-{navIteration.cycle}-{subIteration.cycle}"', $header);
-        self::assertStringContainsString('<f:for each="{subitem.children}" as="leaf">', $header);
-        self::assertStringContainsString('{f:if(condition: \'{leaf.current}\', then: \'{aria-current: \\\'page\\\'}\')}', $header);
         // Every popover is a menu surface, so menu colour and accent reach it.
         self::assertSame(3, substr_count($header, 'd-menu-surface--wide d-menu-popover'));
         self::assertSame(2, substr_count($header, 'd-menu-surface d-menu-popover'));

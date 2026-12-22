@@ -660,7 +660,7 @@ final class StyleguideShowcasePages
     {
         return [
             'title' => 'Content types',
-            'navTitle' => 'Content elements',
+            'navTitle' => '244 Content elements',
             'slug' => '/content-types',
             'abstract' => 'All 244 Desiderio content elements in 10 groups. Each one has a backend preview, demo content and accessible markup.',
             'description' => '244 content elements in 10 groups, from heroes and navigation to charts, forms and footers. Each group is shown live in its own theme preset.',

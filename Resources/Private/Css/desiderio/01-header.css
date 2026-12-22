@@ -278,7 +278,7 @@
 }
 
 /*
- * Dropdown panel (level 2) and flyout (level 3). The panel is a wrapper:
+ * Dropdown panel (level 2) and flyouts (levels 3 and 4). The panel is a wrapper:
  * d-menu-popover paints it (01-menu-surface.css), the list inside scrolls
  * when it is taller than the viewport, so the wrapper's blur layer and its
  * hover bridge stay put. Recipe: shadcn DropdownMenuContent / SubContent —
@@ -289,7 +289,7 @@
     position: absolute;
     top: calc(100% + 0.25rem);
     left: 0;
-    min-width: 13rem;
+    min-width: 14rem;
     max-width: min(22rem, calc(100vw - 2rem));
     padding: 0.375rem;
     z-index: 60;
@@ -356,7 +356,7 @@
     position: relative;
 }
 
-/* A level-2 page with subpages: link plus chevron-right button
+/* A page with subpages: link plus chevron-right button
    (DropdownMenuSubTrigger), one highlighted row. */
 .desiderio-header__subnav-trigger {
     display: flex;
@@ -439,7 +439,7 @@
 }
 
 /*
- * Flyout (level 3), desktop: desiderio.js places it beside its dropdown with
+ * Desktop flyouts (levels 3 and 4). desiderio.js places each beside its parent with
  * position: fixed (a fixed box is not cut off by the dropdown's scrolling
  * list), aligned to its row, flipped to the left when the right edge of the
  * viewport is too close (data-side), and capped at the viewport's height.
@@ -448,7 +448,6 @@
 .desiderio-header__subnav--flyout {
     top: -0.4375rem;
     left: calc(100% + 0.375rem);
-    min-width: 14rem;
 }
 
 .desiderio-header__nav[data-d-nav-ready] .desiderio-header__subnav--flyout {
@@ -556,8 +555,17 @@
     padding: 0.5rem 0.75rem;
 }
 
-.desiderio-header__nav [data-d-nav-more-list] .desiderio-header__subnav {
+/* A fourth floating column can fold back over its own ancestors. Keep
+   deeper levels inside the last flyout, with room for their indentation. */
+@media (min-width: 1025px) {
+    .desiderio-header__subnav--flyout:has(> ul > [data-d-nav-level="4"]) {
+        width: min(21rem, 28vw);
+    }
+}
+
+.desiderio-header__nav :is([data-d-nav-more-list], [data-d-nav-level="4"]) .desiderio-header__subnav {
     position: static;
+    width: auto;
     min-width: 0;
     max-width: none;
     max-height: none;
@@ -569,22 +577,22 @@
     animation: none;
 }
 
-.desiderio-header__nav [data-d-nav-more-list] .desiderio-header__subnav::before,
-.desiderio-header__nav [data-d-nav-more-list] .desiderio-header__subnav::after {
+.desiderio-header__nav :is([data-d-nav-more-list], [data-d-nav-level="4"]) .desiderio-header__subnav::before,
+.desiderio-header__nav :is([data-d-nav-more-list], [data-d-nav-level="4"]) .desiderio-header__subnav::after {
     content: none;
 }
 
-.desiderio-header__nav [data-d-nav-more-list] .desiderio-header__subnav-list {
+.desiderio-header__nav :is([data-d-nav-more-list], [data-d-nav-level="4"]) .desiderio-header__subnav-list {
     max-height: none;
     overflow: visible;
 }
 
 /* Inline levels point down, not sideways. */
-[data-d-nav-more-list] .desiderio-header__subnav-toggle--flyout .desiderio-header__subnav-chevron {
+:is([data-d-nav-more-list], [data-d-nav-level="4"]) .desiderio-header__subnav-toggle--flyout .desiderio-header__subnav-chevron {
     transform: rotate(90deg);
 }
 
-[data-d-nav-more-list] .desiderio-header__subnav-item.is-open > .desiderio-header__subnav-trigger .desiderio-header__subnav-toggle--flyout .desiderio-header__subnav-chevron {
+:is([data-d-nav-more-list] .desiderio-header__subnav-item, [data-d-nav-level="4"], [data-d-nav-level="4"] .desiderio-header__subnav-item).is-open > .desiderio-header__subnav-trigger .desiderio-header__subnav-toggle--flyout .desiderio-header__subnav-chevron {
     transform: rotate(-90deg);
 }
 

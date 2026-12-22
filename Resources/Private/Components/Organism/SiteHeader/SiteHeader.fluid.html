@@ -38,11 +38,9 @@
             </f:link.typolink>
 
             <f:comment>
-                Three levels, following the shadcn/ui navigation-menu and
-                dropdown-menu recipes. A first-level page with subpages is a
-                link plus a chevron button that opens its dropdown; a
-                second-level page with subpages is a link plus a chevron-right
-                button that opens a flyout beside the dropdown (DropdownMenuSub).
+                A first-level page with subpages has a link and a chevron
+                button that opens its dropdown. Levels three and four
+                open beside their parent. Deeper levels expand inline.
                 The buttons are disclosures (aria-expanded/aria-controls,
                 desiderio.js section 6b): click, Enter and Space everywhere,
                 hover-intent with a safe pointer path on desktop. In the
@@ -78,61 +76,7 @@
                                             </button>
                                         </span>
                                         <div id="desiderio-subnav-{navIteration.cycle}" class="desiderio-header__subnav d-menu-surface--wide d-menu-popover">
-                                            <ul class="desiderio-header__subnav-list" role="list">
-                                                <f:for each="{item.children}" as="subitem" iteration="subIteration">
-                                                    <f:if condition="{subitem.children}">
-                                                        <f:then>
-                                                            <li class="desiderio-header__subnav-item desiderio-header__subnav-item--parent" data-d-nav-sub data-d-nav-level="2">
-                                                                <span class="desiderio-header__subnav-trigger">
-                                                                    <f:link.typolink
-                                                                        parameter="{subitem.link}"
-                                                                        class="desiderio-header__subnav-link {f:if(condition: '{subitem.active}', then: 'desiderio-header__subnav-link--active')}"
-                                                                        additionalAttributes="{f:if(condition: '{subitem.current}', then: '{aria-current: \'page\'}')}"
-                                                                    >
-                                                                        {subitem.title}
-                                                                    </f:link.typolink>
-                                                                    <button
-                                                                        type="button"
-                                                                        class="desiderio-header__subnav-toggle desiderio-header__subnav-toggle--flyout"
-                                                                        data-d-subnav-toggle
-                                                                        aria-expanded="false"
-                                                                        aria-controls="desiderio-subnav-{navIteration.cycle}-{subIteration.cycle}"
-                                                                        aria-label="{f:translate(extensionName: 'desiderio', key: 'a11y.nav.submenu', arguments: {title: subitem.title}, default: 'Submenu')}"
-                                                                    >
-                                                                        <d:atom.icon name="chevron-right" size="xs" class="desiderio-header__subnav-chevron"/>
-                                                                    </button>
-                                                                </span>
-                                                                <div id="desiderio-subnav-{navIteration.cycle}-{subIteration.cycle}" class="desiderio-header__subnav desiderio-header__subnav--flyout d-menu-surface--wide d-menu-popover">
-                                                                    <ul class="desiderio-header__subnav-list" role="list">
-                                                                        <f:for each="{subitem.children}" as="leaf">
-                                                                            <li class="desiderio-header__subnav-item">
-                                                                                <f:link.typolink
-                                                                                    parameter="{leaf.link}"
-                                                                                    class="desiderio-header__subnav-link {f:if(condition: '{leaf.active}', then: 'desiderio-header__subnav-link--active')}"
-                                                                                    additionalAttributes="{f:if(condition: '{leaf.current}', then: '{aria-current: \'page\'}')}"
-                                                                                >
-                                                                                    {leaf.title}
-                                                                                </f:link.typolink>
-                                                                            </li>
-                                                                        </f:for>
-                                                                    </ul>
-                                                                </div>
-                                                            </li>
-                                                        </f:then>
-                                                        <f:else>
-                                                            <li class="desiderio-header__subnav-item">
-                                                                <f:link.typolink
-                                                                    parameter="{subitem.link}"
-                                                                    class="desiderio-header__subnav-link {f:if(condition: '{subitem.active}', then: 'desiderio-header__subnav-link--active')}"
-                                                                    additionalAttributes="{f:if(condition: '{subitem.current}', then: '{aria-current: \'page\'}')}"
-                                                                >
-                                                                    {subitem.title}
-                                                                </f:link.typolink>
-                                                            </li>
-                                                        </f:else>
-                                                    </f:if>
-                                                </f:for>
-                                            </ul>
+                                            <f:render section="Subnav" arguments="{items: item.children, level: 2, parentId: 'desiderio-subnav-{navIteration.cycle}'}"/>
                                         </div>
                                     </f:then>
                                     <f:else>
@@ -332,5 +276,50 @@
         </div>
     </d:layout.container>
 </header>
+
+<f:section name="Subnav">
+    <ul class="desiderio-header__subnav-list" role="list">
+        <f:for each="{items}" as="item" iteration="iteration">
+            <f:if condition="{item.children}">
+                <f:then>
+                    <f:variable name="panelId" value="{parentId}-{iteration.cycle}"/>
+                    <li class="desiderio-header__subnav-item desiderio-header__subnav-item--parent" data-d-nav-sub data-d-nav-level="{level}">
+                        <span class="desiderio-header__subnav-trigger">
+                            <f:render section="SubnavLink" arguments="{item: item}"/>
+                            <button
+                                type="button"
+                                class="desiderio-header__subnav-toggle desiderio-header__subnav-toggle--flyout"
+                                data-d-subnav-toggle
+                                aria-expanded="false"
+                                aria-controls="{panelId}"
+                                aria-label="{f:translate(extensionName: 'desiderio', key: 'a11y.nav.submenu', arguments: {title: item.title}, default: 'Submenu')}"
+                            >
+                                <d:atom.icon name="chevron-right" size="xs" class="desiderio-header__subnav-chevron"/>
+                            </button>
+                        </span>
+                        <div id="{panelId}" class="desiderio-header__subnav desiderio-header__subnav--flyout d-menu-surface--wide d-menu-popover">
+                            <f:render section="Subnav" arguments="{items: item.children, level: '{level + 1}', parentId: panelId}"/>
+                        </div>
+                    </li>
+                </f:then>
+                <f:else>
+                    <li class="desiderio-header__subnav-item">
+                        <f:render section="SubnavLink" arguments="{item: item}"/>
+                    </li>
+                </f:else>
+            </f:if>
+        </f:for>
+    </ul>
+</f:section>
+
+<f:section name="SubnavLink">
+    <f:link.typolink
+        parameter="{item.link}"
+        class="desiderio-header__subnav-link {f:if(condition: '{item.active}', then: 'desiderio-header__subnav-link--active')}"
+        additionalAttributes="{f:if(condition: '{item.current}', then: '{aria-current: \'page\'}')}"
+    >
+        {item.title}
+    </f:link.typolink>
+</f:section>
 
 </html>

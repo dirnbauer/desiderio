@@ -78,7 +78,7 @@ final class NavigationMenusTest extends TestCase
 
         $theme = (string)file_get_contents(self::ROOT . '/Resources/Public/Css/shadcn-theme.css');
         self::assertSame(1, preg_match('/=== BEGIN Desiderio house presets.*?=== END Desiderio house presets ===/s', $theme, $section));
-        preg_match_all('/^body\[data-shadcn-preset="([^"]+)"\]/m', $section[0] ?? '', $house);
+        preg_match_all('/^body\[data-shadcn-preset="([^"]+)"\]/m', $section[0], $house);
         self::assertSame($house[1], MenuAppearance::HOUSE_PRESETS, 'MenuAppearance::HOUSE_PRESETS must list the generated house presets.');
 
         // House IDs that look like create codes still get their own accents.

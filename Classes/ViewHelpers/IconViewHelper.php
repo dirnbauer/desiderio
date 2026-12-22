@@ -41,17 +41,12 @@ final class IconViewHelper extends AbstractViewHelper
             if ($paths === '') {
                 continue;
             }
+            // The artwork carries any non-default stroke widths and fills.
             $output .= sprintf(
-                '<svg class="%s" data-icon-library="%s" data-icon-name="%s" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+                '<svg class="%s" data-icon-library="%s" data-icon-name="%s" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
                 htmlspecialchars($classAttribute, ENT_QUOTES | ENT_HTML5),
                 htmlspecialchars($library, ENT_QUOTES | ENT_HTML5),
                 htmlspecialchars($key, ENT_QUOTES | ENT_HTML5),
-                match ($library) {
-                    'phosphor' => '1.75',
-                    'hugeicons' => '1.85',
-                    default => '2',
-                },
-                'round',
                 $paths
             );
         }

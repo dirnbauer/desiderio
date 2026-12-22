@@ -403,6 +403,12 @@ font. How each was checked for redistribution is described in
 | Remix Icon | `remixicon` 4.8.0 ([Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) tag v4.8.0, commit `8e543a8`) | Apache-2.0 | RemixIcon.com | `remixicon/LICENSE-APACHE-2.0.txt` |
 | HugeIcons | own webfont compiled from the MIT SVG data of `@hugeicons/core-free-icons` 4.3.5; 32 retired glyphs from 4.2.0 (`Build/hugeicons/published-4.2.0.woff2`, provenance in `Tests/Fixtures/Hugeicons/provenance.json`) | MIT | HugeIcons | `hugeicons/LICENSE-MIT.txt` |
 
+The inline SVG paths in `Classes/Icon/IconArtwork.php` come from the same five projects
+and use the licences listed above. `Build/Scripts/build-icon-artwork.mjs` selects semantic
+icons from `lucide-static`, `@tabler/icons` 3.49.0 (outline), `@hugeicons/core-free-icons`,
+`@phosphor-icons/web` (regular) and `remixicon` 4.8.0. It converts the source data into SVG
+fragments, normalises the coordinate space and adapts the fills to the current text colour.
+
 The official HugeIcons webfont is not redistributed; its licence agreement forbids that.
 
 <a id="unsplash"></a>

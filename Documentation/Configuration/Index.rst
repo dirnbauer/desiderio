@@ -261,9 +261,12 @@ the menu with the controls still visible.
     on a Themes card. Selecting a base applies its palette, icons, menus
     and type and resets individual layout overrides. The colour scheme
     stays selected. The samples keep their own colours for comparison.
-#.  Adjust the two menu fields, fonts, icons, corners, controls, focus ring,
-    shadows, spacing, width, divider, header and footer. Close the panel
-    with Escape to try the real navigation. Reopen it to keep editing.
+#.  Choose an icon set under :guilabel:`Icons`. The house, rocket, settings
+    and check mark in the preview change along with Desiderio icons on the
+    page. Brand logos and images keep their original artwork.
+#.  Adjust the two menu fields, fonts, corners, controls, focus ring, shadows,
+    spacing, width, divider, header and footer. Close the panel with Escape
+    to try the real navigation. Reopen it to keep editing.
 #.  Enter a name and choose :guilabel:`Save`. The theme now follows you
     across pages and languages of this site in this browser. Choose it in
     :guilabel:`My themes` to edit it. Use :guilabel:`Update` to replace it

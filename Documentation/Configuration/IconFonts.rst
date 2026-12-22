@@ -13,6 +13,13 @@ the one matching ``body[data-icon-library]``), so the webfonts are an
 additional offering for editors and custom markup, loaded per configured
 library.
 
+The theme editor previews the inline SVGs next to the icon selector.
+After adding a semantic key to :file:`Classes/Icon/IconRegistry.php`, check
+the equivalents in :file:`Build/Scripts/build-icon-artwork.mjs`. Run
+``npm run build:icons`` to refresh :file:`Classes/Icon/IconArtwork.php`.
+The build checks that every non-brand icon has artwork in all five sets.
+Brand marks keep their existing paths in every theme.
+
 ..  _configuration-icon-fonts-loading:
 
 How loading works

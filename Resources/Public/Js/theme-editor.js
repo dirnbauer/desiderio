@@ -142,6 +142,7 @@ function setup(root) {
   });
   const grid = node(scroll, 'div', 'd-editor-grid');
   const controls = {};
+  const icons = root.querySelector('template[data-editor-icons]');
   for (const [key, field] of Object.entries(fields)) {
     const label = node(grid, 'label', '', t(key));
     const select = node(label, 'select');
@@ -151,6 +152,12 @@ function setup(root) {
       select.add(new Option(caption, id));
     }
     controls[key] = select;
+    if (key === 'iconLibrary' && icons) {
+      // The same CSS switch as the page handles changes, presets and resets.
+      const sample = node(grid, 'div', 'd-editor-icons', t('preview'));
+      sample.setAttribute('aria-hidden', 'true');
+      sample.append(icons.content);
+    }
   }
 
   const actions = node(panel, 'div', 'd-editor-actions');

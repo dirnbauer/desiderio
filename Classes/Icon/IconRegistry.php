@@ -115,7 +115,7 @@ final class IconRegistry
     }
 
     /**
-     * @return array{label: string, group: string, paths: string, libraries?: array<string, string>}
+     * @return array{label: string, group: string, paths: string}
      */
     public static function icon(string $key): array
     {
@@ -126,10 +126,10 @@ final class IconRegistry
 
     public static function paths(string $key, string $library): string
     {
-        $icon = self::icon($key);
-        $paths = $icon['libraries'][$library] ?? null;
-
-        return is_string($paths) && $paths !== '' ? $paths : $icon['paths'];
+        $key = self::normalizeKey($key);
+        // Keep brand marks fixed. The built-in path also covers new keys
+        // until their library mappings have been generated.
+        return IconArtwork::PATHS[$library][$key] ?? self::icons()[$key]['paths'];
     }
 
     /**
@@ -149,7 +149,7 @@ final class IconRegistry
     }
 
     /**
-     * @return array<string, array{label: string, group: string, paths: string, libraries?: array<string, string>}>
+     * @return array<string, array{label: string, group: string, paths: string}>
      */
     public static function icons(): array
     {

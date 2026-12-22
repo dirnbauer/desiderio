@@ -90,9 +90,15 @@ final class IconRegistryTest extends TestCase
                 continue;
             }
 
+            $key = $item['value'];
+            $artwork = [];
             foreach (IconRegistry::supportedLibraries() as $library) {
-                self::assertNotSame('', IconRegistry::paths($item['value'], $library), $item['value'] . ' must render for ' . $library);
+                $paths = IconRegistry::paths($key, $library);
+                self::assertNotSame('', $paths, $key . ' must render for ' . $library);
+                $artwork[] = $paths;
             }
+            $expected = str_starts_with($key, 'brand-') ? 1 : count(IconRegistry::supportedLibraries());
+            self::assertCount($expected, array_unique($artwork), $key . ' must use the intended artwork for each theme');
         }
     }
 }

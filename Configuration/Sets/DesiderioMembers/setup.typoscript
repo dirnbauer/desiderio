@@ -99,6 +99,7 @@ plugin.tx_femanager {
           mustInclude = number,letter,special,uppercase
         }
       }
+      requireDeleteConfirmation = 1
     }
   }
 }

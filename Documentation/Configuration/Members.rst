@@ -41,7 +41,15 @@ What the set changes
 *   ``plugin.tx_femanager.settings.uploadFolder`` is empty. femanager accepts a
     picture even if the form has no field for it and stores it in a public
     folder. Set a folder only if members may upload pictures.
-*   Deleting the account is a form the member opens first, not a link.
+*   To delete an account, members open a separate form and enter their current
+    username exactly as shown. The copy button is optional. The browser checks
+    the name even with JavaScript off. The server requires a matching POST
+    before femanager runs its identity and token checks.
+
+If you override :file:`Misc/DeleteLink.fluid.html`, include the required
+``deleteConfirmation`` field in the delete form. The site set enables the
+check with ``plugin.tx_femanager.settings.edit.requireDeleteConfirmation``.
+Use the current login name, including its original spelling and case.
 
 ..  _configuration-members-login:
 

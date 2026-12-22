@@ -373,7 +373,27 @@
     </unit>
     <unit id="profile.delete.confirm">
       <segment>
-        <source>Do you really want to delete your account?</source>
+        <source>To confirm, enter the username shown below.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copy">
+      <segment>
+        <source>Copy username</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copied">
+      <segment>
+        <source>Username copied.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.selected">
+      <segment>
+        <source>Username selected. Copy it and paste it into the field.</source>
+      </segment>
+    </unit>
+    <unit id="profile.delete.mismatch">
+      <segment>
+        <source>The username does not match. Enter it exactly as shown.</source>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

@@ -447,8 +447,32 @@
     </unit>
     <unit id="profile.delete.confirm">
       <segment state="final">
-        <source>Do you really want to delete your account?</source>
-        <target>您确定要删除您的账户吗？</target>
+        <source>To confirm, enter the username shown below.</source>
+        <target>请输入下方的用户名以确认删除。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copy">
+      <segment state="final">
+        <source>Copy username</source>
+        <target>复制用户名</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copied">
+      <segment state="final">
+        <source>Username copied.</source>
+        <target>用户名已复制。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.selected">
+      <segment state="final">
+        <source>Username selected. Copy it and paste it into the field.</source>
+        <target>已选中用户名。请复制并粘贴到输入框中。</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.mismatch">
+      <segment state="final">
+        <source>The username does not match. Enter it exactly as shown.</source>
+        <target>用户名不匹配。请按上方显示的内容准确输入。</target>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

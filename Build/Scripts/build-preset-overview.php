@@ -724,7 +724,7 @@ $text = [
     'lead' => label('overview.lead', 'Every card below is rendered live in the preset it names — same components, same markup, only different tokens. Switching a preset repaints the site and never touches a word of content. Switch this page to dark mode and all %d cards switch with it: each preset ships its own dark token set.', [$total]),
     'matrixTitle' => label('matrix.title', 'What actually differs'),
     'matrixLead' => label('matrix.lead', 'Type, corner radius, control density, focus-ring width, elevation and how menus are painted. Colour is only part of what a preset decides.'),
-    'caption' => label('matrix.caption', 'Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.', [$total]),
+    'caption' => label('matrix.caption', 'Comparison of the %d Desiderio theme presets. Columns list fonts, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.', [$total]),
     'colPreset' => label('matrix.column.preset', 'Preset'),
     'colKey' => label('matrix.column.key', 'Key'),
     'colHeadings' => label('fact.headings', 'Headings'),
@@ -761,7 +761,7 @@ $text = [
     'itemMessage' => label('menuLab.item.message', 'Message'),
     'note' => label(
         'matrix.note',
-        '%d of the presets come from the <a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener">create page on ui.shadcn.com</a> and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with <code>desiderio.shadcn.preset</code> in the site settings, or for one page and everything below it with the <strong>Theme preset</strong> field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as <code>custom</code>.',
+        '%d presets come from the <a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener">create page on ui.shadcn.com</a>; %d are house presets tuned to WCAG 2.2 contrast targets. Set one for a whole site with <code>desiderio.shadcn.preset</code> in the site settings. For a single page and its subpages, use the <strong>Theme preset</strong> field in the page properties. It inherits down the rootline, so a campaign subtree can use its own look in the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as <code>custom</code>.',
         [$createPresets, $housePresets]
     ),
 ];

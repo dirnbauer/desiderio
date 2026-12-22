@@ -447,8 +447,32 @@
     </unit>
     <unit id="profile.delete.confirm">
       <segment state="final">
-        <source>Do you really want to delete your account?</source>
-        <target>Biztosan törölni szeretné a fiókját?</target>
+        <source>To confirm, enter the username shown below.</source>
+        <target>A megerősítéshez írja be az alábbi felhasználónevet.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copy">
+      <segment state="final">
+        <source>Copy username</source>
+        <target>Felhasználónév másolása</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copied">
+      <segment state="final">
+        <source>Username copied.</source>
+        <target>Felhasználónév másolva.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.selected">
+      <segment state="final">
+        <source>Username selected. Copy it and paste it into the field.</source>
+        <target>A felhasználónév kijelölve. Másolja ki, majd illessze be a mezőbe.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.mismatch">
+      <segment state="final">
+        <source>The username does not match. Enter it exactly as shown.</source>
+        <target>A felhasználónév nem egyezik. Pontosan a fent látható nevet írja be.</target>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

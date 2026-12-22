@@ -447,8 +447,32 @@
     </unit>
     <unit id="profile.delete.confirm">
       <segment state="final">
-        <source>Do you really want to delete your account?</source>
-        <target>Möchten Sie Ihr Konto wirklich löschen?</target>
+        <source>To confirm, enter the username shown below.</source>
+        <target>Geben Sie zur Bestätigung den folgenden Benutzernamen ein.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copy">
+      <segment state="final">
+        <source>Copy username</source>
+        <target>Benutzernamen kopieren</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.copied">
+      <segment state="final">
+        <source>Username copied.</source>
+        <target>Benutzername kopiert.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.selected">
+      <segment state="final">
+        <source>Username selected. Copy it and paste it into the field.</source>
+        <target>Benutzername markiert. Kopieren Sie ihn und fügen Sie ihn in das Feld ein.</target>
+      </segment>
+    </unit>
+    <unit id="profile.delete.mismatch">
+      <segment state="final">
+        <source>The username does not match. Enter it exactly as shown.</source>
+        <target>Der Benutzername stimmt nicht überein. Übernehmen Sie ihn genau wie angezeigt.</target>
       </segment>
     </unit>
     <unit id="profile.delete.submit">

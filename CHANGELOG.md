@@ -6,6 +6,23 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.3] — 2026-12-22
+
+### Fixed
+
+- Switching icon libraries now changes the SVG artwork for 89 icons. The
+  theme editor previews four of them beside the selector. Brand marks stay
+  the same across all five libraries.
+
+### Changed
+
+- Refined German labels and aligned English spelling across content blocks
+  and theme settings.
+- Members confirm account deletion by typing or pasting their current
+  username. The server checks it before femanager deletes the account.
+  Custom profile templates must include the `deleteConfirmation` field in
+  the deletion form. See the member area configuration guide.
+
 ## [4.46.2] — 2026-12-22
 
 ### Changed

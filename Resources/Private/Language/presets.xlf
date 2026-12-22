@@ -309,7 +309,7 @@
     </unit>
     <unit id="matrix.caption">
       <segment>
-        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
+        <source>Comparison of the %d Desiderio theme presets. Columns list fonts, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
       </segment>
     </unit>
     <unit id="matrix.column.preset">
@@ -434,7 +434,7 @@
     </unit>
     <unit id="matrix.note">
       <segment>
-        <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
+        <source>%d presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt;; %d are house presets tuned to WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings. For a single page and its subpages, use the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties. It inherits down the rootline, so a campaign subtree can use its own look in the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
       </segment>
     </unit>
   </file>

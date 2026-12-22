@@ -10,7 +10,7 @@
     <unit id="description">
       <segment state="final">
         <source>A dismissible consent region docked to the top or bottom of the viewport, showing a heading with shield icon, a rich-text consent message, accept and decline buttons with editable labels, and an optional manage-preferences link. Use it for: cookie and tracking consent notices, 'we use cookies' texts, privacy opt-in prompts shown on arrival. Prefer 'GDPR Consent Banner' when visitors must opt in per cookie category; this element offers a simple accept-or-decline choice.</source>
-        <target>Eine schließbare Consent-Region, die oben oder unten am Viewport andockt: Überschrift mit Schild-Icon, Rich-Text-Hinweis, Buttons zum Akzeptieren und Ablehnen mit anpassbaren Beschriftungen sowie optionaler Link zu den Cookie-Einstellungen. Geeignet für: Cookie- und Tracking-Hinweise, 'Wir verwenden Cookies'-Texte und Datenschutz-Opt-ins beim Seitenaufruf. Sollen Besucher je Cookie-Kategorie einzeln zustimmen, besser 'GDPR Consent Banner'; dieses Element bietet nur Akzeptieren oder Ablehnen.</target>
+        <target>Eine schließbare Consent-Leiste für den oberen oder unteren Viewport-Rand. Sie enthält Überschrift mit Schild-Icon, Rich-Text-Hinweis, anpassbare Akzeptieren- und Ablehnen-Buttons sowie einen optionalen Einstellungslink. Geeignet für: Cookie- und Tracking-Hinweise, 'Wir verwenden Cookies'-Texte und Datenschutz-Opt-ins beim Seitenaufruf. Für eine Zustimmung je Cookie-Kategorie besser 'GDPR Consent Banner' nutzen; dieses Element bietet nur Akzeptieren oder Ablehnen.</target>
       </segment>
     </unit>
     <unit id="field.content">
@@ -28,13 +28,13 @@
     <unit id="field.accept_text">
       <segment state="final">
         <source>Accept button label</source>
-        <target>Beschriftung Akzeptieren-Schaltfläche</target>
+        <target>Beschriftung Akzeptieren-Button</target>
       </segment>
     </unit>
     <unit id="field.decline_text">
       <segment state="final">
         <source>Decline button label</source>
-        <target>Beschriftung Ablehnen-Schaltfläche</target>
+        <target>Beschriftung Ablehnen-Button</target>
       </segment>
     </unit>
     <unit id="field.settings_text">
@@ -52,19 +52,19 @@
     <unit id="field.settings_link.description">
       <segment state="final">
         <source>Where the settings label points, e.g. a dedicated cookie preferences page.</source>
-        <target>Ziel der Beschriftung, z. B. eine eigene Seite für Cookie-Einstellungen.</target>
+        <target>Linkziel für die Einstellungen, z. B. eine eigene Seite für Cookie-Einstellungen.</target>
       </segment>
     </unit>
     <unit id="item.position.bottom">
       <segment state="final">
         <source>Bottom of the viewport</source>
-        <target>Unten im Sichtbereich</target>
+        <target>Unten im Viewport</target>
       </segment>
     </unit>
     <unit id="item.position.top">
       <segment state="final">
         <source>Top of the viewport</source>
-        <target>Oben im Sichtbereich</target>
+        <target>Oben im Viewport</target>
       </segment>
     </unit>
     <unit id="aria.region">

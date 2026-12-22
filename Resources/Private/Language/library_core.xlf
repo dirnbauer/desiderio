@@ -9,7 +9,7 @@
       <segment><source>Header</source></segment>
     </unit>
     <unit id="header.description">
-      <segment><source>A standalone heading element with no body text — just a title and optional subheading you can size from H1 to H5. Use it to label or separate the sections that follow, or to drop in a styled heading where a full text element would be too much. Use it for: bare chapter or section titles in a source document. Prefer 'Section Header' when an eyebrow label and intro line are wanted.</source></segment>
+      <segment><source>A standalone heading element with no body text — just a title and optional subheading you can size from H1 to H5. Use it to label or separate following sections, or to add a styled heading where a full text element would be too much. Use it for: bare chapter or section titles in a source document. Prefer 'Section Header' when an eyebrow label and intro line are wanted.</source></segment>
     </unit>
 
     <unit id="text.title">
@@ -44,14 +44,14 @@
       <segment><source>Bullet List</source></segment>
     </unit>
     <unit id="bullets.description">
-      <segment><source>A simple bullet list where every line of the body becomes one list item. Use it for: short, scannable lists pulled from a source — feature lists, agendas, requirements, pros and cons, quick facts — where rich formatting per item isn't needed. Prefer 'Text' when items need links or inline formatting; 'Feature Checklist' shows check-marked plan benefits.</source></segment>
+      <segment><source>A simple bullet list where every line of the body becomes one list item. Use it for: short, scannable lists — feature lists, agendas, requirements, pros and cons, quick facts — where items need no rich formatting. Prefer 'Text' when items need links or inline formatting; 'Feature Checklist' shows check-marked plan benefits.</source></segment>
     </unit>
 
     <unit id="table.title">
       <segment><source>Table</source></segment>
     </unit>
     <unit id="table.description">
-      <segment><source>A simple data table you fill in a grid editor, with an optional header row or column, caption and delimiter. Use it for: opening hours, price lists, timetables, technical data — anything that appears as rows and columns in a source; it stays responsive and accessible on the frontend. Prefer 'Comparison Table' for feature-by-feature product comparisons, or 'Office Hours' for a dedicated day-and-hours card.</source></segment>
+      <segment><source>A simple data table you fill in a grid editor, with an optional header row or column, caption and delimiter. Use it for: opening hours, price lists, timetables, technical data — anything structured as rows and columns in a source. It stays responsive and accessible on the frontend. Prefer 'Comparison Table' for feature-by-feature product comparisons, or 'Office Hours' for a dedicated day-and-hours card.</source></segment>
     </unit>
 
     <unit id="uploads.title">

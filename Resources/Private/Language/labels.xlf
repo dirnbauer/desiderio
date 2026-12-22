@@ -18,7 +18,7 @@
     </unit>
     <unit id="layout.stacked">
       <segment>
-        <source>Stacked, centered</source>
+        <source>Stacked, centred</source>
       </segment>
     </unit>
     <unit id="description">
@@ -743,7 +743,7 @@
     </unit>
     <unit id="color">
       <segment>
-        <source>Color</source>
+        <source>Colour</source>
       </segment>
     </unit>
     <unit id="trend">
@@ -783,7 +783,7 @@
     </unit>
     <unit id="item.center">
       <segment>
-        <source>Center</source>
+        <source>Centre</source>
       </segment>
     </unit>
     <unit id="item.right">
@@ -878,7 +878,7 @@
     </unit>
     <unit id="item.centered">
       <segment>
-        <source>Centered</source>
+        <source>Centred</source>
       </segment>
     </unit>
     <unit id="item.between">
@@ -1768,7 +1768,7 @@
     </unit>
     <unit id="pages.h1SrOnly.description">
       <segment>
-        <source>The page templates render one h1 with the page title. By default it is visible above the content. Enable this to render it for screen readers only (sr-only) — use it on pages whose first content element (a hero or header) already shows the title, so the heading is not duplicated.</source>
+        <source>The page templates render one h1 with the page title. By default it is visible above the content. Enable this to render it for screen readers only (sr-only). Use it when the first content element (such as a hero or header) already shows the title, to avoid a duplicate heading.</source>
       </segment>
     </unit>
     <unit id="captcha.placeholder.button">
@@ -1943,7 +1943,7 @@
     </unit>
     <unit id="navbar.centered.aria">
       <segment>
-        <source>Centered navigation</source>
+        <source>Centred navigation</source>
       </segment>
     </unit>
     <unit id="navbar.icon.aria">
@@ -2218,7 +2218,7 @@
     </unit>
     <unit id="color_field">
       <segment>
-        <source>Color</source>
+        <source>Colour</source>
       </segment>
     </unit>
     <unit id="shadcn_layout">

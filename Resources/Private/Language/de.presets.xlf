@@ -184,7 +184,7 @@
     <unit id="preset.midnight.character">
       <segment state="final">
         <source>Indigo with roomy controls and raised surfaces. Built to be looked at in dark mode, where the accent lifts and the surfaces separate.</source>
-        <target>Indigo mit geräumigen Bedienelementen und erhöhten Flächen. Gemacht für den dunklen Modus, in dem der Akzent heller wird und sich die Flächen voneinander abheben.</target>
+        <target>Indigo mit geräumigen Bedienelementen und erhöhten Flächen. Gemacht für den Dark Mode, in dem der Akzent heller wird und sich die Flächen voneinander abheben.</target>
       </segment>
     </unit>
     <unit id="preset.midnight.use">
@@ -214,7 +214,7 @@
     <unit id="preset.citrus.use">
       <segment state="final">
         <source>Developer tools and technical products with an opinion.</source>
-        <target>Entwicklerwerkzeuge und technische Produkte mit klarer Haltung.</target>
+        <target>Developer Tools und technische Produkte mit klarer Haltung.</target>
       </segment>
     </unit>
     <unit id="card.default">
@@ -304,7 +304,7 @@
     <unit id="overview.lead">
       <segment state="final">
         <source>Every card below is rendered live in the preset it names — same components, same markup, only different tokens. Switching a preset repaints the site and never touches a word of content. Switch this page to dark mode and all %d cards switch with it: each preset ships its own dark token set.</source>
-        <target>Jede Karte unten wird live im genannten Preset gerendert – gleiche Komponenten, gleiches Markup, nur andere Tokens. Ein anderes Preset ändert das Aussehen der Website, aber kein Wort des Inhalts. Wenn Sie diese Seite in den dunklen Modus schalten, wechseln alle %d Karten mit: Jedes Preset bringt eigene Tokens für den dunklen Modus mit.</target>
+        <target>Jede Karte unten wird live im genannten Preset gerendert – gleiche Komponenten, gleiches Markup, nur andere Tokens. Ein anderes Preset ändert das Aussehen der Website, aber kein Wort des Inhalts. Schalten Sie diese Seite in den Dark Mode, wechseln alle %d Karten mit: Jedes Preset bringt eigene Dark-Mode-Tokens mit.</target>
       </segment>
     </unit>
     <unit id="matrix.title">
@@ -321,7 +321,7 @@
     </unit>
     <unit id="matrix.caption">
       <segment state="final">
-        <source>Comparison of the %d Desiderio theme presets by heading font, body font, monospace font, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
+        <source>Comparison of the %d Desiderio theme presets. Columns list fonts, corner radius, control density, focus-ring width, elevation, icon library, menu colour and menu accent.</source>
         <target>Vergleich der %d Desiderio-Theme-Presets nach Überschriftenschrift, Fließtextschrift, Monospace-Schrift, Eckenradius, Dichte der Bedienelemente, Breite des Fokusrings, Schattentiefe, Icon-Bibliothek, Menüfarbe und Menü-Akzent.</target>
       </segment>
     </unit>
@@ -357,7 +357,7 @@
     </unit>
     <unit id="matrix.note">
       <segment state="final">
-        <source>%d of the presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt; and %d are house presets generated against WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings, or for one page and everything below it with the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties — it is inherited down the rootline, so a campaign subtree can run a different look inside the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
+        <source>%d presets come from the &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;create page on ui.shadcn.com&lt;/a&gt;; %d are house presets tuned to WCAG 2.2 contrast targets. Set one for a whole site with &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in the site settings. For a single page and its subpages, use the &lt;strong&gt;Theme preset&lt;/strong&gt; field in the page properties. It inherits down the rootline, so a campaign subtree can use its own look in the same install. Neither needs a rebuild: the tokens are runtime CSS custom properties. Anything you design on the create page yourself goes in as &lt;code&gt;custom&lt;/code&gt;.</source>
         <target>%d der Presets stammen von der &lt;a class="d-link" href="https://ui.shadcn.com/create" rel="noreferrer noopener"&gt;Create-Seite auf ui.shadcn.com&lt;/a&gt;, %d sind hauseigene Presets, erzeugt nach den Kontrastzielen von WCAG 2.2. Legen Sie ein Preset für die ganze Website mit &lt;code&gt;desiderio.shadcn.preset&lt;/code&gt; in den Site-Einstellungen fest. Oder wählen Sie es für eine Seite samt Unterseiten im Feld &lt;strong&gt;Theme-Preset&lt;/strong&gt; der Seiteneigenschaften. Der Wert wird entlang der Rootline vererbt, so kann ein Kampagnen-Teilbaum in derselben Installation anders aussehen. Beides braucht keinen neuen Build: Die Tokens sind CSS Custom Properties zur Laufzeit. Was Sie selbst auf der Create-Seite gestalten, tragen Sie als &lt;code&gt;custom&lt;/code&gt; ein.</target>
       </segment>
     </unit>

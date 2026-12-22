@@ -27,13 +27,13 @@
     </unit>
     <unit id="desiderio_alert">
       <segment state="final">
-        <source>A compact, **color-coded notice box** that flags an important message inline. Use it to surface *warnings, errors, tips, or confirmations* within content.</source>
+        <source>A compact, **colour-coded notice box** that flags an important message inline. Use it to surface *warnings, errors, tips, or confirmations* within content.</source>
         <target>Eine kompakte, **farblich codierte Hinweisbox**, die eine wichtige Meldung inline hervorhebt. Geeignet, um *Warnungen, Fehler, Tipps oder Bestätigungen* innerhalb von Inhalten sichtbar zu machen.</target>
       </segment>
     </unit>
     <unit id="desiderio_analyticsoverview">
       <segment state="final">
-        <source>A card showing several **headline metrics** side by side, each with a value and colored *trend arrow*. Ideal for a dashboard or report to compare key numbers at a glance.</source>
+        <source>A card showing several **headline metrics** side by side, each with a value and coloured *trend arrow*. Ideal for a dashboard or report to compare key numbers at a glance.</source>
         <target>Eine Karte, die mehrere **zentrale Kennzahlen** mit Wert und farbigem *Trendpfeil* nebeneinander zeigt. Ideal für Dashboards oder Reports, um Schlüsselzahlen auf einen Blick zu vergleichen.</target>
       </segment>
     </unit>
@@ -63,7 +63,7 @@
     </unit>
     <unit id="desiderio_awards">
       <segment state="final">
-        <source>A **grid of awards** shown as badges or logos, each with title, awarding organization, and year. Ideal for an about or portfolio page to build *credibility through recognition*.</source>
+        <source>A **grid of awards** shown as badges or logos, each with title, awarding organisation, and year. Ideal for an about or portfolio page to build *credibility through recognition*.</source>
         <target>Ein **Raster aus Auszeichnungen** als Badge oder Logo, je mit Titel, verleihender Organisation und Jahr. Ideal für Über-uns- oder Portfolioseiten, um durch *Anerkennung Glaubwürdigkeit* aufzubauen.</target>
       </segment>
     </unit>
@@ -75,7 +75,7 @@
     </unit>
     <unit id="desiderio_badgegrid">
       <segment state="final">
-        <source>A scannable **grid of small badges or tags**, optionally linked and individually colored. Use it to display *skills, topics, or categories* compactly on a page.</source>
+        <source>A scannable **grid of small badges or tags**, optionally linked and individually coloured. Use it to display *skills, topics, or categories* compactly on a page.</source>
         <target>Ein übersichtliches **Raster aus kleinen Badges oder Tags**, optional verlinkt und je individuell gefärbt. Nutzen Sie es, um *Fähigkeiten, Themen oder Kategorien* kompakt darzustellen.</target>
       </segment>
     </unit>
@@ -129,7 +129,7 @@
     </unit>
     <unit id="desiderio_callout">
       <segment state="final">
-        <source>A boxed, **color-coded message** that highlights a notice, warning or tip. For **articles or documentation** to draw attention to important asides.</source>
+        <source>A boxed, **colour-coded message** that highlights a notice, warning or tip. For **articles or documentation** to draw attention to important asides.</source>
         <target>Eine umrahmte, **farblich codierte Hinweisbox**, die einen Hinweis, eine Warnung oder einen Tipp abhebt. Für **Artikel oder Dokumentationen**, um auf wichtige Randbemerkungen aufmerksam zu machen.</target>
       </segment>
     </unit>
@@ -189,7 +189,7 @@
     </unit>
     <unit id="desiderio_changelog">
       <segment state="final">
-        <source>A dated, ordered **release history** shown as a chronological timeline with version, date, and a colored tag. Ideal for **release-notes** and product-update pages.</source>
+        <source>A dated, ordered **release history** shown as a chronological timeline with version, date, and a coloured tag. Ideal for **release-notes** and product-update pages.</source>
         <target>Eine datierte, geordnete **Release-Historie** als chronologische Zeitleiste mit Version, Datum und farbigem Tag. Ideal für **Release-Notes**- und Produkt-Update-Seiten.</target>
       </segment>
     </unit>
@@ -219,13 +219,13 @@
     </unit>
     <unit id="desiderio_chartdonut">
       <segment state="final">
-        <source>A **donut chart** showing parts of a whole as a ring with a headline figure in the center, plus legend and accessible data table. Breaks a **total** into a few proportional shares.</source>
+        <source>A **donut chart** showing parts of a whole as a ring with a headline figure in the centre, plus legend and accessible data table. Breaks a **total** into a few proportional shares.</source>
         <target>Ein **Donut-Diagramm**, das Teile eines Ganzen als Ring mit zentraler Kennzahl darstellt, samt Legende und barrierefreier Datentabelle. Schlüsselt eine **Gesamtsumme** in wenige Anteile auf.</target>
       </segment>
     </unit>
     <unit id="desiderio_chartheatmap">
       <segment state="final">
-        <source>A **color-coded matrix** revealing intensity across two dimensions, backed by an accessible data table. Spots **patterns** such as activity by day and hour.</source>
+        <source>A **colour-coded matrix** revealing intensity across two dimensions, backed by an accessible data table. Spots **patterns** such as activity by day and hour.</source>
         <target>Eine **farbcodierte Matrix**, die Intensität über zwei Dimensionen sichtbar macht, gestützt durch eine barrierefreie Datentabelle. Erkennt **Muster** wie Aktivität nach Tag und Stunde.</target>
       </segment>
     </unit>
@@ -255,7 +255,7 @@
     </unit>
     <unit id="desiderio_chartstackedbar">
       <segment state="final">
-        <source>A **stacked bar chart** breaking each category's total into colored segments per series, with legend and screen-reader table. Compares **totals and their composition**, such as revenue by channel.</source>
+        <source>A **stacked bar chart** breaking each category's total into coloured segments per series, with legend and screen-reader table. Compares **totals and their composition**, such as revenue by channel.</source>
         <target>Ein **gestapeltes Balkendiagramm**, das die Summe jeder Kategorie in farbige Segmente je Serie zerlegt, mit Legende und Screenreader-Tabelle. Vergleicht **Summen und ihre Zusammensetzung**, etwa Umsatz nach Kanal.</target>
       </segment>
     </unit>
@@ -279,13 +279,13 @@
     </unit>
     <unit id="desiderio_companyhistory">
       <segment state="final">
-        <source>A **vertical timeline** of milestone events with year, title and optional description. Traces the organisation's journey chronologically on **about or company pages**.</source>
+        <source>A **vertical timeline** of milestone events with year, title and optional description. Traces the organisation's history chronologically on **about or company pages**.</source>
         <target>Ein **vertikaler Zeitstrahl** mit Meilenstein-Ereignissen aus Jahr, Titel und optionaler Beschreibung. Zeichnet auf **Über-uns- oder Unternehmensseiten** den Werdegang der Organisation chronologisch nach.</target>
       </segment>
     </unit>
     <unit id="desiderio_companymilestones">
       <segment state="final">
-        <source>An **ordered timeline** listing dated company achievements as numbered grid entries. Shows on **About or company-history pages** how the organization has grown over time.</source>
+        <source>An **ordered timeline** listing dated company achievements as numbered grid entries. Shows on **About or company-history pages** how the organisation has grown over time.</source>
         <target>Eine **geordnete Zeitleiste**, die datierte Unternehmenserfolge als nummerierte Einträge im Raster auflistet. Zeigt auf **Über-uns- oder Firmengeschichte-Seiten**, wie das Unternehmen über die Jahre gewachsen ist.</target>
       </segment>
     </unit>
@@ -387,7 +387,7 @@
     </unit>
     <unit id="desiderio_cta">
       <segment state="final">
-        <source>A flexible **conversion block** with four layouts (centered, split, banner, minimal) that prompts **one clear next step**. Perfect for page ends or mid-content breaks built from a headline and button.</source>
+        <source>A flexible **conversion block** with four layouts (centred, split, banner, minimal) that prompts **one clear next step**. Perfect for page ends or mid-content breaks built from a headline and button.</source>
         <target>Ein flexibler **Conversion-Block** mit vier Layouts (zentriert, geteilt, Banner, minimal), der einen **klaren nächsten Schritt** anstößt. Ideal für Seitenenden oder Unterbrechungen im Fließtext aus Überschrift und Button.</target>
       </segment>
     </unit>
@@ -519,7 +519,7 @@
     </unit>
     <unit id="desiderio_featurecentered">
       <segment state="final">
-        <source>A **center-aligned feature block** that stacks a large icon, title, and description down the middle per entry. For a **calm, focused** presentation of a few key capabilities rather than a busy grid.</source>
+        <source>A **centre-aligned feature block** that stacks a large icon, title, and description down the middle per entry. For a **calm, focused** presentation of a few key capabilities rather than a busy grid.</source>
         <target>Ein **zentrierter Feature-Block**, der je Eintrag großes Icon, Titel und Beschreibung mittig stapelt. Für eine **ruhige, fokussierte** Präsentation weniger Kernfunktionen statt eines dichten Rasters.</target>
       </segment>
     </unit>
@@ -549,8 +549,8 @@
     </unit>
     <unit id="desiderio_featurehighlight">
       <segment state="final">
-        <source>A **two-column highlight banner** pairing a single feature's copy with an image on a colored background. Spotlights one **standout feature or offer** with a call to action.</source>
-        <target>Ein **zweispaltiges Highlight-Banner**, das Text eines einzelnen Features mit Bild auf farbigem Hintergrund kombiniert. Betont ein **herausragendes Feature oder Angebot** samt Handlungsaufforderung.</target>
+        <source>A **two-column highlight banner** pairing a single feature's copy with an image on a coloured background. Spotlights one **standout feature or offer** with a call to action.</source>
+        <target>Ein **zweispaltiges Highlight-Banner**, das Text eines einzelnen Features mit Bild auf farbigem Hintergrund kombiniert. Betont ein **herausragendes Feature oder Angebot** samt CTA.</target>
       </segment>
     </unit>
     <unit id="desiderio_featureicons">
@@ -615,7 +615,7 @@
     </unit>
     <unit id="desiderio_featuretimeline">
       <segment state="final">
-        <source>A **vertical, numbered timeline** tracing features or steps in chronological order. Ideal for walking visitors through a **process, roadmap, or onboarding** journey.</source>
+        <source>A **vertical, numbered timeline** tracing features or steps in chronological order. Ideal for walking visitors through a **process, roadmap, or onboarding** sequence.</source>
         <target>Eine **vertikale, nummerierte Timeline**, die Features oder Schritte chronologisch nachzeichnet. Ideal, um Besucher durch einen **Prozess, eine Roadmap oder ein Onboarding** zu führen.</target>
       </segment>
     </unit>
@@ -747,7 +747,7 @@
     </unit>
     <unit id="desiderio_hero">
       <segment state="final">
-        <source>A full-width **opening banner** with a large headline and prominent **CTA buttons**, in centered, split, background-image, or gradient variants. Place it at the top to communicate the core message and drive the first click.</source>
+        <source>A full-width **opening banner** with a large headline and prominent **CTA buttons**, in centred, split, background-image, or gradient variants. Place it at the top to communicate the core message and drive the first click.</source>
         <target>Ein seitenbreites **Eröffnungsbanner** mit großer Überschrift und auffälligen **CTA-Buttons**, wählbar als zentrierte, geteilte, Hintergrundbild- oder Verlaufsvariante. Vermittelt ganz oben die Kernbotschaft und löst den ersten Klick aus.</target>
       </segment>
     </unit>
@@ -765,7 +765,7 @@
     </unit>
     <unit id="desiderio_heroasymmetric">
       <segment state="final">
-        <source>An **off-center hero** with text and image in an unbalanced grid for a *dynamic, modern* look. For landing pages wanting **visual energy** and a supporting image.</source>
+        <source>An **off-centre hero** with text and image in an unbalanced grid for a *dynamic, modern* look. For landing pages wanting **visual energy** and a supporting image.</source>
         <target>Ein **außermittiger Hero** mit Text und Bild in einem unausgewogenen Raster für einen *dynamischen, modernen* Eindruck. Für Landingpages, die **visuelle Energie** und ein Begleitbild brauchen.</target>
       </segment>
     </unit>
@@ -777,7 +777,7 @@
     </unit>
     <unit id="desiderio_herocountdown">
       <segment state="final">
-        <source>A **centered hero with a live timer** counting down days, hours, minutes, and seconds to a set date. Builds **urgency** atop a launch, sale, or event page.</source>
+        <source>A **centred hero with a live timer** counting down days, hours, minutes, and seconds to a set date. Builds **urgency** atop a launch, sale, or event page.</source>
         <target>Ein **zentrierter Hero mit Live-Timer**, der Tage, Stunden, Minuten und Sekunden bis zu einem festgelegten Datum herunterzählt. Baut oben auf einer Launch-, Sale- oder Event-Seite **Dringlichkeit** auf.</target>
       </segment>
     </unit>
@@ -807,7 +807,7 @@
     </unit>
     <unit id="desiderio_herominimal">
       <segment state="final">
-        <source>A **pared-back, centered hero** with just a headline, one supporting line, and a single button. For a **distraction-free opener** that drives toward one action.</source>
+        <source>A **pared-back, centred hero** with just a headline, one supporting line, and a single button. For a **distraction-free opener** that drives toward one action.</source>
         <target>Ein **reduzierter, zentrierter Hero** mit nur Überschrift, einer ergänzenden Zeile und einem Button. Für einen **ablenkungsfreien Einstieg**, der zu einer einzigen Handlung führt.</target>
       </segment>
     </unit>
@@ -831,19 +831,19 @@
     </unit>
     <unit id="desiderio_herosaas">
       <segment state="final">
-        <source>A centered hero pitching a software product with a **dashboard screenshot** and a *trusted-by* strip of customer names. For SaaS landing pages, to convert visitors with a clear value statement and proof.</source>
+        <source>A centred hero pitching a software product with a **dashboard screenshot** and a *trusted-by* strip of customer names. For SaaS landing pages, to convert visitors with a clear value statement and proof.</source>
         <target>Ein zentrierter Hero, der ein Software-Produkt mit **Dashboard-Screenshot** und einer *Trusted-by*-Zeile aus Kundennamen präsentiert. Für SaaS-Landingpages, um mit klarer Nutzenaussage und sozialem Beweis zu überzeugen.</target>
       </segment>
     </unit>
     <unit id="desiderio_herosearch">
       <segment state="final">
-        <source>A hero built around a prominent **search bar** as the page's entry point. For a homepage, portal, or catalog where **finding content** is the primary action.</source>
+        <source>A hero built around a prominent **search bar** as the page's entry point. For a homepage, portal, or catalogue where **finding content** is the primary action.</source>
         <target>Ein Hero rund um eine prominente **Suchleiste** als zentralen Einstiegspunkt der Seite. Für Startseite, Portal oder Katalog, wo das **Finden von Inhalten** die Hauptaktion ist.</target>
       </segment>
     </unit>
     <unit id="desiderio_herostacked">
       <segment state="final">
-        <source>A simple hero stacking headline, text, actions, and an optional image **vertically in one centered column**. A **versatile default hero** for landing or campaign pages.</source>
+        <source>A simple hero stacking headline, text, actions, and an optional image **vertically in one centred column**. A **versatile default hero** for landing or campaign pages.</source>
         <target>Ein schlichter Hero, der Headline, Text, Aktionen und ein optionales Bild **vertikal in einer zentrierten Spalte** stapelt. Ein **vielseitiger Standard-Hero** für Landing- oder Kampagnenseiten.</target>
       </segment>
     </unit>
@@ -945,7 +945,7 @@
     </unit>
     <unit id="desiderio_mapembed">
       <segment state="final">
-        <source>An **embedded interactive map** in a responsive iframe with optional location text. Ideal for a **contact or location page** so visitors can easily find your premises.</source>
+        <source>An **embedded interactive map** in a responsive iframe with optional location text. Ideal for a **contact or location page** so visitors can find your premises.</source>
         <target>Eine **eingebettete interaktive Karte** im responsiven iframe mit optionalem Standorttext. Ideal für **Kontakt- oder Standortseiten**, damit Besucher Ihren Standort leicht finden.</target>
       </segment>
     </unit>
@@ -963,7 +963,7 @@
     </unit>
     <unit id="desiderio_missionstatement">
       <segment state="final">
-        <source>A focused **quote block** presenting the company mission as one strong, centered statement. For **About, company, or culture pages**.</source>
+        <source>A focused **quote block** presenting the company mission as one strong, centred statement. For **About, company, or culture pages**.</source>
         <target>Ein fokussierter **Zitatblock**, der die Unternehmensmission als eine starke, zentrierte Aussage präsentiert. Für **Über-uns-, Unternehmens- oder Kulturseiten**.</target>
       </segment>
     </unit>
@@ -975,7 +975,7 @@
     </unit>
     <unit id="desiderio_navbarcentered">
       <segment state="final">
-        <source>A header bar with **centered menu links** between the brand on the left and an optional *action button* on the right. A balanced, minimal **site header** for landing pages.</source>
+        <source>A header bar with **centred menu links** between the brand on the left and an optional *action button* on the right. A balanced, minimal **site header** for landing pages.</source>
         <target>Eine Kopfleiste mit **zentrierten Menülinks** zwischen der Marke links und einem optionalen *Aktions-Button* rechts. Als ausgewogene, minimalistische **Seitenkopfzeile** für Landingpages.</target>
       </segment>
     </unit>
@@ -1005,7 +1005,7 @@
     </unit>
     <unit id="desiderio_navbarsplit">
       <segment state="final">
-        <source>A **symmetrical navigation bar** with link groups to the left and right of a **centered brand**. For a balanced, classic header that frames the logo.</source>
+        <source>A **symmetrical navigation bar** with link groups to the left and right of a **centred brand**. For a balanced, classic header that frames the logo.</source>
         <target>Eine **symmetrische Navigationsleiste** mit Linkgruppen links und rechts neben einer **mittig platzierten Marke**. Für einen ausgewogenen, klassischen Kopfbereich.</target>
       </segment>
     </unit>
@@ -1065,7 +1065,7 @@
     </unit>
     <unit id="desiderio_notification">
       <segment state="final">
-        <source>A **dismissible, toast-style notice** with a colored variant, icon, and optional action link. Use it *inline within page content* to flag status, success, a warning, or an error.</source>
+        <source>A **dismissible, toast-style notice** with a coloured variant, icon, and optional action link. Use it *inline within page content* to flag status, success, a warning, or an error.</source>
         <target>Ein **ausblendbarer Hinweis im Toast-Stil** mit farblicher Variante, Icon und optionalem Aktionslink. Setzen Sie ihn *inline im Seiteninhalt* ein, um Status, Erfolg, Warnung oder Fehler zu signalisieren.</target>
       </segment>
     </unit>
@@ -1089,7 +1089,7 @@
     </unit>
     <unit id="desiderio_orgchart">
       <segment state="final">
-        <source>An **org chart** that stacks people into horizontal tiers, each a name-and-role card. Use it on an *about, team, or company page* to visualize your reporting structure and hierarchy.</source>
+        <source>An **org chart** that stacks people into horizontal tiers, each a name-and-role card. Use it on an *about, team, or company page* to visualise your reporting structure and hierarchy.</source>
         <target>Ein **Organigramm**, das Personen in horizontale Ebenen staffelt, jede als Karte mit Name und Rolle. Auf einer *Über-uns-, Team- oder Unternehmensseite*, um Berichtsstruktur und Hierarchie zu visualisieren.</target>
       </segment>
     </unit>
@@ -1149,7 +1149,7 @@
     </unit>
     <unit id="desiderio_pricingsimple">
       <segment state="final">
-        <source>A minimal **single-plan card** showing one price in a clean, centered layout. Ideal for landing or product pages when you offer **just one plan** and want a focused ask.</source>
+        <source>A minimal **single-plan card** showing one price in a clean, centred layout. Ideal for landing or product pages when you offer **just one plan** and want a focused ask.</source>
         <target>Eine minimalistische **Einzelpreis-Karte** mit einem Preis in klarem, zentriertem Layout. Ideal für Landing- oder Produktseiten, wenn Sie **nur einen Tarif** anbieten und einen fokussierten Aufruf möchten.</target>
       </segment>
     </unit>
@@ -1185,14 +1185,14 @@
     </unit>
     <unit id="desiderio_privacynotice">
       <segment state="final">
-        <source>A **privacy notice block** with an intro and expandable accordion sections summarizing how visitor data is collected and used. Ideal for the **footer or a legal page** as a structured overview.</source>
+        <source>A **privacy notice block** with an intro and expandable accordion sections summarising how visitor data is collected and used. Ideal for the **footer or a legal page** as a structured overview.</source>
         <target>Ein **Datenschutz-Block** mit Einleitung und aufklappbaren Akkordeon-Abschnitten, der zusammenfasst, wie Besucherdaten erhoben und verwendet werden. Ideal für **Footer oder Rechtsseite** als strukturierter Überblick.</target>
       </segment>
     </unit>
     <unit id="desiderio_productcard">
       <segment state="final">
         <source>A compact **product card** with image, price, and a **buy button**. Ideal for shop, landing, or pricing pages to feature an individual item with a clear call to action.</source>
-        <target>Eine kompakte **Produktkarte** mit Bild, Preis und **Kaufbutton**. Ideal für Shop-, Landing- oder Preisseiten, um einen einzelnen Artikel mit klarer Handlungsaufforderung hervorzuheben.</target>
+        <target>Eine kompakte **Produktkarte** mit Bild, Preis und **Kaufbutton**. Ideal für Shop-, Landing- oder Preisseiten, um einen einzelnen Artikel mit klarem CTA hervorzuheben.</target>
       </segment>
     </unit>
     <unit id="desiderio_productcomparison">
@@ -1204,7 +1204,7 @@
     <unit id="desiderio_productfeature">
       <segment state="final">
         <source>A **two-column spotlight** pairing a product image with key benefits and a **call to action**. Ideal on landing or product pages to make a persuasive case for a single offer.</source>
-        <target>Ein **zweispaltiges Highlight**, das ein Produktbild mit zentralen Vorteilen und einer **Handlungsaufforderung** verbindet. Ideal auf Landing- oder Produktseiten, um ein einzelnes Angebot überzeugend zu bewerben.</target>
+        <target>Ein **zweispaltiges Highlight**, das ein Produktbild mit zentralen Vorteilen und einem **CTA** verbindet. Ideal auf Landing- oder Produktseiten, um ein einzelnes Angebot überzeugend zu bewerben.</target>
       </segment>
     </unit>
     <unit id="desiderio_productgallery">
@@ -1215,7 +1215,7 @@
     </unit>
     <unit id="desiderio_productgrid">
       <segment state="final">
-        <source>A **multi-column grid** listing many priced products as compact cards. For shop, catalog, or pricing overview pages where visitors **browse and compare** several items.</source>
+        <source>A **multi-column grid** listing many priced products as compact cards. For shop, catalogue, or pricing overview pages where visitors **browse and compare** several items.</source>
         <target>Ein **mehrspaltiges Raster**, das viele Produkte mit Preis als kompakte Karten auflistet. Für Shop-, Katalog- oder Preisübersichtsseiten zum **Durchstöbern und Vergleichen** mehrerer Artikel.</target>
       </segment>
     </unit>
@@ -1239,7 +1239,7 @@
     </unit>
     <unit id="desiderio_progressbar">
       <segment state="final">
-        <source>A **horizontal bar** that fills to show **progress** toward a goal as a percentage. For dashboards, fundraising or campaign pages; style, color, and percentage readout are selectable.</source>
+        <source>A **horizontal bar** that fills to show **progress** toward a goal as a percentage. For dashboards, fundraising or campaign pages; style, colour, and percentage readout are selectable.</source>
         <target>Ein **horizontaler Balken**, der sich füllt und den **Fortschritt** zu einem Ziel als Prozentwert zeigt. Für Dashboards, Spenden- oder Kampagnenseiten; Stil, Farbe und Prozentanzeige sind wählbar.</target>
       </segment>
     </unit>
@@ -1269,7 +1269,7 @@
     </unit>
     <unit id="desiderio_searchheader">
       <segment state="final">
-        <source>A **header band** built around a prominent **search field** with icon, input and submit button. At the top of search, help-center or knowledge-base pages to put finding content front and center.</source>
+        <source>A **header band** built around a prominent **search field** with icon, input and submit button. At the top of search, help-centre or knowledge-base pages to put finding content front and centre.</source>
         <target>Ein **Kopfbereich** rund um ein auffälliges **Suchfeld** mit Icon, Eingabe und Absenden-Button. Oben auf Such-, Hilfe- oder Wissensdatenbank-Seiten, um das Finden von Inhalten hervorzuheben.</target>
       </segment>
     </unit>
@@ -1293,7 +1293,7 @@
     </unit>
     <unit id="desiderio_specialoffer">
       <segment state="final">
-        <source>A centered **promotional banner** pairing a struck-through original price, a sale price, and a bold **discount badge**. Pushes limited-time deals on landing or pricing pages and creates urgency.</source>
+        <source>A centred **promotional banner** pairing a struck-through original price, a sale price, and a bold **discount badge**. Pushes limited-time deals on landing or pricing pages and creates urgency.</source>
         <target>Ein zentriertes **Aktionsbanner**, das durchgestrichenen Originalpreis, Aktionspreis und ein auffälliges **Rabatt-Badge** kombiniert. Bewirbt zeitlich begrenzte Angebote auf Landing- oder Preisseiten und erzeugt Dringlichkeit.</target>
       </segment>
     </unit>
@@ -1329,19 +1329,19 @@
     </unit>
     <unit id="desiderio_statusindicator">
       <segment state="final">
-        <source>A **service status board** pairing an overall state line with a list of individual services, each marked by a colored dot and status word. Signals on a status or uptime page whether systems are **operational, degraded, or down**.</source>
+        <source>A **service status board** pairing an overall state line with a list of individual services, each marked by a coloured dot and status word. Signals on a status or uptime page whether systems are **operational, degraded, or down**.</source>
         <target>Eine **Service-Statustafel**, die eine Gesamtstatuszeile mit einer Liste einzelner Dienste verbindet, jeder mit farbigem Punkt und Statuswort. Signalisiert auf einer Status- oder Uptime-Seite, ob Systeme **betriebsbereit, eingeschränkt oder ausgefallen** sind.</target>
       </segment>
     </unit>
     <unit id="desiderio_tabs">
       <segment state="final">
-        <source>An interactive **tab group** that switches between multiple rich-text panels behind labeled tabs. Organizes related content like product details, FAQs, or instructions **compactly**.</source>
+        <source>An interactive **tab group** that switches between multiple rich-text panels behind labelled tabs. Organises related content like product details, FAQs, or instructions **compactly**.</source>
         <target>Eine interaktive **Tab-Gruppe**, die zwischen mehreren Rich-Text-Bereichen hinter beschrifteten Tabs umschaltet. Gliedert verwandte Inhalte wie Produktdetails, FAQs oder Anleitungen **platzsparend**.</target>
       </segment>
     </unit>
     <unit id="desiderio_team">
       <segment state="final">
-        <source>A **team showcase** with photos, names and roles, as a card grid, list, or minimal avatar layout. Ideal for *about* or careers pages to put faces to your organization and build trust.</source>
+        <source>A **team showcase** with photos, names and roles, as a card grid, list, or minimal avatar layout. Ideal for *about* or careers pages to put faces to your organisation and build trust.</source>
         <target>Eine **Teamvorstellung** mit Fotos, Namen und Funktionen, wahlweise als Karten-Grid, Liste oder minimales Avatar-Layout. Ideal für *Über-uns-* oder Karriereseiten, um Ihrer Organisation Gesichter zu geben.</target>
       </segment>
     </unit>
@@ -1359,7 +1359,7 @@
     </unit>
     <unit id="desiderio_teamdepartment">
       <segment state="final">
-        <source>A structured layout grouping team members into **named departments**, each a grid of compact name-and-role cards. Ideal on about or org pages to show a **larger team organized by unit**.</source>
+        <source>A structured layout grouping team members into **named departments**, each a grid of compact name-and-role cards. Ideal on about or org pages to show a **larger team organised by unit**.</source>
         <target>Ein strukturiertes Layout, das Teammitglieder in **benannte Abteilungen** gruppiert, jede als Raster kompakter Namen-und-Rolle-Karten. Ideal auf Über-uns- oder Organisationsseiten, um ein **größeres Team nach Einheiten** zu zeigen.</target>
       </segment>
     </unit>
@@ -1461,7 +1461,7 @@
     </unit>
     <unit id="desiderio_waitlistsignup">
       <segment state="final">
-        <source>A **centered card** that builds anticipation and *collects sign-ups* via a TYPO3 Form Framework form. Use it on launch or pre-release landing pages to gather interested visitors before go-live.</source>
+        <source>A **centred card** that builds anticipation and *collects sign-ups* via a TYPO3 Form Framework form. Use it on launch or pre-release landing pages to gather interested visitors before go-live.</source>
         <target>Eine **zentrierte Karte**, die Vorfreude aufbaut und über ein TYPO3-Formular *Anmeldungen sammelt*. Setzen Sie sie auf Launch- oder Pre-Release-Landingpages ein, um Interessenten vor dem Go-live zu erfassen.</target>
       </segment>
     </unit>
@@ -1491,7 +1491,7 @@
       <segment state="final"><source>A **download list** of files with optional type, size and thumbnail. For *PDFs, brochures* and datasheets.</source><target>Eine **Download-Liste** von Dateien mit optionalem Typ, Größe und Vorschaubild. Für *PDFs, Broschüren* und Datenblätter.</target></segment>
     </unit>
     <unit id="div">
-      <segment state="final"><source>A **horizontal divider** between content elements. *Breaks* a long column into clear sections.</source><target>Ein **horizontaler Trenner** zwischen Inhaltselementen. *Gliedert* eine lange Spalte in klare Abschnitte.</target></segment>
+      <segment state="final"><source>A **horizontal divider** between content elements. *Breaks* a long column into clear sections.</source><target>Ein **horizontaler Trenner** zwischen Content-Elementen. *Gliedert* eine lange Spalte in klare Abschnitte.</target></segment>
     </unit>
     <unit id="html">
       <segment state="final"><source>Outputs **raw, unprocessed HTML** for embeds and custom markup. For *trusted editors* only.</source><target>Gibt **reines, unverarbeitetes HTML** für Einbettungen und eigenes Markup aus. Nur für *vertrauenswürdige Redakteure*.</target></segment>
@@ -1530,7 +1530,7 @@
       <segment state="final"><source>A menu of **all pages in the categories** you choose. A *category-driven* index that auto-updates.</source><target>Ein Menü **aller Seiten der gewählten Kategorien**. Ein *kategoriegesteuerter* Index, der sich selbst aktualisiert.</target></segment>
     </unit>
     <unit id="menu_categorized_content">
-      <segment state="final"><source>A menu of **content elements in chosen categories**, from across the site. Surfaces *tagged content* in one place.</source><target>Ein Menü von **Inhaltselementen der gewählten Kategorien**, seitenübergreifend. Bündelt *verschlagwortete Inhalte* an einer Stelle.</target></segment>
+      <segment state="final"><source>A menu of **content elements in chosen categories**, from across the site. Surfaces *tagged content* in one place.</source><target>Ein Menü von **Content-Elementen der gewählten Kategorien**, seitenübergreifend. Bündelt *verschlagwortete Inhalte* an einer Stelle.</target></segment>
     </unit>
     <unit id="form_formframework">
       <segment state="final"><source>An **interactive form** from the TYPO3 Form Framework. For *contact, registration* or survey forms.</source><target>Ein **interaktives Formular** aus dem TYPO3 Form Framework. Für *Kontakt-, Registrierungs-* oder Umfrageformulare.</target></segment>

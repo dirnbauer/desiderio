@@ -1,10 +1,10 @@
 {
     "header": "Wählen Sie die Cookies für das Portal",
-    "content": "<p>Das Kundenportal braucht ein Cookie, damit Sie angemeldet bleiben. Alles andere entscheiden Sie. Wir zählen, welche technischen Dokumente geöffnet werden, und die Videos der Werksführung laden einen Player mit eigenen Cookies. Wählen Sie unten je Kategorie, und ändern Sie Ihre Wahl später in der Fußzeile.</p>",
+    "content": "<p>Das Kundenportal braucht ein Cookie, damit Sie angemeldet bleiben. Alles andere entscheiden Sie. Wir zählen, welche technischen Dokumente geöffnet werden, und die Videos der Werksführung laden einen Player mit eigenen Cookies. Wählen Sie unten nach Kategorie — Ihre Auswahl können Sie jederzeit im Footer ändern.</p>",
     "cookie_categories": [
         {
             "name": "Anmeldung und Konfigurator",
-            "description_text": "Speichert Ihre Sitzung und Ihre Auswahl im Teilekonfigurator zwölf Stunden lang.",
+            "description_text": "Speichert Ihre Session und Ihre Auswahl im Teilekonfigurator zwölf Stunden lang.",
             "required": true
         },
         {
@@ -14,7 +14,7 @@
         },
         {
             "name": "Videos der Werksführung",
-            "description_text": "Lädt den eingebetteten Player, der eigene Cookies setzt, sobald Sie auf Wiedergabe drücken.",
+            "description_text": "Lädt den eingebetteten Player, der eigene Cookies setzt, sobald Sie die Wiedergabe starten.",
             "required": false
         }
     ],

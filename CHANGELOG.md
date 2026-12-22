@@ -6,6 +6,16 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.1] — 2026-12-22
+
+### Fixed
+
+- Apply the chosen shadow to open menus and hovered pricing cards. The
+  preset keeps each component's original shadow.
+- Use the selected heading font for page titles, section headings and
+  card titles. Keep narrow four-plan grids readable in two columns.
+- Translate the wide footer option in the theme editor.
+
 ## [4.46.0] — 2026-12-21
 
 ### Added

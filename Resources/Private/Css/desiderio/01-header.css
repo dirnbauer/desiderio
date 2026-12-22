@@ -810,7 +810,7 @@
         right: 0;
         background-color: var(--background);
         border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow-lg);
+        box-shadow: var(--d-raised-shadow, var(--shadow-lg));
         padding: 1rem;
         z-index: 75;
         overflow: auto;

@@ -71,7 +71,7 @@
    the featured plan keeps its primary ring while it lifts. */
 @media (hover: hover) and (pointer: fine) {
     .desiderio-section [data-slot="card"].pricing-four-tier__plan--featured:has(a[href]):hover {
-        box-shadow: 0 0 0 1px var(--primary), inset 0 0 0 1px var(--primary), var(--shadow-md, var(--d-surface-shadow));
+        box-shadow: 0 0 0 1px var(--primary), inset 0 0 0 1px var(--primary), var(--d-raised-shadow, var(--shadow-md, var(--d-surface-shadow)));
     }
 }
 

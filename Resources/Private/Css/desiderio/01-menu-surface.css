@@ -92,7 +92,7 @@ body :is(.d-menu-surface, .d-menu-surface--wide) :focus-visible {
     color: var(--popover-foreground);
     border: 1px solid var(--d-menu-separator, var(--border));
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--d-raised-shadow, var(--shadow-md));
     isolation: isolate;
 }
 

@@ -50,6 +50,8 @@ const labels = {
   md: ['Medium', 'Mittel', 'Közepes', '中'],
   lg: ['Large', 'Groß', 'Nagy', '大'],
   full: ['Full', 'Voll', 'Teljes', '全宽'],
+  'radius.full': ['Full', 'Voll', 'Teljes', '最大'],
+  'elevation.none': ['None', 'Kein Schatten', 'Nincs', '无'],
   compact: ['Compact', 'Kompakt', 'Kompakt', '紧凑'],
   regular: ['Regular', 'Normal', 'Normál', '常规'],
   comfortable: ['Comfortable', 'Normal', 'Normál', '舒适'],
@@ -66,6 +68,7 @@ const labels = {
   columns: ['Columns', 'Spalten', 'Oszlopok', '分栏'],
   centered: ['Centered', 'Zentriert', 'Középre', '居中'],
   minimal: ['Minimal', 'Minimal', 'Minimális', '极简'],
+  mega: ['Mega (full-width)', 'Mega (volle Breite)', 'Mega (teljes szélesség)', '大型（全宽）'],
 };
 labels.large = labels.lg;
 const t = key => labels[key]?.[language] || labels[key]?.[0];
@@ -144,7 +147,7 @@ function setup(root) {
     const select = node(label, 'select');
     select.name = key;
     for (const [id, title] of Object.entries(field.options)) {
-      const caption = key === 'shadcnPreset' ? title.replace(/^b\w+ — /, '') : t(id) || title;
+      const caption = key === 'shadcnPreset' ? title.replace(/^b\w+ — /, '') : t(key + '.' + id) || t(id) || title;
       select.add(new Option(caption, id));
     }
     controls[key] = select;

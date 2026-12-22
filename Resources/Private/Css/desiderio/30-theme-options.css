@@ -15,6 +15,12 @@ body[data-heading="nunito"] { --d-font-heading: "Nunito Sans Variable", system-u
 body[data-heading="mono"] { --d-font-heading: "JetBrains Mono Variable", ui-monospace, monospace; }
 body[data-heading="serif"] { --d-font-heading: var(--font-serif); }
 
+/* Fluid's Typography atom renders native headings with utility classes.
+   Read the local token so catalogue samples retain their own fonts. */
+body[data-heading] :where(h1, h2, h3, h4, h5, h6, [data-slot="card-title"]) {
+    font-family: var(--d-font-heading);
+}
+
 body[data-controls="compact"] {
     --d-control-h: 2rem;
     --d-control-text: 0.75rem;
@@ -41,9 +47,20 @@ body[data-elevation="sm"] { --d-surface-shadow: var(--shadow-sm); }
 body[data-elevation="md"] { --d-surface-shadow: var(--shadow-md); }
 body[data-elevation="lg"] { --d-surface-shadow: var(--shadow-lg); }
 
+/* Menus and hovered cards normally have a different shadow from flat
+   cards. Only a manual choice should replace that default. */
+body[data-elevation]:not([data-elevation="preset"]) {
+    --d-raised-shadow: var(--d-surface-shadow);
+}
+
 /* Respect content elements with an explicit smaller measure. */
 body[data-container="narrow"] main .desiderio-container.max-w-7xl { max-width: 48rem; }
 body[data-container="full"] main .desiderio-container.max-w-7xl { max-width: none; }
+@media (min-width: 769px) {
+    body[data-container="narrow"] :is(.pricing-four-tier__grid, .pricing__grid--cols-4) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 body[data-footer-style="minimal"] .desiderio-footer { padding-block: 1rem; }
 body[data-footer-style="minimal"] .desiderio-footer__brand { display: none; }

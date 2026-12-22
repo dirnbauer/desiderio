@@ -273,6 +273,17 @@ the menu with the controls still visible.
     visitor's normal colour preference. :guilabel:`Delete` removes the
     selected copy after confirmation.
 
+To compare shadows, keep a pricing card in view and change :guilabel:`Shadow`
+from :guilabel:`None` to :guilabel:`Large`. Look below the card and reopen
+the navigation. The same choice controls the dropdown and the card on
+hover. A thin border still marks the edge when the shadow is off.
+:guilabel:`From theme` restores each component's own shadow.
+
+Check the focus ring by tabbing to a button. Headings have their own
+font setting. Choose :guilabel:`Body font` to make them follow the text.
+A divider appears between adjacent plain sections. A full-width layout
+needs a window wider than the normal content area to show the difference.
+
 Personal themes live in local storage, scoped to the origin and TYPO3 site
 identifier. Clearing browser data removes them. The editor runs on top-level
 pages using a bundled preset and requires browser popover support. If storage

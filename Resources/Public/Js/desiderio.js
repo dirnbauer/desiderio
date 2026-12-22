@@ -794,7 +794,18 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     new ResizeObserver(onResize).observe(nav);
     navDesktopMedia.addEventListener?.('change', () => { measure(); update(); });
-    document.fonts?.ready?.then(() => { measure(); update(); });
+    const refit = () => { measure(); update(); };
+    document.fonts?.ready?.then(refit);
+    // A font change can wrap the links without resizing the nav itself.
+    // Measure again when the new face replaces its fallback.
+    let family = getComputedStyle(list).fontFamily;
+    document.addEventListener('desiderio:preview-preset', () => {
+      const next = getComputedStyle(list).fontFamily;
+      if (family === next) return;
+      family = next;
+      refit();
+      if (document.fonts?.status === 'loading') document.fonts.ready.then(refit);
+    });
   });
 
   /* ------------------------------------------------------------------ */

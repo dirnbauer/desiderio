@@ -306,7 +306,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Run your blog with the pages you know',
                 'subheadline' => 'Posts are TYPO3 pages built from ordinary content elements. Desiderio’s templates style lists, posts, widgets and comments in your theme, in light and dark mode.',
                 'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/TYPO3GmbH/blog'],
-                'secondaryButton' => ['text' => 'See the blog', 'link' => '{{site:14lts}}'],
+                'secondaryButton' => ['text' => 'See the blog', 'link' => '{{site:blog}}'],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-list-d008ab46.webp', 'Blog classico: herbs on the balcony', 'Blog classico homepage with a photo of potted herbs and a sidebar listing recent posts.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Blog add-ons pull editors out of TYPO3', 'content' => '<p>Many blog setups keep posts in their own tables, with their own editor and rules. Editors learn a second tool, and staging a post needs a workaround. The blog rarely looks like the rest of the site.</p>'],

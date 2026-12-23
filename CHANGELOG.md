@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.7] — 2026-12-23
+
+### Fixed
+
+- The blog showcase links to Blog classico, the site shown in its screenshots.
+
 ## [4.46.6] — 2026-12-23
 
 ### Fixed

@@ -333,18 +333,25 @@
       "name": "feature-workos-backend-login",
       "kind": "frontend",
       "url": "/typo3/",
-      "viewport": "1600x1000",
+      "viewport": "1800x1125",
       "steps": [
         {
-          "waitFor": ".card-login .workos-login-providers"
+          "waitFor": "#workos-magic-email"
         },
         {
-          "evaluate": "(() => { const card = document.querySelector(\".card-login\"); card.scrollIntoView({block: 'center'}); const r = card.getBoundingClientRect(); const h = Math.round(r.height + 2 * 40); const w = Math.round(h * 1.3333); const frame = document.createElement('div'); frame.id = 'shot-frame'; frame.style.cssText = 'position:absolute;pointer-events:none;left:' + Math.round(r.left + window.scrollX - (w - r.width) / 2) + 'px;top:' + Math.round(r.top + window.scrollY - (h - r.height) / 2) + 'px;width:' + w + 'px;height:' + h + 'px'; document.body.appendChild(frame); })()",
-          "wait": 600
+          "waitFor": ".workos-login-providers"
+        },
+        {
+          "evaluate": "document.activeElement?.blur()"
         }
       ],
-      "clip": "#shot-frame",
-      "padding": 0
+      "clip": "viewport",
+      "alternatives": {
+        "0": "TYPO3 Lab backend login with a six-digit email code, a password, Google, Microsoft, GitHub, Apple, SSO or a passkey.",
+        "1": "Anmeldung im TYPO3-Labor mit sechsstelligem E-Mail-Code, Passwort, Google, Microsoft, GitHub, Apple, SSO oder Passkey.",
+        "2": "TYPO3 实验室后台登录页，可使用六位邮箱验证码、密码、Google、Microsoft、GitHub、Apple、单点登录或通行密钥。",
+        "3": "A TYPO3 Labor adminisztrációs felületére e-mailben kapott hatjegyű kóddal, jelszóval, Google-, Microsoft-, GitHub- vagy Apple-fiókkal, egyszeri bejelentkezéssel vagy hozzáférési kulccsal lehet belépni."
+      }
     },
     {
       "name": "feature-powermail-form-overview",

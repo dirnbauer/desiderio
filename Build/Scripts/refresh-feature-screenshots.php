@@ -12,6 +12,7 @@ declare(strict_types=1);
  *
  * A copied script can use --bootstrap-root=/var/www/html --assets=/tmp/screenshots.
  * Assets may be in that folder directly or its Frontend/Backend subfolders.
+ * Use --page=1075 to refresh only the WorkOS page when a blog post uses the same shot.
  * The manifest may contain any nonempty subset of ALLOWED_SHOTS. Every requested
  * shot must match at least one existing live reference before any FAL import or
  * DataHandler write. Default is read-only; --apply also works in Production.
@@ -68,6 +69,7 @@ const ALLOWED_SHOTS = [
     'feature-visual-editor-add-entry',
     'feature-visual-editor-entries-translation',
     'feature-visual-editor-entries-tray',
+    'feature-workos-backend-login',
     'feature-docx-editor-word-menu',
     'feature-docx-editor-page-in-word',
     'feature-docx-editor-review',
@@ -83,9 +85,9 @@ const ALLOWED_SHOTS = [
 if (PHP_SAPI !== 'cli') {
     throw new RuntimeException('This screenshot refresh must run from the command line.');
 }
-$options = getopt('', ['manifest:', 'bootstrap-root:', 'assets:', 'report:', 'apply']);
+$options = getopt('', ['manifest:', 'bootstrap-root:', 'assets:', 'report:', 'page:', 'apply']);
 if (!isset($options['manifest']) || !is_string($options['manifest'])) {
-    fwrite(STDERR, "Required: --manifest=<captures.json> [--bootstrap-root=<TYPO3 project>] [--assets=<WebP folder>] [--report=<json>] [--apply]\n");
+    fwrite(STDERR, "Required: --manifest=<captures.json> [--bootstrap-root=<TYPO3 project>] [--assets=<WebP folder>] [--report=<json>] [--page=<uid>] [--apply]\n");
     exit(2);
 }
 $packageRoot = dirname(__DIR__, 2);
@@ -169,6 +171,13 @@ do {
         }
     }
 } while (count($sitePages) !== $before);
+if (isset($options['page'])) {
+    $pageId = filter_var($options['page'], FILTER_VALIDATE_INT);
+    if ($pageId === false || !isset($sitePages[$pageId])) {
+        throw new RuntimeException('The selected page must be within one of the allowed site roots.');
+    }
+    $sitePages = [$pageId => true];
+}
 
 $files = $pool->getConnectionForTable('sys_file')->select(['uid', 'name'], 'sys_file', [])->fetchAllAssociative();
 $referencesConnection = $pool->getConnectionForTable('sys_file_reference');

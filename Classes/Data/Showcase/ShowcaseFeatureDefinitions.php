@@ -1039,7 +1039,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Backend',
                         'title' => 'The TYPO3 backend login with WorkOS options',
                         'description' => 'Editors use the <strong>same identity</strong> in the backend, and the classic username form stays one click away.',
-                        'image' => ShowcaseBlocks::screenshot('feature-workos-backend-login-24a68a62.webp', 'The TYPO3 backend login with WorkOS options', 'TYPO3 backend login card with WorkOS email sign-in, email code, social buttons and SSO or passkey option.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-workos-backend-login-070c6c34.webp', 'The TYPO3 backend login with WorkOS options', 'TYPO3 Lab backend login with a six-digit email code, a password, Google, Microsoft, GitHub, Apple, SSO or a passkey.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Setup',

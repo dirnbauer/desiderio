@@ -307,7 +307,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Posts are TYPO3 pages built from ordinary content elements. Desiderio’s templates style lists, posts, widgets and comments in your theme, in light and dark mode.',
                 'primaryButton' => ['text' => 'Get the extension', 'link' => 'https://github.com/TYPO3GmbH/blog'],
                 'secondaryButton' => ['text' => 'See the blog', 'link' => '{{site:14lts}}'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-list-d69aaec1.webp', 'Blog – Modern: newest post first, then cards', 'The TYPO3 v14 blog in Blog – Modern: topic tabs, the newest post as a large card and the next posts below.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-list-d008ab46.webp', 'Blog classico: herbs on the balcony', 'Blog classico homepage with a photo of potted herbs and a sidebar listing recent posts.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Blog add-ons pull editors out of TYPO3', 'content' => '<p>Many blog setups keep posts in their own tables, with their own editor and rules. Editors learn a second tool, and staging a post needs a workaround. The blog rarely looks like the rest of the site.</p>'],
             'tour' => [
@@ -318,13 +318,13 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Post',
                         'title' => 'Posts open with metadata and a featured image',
                         'description' => 'Blog – Classic opens a post with a <strong>date leaf</strong>, the title, the teaser and a byline with the reading time. Content elements follow.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-post-ce13ec7b.webp', 'Posts open with metadata and a featured image', 'Blog post What’s new for editors in TYPO3 v14 in Blog – Classic, with a date leaf, byline, laptop photo and a sidebar.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-post-66dc22d4.webp', 'Posts open with metadata and a featured image', 'Article on keeping tulips fresh, with a calendar date, author, reading time and a photo of pink tulips.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Comments',
                         'title' => 'Comments with moderation and spam protection',
                         'description' => 'Readers comment under the post, and editors can <strong>approve each comment</strong>. Friendly Captcha guards the form in production.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-comments-41108afd.webp', 'Comments with moderation and spam protection', 'Blog comments section showing “No comments yet” and the Write comment form with name, email, URL and comment fields on a soft panel.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-blog-comments-c0a1f95d.webp', 'Comments with moderation and spam protection', 'Comment section in dark mode with a sample comment from the editorial team and a reply form.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'Page module',

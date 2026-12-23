@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.5] — 2026-12-23
+
+### Changed
+
+- Made the theme editor’s shadow levels easier to distinguish on light and dark surfaces.
+- Refreshed the blog showcase screenshots for the post list, article and comments.
+
 ## [4.46.4] — 2026-12-23
 
 ### Changed

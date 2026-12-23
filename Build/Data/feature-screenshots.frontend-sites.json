@@ -102,48 +102,31 @@
         {
             "name": "frontend-feature-blog-list",
             "kind": "frontend",
-            "url": "/14/",
-            "viewport": "1384x900",
-            "steps": [
-                {
-                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const W = 1384; const H = 865; const x0 = 0; const y0 = 0; const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:' + x0 + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px'; document.body.appendChild(m); })()",
-                    "wait": 400
-                }
-            ],
-            "clip": "#shot-frame",
-            "padding": 0
+            "url": "/blog/en/",
+            "viewport": "1344x840",
+            "css": "html{scrollbar-width:none}body{--font-sans:'Geist Variable',sans-serif;--font-heading:var(--font-sans);--d-font-heading:var(--font-sans);--d-font-sans:var(--font-sans);font-family:var(--font-sans)}",
+            "clip": "viewport"
         },
         {
             "name": "frontend-feature-blog-post",
             "kind": "frontend",
-            "url": "/typo3-blog/whats-new-for-editors-in-typo3-v14",
-            "viewport": "1280x900",
-            "steps": [
-                {
-                    "evaluate": "(async () => { const e = document.body; document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const r = e.getBoundingClientRect(); const W = 1280; const H = 800; const x0 = Math.round(r.left) + 0; const y0 = Math.round(r.top) + 70; const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:' + x0 + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px'; document.body.appendChild(m); })()",
-                    "wait": 400
-                }
-            ],
-            "clip": "#shot-frame",
-            "padding": 0
+            "url": "/blog/en/keeping-tulips-fresh-in-a-vase-for-longer/",
+            "viewport": "1344x840",
+            "css": "html{scrollbar-width:none}body{--font-sans:'Geist Variable',sans-serif;--font-heading:var(--font-sans);--d-font-heading:var(--font-sans);--d-font-sans:var(--font-sans);font-family:var(--font-sans)}",
+            "clip": "viewport"
         },
         {
             "name": "frontend-feature-blog-comments",
             "kind": "frontend",
-            "url": "/typo3-blog/whats-new-for-editors-in-typo3-v14",
-            "viewport": "1408x900",
+            "url": "/blog/tulpen-in-der-vase-laenger-frisch-halten/",
+            "viewport": "1016x635",
+            "css": "html{scrollbar-width:none}body{--font-sans:'Geist Variable',sans-serif;--font-heading:var(--font-sans);--d-font-heading:var(--font-sans);--d-font-sans:var(--font-sans);font-family:var(--font-sans)}",
             "steps": [
                 {
-                    "evaluate": "(async () => { const e = document.querySelector('#comments'); window.scrollTo({ left: 0, top: e.getBoundingClientRect().top + window.scrollY - 16, behavior: 'instant' }); document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); })()",
-                    "wait": 800
-                },
-                {
-                    "evaluate": "(async () => { document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const W = 1384; const H = 865; const x0 = 12; const y0 = 0; const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:' + x0 + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px'; document.body.appendChild(m); })()",
-                    "wait": 400
+                    "evaluate": "(async () => { const translations = {\"de\":\"en\",\"Comments\":\"Comments\",\"1 Kommentar\":\"1 comment\",\"18. April 2026\":\"April 18, 2026\",\"Webconsulting-Team\":\"Webconsulting Team\",\"Dies ist ein Beispielkommentar. Sie können jeden Beitrag kommentieren. Die Redaktion prüft jeden Kommentar, bevor er erscheint.\":\"This is a sample comment. You can comment on any post. The editorial team reviews every comment before it appears.\",\"Teilen Sie Ihre Sicht auf diesen Beitrag.\":\"Share your thoughts about this post.\",\"Write comment\":\"Write a comment\",\"Name\":\"Name\",\"E-Mail\":\"Email\",\"URL\":\"Website\",\"Comment\":\"Comment\"}; const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (walker.nextNode()) { const node = walker.currentNode; const text = node.nodeValue.trim(); if (Object.hasOwn(translations, text)) node.nodeValue = node.nodeValue.replace(text, translations[text]); } document.documentElement.classList.add('dark'); document.documentElement.dataset.theme = 'dark'; await document.fonts.ready; window.scrollTo({ top: document.querySelector('#comments').getBoundingClientRect().top + scrollY - 28, behavior: 'instant' }); })()"
                 }
             ],
-            "clip": "#shot-frame",
-            "padding": 0
+            "clip": "viewport"
         },
         {
             "name": "frontend-feature-solr-results-facets",

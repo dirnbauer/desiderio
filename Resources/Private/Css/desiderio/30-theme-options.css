@@ -42,10 +42,33 @@ body[data-controls="large"] {
 body[data-focus-ring="thin"] { --d-ring-width: 1px; }
 body[data-focus-ring="medium"] { --d-ring-width: 2px; }
 body[data-focus-ring="thick"] { --d-ring-width: 3px; }
+
+/* Give manual levels a tight shadow at the edge and a softer one
+   beneath it. Keep the preset shadows and shared utility classes intact. */
 body[data-elevation="none"] { --d-surface-shadow: 0 0 #0000; }
-body[data-elevation="sm"] { --d-surface-shadow: var(--shadow-sm); }
-body[data-elevation="md"] { --d-surface-shadow: var(--shadow-md); }
-body[data-elevation="lg"] { --d-surface-shadow: var(--shadow-lg); }
+body[data-elevation="sm"] {
+    --d-surface-shadow: 0 1px 3px 0 rgb(0 0 0 / 16%), 0 4px 8px -2px rgb(0 0 0 / 15%);
+}
+body[data-elevation="md"] {
+    --d-surface-shadow: 0 4px 6px -1px rgb(0 0 0 / 15%), 0 9px 18px -5px rgb(0 0 0 / 21%);
+}
+body[data-elevation="lg"] {
+    --d-surface-shadow: 0 10px 15px -3px rgb(0 0 0 / 18%), 0 20px 36px -8px rgb(0 0 0 / 27%);
+}
+
+/* On a near-black page a brighter top edge helps distinguish the levels. */
+.dark body[data-elevation="sm"] {
+    --d-surface-shadow: 0 1px 3px 0 rgb(0 0 0 / 34%), 0 4px 8px -2px rgb(0 0 0 / 34%),
+        inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+.dark body[data-elevation="md"] {
+    --d-surface-shadow: 0 4px 6px -1px rgb(0 0 0 / 42%), 0 9px 18px -5px rgb(0 0 0 / 48%),
+        inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+.dark body[data-elevation="lg"] {
+    --d-surface-shadow: 0 10px 15px -3px rgb(0 0 0 / 55%), 0 20px 36px -8px rgb(0 0 0 / 66%),
+        inset 0 1px 0 rgb(255 255 255 / 16%);
+}
 
 /* Menus and hovered cards normally have a different shadow from flat
    cards. Only a manual choice should replace that default. */

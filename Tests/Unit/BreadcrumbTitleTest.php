@@ -17,7 +17,7 @@ final class BreadcrumbTitleTest extends TestCase
     public function testDisplayNameIsScopedToTheRenderedPageAndNotReplacedBySeoCopy(): void
     {
         $providers = $this->createMock(PageTitleProviderManager::class);
-        $providers->expects(self::never())->method('getTitle');
+        $providers->expects($this->never())->method('getTitle');
         $titles = new BreadcrumbTitle($providers);
         $page = new PageInformation();
         $request = (new ServerRequest())->withAttribute('frontend.page.information', $page);
@@ -43,13 +43,13 @@ final class BreadcrumbTitleTest extends TestCase
     {
         $page = new PageInformation();
         $page->setPageRecord(['title' => 'Events', 'seo_title' => 'All events in 2027']);
-        $renderer = $this->createStub(ContentObjectRenderer::class);
+        $renderer = self::createStub(ContentObjectRenderer::class);
         $renderer->data = ['ownsHeading' => $ownsHeading];
         $request = (new ServerRequest())
             ->withAttribute('frontend.page.information', $page)
             ->withAttribute('currentContentObject', $renderer);
         $providers = $this->createMock(PageTitleProviderManager::class);
-        $providers->expects($ownsHeading ? self::once() : self::never())->method('getTitle')->with($request)->willReturn($title);
+        $providers->expects($ownsHeading ? $this->once() : $this->never())->method('getTitle')->with($request)->willReturn($title);
 
         self::assertSame($expected, (new BreadcrumbTitle($providers))->render('', [], $request));
     }

@@ -18,7 +18,7 @@ licence. Each notice travels with the package.
 | [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
 | [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
-| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg` |
+| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg` |
 | [European Civilization Atlas screenshots](#civilization-atlas) (10) | <https://atlas.webconsulting.at/>, map data of Statistik Austria and other public sources, map artwork usaciv by Andrej Karpathy | 19 December 2026 | CC BY 4.0, ODbL 1.0, MIT and others (see below) | `Resources/Public/Styleguide/Frontend/frontend-feature-civatlas-*.webp` |
 
 ## Generated material
@@ -463,7 +463,7 @@ in `Styleguide/People/`, and the other places use generated images from `Stylegu
   copyright line of the TYPO3 Project
 - Adapted: redrawn in webconsulting colours with AI by webconsulting, wording shortened, one card for
   typo3-skills added; the credit stands in the picture, in its caption and in the text beside it
-- Used in: `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg`, shown
+- Used in: `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg`, shown
   on the skills hub by `Classes/Data/Showcase/ShowcaseSkillPages.php::devCompanion()`
 
 ```text

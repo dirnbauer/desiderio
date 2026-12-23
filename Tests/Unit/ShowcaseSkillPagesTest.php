@@ -102,7 +102,7 @@ final class ShowcaseSkillPagesTest extends TestCase
     ];
 
     /** The coordinator's alt text, in sentences of at most 25 words (canon). */
-    private const string DIAGRAM_ALT = 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).';
+    private const string DIAGRAM_ALT = 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 69 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).';
 
     public function testTwelveGroupPagesSitBelowTheHub(): void
     {
@@ -375,7 +375,7 @@ final class ShowcaseSkillPagesTest extends TestCase
         self::assertStringContainsString('https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent', (string)($block['content'] ?? ''));
         $media = $block['media'] ?? null;
         self::assertIsArray($media);
-        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg', $media['file'] ?? null);
+        self::assertSame('Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg', $media['file'] ?? null);
         self::assertSame('TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)', $media['title'] ?? null);
         self::assertSame(self::DIAGRAM_ALT, $media['alternative'] ?? null);
         // The diagram is Benjamin Kott's, adapted under the MIT licence his article names: author, source, licence and

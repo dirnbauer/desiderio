@@ -1349,7 +1349,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'A skill is a folder of instructions, references and scripts that your agent loads when a task matches. 69 open-source skills for Claude Code, Codex, Cursor and Gemini.',
                 'primaryButton' => ['text' => 'Find a skill', 'link' => '{{page:' . ShowcaseSkillGroups::SEARCH . '}}'],
                 'secondaryButton' => ['text' => 'Install the skills', 'link' => '{{page:' . ShowcaseSkillGroups::HUB . '}}#' . ShowcaseSkillPages::INSTALL_ANCHOR],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-skills-install-64d548d2.webp', 'One script for every client', 'Terminal running ./install.sh --generate-only: catalogue and instruction files for 61 skills written for each client.', 'Screenshot of the typo3-skills repository, 4 November 2026.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-skills-install-bc9b771b.webp', 'One script for every client', 'Terminal running ./install.sh --generate-only: catalogue and instruction files for 69 skills written for each client.', 'Screenshot of the typo3-skills repository, 23 December 2026.'),
             ],
             // The superfeatures follow the hero directly; what skills are,
             // why they help and how to install them come right after.

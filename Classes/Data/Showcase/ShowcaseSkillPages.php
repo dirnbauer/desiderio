@@ -471,9 +471,9 @@ final class ShowcaseSkillPages
                 . 'A skill knows the procedure for a whole job, such as a proven upgrade or an accessibility scan with a CI gate. '
                 . 'Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>',
             'media' => [
-                'file' => 'Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg',
+                'file' => 'Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg',
                 'title' => 'TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)',
-                'alternative' => 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).',
+                'alternative' => 'Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 69 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).',
                 'description' => 'Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in webconsulting colours with AI by webconsulting, with the typo3-skills card added.',
                 'source' => self::DEV_COMPANION_ARTICLE,
             ],

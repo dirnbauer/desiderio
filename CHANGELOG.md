@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.6] — 2026-12-23
+
+### Fixed
+
+- Detail pages now show the localized record name in the current breadcrumb.
+  List pages and ancestor links keep their navigation labels.
+
 ## [4.46.5] — 2026-12-23
 
 ### Changed

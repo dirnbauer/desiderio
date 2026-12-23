@@ -14,11 +14,13 @@
     <div class="w-full max-w-2xl" id="job-application">
         <f:if condition="{posting}">
             <f:then>
+                <f:variable name="applicationHeading" value="{f:translate(domain: 'desiderio.jobs', key: 'form.heading', arguments: {title: posting.title})}" />
+                <dv:breadcrumbTitle label="{applicationHeading}" />
                 <f:variable name="employer" value="{dv:jobs.employer(posting: posting, company: settings.googleJobs)}" />
                 <f:variable name="places"><f:render partial="Posting/Places" arguments="{posting: posting}" /></f:variable>
                 <f:variable name="types"><f:render partial="Posting/EmploymentTypes" arguments="{posting: posting}" /></f:variable>
                 <header class="mb-6 flex flex-col gap-3">
-                    <d:atom.typography tag="h2" variant="h3" class="text-balance"><f:translate domain="desiderio.jobs" key="form.heading" arguments="{title: posting.title}" /></d:atom.typography>
+                    <d:atom.typography tag="h2" variant="h3" class="text-balance">{applicationHeading}</d:atom.typography>
                     <dl class="flex flex-wrap gap-x-6 gap-y-2">
                         <f:render partial="Posting/Fact" arguments="{icon: 'building', label: 'field.employer', value: employer.name, compact: true, hideLabel: true}" />
                         <f:render partial="Posting/Fact" arguments="{icon: 'map-pin', label: 'job.location', value: places, compact: true, hideLabel: true}" />

@@ -97,3 +97,22 @@ lib.fluidPage {
     if.isTrue.cObject =< lib.pageHeadingOwnedByContent
   }
 }
+
+# Only the current crumb uses the resolved record name. The menu processor
+# supplies the localized fallback and all ancestor links.
+lib.desiderioBreadcrumbTitle = USER
+lib.desiderioBreadcrumbTitle {
+  userFunc = Webconsulting\Desiderio\Theme\BreadcrumbTitle->render
+  stdWrap.ifEmpty.field = label
+  stdWrap.htmlSpecialChars = 1
+}
+
+# These actions render as USER_INT, after the cached page. A nested USER_INT
+# reads their titles in TYPO3's next pass, even though the trail comes first.
+[traverse(request.getQueryParams(), 'tx_sfeventmgt_pieventregistration') || traverse(request.getQueryParams(), 'tx_sfeventmgt_piuserreg/registration') || traverse(request.getQueryParams(), 'tx_jobapplications_applicationform/posting') || traverse(request.getQueryParams(), 'tx_femanager_list/user') || traverse(request.getQueryParams(), 'tx_femanager_detail/user')]
+  lib.desiderioLateBreadcrumbTitle = COA_INT
+  lib.desiderioLateBreadcrumbTitle.10 < lib.desiderioBreadcrumbTitle
+  lib.desiderioLateBreadcrumbTitle.10 = USER_INT
+  lib.desiderioBreadcrumbTitle >
+  lib.desiderioBreadcrumbTitle < lib.desiderioLateBreadcrumbTitle
+[END]

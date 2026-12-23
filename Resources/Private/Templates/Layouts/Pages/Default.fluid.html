@@ -45,21 +45,25 @@
 <d:organism.siteHeader site="{site}" breadcrumb="{breadcrumb}" mainMenu="{mainMenu}" languageNavigation="{languageNavigation}"/>
 
 <main id="main-content" tabindex="-1" class="desiderio-main {f:if(condition: '{site.configuration.settings.desiderio.header.fixedPosition}', then: 'desiderio-main--fixed')}">
+    <f:comment>Render Main once so the plugins have set their TYPO3 title providers before the trail is built.</f:comment>
+    <f:variable name="mainContent">
+        <f:render section="Main" optional="true">
+            <!--TYPO3SEARCH_begin-->
+            <f:if condition="{content.main.identifier}">
+                <f:render.contentArea contentArea="{content.main}"/>
+            </f:if>
+            <!--TYPO3SEARCH_end-->
+        </f:render>
+    </f:variable>
     <f:comment>
         Breadcrumb leads the content flow so the trail sits directly above
         the page's opening heading; the homepage (rootline depth 1) gets none.
     </f:comment>
     <f:variable name="rootlineDepth" value="{breadcrumb -> f:count()}"/>
     <f:if condition="{site.configuration.settings.desiderio.header.breadcrumb} && {rootlineDepth} > 1">
-        <d:organism.breadcrumb breadcrumb="{breadcrumb}"/>
+        <d:organism.breadcrumb breadcrumb="{breadcrumb}" ownsHeading="{pageHeadingOwnedByContent}"/>
     </f:if>
-    <f:render section="Main" optional="true">
-        <!--TYPO3SEARCH_begin-->
-        <f:if condition="{content.main.identifier}">
-            <f:render.contentArea contentArea="{content.main}"/>
-        </f:if>
-        <!--TYPO3SEARCH_end-->
-    </f:render>
+    {mainContent -> f:format.raw()}
 </main>
 
 <d:organism.siteFooter site="{site}" breadcrumb="{breadcrumb}" legalMenu="{legalMenu}"/>

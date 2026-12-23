@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:blogvh="http://typo3.org/ns/T3G/AgencyPack/Blog/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -10,6 +11,8 @@
 <f:section name="Content">
     <f:if condition="!{archiveData}">
         <f:then>
+            <f:variable name="archiveHeading"><f:if condition="{month}">{f:format.date(format: '{settings.widgets.archive.monthDateFormat}', date: timestamp)}</f:if> {year}</f:variable>
+            <di:breadcrumbTitle label="{archiveHeading}" />
             <header class="mb-8">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div class="flex flex-col gap-3">
@@ -18,7 +21,7 @@
                             <span><f:translate extensionName="Blog" key="headline.archive">Archive</f:translate></span>
                         </d:atom.badge>
                         <d:atom.typography tag="h2" variant="h2">
-                            <f:if condition="{month}">{f:format.date(format: '{settings.widgets.archive.monthDateFormat}', date: timestamp)}</f:if> {year}
+                            {archiveHeading}
                         </d:atom.typography>
                     </div>
                     <f:variable name="outlineClass"><d:atom.controlClass slot="buttonOutline" /></f:variable>

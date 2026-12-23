@@ -22,3 +22,6 @@ services:
   # Reachable from tests and the lint command; runs without a request.
   Webconsulting\Desiderio\Templates\TemplateLinter:
     public: true
+
+  Webconsulting\Desiderio\Theme\BreadcrumbTitle:
+    public: true

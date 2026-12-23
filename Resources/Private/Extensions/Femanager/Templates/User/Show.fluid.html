@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -10,6 +11,7 @@
         <f:render partial="Misc/FlashMessages" />
         <f:if condition="{user}">
             <f:then>
+                <di:breadcrumbTitle label="{user.title} {user.firstName} {user.lastName}" />
                 <f:asset.css identifier="desiderio-record-summary" href="EXT:desiderio/Resources/Public/Css/record-summary.css"/>
                 <d:molecule.card class="d-record-summary">
                     <d:molecule.cardHeader>

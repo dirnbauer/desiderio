@@ -11,6 +11,7 @@
 <f:section name="Content">
     <f:if condition="{author}">
         <f:then>
+            <di:breadcrumbTitle label="{author.name}" />
             <f:variable name="authorLang" value="{di:blog.contentLanguage(record: author)}" />
             <header class="mb-8">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

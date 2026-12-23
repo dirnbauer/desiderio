@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -9,6 +10,7 @@
 <f:section name="main">
     <f:if condition="{address}">
         <f:then>
+            <di:breadcrumbTitle label="{address.fullName ?: address.name}" />
             <f:render partial="MetaTags" arguments="{address: address}"/>
             <f:render partial="Full" arguments="{address: address, settings: settings}"/>
         </f:then>

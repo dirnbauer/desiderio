@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -9,6 +10,7 @@
 
 <f:section name="content">
     <f:if condition="{newsItem}">
+        <di:breadcrumbTitle label="{newsItem.title}" />
         <n:format.nothing>
             <n:excludeDisplayedNews newsItem="{newsItem}" />
             <f:if condition="{settings.detail.showMetaTags}">

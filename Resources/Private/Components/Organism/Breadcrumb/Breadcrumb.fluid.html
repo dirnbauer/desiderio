@@ -5,12 +5,13 @@
 >
 
 <f:argument name="breadcrumb" type="array" />
+<f:argument name="ownsHeading" type="bool" optional="{true}" default="{false}" />
 
 <f:comment>
     Rootline breadcrumb following the shadcn/ui breadcrumb recipe. Long
     trails collapse to home / … / parent / current page; the current page
-    is plain text with aria-current, never a link. The home crumb is the
-    house icon with a translated text alternative.
+    is plain text with aria-current, never a link. Use a translated home label.
+    Preserve any record already appended by a menu processor (e.g. glossary).
 </f:comment>
 <f:variable name="crumbCount" value="{breadcrumb -> f:count()}"/>
 <f:variable name="tailStart" value="{crumbCount - 2}"/>
@@ -28,7 +29,12 @@
                             </f:if>
                             <f:if condition="{crumbIteration.isLast}">
                                 <f:then>
-                                    <span class="desiderio-breadcrumb__page" data-slot="breadcrumb-page" aria-current="page">{crumbLabel}</span>
+                                    <span class="desiderio-breadcrumb__page" data-slot="breadcrumb-page" aria-current="page">
+                                        <f:if condition="{crumb.isTerm}">
+                                            <f:then>{crumbLabel}</f:then>
+                                            <f:else><f:cObject typoscriptObjectPath="lib.desiderioBreadcrumbTitle" data="{label: crumbLabel, ownsHeading: ownsHeading}"/></f:else>
+                                        </f:if>
+                                    </span>
                                 </f:then>
                                 <f:else>
                                     <f:link.typolink parameter="{crumb.link}" class="desiderio-breadcrumb__link">{crumbLabel}</f:link.typolink>

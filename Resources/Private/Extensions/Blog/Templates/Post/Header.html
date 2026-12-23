@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
@@ -7,6 +8,7 @@
 <f:layout name="Post" />
 
 <f:section name="Content">
+    <di:breadcrumbTitle label="{post.title}" />
     <header class="desiderio-blog-post__intro min-w-0">
         <d:layout.stack gap="sm" class="max-w-3xl">
             <d:atom.badge variant="secondary" class="w-fit gap-1">

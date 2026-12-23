@@ -46,6 +46,7 @@ final class AtomicDesignConformanceTest extends TestCase
     ];
 
     private const array FORMAT_RAW_ALLOWLIST = [
+        'Resources/Private/Templates/Layouts/Pages/Default.fluid.html' => 'mainContent is the already rendered Main section, captured before the breadcrumb',
         'Resources/Private/ClassicContent/Templates/Generic.fluid.html' => '{content} is the TYPO3-rendered output of f:cObject (already HTML)',
         'Resources/Private/ClassicContent/Templates/BlogArchive.fluid.html' => '{content} is the TYPO3-rendered plugin output of f:cObject',
         'Resources/Private/ClassicContent/Templates/BlogAuthorposts.fluid.html' => '{content} is the TYPO3-rendered plugin output of f:cObject',

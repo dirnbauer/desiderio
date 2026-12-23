@@ -6,6 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.4] — 2026-12-23
+
+### Changed
+
+- Reorganised the TYPO3 v14 strategy page around ten principles, practical
+  examples and safeguards for editors.
+- Updated the WorkOS login gallery and the illustrations for the installer
+  and Dev Companion to reflect the current login flow and all 69 TYPO3 skills.
+
 ## [4.46.3] — 2026-12-22
 
 ### Fixed

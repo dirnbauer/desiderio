@@ -16,10 +16,10 @@ const keys = JSON.parse(execFileSync('php', ['-r',
 // use another name, or where the literal match denotes a different object.
 const names = {
   lucide: {
-    'alert-triangle': 'triangle-alert', 'check-circle': 'circle-check', 'x-circle': 'circle-x',
-    lightning: 'zap', chart: 'chart-line', 'file-pdf': 'file-type', 'file-word': 'file-text',
+    'alert-triangle': 'triangle-exclamation-point', 'check-circle': 'circle-check', 'x-circle': 'circle-x',
+    accessibility: 'person-wheelchair-mobility', lightning: 'zap', chart: 'chart-line', 'file-pdf': 'file-type', 'file-word': 'file-text',
     'file-presentation': 'file-chart-column', 'file-video': 'file-video-camera', 'file-audio': 'file-music',
-    messages: 'messages-square', 'alert-circle': 'circle-alert', history: 'rotate-ccw-clock',
+    messages: 'messages-square', 'alert-circle': 'circle-exclamation-point', history: 'rotate-ccw-clock',
     'layout-sidebar-right': 'panel-right', 'trending-flat': 'arrow-right',
   },
   tabler: {

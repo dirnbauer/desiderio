@@ -1,13 +1,13 @@
 @font-face {
     font-family: "hugeicons";
     font-display: block;
-    src: url("./hugeicons.woff2?64e669b4790534c7") format("woff2");
+    src: url("./hugeicons.woff2?5cc0a2911c07d57e") format("woff2");
 }
 
 @font-face {
     font-family: "hugeicons-2";
     font-display: block;
-    src: url("./hugeicons-2.woff2?4ec9cc4d205d1721") format("woff2");
+    src: url("./hugeicons-2.woff2?d879ee65280cfcfc") format("woff2");
 }
 
 .hgi:before {
@@ -20748,5 +20748,193 @@
 }
 .hgi.hgi-zoom-out:before {
     content: "\e17f";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-archive-off:before {
+    content: "\e180";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-attachment-off:before {
+    content: "\e181";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-card-search:before {
+    content: "\e182";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-location:before {
+    content: "\e183";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-search:before {
+    content: "\e184";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-search-01:before {
+    content: "\e185";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-search-02:before {
+    content: "\e186";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-car-transmission:before {
+    content: "\e187";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-chart-column-dots:before {
+    content: "\e188";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-credit-card-link:before {
+    content: "\e189";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-edit-multiple:before {
+    content: "\e18a";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-edit-multiple-01:before {
+    content: "\e18b";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-folder-move-in:before {
+    content: "\e18c";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-folder-move-to:before {
+    content: "\e18d";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-folder-search-01:before {
+    content: "\e18e";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-hammer-01:before {
+    content: "\e18f";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-infographic:before {
+    content: "\e190";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-lifebuoy-01:before {
+    content: "\e191";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-line-wrap:before {
+    content: "\e192";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-line-wrap-disable:before {
+    content: "\e193";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-list-ordered-az:before {
+    content: "\e194";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-loads-truck-search:before {
+    content: "\e195";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-microsoft-teams:before {
+    content: "\e196";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-money-bag-time:before {
+    content: "\e197";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-search-car-location:before {
+    content: "\e198";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-search-loads:before {
+    content: "\e199";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-search-truck:before {
+    content: "\e19a";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence:before {
+    content: "\e19b";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-01:before {
+    content: "\e19c";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-02:before {
+    content: "\e19d";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-03:before {
+    content: "\e19e";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-chat:before {
+    content: "\e19f";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-cloud:before {
+    content: "\e1a0";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-file:before {
+    content: "\e1a1";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-folder:before {
+    content: "\e1a2";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-robot:before {
+    content: "\e1a3";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-search:before {
+    content: "\e1a4";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-setting:before {
+    content: "\e1a5";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-shield:before {
+    content: "\e1a6";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-speech:before {
+    content: "\e1a7";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-video:before {
+    content: "\e1a8";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-super-intelligence-voice:before {
+    content: "\e1a9";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-tinder:before {
+    content: "\e1aa";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-tinder-square:before {
+    content: "\e1ab";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-truck-search:before {
+    content: "\e1ac";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-union-circle:before {
+    content: "\e1ad";
+    font-family: "hugeicons-2" !important;
+}
+.hgi.hgi-union-horizontal-circle:before {
+    content: "\e1ae";
     font-family: "hugeicons-2" !important;
 }

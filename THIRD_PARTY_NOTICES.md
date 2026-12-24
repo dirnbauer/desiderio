@@ -6,17 +6,17 @@ licence. Each notice travels with the package.
 
 | Item | Upstream | Version | Licence | Where |
 |---|---|---|---|---|
-| [Tailwind CSS](#tailwind) | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | 4.3.3 | MIT | compiled into `Resources/Public/Css/desiderio-tailwind.css` |
-| [shadcn/ui](#shadcn) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui), npm `shadcn` | 4.22.1 | MIT | `shadcn/tailwind.css` compiled into `desiderio-tailwind.css`; theme variables and presets in `Resources/Public/Css/shadcn-theme.css`; `Resources/Public/ShadcnRegistry/` |
-| [tw-animate-css](#tw-animate) | [Wombosvideo/tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) | 1.4.0 | MIT | compiled into `desiderio-tailwind.css` |
+| [Tailwind CSS](#tailwind) | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | 4.3.5 | MIT | compiled into `Resources/Public/Css/desiderio-tailwind.css` |
+| [shadcn/ui](#shadcn) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui), npm `shadcn` | 4.24.1 | MIT | `shadcn/tailwind.css` compiled into `desiderio-tailwind.css`; theme variables and presets in `Resources/Public/Css/shadcn-theme.css`; `Resources/Public/ShadcnRegistry/` |
+| [tw-animate-css](#tw-animate) | [Wombosvideo/tw-animate-css](https://github.com/Wombosvideo/tw-animate-css) | 1.5.0 | MIT | compiled into `desiderio-tailwind.css` |
 | [Prism](#prism) | [PrismJS/prism](https://github.com/PrismJS/prism) | 1.30.0 | MIT | `Resources/Public/Js/prism-lite.js` |
-| [highlight.js](#hljs) | [highlightjs/highlight.js](https://github.com/highlightjs/highlight.js), npm `@highlightjs/cdn-assets` | 11.12.0 | BSD-3-Clause | `Resources/Public/Js/hljs-lite.js` |
-| [Webfonts](#fonts): Geist, Inter, JetBrains Mono, Nunito Sans | Fontsource packages | 5.3.0 | OFL-1.1 | `Resources/Public/Css/files/` |
-| [Lucide icon font](#icon-fonts) | `lucide-static` | 1.61.0 | ISC | `Resources/Public/IconFonts/lucide/` |
-| [Tabler Icons font](#icon-fonts) | `@tabler/icons-webfont` | 3.49.0 | MIT | `Resources/Public/IconFonts/tabler/` |
+| [highlight.js](#hljs) | [highlightjs/highlight.js](https://github.com/highlightjs/highlight.js), npm `@highlightjs/cdn-assets` | 11.13.0 | BSD-3-Clause | `Resources/Public/Js/hljs-lite.js` |
+| [Webfonts](#fonts): Geist, Inter, JetBrains Mono, Nunito Sans | Fontsource packages | 5.3.1, Inter 5.3.2 | OFL-1.1 | `Resources/Public/Css/files/` |
+| [Lucide icon font](#icon-fonts) | `lucide-static` | 1.96.0 | ISC | `Resources/Public/IconFonts/lucide/` |
+| [Tabler Icons font](#icon-fonts) | `@tabler/icons-webfont` | 3.61.0 | MIT | `Resources/Public/IconFonts/tabler/` |
 | [Phosphor Icons font](#icon-fonts) | `@phosphor-icons/web` | 2.1.2 | MIT | `Resources/Public/IconFonts/phosphor/` |
 | [Remix Icon font](#icon-fonts) | `remixicon` | 4.8.0 (pinned) | Apache-2.0 | `Resources/Public/IconFonts/remixicon/` |
-| [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.3.5 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
+| [HugeIcons font (own build)](#icon-fonts) | `@hugeicons/core-free-icons` | 4.5.1 (32 glyphs from 4.2.0) | MIT (SVG data) | `Resources/Public/IconFonts/hugeicons/`, `Build/hugeicons/` |
 | [Unsplash photographs](#unsplash) (14) | <https://unsplash.com> | — | Unsplash License | `Resources/Public/Styleguide/Unsplash/` |
 | [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg` |
 | [European Civilization Atlas screenshots](#civilization-atlas) (10) | <https://atlas.webconsulting.at/>, map data of Statistik Austria and other public sources, map artwork usaciv by Andrej Karpathy | 19 December 2026 | CC BY 4.0, ODbL 1.0, MIT and others (see below) | `Resources/Public/Styleguide/Frontend/frontend-feature-civatlas-*.webp` |
@@ -102,7 +102,7 @@ map data, listed [below](#civilization-atlas).
 
 ## Tailwind CSS
 
-- Source: <https://github.com/tailwindlabs/tailwindcss>, npm `tailwindcss` 4.3.3
+- Source: <https://github.com/tailwindlabs/tailwindcss>, npm `tailwindcss` 4.3.5
 - Used in: the base layer, utilities and theme of `Resources/Public/Css/desiderio-tailwind.css`
   (built by `npm run build:css`; the file keeps Tailwind's own licence comment)
 
@@ -134,7 +134,7 @@ SOFTWARE.
 
 ## shadcn/ui
 
-- Source: <https://github.com/shadcn-ui/ui>, npm `shadcn` 4.22.1
+- Source: <https://github.com/shadcn-ui/ui>, npm `shadcn` 4.24.1
 - Used in: `shadcn/tailwind.css` (imported by `Resources/Private/Tailwind/desiderio.css` and
   compiled into `desiderio-tailwind.css`); the theme variables, presets and component styles
   follow shadcn/ui and are generated into `Resources/Public/Css/shadcn-theme.css` by
@@ -169,7 +169,7 @@ SOFTWARE.
 
 ## tw-animate-css
 
-- Source: <https://github.com/Wombosvideo/tw-animate-css>, npm `tw-animate-css` 1.4.0
+- Source: <https://github.com/Wombosvideo/tw-animate-css>, npm `tw-animate-css` 1.5.0
 - Used in: compiled into `Resources/Public/Css/desiderio-tailwind.css`
 
 ```text
@@ -232,7 +232,7 @@ THE SOFTWARE.
 
 ## highlight.js
 
-- Source: <https://github.com/highlightjs/highlight.js>, npm `@highlightjs/cdn-assets` 11.12.0
+- Source: <https://github.com/highlightjs/highlight.js>, npm `@highlightjs/cdn-assets` 11.13.0
 - Used in: `Resources/Public/Js/hljs-lite.js` (the language detector only, built by
   `Build/Scripts/build-hljs-lite.mjs`)
 
@@ -276,10 +276,10 @@ Built from the Fontsource packages by `npm run build:fonts` into `Resources/Publ
 
 | Family | Package | Files |
 |---|---|---|
-| Geist | [`@fontsource-variable/geist`](https://www.npmjs.com/package/@fontsource-variable/geist) 5.3.0 | `geist-*.woff2` |
-| Inter | [`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) 5.3.0 | `inter-*.woff2` |
-| JetBrains Mono | [`@fontsource-variable/jetbrains-mono`](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono) 5.3.0 | `jetbrains-mono-*.woff2` |
-| Nunito Sans | [`@fontsource-variable/nunito-sans`](https://www.npmjs.com/package/@fontsource-variable/nunito-sans) 5.3.0 | `nunito-sans-*.woff2` |
+| Geist | [`@fontsource-variable/geist`](https://www.npmjs.com/package/@fontsource-variable/geist) 5.3.1 | `geist-*.woff2` |
+| Inter | [`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) 5.3.2 | `inter-*.woff2` |
+| JetBrains Mono | [`@fontsource-variable/jetbrains-mono`](https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono) 5.3.1 | `jetbrains-mono-*.woff2` |
+| Nunito Sans | [`@fontsource-variable/nunito-sans`](https://www.npmjs.com/package/@fontsource-variable/nunito-sans) 5.3.1 | `nunito-sans-*.woff2` |
 
 ### Copyright statements
 
@@ -397,15 +397,15 @@ font. How each was checked for redistribution is described in
 
 | Library | Package | Licence | Copyright | Licence file |
 |---|---|---|---|---|
-| Lucide | `lucide-static` 1.61.0 | ISC | Lucide Icons and Contributors | `lucide/LICENSE-ISC.txt` |
-| Tabler Icons | `@tabler/icons-webfont` 3.49.0 | MIT | Paweł Kuna | `tabler/LICENSE-MIT.txt` |
+| Lucide | `lucide-static` 1.96.0 | ISC | Lucide Icons and Contributors | `lucide/LICENSE-ISC.txt` |
+| Tabler Icons | `@tabler/icons-webfont` 3.61.0 | MIT | Paweł Kuna | `tabler/LICENSE-MIT.txt` |
 | Phosphor Icons | `@phosphor-icons/web` 2.1.2 (regular weight) | MIT | Phosphor Icons | `phosphor/LICENSE-MIT.txt` |
 | Remix Icon | `remixicon` 4.8.0 ([Remix-Design/RemixIcon](https://github.com/Remix-Design/RemixIcon) tag v4.8.0, commit `8e543a8`) | Apache-2.0 | RemixIcon.com | `remixicon/LICENSE-APACHE-2.0.txt` |
-| HugeIcons | own webfont compiled from the MIT SVG data of `@hugeicons/core-free-icons` 4.3.5; 32 retired glyphs from 4.2.0 (`Build/hugeicons/published-4.2.0.woff2`, provenance in `Tests/Fixtures/Hugeicons/provenance.json`) | MIT | HugeIcons | `hugeicons/LICENSE-MIT.txt` |
+| HugeIcons | own webfont compiled from the MIT SVG data of `@hugeicons/core-free-icons` 4.5.1; 32 retired glyphs from 4.2.0 (`Build/hugeicons/published-4.2.0.woff2`, provenance in `Tests/Fixtures/Hugeicons/provenance.json`) | MIT | HugeIcons | `hugeicons/LICENSE-MIT.txt` |
 
 The inline SVG paths in `Classes/Icon/IconArtwork.php` come from the same five projects
 and use the licences listed above. `Build/Scripts/build-icon-artwork.mjs` selects semantic
-icons from `lucide-static`, `@tabler/icons` 3.49.0 (outline), `@hugeicons/core-free-icons`,
+icons from `lucide-static`, `@tabler/icons` 3.61.0 (outline), `@hugeicons/core-free-icons`,
 `@phosphor-icons/web` (regular) and `remixicon` 4.8.0. It converts the source data into SVG
 fragments, normalises the coordinate space and adapts the fills to the current text colour.
 

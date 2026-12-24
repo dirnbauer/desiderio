@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\Desiderio\ViewHelpers;
 
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
@@ -39,8 +40,8 @@ final class AddressProfileViewHelper extends AbstractRequestAwareViewHelper
         }
         $uid = $address->_getProperty('_localizedUid');
         $uid = is_int($uid) && $uid > 0 ? $uid : (int)$address->getUid();
-        // Industry and service titles can acquire new translations independently.
-        $this->addPageCacheTags('tt_address_' . $uid, 'sys_category');
+        $this->addPageCacheTags('tt_address_' . $uid, 'tt_address_' . $address->getUid());
+        $collector = $this->request()?->getAttribute('frontend.cache.collector');
         $language = $this->request()?->getAttribute('language');
         $aspect = $this->context->getAspect('language');
 
@@ -48,6 +49,7 @@ final class AddressProfileViewHelper extends AbstractRequestAwareViewHelper
             $uid,
             $language instanceof SiteLanguage ? (string)$language->getLocale() : 'en',
             $aspect instanceof LanguageAspect ? $aspect : new LanguageAspect(),
+            $collector instanceof CacheDataCollectorInterface ? $collector : null,
         );
     }
 }

@@ -8,6 +8,7 @@ use Doctrine\DBAL\ParameterType;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
+use Webconsulting\Desiderio\Cache\BlogCacheTags;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
 /**
@@ -43,7 +44,7 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
             return 0;
         }
         // This count spans all folders and also changes on translation or removal.
-        $this->addPageCacheTags('pages', 'sys_category_' . $categoryUid);
+        $this->addPageCacheTags(BlogCacheTags::CATEGORY . $categoryUid, 'sys_category_' . $categoryUid);
         $language = $this->request()?->getAttribute('language');
         $languageId = $language instanceof SiteLanguage ? $language->getLanguageId() : 0;
 

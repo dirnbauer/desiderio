@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Address;
 
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -26,7 +28,7 @@ final readonly class AddressProfileFactory
     ) {}
 
     /** @param int $uid the uid of the record in the language shown */
-    public function create(int $uid, string $locale, LanguageAspect $language): ?AddressProfile
+    public function create(int $uid, string $locale, LanguageAspect $language, ?CacheDataCollectorInterface $collector = null): ?AddressProfile
     {
         // The default restrictions leave out deleted, hidden and expired records.
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_address');
@@ -42,7 +44,7 @@ final readonly class AddressProfileFactory
             explode(',', $text('tx_desiderio_languages')),
             static fn(string $code): bool => $code !== '',
         ));
-        $industry = $this->categories([(int)$text('tx_desiderio_industry')], $language);
+        $industry = $this->categories([(int)$text('tx_desiderio_industry')], $language, $collector);
         $hours = OpeningHours::fromText($text('tx_desiderio_opening_hours'));
         $isPerson = $text('first_name') !== '' || $text('last_name') !== '';
         $latitude = $text('latitude');
@@ -52,7 +54,7 @@ final readonly class AddressProfileFactory
             kind: $isPerson ? AddressProfile::PERSON : ($hours->isEmpty() ? AddressProfile::ORGANIZATION : AddressProfile::BUSINESS),
             organization: $text('company') !== '' ? $text('company') : ($isPerson ? '' : $text('name')),
             industry: $industry[0] ?? '',
-            services: $this->categories($this->serviceUids($uid), $language),
+            services: $this->categories($this->serviceUids($uid), $language, $collector),
             languages: array_map(
                 static fn(string $code): string => AddressOptions::languageName($code, $locale),
                 $languageCodes,
@@ -93,11 +95,15 @@ final readonly class AddressProfileFactory
      * @param list<int> $uids
      * @return list<string>
      */
-    private function categories(array $uids, LanguageAspect $language): array
+    private function categories(array $uids, LanguageAspect $language, ?CacheDataCollectorInterface $collector): array
     {
         $uids = array_values(array_filter($uids, static fn(int $uid): bool => $uid > 0));
         if ($uids === []) {
             return [];
+        }
+        // Hidden categories can become visible without an address edit.
+        foreach ($uids as $uid) {
+            $collector?->addCacheTags(new CacheTag('sys_category_' . $uid));
         }
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_category');
         $rows = $queryBuilder->select('*')->from('sys_category')

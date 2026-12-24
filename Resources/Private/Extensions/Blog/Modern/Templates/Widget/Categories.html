@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
     xmlns:blogvh="http://typo3.org/ns/T3G/AgencyPack/Blog/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
@@ -26,7 +27,7 @@
                 </li>
             </f:if>
             <f:for each="{categories}" as="category">
-                <f:variable name="categoryCount" value="{category.posts -> f:count()}"/>
+                <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid)}"/>
                 <f:if condition="{categoryCount}">
                     <li data-blog-category="{category.uid}">
                         <f:if condition="{currentCategory} == {category.uid}">

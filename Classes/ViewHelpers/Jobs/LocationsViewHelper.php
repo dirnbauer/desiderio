@@ -8,6 +8,7 @@ use TYPO3\CMS\Core\Context\LanguageAspectFactory;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
+use Webconsulting\Desiderio\Cache\JobFilterCacheTags;
 use Webconsulting\Desiderio\Jobs\LocationRepository;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
@@ -34,16 +35,16 @@ final class LocationsViewHelper extends AbstractRequestAwareViewHelper
      */
     public function render(): array
     {
-        // Both the set of linked postings and the translated location names can change.
-        $this->addPageCacheTags('tx_jobapplications_domain_model_posting', 'tx_jobapplications_domain_model_location');
-        $found = $this->arguments['locations'];
-        if (is_array($found) && $found !== []) {
-            return $found;
-        }
         $language = $this->request()?->getAttribute('language');
         $content = $this->request()?->getAttribute('currentContentObject');
         $folders = $content instanceof ContentObjectRenderer ? ($content->data['pages'] ?? '') : '';
         $folders = GeneralUtility::intExplode(',', is_scalar($folders) ? (string)$folders : '', true);
+
+        $this->addPageCacheTags(...JobFilterCacheTags::forFolders($folders));
+        $found = $this->arguments['locations'];
+        if (is_array($found) && $found !== []) {
+            return $found;
+        }
 
         return $language instanceof SiteLanguage && $folders !== []
             ? $this->locations->findUsed($folders, LanguageAspectFactory::createFromSiteLanguage($language), $language->getLocale()->getName())

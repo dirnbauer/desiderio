@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\ViewHelpers;
 
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -41,6 +43,16 @@ abstract class AbstractRequestAwareViewHelper extends AbstractViewHelper
         return $nonce instanceof ConsumableNonce
             ? ' nonce="' . htmlspecialchars($nonce->consume(), ENT_QUOTES | ENT_HTML5) . '"'
             : '';
+    }
+
+    protected function addPageCacheTags(string ...$names): void
+    {
+        $collector = $this->request()?->getAttribute('frontend.cache.collector');
+        if ($collector instanceof CacheDataCollectorInterface) {
+            foreach ($names as $name) {
+                $collector->addCacheTags(new CacheTag($name));
+            }
+        }
     }
 
     protected function stringArgument(string $name, string $default = ''): string

@@ -38,11 +38,14 @@ final class AddressProfileViewHelper extends AbstractRequestAwareViewHelper
             return null;
         }
         $uid = $address->_getProperty('_localizedUid');
+        $uid = is_int($uid) && $uid > 0 ? $uid : (int)$address->getUid();
+        // Industry and service titles can acquire new translations independently.
+        $this->addPageCacheTags('tt_address_' . $uid, 'sys_category');
         $language = $this->request()?->getAttribute('language');
         $aspect = $this->context->getAspect('language');
 
         return $this->factory->create(
-            is_int($uid) && $uid > 0 ? $uid : (int)$address->getUid(),
+            $uid,
             $language instanceof SiteLanguage ? (string)$language->getLocale() : 'en',
             $aspect instanceof LanguageAspect ? $aspect : new LanguageAspect(),
         );

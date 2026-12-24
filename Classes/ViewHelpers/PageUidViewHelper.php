@@ -26,6 +26,16 @@ final class PageUidViewHelper extends AbstractRequestAwareViewHelper
     {
         $site = $this->request()?->getAttribute('site');
 
-        return $site instanceof SiteInterface ? $this->pages->uid($this->stringArgument('page'), $site) : 0;
+        $reference = trim($this->stringArgument('page'));
+        if (!$site instanceof SiteInterface || $reference === '') {
+            return 0;
+        }
+        $uid = $this->pages->uid($reference, $site);
+        if (!ctype_digit($reference)) {
+            // A missing path can start resolving when a new page is published.
+            $this->addPageCacheTags($uid > 0 ? 'pages_' . $uid : 'pages');
+        }
+
+        return $uid;
     }
 }

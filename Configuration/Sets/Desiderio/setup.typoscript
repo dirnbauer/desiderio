@@ -353,6 +353,7 @@ elementLibraryPreview {
     variables.content = CONTENT
     variables.content {
       table = tt_content
+      stdWrap.addPageCacheTags = pageId_{$elementLibrary.storagePid}
       select {
         pidInList = {$elementLibrary.storagePid}
         uidInList.data = GP:elPreview

@@ -33,8 +33,11 @@ final class EmployerViewHelper extends AbstractRequestAwareViewHelper
         $posting = $this->arguments['posting'];
         $company = $this->arguments['company'];
 
-        return $posting instanceof AbstractDomainObject
-            ? $this->employers->findByPosting($posting, is_array($company) ? $company : [])
-            : null;
+        if (!$posting instanceof AbstractDomainObject) {
+            return null;
+        }
+        $this->addPageCacheTags('tx_jobapplications_domain_model_posting_' . (int)$posting->getUid());
+
+        return $this->employers->findByPosting($posting, is_array($company) ? $company : []);
     }
 }

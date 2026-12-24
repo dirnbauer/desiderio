@@ -34,6 +34,8 @@ final class LocationsViewHelper extends AbstractRequestAwareViewHelper
      */
     public function render(): array
     {
+        // Both the set of linked postings and the translated location names can change.
+        $this->addPageCacheTags('tx_jobapplications_domain_model_posting', 'tx_jobapplications_domain_model_location');
         $found = $this->arguments['locations'];
         if (is_array($found) && $found !== []) {
             return $found;

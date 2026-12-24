@@ -42,6 +42,8 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
         if ($categoryUid <= 0) {
             return 0;
         }
+        // This count spans all folders and also changes on translation or removal.
+        $this->addPageCacheTags('pages', 'sys_category_' . $categoryUid);
         $language = $this->request()?->getAttribute('language');
         $languageId = $language instanceof SiteLanguage ? $language->getLanguageId() : 0;
 

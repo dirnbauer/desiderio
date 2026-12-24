@@ -42,6 +42,8 @@ final class ReadingTimeViewHelper extends AbstractRequestAwareViewHelper
         if ($pageUid <= 0) {
             return 1;
         }
+        // A card depends on every text on the post, including the first one added.
+        $this->addPageCacheTags('pageId_' . $pageUid);
         $wordsPerMinute = max(1, $this->intArgument('wordsPerMinute', 200));
 
         $language = $this->request()?->getAttribute('language');

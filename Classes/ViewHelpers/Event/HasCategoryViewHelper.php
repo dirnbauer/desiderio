@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Webconsulting\Desiderio\ViewHelpers\Event;
 
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\DomainObject\AbstractDomainObject;
@@ -41,7 +44,21 @@ final class HasCategoryViewHelper extends AbstractConditionViewHelper
         $event = $arguments['event'] ?? null;
         $slug = is_string($arguments['slug'] ?? null) ? trim($arguments['slug']) : '';
 
-        return is_object($event) && $slug !== '' && array_intersect(self::categoryUids($event), self::uidsOfSlug($slug)) !== [];
+        if (!is_object($event) || $slug === '') {
+            return false;
+        }
+        $uids = self::categoryUids($event);
+        $request = $renderingContext->hasAttribute(ServerRequestInterface::class)
+            ? $renderingContext->getAttribute(ServerRequestInterface::class) : null;
+        $collector = $request instanceof ServerRequestInterface ? $request->getAttribute('frontend.cache.collector') : null;
+        if ($collector instanceof CacheDataCollectorInterface) {
+            // A linked category can be renamed to match a previously missing slug.
+            foreach ($uids as $uid) {
+                $collector->addCacheTags(new CacheTag('sys_category_' . $uid));
+            }
+        }
+
+        return $uids !== [] && array_intersect($uids, self::uidsOfSlug($slug)) !== [];
     }
 
     /**

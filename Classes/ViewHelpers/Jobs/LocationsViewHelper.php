@@ -8,7 +8,6 @@ use TYPO3\CMS\Core\Context\LanguageAspectFactory;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use Webconsulting\Desiderio\Cache\JobFilterCacheTags;
 use Webconsulting\Desiderio\Jobs\LocationRepository;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
@@ -35,19 +34,22 @@ final class LocationsViewHelper extends AbstractRequestAwareViewHelper
      */
     public function render(): array
     {
+        $found = $this->arguments['locations'];
+        if (is_array($found) && $found !== []) {
+            return $found;
+        }
         $language = $this->request()?->getAttribute('language');
         $content = $this->request()?->getAttribute('currentContentObject');
         $folders = $content instanceof ContentObjectRenderer ? ($content->data['pages'] ?? '') : '';
         $folders = GeneralUtility::intExplode(',', is_scalar($folders) ? (string)$folders : '', true);
 
-        $this->addPageCacheTags(...JobFilterCacheTags::forFolders($folders));
-        $found = $this->arguments['locations'];
-        if (is_array($found) && $found !== []) {
-            return $found;
+        if (!$language instanceof SiteLanguage || $folders === []) {
+            return [];
         }
 
-        return $language instanceof SiteLanguage && $folders !== []
-            ? $this->locations->findUsed($folders, LanguageAspectFactory::createFromSiteLanguage($language), $language->getLocale()->getName())
-            : [];
+        // Only our fallback queries postings and locations directly. Even an
+        // empty result can change when a posting gains its first location.
+        $this->addPageCacheTags('tx_jobapplications_domain_model_posting', 'tx_jobapplications_domain_model_location');
+        return $this->locations->findUsed($folders, LanguageAspectFactory::createFromSiteLanguage($language), $language->getLocale()->getName());
     }
 }

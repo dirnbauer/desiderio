@@ -50,13 +50,19 @@ final class AddressCacheTagsTest extends FunctionalTestCase
         $tags = array_column($collector->getCacheTags(), 'name');
         self::assertSame(['sys_category_3', 'sys_category_4'], $tags);
         $cache = $this->get(CacheManager::class)->getCache('pages');
-        $cache->set('profile', 'profile', $tags);
-        $cache->set('other', 'other', ['sys_category_3']);
+        $cache->set('original', 'original', $tags);
+        $translated = new CacheDataCollector();
+        $profile = $this->get(AddressProfileFactory::class)->create(2, 'de', new LanguageAspect(1), $translated);
+        self::assertSame(['Dienst'], $profile?->services);
+        $translatedTags = array_column($translated->getCacheTags(), 'name');
+        self::assertContains('sys_category_5', $translatedTags);
+        self::assertContains('pageId_1', $translatedTags);
+        $cache->set('profile', 'profile', $translatedTags);
         $edit = $this->get(DataHandler::class);
         $edit->start(['sys_category' => [5 => ['title' => 'Leistung']]], [], $user);
         $edit->process_datamap();
         self::assertSame([], $edit->errorLog);
         self::assertFalse($cache->has('profile'));
-        self::assertTrue($cache->has('other'));
+        self::assertTrue($cache->has('original'));
     }
 }

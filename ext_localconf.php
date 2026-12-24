@@ -5,20 +5,8 @@ declare(strict_types=1);
 use TYPO3\CMS\Core\Cache\Backend\SimpleFileBackend;
 use TYPO3\CMS\Core\Cache\Frontend\VariableFrontend;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use Webconsulting\Desiderio\Cache\JobFilterCacheTags;
-use Webconsulting\Desiderio\Hooks\ListCacheInvalidation;
-use Webconsulting\Desiderio\Hooks\PreviousParentCache;
 
 defined('TYPO3') or die();
-
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['desiderio-previous-parent'] = PreviousParentCache::class;
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['desiderio-lists'] = ListCacheInvalidation::class;
-$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['desiderio-lists'] = ListCacheInvalidation::class;
-
-if (ExtensionManagementUtility::isLoaded('jobapplications')) {
-    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/cache/frontend/class.t3lib_cache_frontend_variablefrontend.php']['set']['desiderio-jobs']
-        = JobFilterCacheTags::class . '->onSet';
-}
 
 // Content-type illustrations also appear in the new-record wizard, where no
 // content preview has rendered yet. Keep this small, scoped stylesheet global.

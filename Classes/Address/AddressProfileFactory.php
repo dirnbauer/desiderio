@@ -112,6 +112,15 @@ final readonly class AddressProfileFactory
         $titles = [];
         foreach ($rows as $uid => $row) {
             $overlay = $this->pageRepository->getLanguageOverlay('sys_category', ['uid' => $uid] + $row, $language) ?? $row;
+            if ($language->doOverlays()) {
+                // A translation has its own record tag. When it is missing,
+                // watch the category folder for the first translation.
+                $translation = (int)($overlay['_LOCALIZED_UID'] ?? 0);
+                $pid = (int)($row['pid'] ?? 0);
+                $collector?->addCacheTags(new CacheTag($translation > 0
+                    ? 'sys_category_' . $translation
+                    : ($pid > 0 ? 'pageId_' . $pid : 'sys_category')));
+            }
             $titles[$uid] = is_string($overlay['title'] ?? null) ? $overlay['title'] : '';
         }
 

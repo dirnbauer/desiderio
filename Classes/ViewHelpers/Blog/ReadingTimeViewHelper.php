@@ -72,7 +72,7 @@ final class ReadingTimeViewHelper extends AbstractRequestAwareViewHelper
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
         $rows = $queryBuilder
-            ->select('header', 'subheader', 'bodytext')
+            ->select('uid', 'header', 'subheader', 'bodytext')
             ->from('tt_content')
             ->where(
                 $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, ParameterType::INTEGER)),
@@ -88,6 +88,9 @@ final class ReadingTimeViewHelper extends AbstractRequestAwareViewHelper
 
         $texts = [];
         foreach ($rows as $row) {
+            // Moving an element changes its parent. The record tag still
+            // invalidates the reading time on the original post.
+            $this->addPageCacheTags('tt_content_' . (int)$row['uid']);
             foreach (['header', 'subheader', 'bodytext'] as $field) {
                 $value = $row[$field] ?? '';
                 if (is_string($value) && $value !== '') {

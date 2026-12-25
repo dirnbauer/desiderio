@@ -6,6 +6,24 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.10] — 2026-12-25
+
+### Fixed
+
+- Cards that are one image link with a caption now have padding beside and
+  below the caption, as in the compact shadcn/ui card. The image still fills
+  the full width.
+
+## [4.46.9] — 2026-12-25
+
+### Changed
+
+- Corrected the type annotations of `MenuGroupsProcessor` to match TYPO3’s
+  `DataProcessorInterface`. Its behaviour is unchanged.
+- The CI workflows sign in to GitHub when Composer downloads packages.
+
+## [4.46.8] — 2026-12-25
+
 ### Added
 
 - Dark mode has a light of its own. The colour band moves from the top of the
@@ -24,6 +42,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   borders with its own hue instead of sharing one neutral grey.
 - Showcase pages use the new addresses of the lab, such as `/extensions/news`
   and `/desiderio/themes`.
+- The showcase covers the Visual Editor’s drop zones and Easy Workspace’s
+  optional translation step, and has new Agent Nexus screenshots.
+- Updated the Lucide, Tabler and Hugeicons icon fonts. Some icons are drawn
+  slightly differently.
+- `ext_emconf.php` now lists the Form, Vite Asset Collector, Visual Editor and
+  Visual Editor Enhancements extensions, which `composer.json` already required.
+- Release archives no longer contain the build scripts, tests and CI files.
+
+### Fixed
+
+- Cached pages now refresh when the records behind them change: reading times
+  and category counts in the blog, categories in address profiles and events,
+  employers and locations in job lists, links to pages by path, and the
+  previews in the element library.
 
 ## [4.46.7] — 2026-12-23
 

@@ -136,8 +136,6 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
             $this->countRows('tt_content', "deleted = 0 AND CType LIKE 'desiderio_%'")
         );
         self::assertSame($expectedSupportElements, $this->countRows('tt_content', "deleted = 0 AND CType = 'text'"));
-        $extensionsUid = $this->intValue($this->fetchPageBySlug('/extensions'), 'uid');
-        self::assertSame(1, $this->countRows('tt_content', "deleted = 0 AND pid = $extensionsUid AND CType = 'menu_subpages'"));
         self::assertSame(
             $expectedSupportElements + $this->countShowcaseElements('menu_subpages'),
             $this->countRows('tt_content', "deleted = 0 AND CType NOT LIKE 'desiderio_%'")

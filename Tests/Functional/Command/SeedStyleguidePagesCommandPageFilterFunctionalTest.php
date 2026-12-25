@@ -139,7 +139,7 @@ final class SeedStyleguidePagesCommandPageFilterFunctionalTest extends Functiona
         $howWeEarnUid = $this->pageUid('/pricing/how-we-earn');
 
         $tester = $this->createCommandTester();
-        $exitCode = $tester->execute(['--parent' => '1', '--dry-run' => true, '--pages' => '/pricing/how-we-earn,content-types/hero-landing-intros']);
+        $exitCode = $tester->execute(['--parent' => '1', '--dry-run' => true, '--pages' => '/pricing/how-we-earn,desiderio/content-elements/hero-landing-intros']);
         $display = $tester->getDisplay();
 
         self::assertSame(Command::SUCCESS, $exitCode, $display);

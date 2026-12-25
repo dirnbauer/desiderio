@@ -6,6 +6,21 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.46.11] — 2026-12-25
+
+### Changed
+
+- Blog category post counts now scope their queries and page cache tags to the
+  configured blog storage folders (`pageId_<pid>`) and matching post records
+  (`pages_<uid>`), falling back to the table-wide `pages` tag only when no
+  storage folder is configured.
+
+### Fixed
+
+- Updated two styleguide seeder functional test assertions to match the
+  `/desiderio/content-elements/` and `/extensions` showcase structure introduced
+  in 4.46.8.
+
 ## [4.46.10] — 2026-12-25
 
 ### Fixed

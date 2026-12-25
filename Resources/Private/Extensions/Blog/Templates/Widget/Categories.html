@@ -21,7 +21,7 @@
             <ul role="list" class="flex flex-wrap gap-2">
                 <f:for each="{categories}" as="category">
                     <f:comment>Counted from the default-language category in the page's language: {category.posts} of a translated category is always empty. A category without posts in this language is left out.</f:comment>
-                    <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid)}"/>
+                    <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid, storagePid: settings.storagePid)}"/>
                     <f:if condition="{categoryCount} > 0">
                     <li id="category-{category.uid}" data-blog-category="{category.uid}" data-active="{f:if(condition: '{currentCategory} == {category.uid}', then: 'true', else: 'false')}">
                         <f:if condition="{currentCategory} == {category.uid}">

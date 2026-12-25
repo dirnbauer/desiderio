@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\ViewHelpers\Blog;
 
 use Doctrine\DBAL\ParameterType;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
 /**
@@ -21,7 +23,7 @@ use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
  * relation of the default-language category counts, and a post counts in
  * the language of the page when it has a translation there.
  *
- *   <di:blog.categoryPostCount category="{category.uid}" />
+ *   <di:blog.categoryPostCount category="{category.uid}" storagePid="{settings.storagePid}" />
  */
 final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
 {
@@ -34,6 +36,7 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
     public function initializeArguments(): void
     {
         $this->registerArgument('category', 'int', 'uid of the category (default language)', true);
+        $this->registerArgument('storagePid', 'string', 'Comma-separated blog post folders. Empty or zero counts all folders.', false, '');
     }
 
     public function render(): int
@@ -42,15 +45,14 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
         if ($categoryUid <= 0) {
             return 0;
         }
-        // This count spans all folders and also changes on translation or removal.
-        $this->addPageCacheTags('pages', 'sys_category_' . $categoryUid);
+        $this->addPageCacheTags('sys_category_' . $categoryUid);
         $language = $this->request()?->getAttribute('language');
         $languageId = $language instanceof SiteLanguage ? $language->getLanguageId() : 0;
 
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
         $queryBuilder->setRestrictions(new FrontendRestrictionContainer());
         $queryBuilder
-            ->count('p.uid')
+            ->select('p.uid')
             ->from('pages', 'p')
             ->join('p', 'sys_category_record_mm', 'mm', (string)$queryBuilder->expr()->and(
                 $queryBuilder->expr()->eq('mm.uid_foreign', $queryBuilder->quoteIdentifier('p.uid')),
@@ -63,18 +65,44 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
                 $queryBuilder->expr()->eq('p.sys_language_uid', $queryBuilder->createNamedParameter(0, ParameterType::INTEGER)),
             );
         if ($languageId > 0) {
-            // Only posts that exist in this language.
-            $translation = $this->connectionPool->getQueryBuilderForTable('pages');
-            $translation->setRestrictions(new FrontendRestrictionContainer());
-            $translation
-                ->select('t.l10n_parent')
-                ->from('pages', 't')
-                ->where(
-                    $translation->expr()->eq('t.sys_language_uid', $queryBuilder->createNamedParameter($languageId, ParameterType::INTEGER)),
-                );
-            $queryBuilder->andWhere($queryBuilder->expr()->in('p.uid', $translation->getSQL()));
+            $queryBuilder->addSelect('t.uid AS translation_uid')
+                ->join('p', 'pages', 't', (string)$queryBuilder->expr()->and(
+                    $queryBuilder->expr()->eq('t.l10n_parent', $queryBuilder->quoteIdentifier('p.uid')),
+                    $queryBuilder->expr()->eq('t.sys_language_uid', $queryBuilder->createNamedParameter($languageId, ParameterType::INTEGER)),
+                ));
         }
 
-        return (int)$queryBuilder->executeQuery()->fetchOne();
+        $folders = array_filter(
+            GeneralUtility::intExplode(',', $this->stringArgument('storagePid'), true),
+            static fn(int $pid): bool => $pid > 0,
+        );
+        if ($folders === []) {
+            // Callers without a storage folder still count across the entire page tree.
+            $this->addPageCacheTags('pages');
+            return (int)$queryBuilder->selectLiteral('COUNT(DISTINCT ' . $queryBuilder->quoteIdentifier('p.uid') . ')')
+                ->executeQuery()->fetchOne();
+        }
+
+        // Even a count of zero depends on the folder where the first post can appear.
+        foreach ($folders as $pid) {
+            $this->addPageCacheTags('pageId_' . $pid);
+        }
+        $queryBuilder->andWhere($queryBuilder->expr()->in(
+            'p.pid',
+            $queryBuilder->createNamedParameter(array_values($folders), Connection::PARAM_INT_ARRAY),
+        ));
+
+        // A deleted or moved page can no longer be found under its former parent.
+        // Track the actual records, including the translation, in the same query.
+        $posts = [];
+        foreach ($queryBuilder->executeQuery()->iterateAssociative() as $row) {
+            $uid = (int)$row['uid'];
+            $posts[$uid] = true;
+            $this->addPageCacheTags('pages_' . $uid);
+            if (isset($row['translation_uid'])) {
+                $this->addPageCacheTags('pages_' . (int)$row['translation_uid']);
+            }
+        }
+        return count($posts);
     }
 }

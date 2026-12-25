@@ -27,7 +27,7 @@
                 </li>
             </f:if>
             <f:for each="{categories}" as="category">
-                <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid)}"/>
+                <f:variable name="categoryCount" value="{di:blog.categoryPostCount(category: category.uid, storagePid: settings.storagePid)}"/>
                 <f:if condition="{categoryCount}">
                     <li data-blog-category="{category.uid}">
                         <f:if condition="{currentCategory} == {category.uid}">

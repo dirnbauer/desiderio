@@ -186,6 +186,17 @@
     max-width: 100%;
   }
 
+  /* Image links without Card slots follow shadcn Card size="sm": the
+     leading image stays full width and the caption gets CardContent gutters. */
+  .desiderio-section :where(a:is(.card, [class$="__card"], [class*="__card "]):not([data-slot]):has(> img:first-child + :is(strong, span))) {
+    --card-spacing: --spacing(3);
+    @apply pb-(--card-spacing);
+
+    & > :where(strong, span) {
+      @apply px-(--card-spacing);
+    }
+  }
+
   .desiderio-section :where(.badge, [class$="__badge"], [class*="__badge "]) {
     letter-spacing: 0;
     white-space: normal;

@@ -21,10 +21,10 @@ use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
 final class MenuGroupsProcessor implements DataProcessorInterface
 {
     /**
-     * @param array<string, mixed> $contentObjectConfiguration
-     * @param array<string, mixed> $processorConfiguration
-     * @param array<string, mixed> $processedData
-     * @return array<string, mixed>
+     * @param array<array-key, mixed> $contentObjectConfiguration
+     * @param array<array-key, mixed> $processorConfiguration
+     * @param array<array-key, mixed> $processedData
+     * @return array<array-key, mixed>
      */
     public function process(
         ContentObjectRenderer $cObj,

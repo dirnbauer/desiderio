@@ -23,6 +23,8 @@ permissions:
   contents: read
 
 env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
   TYPO3_VERSION: "^14.3.6"
 
 jobs:

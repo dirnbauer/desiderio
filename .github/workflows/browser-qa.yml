@@ -28,6 +28,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+
 jobs:
   browser-qa:
     name: Anatomy survey + render sweep (SQLite app)

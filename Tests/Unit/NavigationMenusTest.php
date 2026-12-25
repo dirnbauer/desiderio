@@ -165,6 +165,9 @@ final class NavigationMenusTest extends TestCase
         $header = (string)file_get_contents(self::ROOT . '/Resources/Private/Components/Organism/SiteHeader/SiteHeader.fluid.html');
         // Every popover is a menu surface, so menu colour and accent reach it.
         self::assertSame(3, substr_count($header, 'd-menu-surface--wide d-menu-popover'));
+        // Menu separators reach the header as group headings.
+        self::assertMatchesRegularExpression('/as = mainMenu.*?includeSpacer = 1.*?12 = Webconsulting\\\\Desiderio\\\\DataProcessing\\\\MenuGroupsProcessor/s', $typoScript);
+        self::assertStringContainsString('section="Groups"', $header);
         self::assertSame(2, substr_count($header, 'd-menu-surface d-menu-popover'));
 
         $layout = (string)file_get_contents(self::ROOT . '/Resources/Private/Templates/Layouts/Pages/Default.fluid.html');

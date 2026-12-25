@@ -43,14 +43,6 @@ final class LintReport
         return array_values(array_filter($this->findings, static fn(LintFinding $finding): bool => $finding->severity === $severity));
     }
 
-    /**
-     * @return list<LintFinding>
-     */
-    public function findingsForRule(LintRule $rule): array
-    {
-        return array_values(array_filter($this->findings, static fn(LintFinding $finding): bool => $finding->rule === $rule));
-    }
-
     public function hasErrors(): bool
     {
         return array_any($this->findings, static fn(LintFinding $finding): bool => $finding->severity === LintSeverity::Error);

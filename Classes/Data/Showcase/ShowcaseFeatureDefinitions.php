@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Data\Showcase;
 
 /**
- * Copy and screenshots of the /features section: one definition per feature
+ * Copy and screenshots of the /extensions section: one definition per feature
  * built in the lab, grouped into the categories the hub and the menu follow.
  * ShowcaseFeaturePages turns them into pages. The screenshots come from
  * Build/Scripts/capture-feature-screenshots.mjs (Build/Data/feature-screenshots.json);
@@ -39,20 +39,20 @@ final class ShowcaseFeatureDefinitions
     private const string NR_MCP_AGENT_URL = 'https://github.com/lufox-digital/t3x-nr-mcp-agent';
 
     /**
-     * The Features hub: the 17 tools for websites and editors.
+     * The Extensions hub: the tools for websites and editors.
      *
      * @return FeatureHub
      */
     public static function hub(): array
     {
         return [
-            'title' => 'Features',
-            'navTitle' => 'TYPO3 tools',
-            'seoTitle' => 'Website tools for TYPO3 v14',
-            'description' => '17 tools for TYPO3 v14 websites: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs, with live screenshots.',
-            'abstract' => 'The website tools used in this lab, with live screenshots: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs.',
-            'badge' => '17 website tools',
-            'header' => 'Ready-made tools for your client sites',
+            'title' => 'Extensions',
+            'navTitle' => 'Extensions',
+            'seoTitle' => 'Extensions for TYPO3 v14 websites',
+            'description' => 'Extensions for TYPO3 v14 websites: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs, with live screenshots.',
+            'abstract' => 'The TYPO3 extensions used in this lab, with live screenshots: design systems, news, editing and publishing, search and forms, sign-in, payments and APIs.',
+            'badge' => 'TYPO3 extensions',
+            'header' => 'Extensions you can try before you install',
             'subheadline' => 'Design systems, editing, publishing, search, forms, sign-in and payments, each shown working in this TYPO3 v14 lab.',
             'primaryButton' => ['text' => 'Start with Desiderio', 'link' => '{{page:desiderio/design-system}}'],
             'secondaryButton' => ['text' => 'See AI tools', 'link' => '{{page:ai}}'],
@@ -83,7 +83,7 @@ final class ShowcaseFeatureDefinitions
             'header' => 'AI in TYPO3, with people in charge',
             'subheadline' => 'An AI chat, one model setup, AI form logic, agent skills and open agent protocols. The chat asks before every write.',
             'primaryButton' => ['text' => 'Meet the AI chat', 'link' => '{{page:ai/ai-assistant}}'],
-            'secondaryButton' => ['text' => 'Read our strategy', 'link' => '{{page:typo3-v14-strategy}}'],
+            'secondaryButton' => ['text' => 'Read our strategy', 'link' => '{{page:ai/typo3-v14-strategy}}'],
             'image' => ShowcaseHeroPhotos::for('ai'),
             'sections' => [
                 ShowcaseBlocks::block('desiderio_benefitcards', [
@@ -92,8 +92,8 @@ final class ShowcaseFeatureDefinitions
                     'subheadline' => 'How your content gets quoted by AI search, and how we build for AI agents.',
                     'columns' => '2',
                     'items' => [
-                        ['icon' => 'search', 'title' => 'GEO and AI search', 'description' => 'What makes AI search quote a page, and how Desiderio helps.', 'link' => '{{page:geo-ai-search}}'],
-                        ['icon' => 'trending-up', 'title' => 'TYPO3 v14 and AI agents', 'description' => 'Our strategy for TYPO3 v14, AI agents and the next LTS.', 'link' => '{{page:typo3-v14-strategy}}'],
+                        ['icon' => 'search', 'title' => 'GEO and AI search', 'description' => 'What makes AI search quote a page, and how Desiderio helps.', 'link' => '{{page:ai/geo-ai-search}}'],
+                        ['icon' => 'trending-up', 'title' => 'TYPO3 v14 and AI agents', 'description' => 'Our strategy for TYPO3 v14, AI agents and the next LTS.', 'link' => '{{page:ai/typo3-v14-strategy}}'],
                     ],
                 ]),
             ],
@@ -152,7 +152,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Build finished TYPO3 pages from one design system',
                 'subheadline' => 'Desiderio brings shadcn/ui to TYPO3 v14 as 244 elements in 10 groups, from heroes to pricing tables, charts and forms. Change the theme in the site settings, and every page follows without a rebuild.',
                 'primaryButton' => ['text' => 'Get Desiderio', 'link' => 'https://github.com/dirnbauer/desiderio'],
-                'secondaryButton' => ['text' => 'See every element', 'link' => '{{page:content-types}}'],
+                'secondaryButton' => ['text' => 'See every element', 'link' => '{{page:desiderio/content-elements}}'],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-desiderio-home-hero-76303610.webp', 'The home page, built from its own elements', 'Desiderio home page: the headline “Ship TYPO3 client sites in days, not weeks”, demo request and pricing buttons, an agency team photo.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every relaunch rebuilds the same sections', 'content' => '<p>You build heroes, pricing tables and footers again for each client, and editors wait for a developer to add a section. A new brand colour means CSS changes and another deployment. The budget goes into rework instead of content.</p>'],
@@ -422,6 +422,12 @@ final class ShowcaseFeatureDefinitions
                         'image' => ShowcaseBlocks::screenshot('feature-visual-editor-search-23103be8.webp', 'Search that forgives typos', 'Element library search for the misspelt word testimonal, listing testimonial elements and a Did you mean suggestion.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
+                        'tab' => 'Drop zones',
+                        'title' => 'Drop zones show exactly where an element lands',
+                        'description' => 'Drag a preview from the library and a <strong>labelled drop line</strong> marks the target slot, with other overlays tucked away until you release.',
+                        'image' => ShowcaseBlocks::screenshot('feature-visual-editor-drop-zones-0f90dd60.webp', 'Drop zones show exactly where an element lands', 'Visual Editor dragging a 3-Column Feature Grid from the element library onto a highlighted purple drop line labelled after Feature Cards Grid in column Content.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    ],
+                    [
                         'tab' => 'Field settings',
                         'title' => 'Change layout options without the backend form',
                         'description' => '<strong>Field settings</strong> shows layout choices in the form’s tabs. Field changes and titles wait for Save; adding, removing and moving save immediately.',
@@ -452,10 +458,10 @@ final class ShowcaseFeatureDefinitions
                 'items' => [
                     ['icon' => 'list', 'title' => 'Manage the entries inside an element', 'description' => 'Questions, cards and list items appear in the Entries inspector. Rename, reorder, show or hide them, or insert a new one after any entry.'],
                     ['icon' => 'edit', 'title' => 'A toolbar that names its buttons', 'description' => 'Point at or focus a toolbar button and a small label names it. Edit in form opens an entry’s text and media in TYPO3’s form.'],
-                    ['icon' => 'monitor', 'title' => 'See elements before you add them', 'description' => 'Each card in the library is a rendered preview with demo content. Dropped elements arrive pre-filled, so a new section never starts empty.'],
+                    ['icon' => 'monitor', 'title' => 'See elements before you add them', 'description' => 'Each card in the library is a rendered preview with demo content. Drag it onto a labelled drop zone and the new section arrives pre-filled.'],
                     ['icon' => 'search', 'title' => 'Search that forgives typos', 'description' => 'Type \'testimonal\' and the library still finds testimonials, with a \'Did you mean\' link. Elements you used recently stay at the top.'],
                     ['icon' => 'settings', 'title' => 'Layout options next to the content', 'description' => 'Selects, categories, links, checkboxes and colours open in a popover, grouped like the backend form. Nothing is written until you save.'],
-                    ['icon' => 'shield-check', 'title' => 'Built on the Visual Editor', 'description' => 'Saving, permissions and workspaces stay with the Visual Editor. Each runtime patch checks for an upstream fix and switches itself off when one ships.'],
+                    ['icon' => 'shield-check', 'title' => 'Built on the Visual Editor', 'description' => 'Saving, permissions and workspaces stay with the Visual Editor. Drops coordinate with the save toolbar and work across Visual Editor 1.12 and 1.13.'],
                 ],
             ],
             'faq' => [
@@ -570,11 +576,11 @@ final class ShowcaseFeatureDefinitions
             'badge' => 'Easy Workspace',
             'title' => 'Easy Workspace: review and publish in one click',
             'navTitle' => 'One-click publishing with Easy Workspace',
-            'description' => 'Publish TYPO3 workspace changes from the toolbar: see what changed on the page in every language, pick what goes live and publish in one click.',
-            'abstract' => 'Easy Workspace adds a publishing dropdown to the TYPO3 toolbar. Editors see the pending changes of the page they are on and publish them in one click.',
+            'description' => 'Publish TYPO3 workspace changes from the toolbar: see what changed on the page in every language, pick what goes live and optionally translate with Autotranslate.',
+            'abstract' => 'Easy Workspace adds a publishing dropdown to the TYPO3 toolbar. Editors review pending changes on the current page, publish in one click and optionally trigger Autotranslate.',
             'hero' => [
                 'header' => 'Review and publish a page in one click',
-                'subheadline' => 'A toolbar dropdown lists the pending changes of the page you are on, in every language. Tick what is ready and publish it with its related records.',
+                'subheadline' => 'A toolbar dropdown lists the pending changes of the page you are on, in every language. Tick what is ready, publish in one click and optionally translate right after.',
                 'primaryButton' => ['text' => 'Get the code', 'link' => 'https://github.com/dirnbauer/typo3-webcon-easy-workspace'],
                 'secondaryButton' => ['text' => 'See the manual', 'link' => 'https://github.com/dirnbauer/typo3-webcon-easy-workspace/tree/main/Documentation'],
                 'image' => ShowcaseBlocks::screenshot('feature-easy-workspace-dropdown-ba2be060.webp', 'Everything pending on this page, in one list', 'Easy Workspace 1.11 dropdown showing pending edits on the People & Team page, with unchanged translations grouped under their original edit.', 'Live screenshot from the TYPO3 v14 lab.'),
@@ -603,6 +609,12 @@ final class ShowcaseFeatureDefinitions
                         'image' => ShowcaseBlocks::screenshot('feature-easy-workspace-selection-440f2fe1.webp', 'Publish what is ready, keep the rest staged', 'Easy Workspace dropdown with only the ready changes selected for publishing.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
+                        'tab' => 'Translate',
+                        'title' => 'Publish and translate in one flow',
+                        'description' => 'When <strong>Autotranslate</strong> is configured, tick Also translate, pick the target languages and choose between changed fields or missing translations.',
+                        'image' => ShowcaseBlocks::screenshot('feature-easy-workspace-translate-f9f53a38.webp', 'Publish and translate in one flow', 'Easy Workspace dropdown with Also translate ticked, target language pills for DE, ZH and HU, update mode options and a Publish and translate button.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    ],
+                    [
                         'tab' => 'Published',
                         'title' => 'Published to live, the rest waits for later',
                         'description' => 'After <strong>Publish</strong>, TYPO3 confirms the result, the badge updates and the unselected changes stay in the workspace.',
@@ -614,9 +626,10 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'What you get with Easy Workspace',
                 'items' => [
                     ['icon' => 'send', 'title' => 'Publish from where you work', 'description' => 'The dropdown sits in the backend’s top bar. Editors review and publish the page they are on without opening the Workspaces module.'],
-                    ['icon' => 'globe', 'title' => 'No translation left behind', 'description' => 'Changes the current language view hides are listed under their own language. They stay selected and publish with the rest.'],
+                    ['icon' => 'globe', 'title' => 'Clean language lists', 'description' => 'Real translation edits appear under their own language and publish with the rest. Technical layout or template companions stay out of the way.'],
+                    ['icon' => 'sparkles', 'title' => 'Optional Publish and translate', 'description' => 'When Autotranslate is installed, tick Also translate to update changed fields or fill missing languages through TYPO3’s DataHandler.'],
                     ['icon' => 'check-circle', 'title' => 'Choose what goes live', 'description' => 'Every change starts selected. Untick what isn’t ready, check the diff and history, or discard one draft, then publish the rest.'],
-                    ['icon' => 'shield-check', 'title' => 'Runs on TYPO3 core', 'description' => 'The list comes from the same core code as the Workspaces module. Publishing and discarding go through the DataHandler.'],
+                    ['icon' => 'shield-check', 'title' => 'Runs on TYPO3 core', 'description' => 'The list comes from the same core code as the Workspaces module. Publishing, discarding and translation writes go through the DataHandler.'],
                 ],
             ],
             'faq' => [
@@ -624,7 +637,8 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
                     ['question' => 'How long does installation take?', 'answer' => 'Add the GitHub repository, require the package and run extension:setup. The dropdown appears for every editor who can use a workspace, and TSconfig switches single features off per user or group.'],
-                    ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3.6 or newer on the 14.3 LTS line and PHP 8.4 or 8.5, with the core Workspaces extension. EXT:news and the Visual Editor are optional.'],
+                    ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3.6 or newer on the 14.3 LTS line and PHP 8.4 or 8.5, with the core Workspaces extension. EXT:news, the Visual Editor and EXT:autotranslate are optional.'],
+                    ['question' => 'Is Autotranslate required?', 'answer' => 'No. Autotranslate is an optional integration. Without it, Easy Workspace shows no translation controls. When installed and configured for a site, editors can translate on publish or translate a whole page.'],
                     ['question' => 'What does it cost?', 'answer' => 'Nothing. Easy Workspace is open source under GPL-2.0-or-later and is released as tags on GitHub.'],
                     ['question' => 'Does it change how TYPO3 publishes?', 'answer' => 'No. It reads the same data as the core Workspaces module and publishes through the DataHandler, so permissions, stages and history stay as they are. The dropdown is hidden in Live.'],
                 ],
@@ -1021,7 +1035,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'One login for your site and backend',
                 'subheadline' => 'Visitors and editors sign in with a password, an email code or Google, Microsoft, GitHub and Apple. Business customers bring SSO and manage their own teams.',
                 'primaryButton' => ['text' => 'Get the code', 'link' => 'https://github.com/dirnbauer/workos'],
-                'secondaryButton' => ['text' => 'Try the login', 'link' => '{{page:features/workos/frontend-plugins/login}}'],
+                'secondaryButton' => ['text' => 'Try the login', 'link' => '{{page:extensions/workos/frontend-plugins/login}}'],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-workos-login-c7ee547e.webp', 'A finished sign-in card, styled like your site', 'WorkOS sign-in card on the website with email, password, email code and Google, Microsoft, GitHub, Apple.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every login you build is another project', 'content' => '<p>Customers expect to sign in with the identity their company already uses. Building SSO, MFA, email codes and team invitations yourself takes months. The backend then needs the same work again.</p>'],
@@ -1738,22 +1752,28 @@ final class ShowcaseFeatureDefinitions
             'slug' => 'agent-nexus',
             'product' => 'Agent Nexus',
             'badge' => 'Agent Nexus',
-            'title' => 'Agent Nexus: five agent protocols on your TYPO3',
+            'title' => 'Agent Nexus: six agent protocols on your TYPO3',
             'navTitle' => 'Agent protocols with Agent Nexus',
-            'description' => 'Run A2UI, AG-UI, A2A, UCP and AP2 on your own TYPO3 site. Public endpoints, editor widgets, a traffic log and approval before every write.',
-            'abstract' => 'Agent Nexus runs five agent protocols on your TYPO3 site, with endpoints, demo widgets and a traffic log. Every write waits for a person, and every payment is simulated.',
+            'description' => 'Run A2UI, AG-UI, A2A, UCP, AP2 and Poppy on your own TYPO3 site. Public endpoints, animated protocol cards, demo widgets, a traffic log and approval before every write.',
+            'abstract' => 'Agent Nexus runs six agent protocols on your TYPO3 site, with animated protocol demos, endpoints and a traffic log. Every write waits for a person, and every payment is simulated.',
             'hero' => [
-                'header' => 'Run five agent protocols on your own TYPO3',
-                'subheadline' => 'A2UI, AG-UI, A2A, UCP and AP2 each get public endpoints, a backend console and a widget editors can place. Nothing is charged, and every write waits for approval.',
+                'header' => 'Run six agent protocols on your own TYPO3',
+                'subheadline' => 'A2UI, AG-UI, A2A, UCP, AP2 and Poppy each get public endpoints, a visual overview and a working demo. Nothing is charged, and every write waits for approval.',
                 'primaryButton' => ['text' => 'Get Agent Nexus', 'link' => 'https://github.com/dirnbauer/typo3-agent-nexus'],
                 'secondaryButton' => ['text' => 'Try the demos', 'link' => 't3://page?uid=1400'],
-                'image' => ShowcaseBlocks::screenshot('frontend-feature-agent-nexus-hub-441f1125.webp', 'Six protocols on one landing page', 'Agent Nexus protocol hub with cards for A2UI, AG-UI, A2A, UCP, AP2 and Poppy, showing their specification versions, endpoints and status.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('frontend-feature-agent-nexus-stage-24bfd54e.webp', 'Six agent protocols on one stage', 'Modernised Agent Nexus landing page with a dark 3D orbital animation linking A2UI, AG-UI, A2A, UCP, AP2 and Poppy around TYPO3.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Agent protocols are hard to judge from slides', 'content' => '<p>Clients ask what A2A, AG-UI or UCP would mean for their site. The specifications keep moving, and a slide cannot show a real request or an approval step. You need something that runs on TYPO3 and that you can inspect.</p>'],
             'tour' => [
-                'header' => 'Five protocols to try in the browser',
+                'header' => 'Six protocols to inspect in the browser',
                 'subheadline' => 'Live screenshots from this TYPO3 v14 lab.',
                 'shots' => [
+                    [
+                        'tab' => 'Protocol hub',
+                        'title' => 'Six protocol cards with live 3D visual loops',
+                        'description' => 'Each card previews what the protocol does, lists its <strong>specification version and endpoints</strong>, and links straight to the interactive demo.',
+                        'image' => ShowcaseBlocks::screenshot('frontend-feature-agent-nexus-hub-ed95db24.webp', 'Six protocol cards with live 3D visual loops', 'Agent Nexus protocol cards for A2UI, AG-UI and A2A, each topped with a dark 3D visual loop, endpoint list and live demo link.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    ],
                     [
                         'tab' => 'A2UI',
                         'title' => 'The agent builds the form, TYPO3 renders it',
@@ -1783,10 +1803,10 @@ final class ShowcaseFeatureDefinitions
             'benefits' => [
                 'header' => 'What you get with Agent Nexus',
                 'items' => [
-                    ['icon' => 'globe', 'title' => 'Current specs, tested', 'description' => 'A2A 1.0, AG-UI 1.0, A2UI v0.9.1, UCP 2026-08-25 and AP2 v0.2.0. Every payload is tested against its official JSON Schema.'],
+                    ['icon' => 'globe', 'title' => 'Six protocols, current specs', 'description' => 'A2A 1.0, AG-UI 1.0, A2UI v0.9.1, UCP 2026-08-25, AP2 v0.2.0 and Poppy draft 0.1. Payloads are tested against their official schemas.'],
                     ['icon' => 'shield-check', 'title' => 'A person approves every write', 'description' => 'AG-UI stops for approval, UCP completes a checkout only after the visitor agrees, and AP2 verifies signed mandates. Payments are always simulated.'],
                     ['icon' => 'history', 'title' => 'Every request on record', 'description' => 'The traffic log keeps each request, response and streamed event. Names, email addresses, phone numbers and postal addresses are masked first.'],
-                    ['icon' => 'monitor', 'title' => 'Widgets editors can place', 'description' => 'Each protocol has a content element with its live demo, plus a hub and an info element. They take neutral colours from your shadcn theme.'],
+                    ['icon' => 'monitor', 'title' => 'Visual demos editors can place', 'description' => 'Each protocol has a live demo widget and a looping 3D visual overview with pause and reduced-motion controls, styled with your theme tokens.'],
                 ],
             ],
             'faq' => [
@@ -1801,7 +1821,7 @@ final class ShowcaseFeatureDefinitions
             ],
             'install' => ['header' => 'Install Agent Nexus', 'code' => implode("\n", ['composer config repositories.agent-nexus vcs https://github.com/dirnbauer/typo3-agent-nexus.git', 'composer require webconsulting/agent-nexus:^4.0', 'vendor/bin/typo3 extension:setup', 'vendor/bin/typo3 cache:flush', '# Optional: build the demo site', 'vendor/bin/typo3 agentnexus:seed-site --base=https://example.com/'])],
             'credits' => ['names' => ['Netresearch DTT GmbH (now Lufox Digital GmbH)'], 'project' => 'nr-llm', 'link' => 'https://github.com/lufox-digital/t3x-nr-llm', 'text' => '<p>When <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH) is installed, the Agent Nexus widgets answer with a real language model. Thank you very much for this shared AI foundation for TYPO3.</p>'],
-            'cta' => ['header' => 'Show your next client a working agent', 'description' => 'Install Agent Nexus, run the seed command and open the five demos. Every checkout and payment stays simulated.', 'text' => 'Get Agent Nexus', 'link' => 'https://github.com/dirnbauer/typo3-agent-nexus'],
+            'cta' => ['header' => 'Show your next client a working agent', 'description' => 'Install Agent Nexus, run the seed command and explore all six protocol demos. Every checkout and payment stays simulated.', 'text' => 'Get Agent Nexus', 'link' => 'https://github.com/dirnbauer/typo3-agent-nexus'],
         ];
     }
 
@@ -1954,7 +1974,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Registry components as elements editors fill in',
                 'subheadline' => 'Innesto ships 19 finished elements, from stats cards to a terminal. One command turns a new registry component into a content element.',
                 'primaryButton' => ['text' => 'View on GitHub', 'link' => 'https://github.com/dirnbauer/innesto'],
-                'secondaryButton' => ['text' => 'Open the demo', 'link' => '{{page:innesto-demo}}'],
+                'secondaryButton' => ['text' => 'Open the demo', 'link' => '{{page:desiderio/innesto/demo}}'],
                 'image' => ShowcaseBlocks::screenshot('frontend-feature-innesto-demo-6956bf69.webp', 'A logo marquee and stats cards from Innesto', 'Innesto demo page with a logo marquee and three stats cards with sparklines for daily event volume.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Good components, written for React', 'content' => '<p>shadcn/ui and Magic UI publish hundreds of polished components. They are written for React, so a TYPO3 project rebuilds each one by hand: markup, styles, fields and a backend preview. Then the copy drifts away from your theme.</p>'],
@@ -2002,7 +2022,7 @@ final class ShowcaseFeatureDefinitions
                 ],
             ],
             'install' => ['header' => 'Install Innesto', 'code' => implode("\n", ['composer config repositories.desiderio vcs https://github.com/dirnbauer/desiderio.git', 'composer config repositories.visual-editor-enhancements vcs https://github.com/dirnbauer/typo3-visual-editor-enhancements.git', 'composer config repositories.innesto vcs https://github.com/dirnbauer/innesto.git', 'composer require webconsulting/innesto:^2.3', 'vendor/bin/typo3 extension:setup', '# Add webconsulting/innesto to dependencies in config/sites/<site>/config.yaml.', '# Turn a new registry component into a content element:', 'vendor/bin/typo3 innesto:add magicui/marquee --key partner-marquee'])],
-            'cta' => ['header' => 'Try the elements on the demo page', 'description' => 'The demo page shows six of the 19 elements with demo content. Switch to dark mode, and they follow.', 'text' => 'Open the demo', 'link' => '{{page:innesto-demo}}'],
+            'cta' => ['header' => 'Try the elements on the demo page', 'description' => 'The demo page shows six of the 19 elements with demo content. Switch to dark mode, and they follow.', 'text' => 'Open the demo', 'link' => '{{page:desiderio/innesto/demo}}'],
         ];
     }
 
@@ -2094,7 +2114,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Edit records without losing your place',
                 'subheadline' => 'Click Edit in the Records module, and the form opens in a side panel. Save, close, and the list is where you left it.',
                 'primaryButton' => ['text' => 'View on GitHub', 'link' => 'https://github.com/georgringer/context_edit_records'],
-                'secondaryButton' => ['text' => 'See record views', 'link' => '{{page:features/records-list}}'],
+                'secondaryButton' => ['text' => 'See record views', 'link' => '{{page:extensions/records-list}}'],
                 'image' => ShowcaseBlocks::screenshot('feature-context-edit-records-news-0d9e9c5c.webp', 'A news article open beside the list', 'TYPO3 Records module with the news list on the left and a news article open for editing in a side panel.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Every edit leaves the list', 'content' => '<p>In the Records module, the Edit button opens the full form and the list disappears. After saving, editors go back, scroll down again and look for the next record. In a folder with 300 addresses, that adds up.</p>'],

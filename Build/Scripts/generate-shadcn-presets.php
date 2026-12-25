@@ -367,6 +367,36 @@ function solveDarkPrimaryLightness(float $min, float $max, float $chroma, int $h
 }
 
 /**
+ * The dark surfaces of a house preset, as [L, C, H]. The lightness steps are
+ * those of shadcn's neutral .dark block; the chroma gives every theme a night
+ * of its own hue instead of one shared grey. Yellow and lime get less of it:
+ * at this lightness they turn olive long before a violet looks violet.
+ *
+ * @return array<string, array{float, float, float}>
+ */
+function darkSurfaces(int $hue): array
+{
+    $strength = $hue >= 70 && $hue <= 140 ? 0.6 : 1.0;
+    $surface = static fn (float $lightness, float $chroma): array => [$lightness, round($chroma * $strength, 4), (float)$hue];
+
+    return [
+        'background' => $surface(0.145, 0.014),
+        'card' => $surface(0.2, 0.019),
+        'popover' => $surface(0.205, 0.021),
+        'secondary' => $surface(0.269, 0.026),
+        'muted' => $surface(0.269, 0.024),
+        'muted-foreground' => $surface(0.725, 0.022),
+        'sidebar' => $surface(0.2, 0.019),
+    ];
+}
+
+/** @param array{float, float, float} $oklch */
+function oklchCss(array $oklch): string
+{
+    return sprintf('oklch(%s %s %s)', (string)$oklch[0], (string)$oklch[1], (string)$oklch[2]);
+}
+
+/**
  * @return array{light: array<string,string>, dark: array<string,string>}
  */
 function accentTokens(int $hue, bool $lightAccent): array
@@ -380,23 +410,25 @@ function accentTokens(int $hue, bool $lightAccent): array
     // their dark ink without changing the preset hues or button fills.
     $buttonInkTarget = 4.75;
 
-    // Neutral base surfaces the presets inherit, plus the preset's own tinted
-    // accent surface. Primary is intentionally solved as text-safe on these
+    // Neutral light surfaces the presets inherit, their own dark surfaces and
+    // tinted accent surface. Primary is intentionally solved as text-safe on these
     // surfaces because many generated elements use raw --primary for metric
     // values, labels, and badges, not only as a button fill.
     $lightAccentSurface = oklchToSrgb(0.97, 0.02, (float)$hue);
     $lightMuted = oklchToSrgb(0.97, 0.0, 0.0);
     $darkAccentSurface = oklchToSrgb(0.33, 0.045, (float)$hue);
-    $darkMuted = oklchToSrgb(0.269, 0.0, 0.0);
-    $darkCard = oklchToSrgb(0.205, 0.0, 0.0);
+    $night = darkSurfaces($hue);
+    $darkMuted = oklchToSrgb(...$night['muted']);
+    $darkSecondary = oklchToSrgb(...$night['secondary']);
+    $darkCard = oklchToSrgb(...$night['card']);
     $lightCard = oklchToSrgb(1.0, 0.0, 0.0);
     $lightCardOklch = [1.0, 0.0, 0.0];
-    $darkCardOklch = [0.205, 0.0, 0.0];
+    $darkCardOklch = $night['card'];
 
     $lpC = $lightAccent ? 0.16 : 0.2;
     $dpC = $lightAccent ? 0.17 : 0.18;
     $lpL = solveLightPrimaryLightness(0.3, 0.9, $lpC, $hue, [$lightCard, $lightMuted, $lightAccentSurface], $lightCard, $lightCardOklch, 0.1, $textTarget);
-    $dpL = solveDarkPrimaryLightness(0.5, 0.95, $dpC, $hue, [$darkCard, $darkMuted, $darkAccentSurface], $darkCard, $darkCardOklch, 0.2, $textTarget);
+    $dpL = solveDarkPrimaryLightness(0.5, 0.95, $dpC, $hue, [$darkCard, $darkMuted, $darkSecondary, $darkAccentSurface], $darkCard, $darkCardOklch, 0.2, $textTarget);
     $lp = sprintf('oklch(%s %s %s)', (string)$lpL, (string)$lpC, $h);
     $dp = sprintf('oklch(%s %s %s)', (string)$dpL, (string)$dpC, $h);
     $lpFg = 'oklch(0.985 0 0)';
@@ -436,6 +468,7 @@ function accentTokens(int $hue, bool $lightAccent): array
     ];
     $darkLinkSurfaces = [
         $darkMuted,
+        $darkSecondary,
         $darkAccentSurface,
         $darkTint,
         compositeSrgb($darkPrimaryRgb, 0.2, $darkMuted),
@@ -483,6 +516,15 @@ function accentTokens(int $hue, bool $lightAccent): array
         '--d-primary-hover' => 'color-mix(in oklch, var(--primary), oklch(0 0 none) 14%)',
     ];
     $dark = [
+        '--background' => oklchCss($night['background']),
+        '--card' => oklchCss($night['card']),
+        '--popover' => oklchCss($night['popover']),
+        '--secondary' => oklchCss($night['secondary']),
+        '--muted' => oklchCss($night['muted']),
+        '--muted-foreground' => oklchCss($night['muted-foreground']),
+        '--border' => "oklch(0.86 0.05 {$h} / 13%)",
+        '--sidebar' => oklchCss($night['sidebar']),
+        '--sidebar-border' => "oklch(0.86 0.05 {$h} / 13%)",
         '--primary' => $dp,
         '--primary-foreground' => $dpFg,
         '--accent' => "oklch(0.33 0.045 {$h})",
@@ -530,8 +572,9 @@ $parseOklch = static function (string $value) use ($parseOklchValues): array {
     return oklchToSrgb(...$parseOklchValues($value));
 };
 
-// Neutral base surfaces every house preset inherits from :root / .dark in
-// shadcn-theme.css (kept in sync manually — the generator never writes them).
+// Light surfaces every house preset inherits from :root in shadcn-theme.css
+// (kept in sync manually — the generator never writes them). The dark ones are
+// the preset's own, see darkSurfaces().
 // Muted text is verified against all surfaces it is rendered on.
 $baseSurfaces = [
     'light' => [
@@ -541,13 +584,6 @@ $baseSurfaces = [
         'secondary' => oklchToSrgb(0.97, 0.0, 0.0),
         'muted-foreground' => oklchToSrgb(0.542, 0.0, 0.0),
     ],
-    'dark' => [
-        'background' => oklchToSrgb(0.145, 0.0, 0.0),
-        'card' => oklchToSrgb(0.205, 0.0, 0.0),
-        'muted' => oklchToSrgb(0.269, 0.0, 0.0),
-        'secondary' => oklchToSrgb(0.269, 0.0, 0.0),
-        'muted-foreground' => oklchToSrgb(0.708, 0.0, 0.0),
-    ],
 ];
 
 foreach ($presets as [$id, $label, $hue, $lightAccent, $radius, $fontKey, $icon, $density, $ringWidth, $shadow]) {
@@ -556,7 +592,9 @@ foreach ($presets as [$id, $label, $hue, $lightAccent, $radius, $fontKey, $icon,
     // WCAG 2.2 verification: text on accent 4.5:1, muted text on its surfaces
     // 4.5:1, raw --primary as text 4.5:1 on the surfaces generated elements
     // use, and the solved brand link/text tokens 4.5:1 on theirs.
-    foreach ($baseSurfaces as $mode => $surfaces) {
+    $night = darkSurfaces($hue);
+    $modeSurfaces = $baseSurfaces + ['dark' => array_map(static fn (array $oklch): array => oklchToSrgb(...$oklch), $night)];
+    foreach ($modeSurfaces as $mode => $surfaces) {
         $background = $surfaces['background'];
         $primary = $parseOklch($tokens[$mode]['--primary']);
         $primaryFg = $parseOklch($tokens[$mode]['--primary-foreground']);
@@ -566,7 +604,7 @@ foreach ($presets as [$id, $label, $hue, $lightAccent, $radius, $fontKey, $icon,
         $resolve = static fn (string $value): array => $value === 'var(--primary)' ? $primary : $parseOklch($value);
         $primaryText = $resolve($tokens[$mode]['--d-primary-text']);
         $primaryOklch = $parseOklchValues($tokens[$mode]['--primary']);
-        $cardOklch = $mode === 'dark' ? [0.205, 0.0, 0.0] : [1.0, 0.0, 0.0];
+        $cardOklch = $mode === 'dark' ? $night['card'] : [1.0, 0.0, 0.0];
         $link = isset($tokens[$mode]['--d-link']) ? $resolve($tokens[$mode]['--d-link']) : $primary;
         $tint = $mode === 'dark'
             ? compositeSrgb($primary, 0.2, $surfaces['card'])
@@ -617,7 +655,7 @@ foreach ($presets as [$id, $label, $hue, $lightAccent, $radius, $fontKey, $icon,
     $css .= "  --d-surface-shadow: {$shadowTokens[$shadow]};\n";
     $css .= "}\n";
 
-    // Dark block: accent overrides only (neutral dark base inherited from .dark).
+    // Dark block: the tinted surfaces and the accent; the rest comes from .dark.
     $css .= "\n.dark body[data-shadcn-preset=\"{$id}\"] {\n";
     foreach ($tokens['dark'] as $name => $value) {
         $css .= "  {$name}: {$value};\n";

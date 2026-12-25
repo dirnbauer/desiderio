@@ -49,11 +49,12 @@ final class ShowcaseAudiencePages
         return [
             'title' => 'Packages',
             'navTitle' => 'Packages',
-            'slug' => '/target-groups',
+            'slug' => '/pricing/packages',
+            'formerSlugs' => ['/target-groups'],
             'seoTitle' => 'TYPO3 packages and independent Suite Companion',
             'abstract' => 'Free software and paid support for agencies, in-house teams, freelancers and TYPO3 Suite buyers. Independent packages from webconsulting.',
             'description' => 'Choose a webconsulting package for your TYPO3 team. Free software, paid support and an independent add-on for buyers of the official TYPO3 Suite.',
-            'parentSlug' => null,
+            'parentSlug' => 'pricing',
             'content' => [
                 ShowcaseBlocks::salesHero(
                     'Packages',
@@ -102,7 +103,7 @@ final class ShowcaseAudiencePages
                         . sprintf('<p>The software is free on every client site, and the Agency plan adds answers by the next business day for %s.</p>', self::yearly('agency')),
                     'media_rounded' => 1,
                     'button_text' => 'See agency details',
-                    'button_link' => '{{page:target-groups/for-agencies}}',
+                    'button_link' => '{{page:pricing/packages/for-agencies}}',
                     'media' => ShowcaseBlocks::screenshot('backend-site-settings-theme.png', 'Theme preset in the site settings', 'TYPO3 site settings with the Desiderio theme preset list open.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_textmedia', [
@@ -113,7 +114,7 @@ final class ShowcaseAudiencePages
                         . sprintf('<p>The software is free; we recommend Studio at %s and an editor training for %s.</p>', self::yearly('studio'), self::rate('Editor training')),
                     'media_rounded' => 1,
                     'button_text' => 'See in-house details',
-                    'button_link' => '{{page:target-groups/for-inhouse-teams}}',
+                    'button_link' => '{{page:pricing/packages/for-inhouse-teams}}',
                     'media' => ShowcaseBlocks::screenshot('backend-visual-editor-7f9bffd8.webp', 'Editing a page in the Visual Editor', 'The TYPO3 Visual Editor with a Desiderio hero element selected for inline editing.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_textmedia', [
@@ -124,7 +125,7 @@ final class ShowcaseAudiencePages
                         . sprintf('<p>Start on the free Community plan and move to Studio at %s when your first client site goes live.</p>', self::yearly('studio')),
                     'media_rounded' => 1,
                     'button_text' => 'See freelancer details',
-                    'button_link' => '{{page:target-groups/for-freelancers}}',
+                    'button_link' => '{{page:pricing/packages/for-freelancers}}',
                     'media' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-3c95b392.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
                 ]),
                 // The page ends on a next step, like every other hub.
@@ -149,10 +150,11 @@ final class ShowcaseAudiencePages
         return [
             'title' => 'For agencies and integrators',
             'navTitle' => 'For agencies and integrators',
-            'slug' => '/target-groups/for-agencies',
+            'slug' => '/pricing/packages/for-agencies',
+            'formerSlugs' => ['/target-groups/for-agencies'],
             'abstract' => 'How agencies use Desiderio: finished elements shorten fixed-price projects, and live theme demos help in pitches. The Agency plan adds direct support.',
             'description' => sprintf('Desiderio for TYPO3 agencies: 244 finished elements, live theme demos and one installation for many brands. The Agency plan costs %s.', self::yearly('agency')),
-            'parentSlug' => 'target-groups',
+            'parentSlug' => 'pricing/packages',
             'content' => [
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'For agencies',
@@ -167,7 +169,7 @@ final class ShowcaseAudiencePages
                     'content' => '<p><strong>Switch theme presets while the client watches.</strong> The content stays the same, and you need no preparation.</p><ul><li><strong>Lagoon</strong>: a calm corporate look.</li><li><strong>Midnight</strong>: a dark look for a product launch.</li><li><strong>The client’s own design</strong>: made on the shadcn/ui create page, for the brand pitch.</li></ul><p>Each page tree can use its own preset, so one installation runs every sub-brand. A multi-brand site becomes a setting, not a separate budget line.</p>',
                     'media_rounded' => 1,
                     'button_text' => 'Read about theming',
-                    'button_link' => '{{page:technical-features}}',
+                    'button_link' => '{{page:desiderio/technology}}',
                     'media' => ShowcaseBlocks::screenshot('backend-site-settings-theme.png', 'Theme preset in the site settings', 'TYPO3 site settings with the Desiderio theme preset list open.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_benefitcards', [
@@ -176,8 +178,8 @@ final class ShowcaseAudiencePages
                     'subheadline' => 'Your team spends fewer unpaid hours on templates and more hours on work you can bill.',
                     'columns' => '2',
                     'items' => [
-                        ['icon' => 'zap', 'title' => 'Reliable estimates', 'description' => 'Your estimate covers content modelling and integration. The 244 elements are already built and audited.', 'link' => '{{page:content-types}}'],
-                        ['icon' => 'users', 'title' => 'Easier handovers', 'description' => 'Editors get backend previews, a clear content wizard and inline editing. Expect fewer support questions from the first week.', 'link' => '{{page:features/visual-editor}}'],
+                        ['icon' => 'zap', 'title' => 'Reliable estimates', 'description' => 'Your estimate covers content modelling and integration. The 244 elements are already built and audited.', 'link' => '{{page:desiderio/content-elements}}'],
+                        ['icon' => 'users', 'title' => 'Easier handovers', 'description' => 'Editors get backend previews, a clear content wizard and inline editing. Expect fewer support questions from the first week.', 'link' => '{{page:extensions/visual-editor}}'],
                         ['icon' => 'sparkles', 'title' => 'White-label adaptation', 'description' => 'We build Brand Themes and custom elements at fixed prices, and you deliver them as your own work.', 'link' => '{{page:pricing}}'],
                         ['icon' => 'shield-check', 'title' => 'Direct support', 'description' => 'The Agency plan adds an answer by the next business day, three named developers and a yearly onboarding call.', 'link' => '{{page:pricing}}'],
                     ],
@@ -242,10 +244,11 @@ final class ShowcaseAudiencePages
         return [
             'title' => 'For in-house marketing and product teams',
             'navTitle' => 'For in-house marketing and product teams',
-            'slug' => '/target-groups/for-inhouse-teams',
+            'slug' => '/pricing/packages/for-inhouse-teams',
+            'formerSlugs' => ['/target-groups/for-inhouse-teams'],
             'abstract' => 'How in-house teams use Desiderio: editors build campaign pages without developer tickets, and design tokens keep them on brand. Studio adds guaranteed support.',
             'description' => 'Desiderio for in-house teams: editors build campaign pages from 244 elements with backend previews, and design tokens keep every page on brand.',
-            'parentSlug' => 'target-groups',
+            'parentSlug' => 'pricing/packages',
             'content' => [
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'For in-house teams',
@@ -258,10 +261,10 @@ final class ShowcaseAudiencePages
                     'shadcn_layout' => 'media-left',
                     'subheadline' => 'Previews, a content wizard and inline editing.',
                     'content' => '<p>Editors see every element before they publish it.</p><ul><li><strong>Previews</strong>: all 244 elements have a preview in the page module.</li><li><strong>Content wizard</strong>: the elements are sorted into ten groups with plain names.</li><li><strong>Inline editing</strong>: the Visual Editor changes text directly on the page.</li><li><strong>Themes per campaign</strong>: each page tree can use its own preset, and design tokens prevent off-brand colours.</li></ul>'
-                        . '<p>Why plain names matter to editors: <a href="{{page:usability-slogans}}">the usability talk</a>.</p>',
+                        . '<p>Why plain names matter to editors: <a href="{{page:resources/usability-slogans}}">the usability talk</a>.</p>',
                     'media_rounded' => 1,
                     'button_text' => 'See technical details',
-                    'button_link' => '{{page:technical-features}}',
+                    'button_link' => '{{page:desiderio/technology}}',
                     'media' => ShowcaseBlocks::screenshot('backend-visual-editor-7f9bffd8.webp', 'Editing a page in the Visual Editor', 'The TYPO3 Visual Editor with a Desiderio hero element selected for inline editing.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_benefitcards', [
@@ -271,8 +274,8 @@ final class ShowcaseAudiencePages
                     'columns' => '2',
                     'items' => [
                         ['icon' => 'rocket', 'title' => 'Faster campaign pages', 'description' => 'Editors build pages from finished elements and check the live preview. Developers can work on features again instead of landing pages.', 'link' => '{{page:chapter-hero}}'],
-                        ['icon' => 'globe', 'title' => 'Consistent branding', 'description' => 'Design tokens set colours, typography and spacing on every page. Campaign themes stay within the presets you approve.', 'link' => '{{page:themes}}'],
-                        ['icon' => 'shield-check', 'title' => 'Audit-ready accessibility', 'description' => 'The build checks WCAG 2.2 AA contrast for every theme. Screen-reader labels are translated, and the markup is semantic.', 'link' => '{{page:technical-features}}'],
+                        ['icon' => 'globe', 'title' => 'Consistent branding', 'description' => 'Design tokens set colours, typography and spacing on every page. Campaign themes stay within the presets you approve.', 'link' => '{{page:desiderio/themes}}'],
+                        ['icon' => 'shield-check', 'title' => 'Audit-ready accessibility', 'description' => 'The build checks WCAG 2.2 AA contrast for every theme. Screen-reader labels are translated, and the markup is semantic.', 'link' => '{{page:desiderio/technology}}'],
                         ['icon' => 'users', 'title' => 'Training for your team', 'description' => 'Editors learn the system in a 3-hour training, and developers in one Kickstart workshop. Both have a fixed price.', 'link' => '{{page:pricing}}'],
                     ],
                 ]),
@@ -335,10 +338,11 @@ final class ShowcaseAudiencePages
         return [
             'title' => 'For freelancers and solo developers',
             'navTitle' => 'For freelancers and solo developers',
-            'slug' => '/target-groups/for-freelancers',
+            'slug' => '/pricing/packages/for-freelancers',
+            'formerSlugs' => ['/target-groups/for-freelancers'],
             'abstract' => 'How freelancers use Desiderio: a free design system with quality checks keeps fixed-price projects profitable. Studio adds support when you need it.',
             'description' => 'Desiderio for freelancers: a free design system with 244 elements and CI quality checks, so fixed-price TYPO3 projects stay profitable.',
-            'parentSlug' => 'target-groups',
+            'parentSlug' => 'pricing/packages',
             'content' => [
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'For freelancers',
@@ -362,8 +366,8 @@ final class ShowcaseAudiencePages
                     'subheadline' => 'The package covers design, quality checks and demos, so you can take on larger projects alone.',
                     'columns' => '2',
                     'items' => [
-                        ['icon' => 'sparkles', 'title' => 'Design included', 'description' => 'You get shadcn/ui components, checked colour contrast, dark mode and 5 icon libraries. Clients see a finished design system.', 'link' => '{{page:themes}}'],
-                        ['icon' => 'book-open', 'title' => 'Quality checks included', 'description' => 'PHPStan level 8, more than 900 automated tests and a template audit come with the package. Clients get the checks of a large agency.', 'link' => '{{page:technical-features}}'],
+                        ['icon' => 'sparkles', 'title' => 'Design included', 'description' => 'You get shadcn/ui components, checked colour contrast, dark mode and 5 icon libraries. Clients see a finished design system.', 'link' => '{{page:desiderio/themes}}'],
+                        ['icon' => 'book-open', 'title' => 'Quality checks included', 'description' => 'PHPStan level 8, more than 900 automated tests and a template audit come with the package. Clients get the checks of a large agency.', 'link' => '{{page:desiderio/technology}}'],
                         ['icon' => 'zap', 'title' => 'Live demos for prospects', 'description' => 'Send the prospect a link to this live demo site, or book a guided demonstration with us. A working demo shows more than a PDF offer.', 'link' => '{{page:desiderio-powermail/callback}}'],
                         ['icon' => 'users', 'title' => 'Support when needed', 'description' => 'Studio adds answers from the maintainers within 2 business days and the maintenance promise, from your first live client site.', 'link' => '{{page:pricing}}'],
                     ],

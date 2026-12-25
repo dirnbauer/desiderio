@@ -58,7 +58,7 @@ final class MedAtlas
                 'header' => 'Every medicine in Austria and its supply status',
                 'subheadline' => 'Which medicines are authorised, which are in short supply, and what contains the same substance. Shortage and availability data are updated every night.',
                 'primaryButton' => ['text' => 'Book a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
-                'secondaryButton' => ['text' => 'See the strategy', 'link' => '{{page:typo3-v14-strategy}}'],
+                'secondaryButton' => ['text' => 'See the strategy', 'link' => '{{page:ai/typo3-v14-strategy}}'],
                 'image' => self::shot('frontend-feature-medatlas-statistics-dark-5dad0c48.webp', 'Shortages in Austria, in figures', 'MedAtlas data report in dark mode: 622 active shortages, 287 substances, a 24-month column chart and the AGES yearly table.'),
             ],
             'problem' => [

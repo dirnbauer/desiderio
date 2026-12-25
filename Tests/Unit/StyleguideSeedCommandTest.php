@@ -104,7 +104,7 @@ final class StyleguideSeedCommandTest extends AbstractStyleguideSeedingTestCase
             'ctype' => 'text',
             'colPos' => 0,
             'fields' => [
-                'bodytext' => '<p><a href="{{page:content-types/navigation-wayfinding}}">Navigation</a></p>',
+                'bodytext' => '<p><a href="{{page:desiderio/content-elements/navigation-wayfinding}}">Navigation</a></p>',
                 'button_link' => '{{page:chapter-hero}}',
                 'fallback_link' => '{{page:missing}}',
             ],
@@ -113,7 +113,7 @@ final class StyleguideSeedCommandTest extends AbstractStyleguideSeedingTestCase
         $resolved = $this->invokeMethod($this->createCommand(), 'substituteLinkPlaceholders', [
             $block,
             [
-                'content-types/navigation-wayfinding' => 670,
+                'desiderio/content-elements/navigation-wayfinding' => 670,
                 'chapter-hero' => 669,
             ],
         ]);

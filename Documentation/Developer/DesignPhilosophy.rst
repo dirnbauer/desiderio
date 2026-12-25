@@ -85,6 +85,12 @@ The active preset defines their light and dark values.
     redeclaration it does not measure.
 *   Follow the page's ``.dark`` class; an element-specific
     ``prefers-color-scheme`` query would bypass the visitor's theme choice.
+*   Dark mode has one light source: the thread under the header
+    (``31-dark-lustre.css``). It takes its color from ``--d-lustre``, which is
+    the preset's ``--chart-1``. Set ``--d-lustre`` in the preset's dark block
+    when the charts and the brand have opposing hues. Derive any further glow
+    from the same token, and keep its strength tied to the chroma so neutral
+    presets stay neutral.
 *   Check composed colors and text over images in the browser. Token contrast
     checks alone cannot establish a complete site's accessibility.
 

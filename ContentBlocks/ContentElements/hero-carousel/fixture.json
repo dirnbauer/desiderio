@@ -15,7 +15,7 @@
                 "source": "https://github.com/dirnbauer/desiderio"
             },
             "button_text": "See the editor",
-            "button_link": "{{page:features/visual-editor}}"
+            "button_link": "{{page:extensions/visual-editor}}"
         },
         {
             "title": "Publish a consistent design",
@@ -29,7 +29,7 @@
                 "source": "https://github.com/dirnbauer/desiderio"
             },
             "button_text": "See all elements",
-            "button_link": "{{page:content-types}}"
+            "button_link": "{{page:desiderio/content-elements}}"
         },
         {
             "title": "Dark mode included",

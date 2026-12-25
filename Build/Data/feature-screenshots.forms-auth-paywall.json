@@ -291,7 +291,7 @@
     {
       "name": "frontend-feature-workos-login",
       "kind": "frontend",
-      "url": "/features/workos/frontend-plugins/login",
+      "url": "/extensions/workos/frontend-plugins/login",
       "viewport": "1600x1000",
       "steps": [
         {
@@ -308,7 +308,7 @@
     {
       "name": "frontend-feature-workos-sign-up",
       "kind": "frontend",
-      "url": "/features/workos/frontend-plugins/login",
+      "url": "/extensions/workos/frontend-plugins/login",
       "viewport": "1600x1000",
       "steps": [
         {

@@ -129,7 +129,7 @@ final class ShowcaseLegalPages
                     'content' => '<p>Three mechanisms do most of the work. First, a <strong>WCAG 2.2 contrast solver</strong>. The theme generator sets the lightness of each accent hue to reach 4.5:1 for text and 3:1 for interface elements. It never writes failing CSS. A unit test checks the shipped bundle again for every preset, in light and dark mode. Second, <strong>translated assistive text</strong>. Screen-reader labels, carousel controls, dismiss buttons and pagination use XLIFF catalogues, so ARIA labels are in your visitor’s language. Third, <strong>audits in CI</strong>. A zero-tolerance template audit and 170+ tests keep landmarks, focus states and heading order from regressing.</p>',
                     'variant' => 'muted',
                     'alignment' => 'left',
-                    'link' => '{{page:technical-features}}',
+                    'link' => '{{page:desiderio/technology}}',
                     'link_text' => 'See the features',
                 ]),
             ],
@@ -171,18 +171,18 @@ final class ShowcaseLegalPages
                             'title' => 'Start here',
                             'pages' => [
                                 ['label' => 'Homepage', 'link' => '{{page:home}}'],
-                                ['label' => 'Technical features', 'link' => '{{page:technical-features}}'],
-                                ['label' => 'GEO and AI search', 'link' => '{{page:geo-ai-search}}'],
-                                ['label' => 'Success stories', 'link' => '{{page:success-stories}}'],
+                                ['label' => 'Technical features', 'link' => '{{page:desiderio/technology}}'],
+                                ['label' => 'GEO and AI search', 'link' => '{{page:ai/geo-ai-search}}'],
+                                ['label' => 'Success stories', 'link' => '{{page:resources/success-stories}}'],
                             ],
                         ],
                         [
                             'title' => 'For your team',
                             'pages' => [
-                                ['label' => 'Target groups', 'link' => '{{page:target-groups}}'],
-                                ['label' => 'Agencies and integrators', 'link' => '{{page:target-groups/for-agencies}}'],
-                                ['label' => 'In-house teams', 'link' => '{{page:target-groups/for-inhouse-teams}}'],
-                                ['label' => 'Freelancers', 'link' => '{{page:target-groups/for-freelancers}}'],
+                                ['label' => 'Target groups', 'link' => '{{page:pricing/packages}}'],
+                                ['label' => 'Agencies and integrators', 'link' => '{{page:pricing/packages/for-agencies}}'],
+                                ['label' => 'In-house teams', 'link' => '{{page:pricing/packages/for-inhouse-teams}}'],
+                                ['label' => 'Freelancers', 'link' => '{{page:pricing/packages/for-freelancers}}'],
                             ],
                         ],
                         [
@@ -231,10 +231,11 @@ final class ShowcaseLegalPages
             [
                 'title' => 'Category',
                 'navTitle' => 'Category',
-                'slug' => '/success-stories/category',
+                'slug' => '/resources/success-stories/category',
+                'formerSlugs' => ['/success-stories/category'],
                 'abstract' => 'Success stories filtered by category.',
                 'description' => 'All example Desiderio success stories in one category.',
-                'parentSlug' => 'success-stories',
+                'parentSlug' => 'resources/success-stories',
                 'hideInNav' => true,
                 'content' => [
                     ShowcaseBlocks::block('blog_category', []),
@@ -243,10 +244,11 @@ final class ShowcaseLegalPages
             [
                 'title' => 'Tag',
                 'navTitle' => 'Tag',
-                'slug' => '/success-stories/tag',
+                'slug' => '/resources/success-stories/tag',
+                'formerSlugs' => ['/success-stories/tag'],
                 'abstract' => 'Success stories filtered by tag.',
                 'description' => 'All example Desiderio success stories with one tag.',
-                'parentSlug' => 'success-stories',
+                'parentSlug' => 'resources/success-stories',
                 'hideInNav' => true,
                 'content' => [
                     ShowcaseBlocks::block('blog_tag', []),

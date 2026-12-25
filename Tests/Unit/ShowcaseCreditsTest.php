@@ -35,7 +35,7 @@ final class ShowcaseCreditsTest extends AbstractStyleguideSeedingTestCase
         foreach (ShowcaseFeaturePages::pages() as $page) {
             $pages[$page['slug']] = $page;
         }
-        foreach (['features' => ShowcaseFeatureDefinitions::categories(), 'ai' => ShowcaseFeatureDefinitions::aiCategories()] as $section => $categories) {
+        foreach (['extensions' => ShowcaseFeatureDefinitions::categories(), 'ai' => ShowcaseFeatureDefinitions::aiCategories()] as $section => $categories) {
             foreach ($categories as $category) {
                 foreach ($category['features'] as $feature) {
                     $slug = '/' . ShowcaseFeaturePages::featurePath($section, $feature['slug']);

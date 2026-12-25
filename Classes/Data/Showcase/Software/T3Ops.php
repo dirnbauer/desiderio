@@ -49,7 +49,7 @@ final class T3Ops
                 'header' => 'Every TYPO3 update proven before it goes live',
                 'subheadline' => 'T3 Ops checks every site four times a day, tests each update on a staging copy and waits for a person to release it.',
                 'primaryButton' => ['text' => 'Book a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
-                'secondaryButton' => ['text' => 'Read the strategy', 'link' => '{{page:typo3-v14-strategy}}'],
+                'secondaryButton' => ['text' => 'Read the strategy', 'link' => '{{page:ai/typo3-v14-strategy}}'],
                 'image' => self::shot('frontend-feature-t3ops-overview-94f125f6.webp', 'Decisions first', 'T3 Ops overview: 15 of 22 demo sites at risk, a health ring and an inbox of security updates, most urgent first.'),
             ],
             'problem' => [

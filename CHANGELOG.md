@@ -6,6 +6,25 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Dark mode has a light of its own. The colour band moves from the top of the
+  header to its lower edge, as one lit thread whose bright spot glides along
+  with the scroll position. Its light falls on the opening section, panels,
+  cards and primary buttons. All colours come from the theme (`--d-lustre`);
+  neutral themes get the white, lilac and peach of a pearl. Light mode is
+  unchanged.
+- “Menu separator” pages become group headings in the header’s dropdown. The
+  panel then shows the whole second level in columns, with the page subtitle as
+  a hint. Dropdowns without separators look as before.
+
+### Changed
+
+- In dark mode each of the ten house themes tints its page, cards, panels and
+  borders with its own hue instead of sharing one neutral grey.
+- Showcase pages use the new addresses of the lab, such as `/extensions/news`
+  and `/desiderio/themes`.
+
 ## [4.46.7] — 2026-12-23
 
 ### Fixed

@@ -8,8 +8,19 @@ services:
     resource: '../Classes/*'
     exclude:
       - '../Classes/ViewHelpers/*'
+      # Static data definitions, icon tables, build-only helpers and DTOs — never injected.
+      - '../Classes/Data/*'
+      - '../Classes/Icon/*'
       # Composed per seeder command with a FAL folder name, not autowirable.
       - '../Classes/Seeding/ContentElementSeeder.php'
+      - '../Classes/Seeding/StyleguideJsonFixtureCompleter.php'
+      - '../Classes/Templates/CollectionMarker/*'
+      - '../Classes/Templates/CollectingErrorHandler.php'
+      - '../Classes/Templates/LintFinding.php'
+      - '../Classes/Templates/LintOptions.php'
+      - '../Classes/Templates/LintReport.php'
+      - '../Classes/Templates/LintRule.php'
+      - '../Classes/Templates/LintSeverity.php'
 
   Webconsulting\Desiderio\ViewHelpers\:
     resource: '../Classes/ViewHelpers/*'

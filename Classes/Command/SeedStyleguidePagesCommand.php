@@ -61,13 +61,13 @@ final class SeedStyleguidePagesCommand extends Command
     private const array SHOWCASE_ADDITIONAL_CLEANUP_CTYPES = ['text', 'textmedia', 'html', 'bullets', 'blog_posts', 'blog_category', 'blog_tag'];
 
     private const string CONTENT_TYPES_PAGE_TITLE = 'Content types';
-    private const string CONTENT_TYPES_PAGE_SLUG = '/content-types';
+    private const string CONTENT_TYPES_PAGE_SLUG = '/desiderio/content-elements';
     // First below Product, before Themes and Tech facts.
     private const int CONTENT_TYPES_PAGE_SORTING = 24;
 
     /**
      * Canonical public content-type chapters, in the same order as the cleaned
-     * live tree below /content-types. TYPO3 core elements are deliberately not
+     * live tree below /desiderio/content-elements. TYPO3 core elements are deliberately not
      * part of this public menu.
      */
     private const array CONTENT_TYPE_GROUP_SLUGS = [
@@ -134,9 +134,9 @@ final class SeedStyleguidePagesCommand extends Command
      * @var array<string, array{0: string, 1: int}>
      */
     private const array PAGE_PLACEMENT = [
-        '/innesto-demo' => ['desiderio/innesto', 128],
+        '/desiderio/innesto/demo' => ['desiderio/innesto', 128],
         '/news' => ['resources', 16],
-        '/desiderio/forms' => ['desiderio/extensions/powermail', 128],
+        '/extensions/powermail/forms' => ['extensions/powermail', 128],
     ];
 
     private const array LEGACY_ROOT_PAGE_SLUGS = [
@@ -162,33 +162,33 @@ final class SeedStyleguidePagesCommand extends Command
     private const array CONTENT_TYPE_SUPPORT_PAGES = [
         [
             'title' => 'Wayfinding patterns',
-            'slug' => '/content-types/navigation-wayfinding/wayfinding-patterns',
+            'slug' => '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns',
             'parentTarget' => 'chapter-navigation',
-            'linkTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns',
+            'linkTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns',
             'header' => 'Breadcrumb demo: level 1 of 4',
-            'bodytext' => '<p>These pages show the page breadcrumb. The trail above has <strong>three crumbs</strong>: the home icon, the parent chapter and this page. A short trail is shown in full.</p><p>Go one level deeper: <a href="{{page:content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails}}">Breadcrumb trails</a>.</p>',
+            'bodytext' => '<p>These pages show the page breadcrumb. The trail above has <strong>three crumbs</strong>: the home icon, the parent chapter and this page. A short trail is shown in full.</p><p>Go one level deeper: <a href="{{page:desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails}}">Breadcrumb trails</a>.</p>',
         ],
         [
             'title' => 'Breadcrumb trails',
-            'slug' => '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
-            'parentTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns',
-            'linkTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
+            'slug' => '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
+            'parentTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns',
+            'linkTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
             'header' => 'Breadcrumb demo: level 2 of 4',
-            'bodytext' => '<p>The trail above now has <strong>four crumbs</strong>. This is the longest trail that is still shown in full.</p><p>Go one level deeper: <a href="{{page:content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour}}">Truncation behaviour</a>.</p>',
+            'bodytext' => '<p>The trail above now has <strong>four crumbs</strong>. This is the longest trail that is still shown in full.</p><p>Go one level deeper: <a href="{{page:desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour}}">Truncation behaviour</a>.</p>',
         ],
         [
             'title' => 'Truncation behaviour',
-            'slug' => '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
-            'parentTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
-            'linkTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
+            'slug' => '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
+            'parentTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
+            'linkTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
             'header' => 'Breadcrumb demo: level 3 of 4',
-            'bodytext' => '<p>Five crumbs are over the limit, so the trail above is shortened for the first time: <strong>home icon / &hellip; / parent / current page</strong>. Screen readers announce the ellipsis with a translated label (&ldquo;More pages&rdquo; / &ldquo;Weitere Seiten&rdquo;). The current page is plain text, never a link.</p><p>Go one level deeper: <a href="{{page:content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example}}">Deeply nested example</a>.</p>',
+            'bodytext' => '<p>Five crumbs are over the limit, so the trail above is shortened for the first time: <strong>home icon / &hellip; / parent / current page</strong>. Screen readers announce the ellipsis with a translated label (&ldquo;More pages&rdquo; / &ldquo;Weitere Seiten&rdquo;). The current page is plain text, never a link.</p><p>Go one level deeper: <a href="{{page:desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example}}">Deeply nested example</a>.</p>',
         ],
         [
             'title' => 'Deeply nested example',
-            'slug' => '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
-            'parentTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
-            'linkTarget' => 'content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
+            'slug' => '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
+            'parentTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
+            'linkTarget' => 'desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
             'header' => 'Breadcrumb demo: level 4 of 4',
             'bodytext' => '<p>This is the deepest page of the demo. The rootline has <strong>six crumbs</strong>, and the ellipsis now hides three pages at once. However deep the tree grows, the trail always shows four items: home icon, ellipsis, parent and current page.</p>',
         ],
@@ -237,7 +237,7 @@ final class SeedStyleguidePagesCommand extends Command
                 null,
                 InputOption::VALUE_REQUIRED,
                 'Reseed only these pages: comma-separated page uids or slugs as the seeder writes them '
-                . '(for example "/pricing/how-we-earn,/content-types/hero-landing-intros"; "home" or "/" is the parent page). '
+                . '(for example "/pricing/how-we-earn,/desiderio/content-elements/hero-landing-intros"; "home" or "/" is the parent page). '
                 . 'The other pages are only looked up, never written; the Powermail and news demos, the legacy page cleanup and '
                 . 'the menu placement are skipped. Reseeding a page deletes its translated content too: pass the uids of the '
                 . 'final "Reseeded pages:" line to sitepackage:content:translate --pages=<uids> to re-create them.'
@@ -305,7 +305,7 @@ final class SeedStyleguidePagesCommand extends Command
         // A chapter's meta description states how many elements the group has,
         // counted before the video filter below: the video elements belong to
         // the group whether or not this run seeds a demo of them, and the
-        // chapter intro and the content-types hub state the same number.
+        // chapter intro and the content elements hub state the same number.
         $groupSizes = [];
         foreach ($groups as $unfilteredGroup) {
             $groupSizes[(string)$unfilteredGroup['groupId']] = count($unfilteredGroup['elements']);
@@ -502,7 +502,7 @@ final class SeedStyleguidePagesCommand extends Command
                     $contentTypesPageAttributes
                 );
             }
-            $linkTargets['content-types'] = $contentTypesPageUid;
+            $linkTargets['desiderio/content-elements'] = $contentTypesPageUid;
             if ($pageFilter !== null) {
                 $reseededUids[$contentTypesPageUid] = true;
             }
@@ -511,7 +511,7 @@ final class SeedStyleguidePagesCommand extends Command
             // a selected page below it needs it.
             $contentTypesPageUid = $existingUids[self::CONTENT_TYPES_PAGE_SLUG] ?? 0;
             if ($contentTypesPageUid > 0) {
-                $linkTargets['content-types'] = $contentTypesPageUid;
+                $linkTargets['desiderio/content-elements'] = $contentTypesPageUid;
             }
         }
 
@@ -772,7 +772,7 @@ final class SeedStyleguidePagesCommand extends Command
         if (!$skipPowermail) {
             // Reuse the overview at its current depth. PAGE_PLACEMENT moves
             // it and its translations together after seeding.
-            $formsUid = $pageUpserter->findPageBySlugBelow($parentPid, '/desiderio/forms', $pageColumns);
+            $formsUid = $pageUpserter->findPageBySlugBelow($parentPid, '/extensions/powermail/forms', $pageColumns);
             $formsParent = $formsUid === null ? null : $pageUpserter->parentOf($formsUid);
             $powermailSummary = $this->getPowermailDemoSeeder()->seed(
                 $formsParent ?? $parentPid,
@@ -1163,7 +1163,7 @@ final class SeedStyleguidePagesCommand extends Command
         ];
         $plan[self::CONTENT_TYPES_PAGE_SLUG] = isset($showcaseBySlug[self::CONTENT_TYPES_PAGE_SLUG])
             ? $showcaseEntry($showcaseBySlug[self::CONTENT_TYPES_PAGE_SLUG])
-            : ['title' => self::CONTENT_TYPES_PAGE_TITLE, 'parent' => StyleguidePageFilter::HOME_SLUG, 'linkKey' => 'content-types', 'elements' => 0, 'content' => [], 'formerSlugs' => []];
+            : ['title' => self::CONTENT_TYPES_PAGE_TITLE, 'parent' => StyleguidePageFilter::HOME_SLUG, 'linkKey' => 'desiderio/content-elements', 'elements' => 0, 'content' => [], 'formerSlugs' => []];
 
         foreach ($groups as $group) {
             $groupId = (string)$group['groupId'];
@@ -1983,9 +1983,9 @@ final class SeedStyleguidePagesCommand extends Command
             }
             // Older fixtures use the original form keys. Keep them resolvable.
             $path = match (true) {
-                $slug === 'desiderio-powermail-lab' => 'desiderio/forms',
-                str_starts_with($slug, 'desiderio-powermail/') => 'desiderio/forms/' . substr($slug, strlen('desiderio-powermail/')),
-                str_starts_with($slug, 'desiderio-powermail-jev/') => 'desiderio/forms/jev/' . substr($slug, strlen('desiderio-powermail-jev/')),
+                $slug === 'desiderio-powermail-lab' => 'extensions/powermail/forms',
+                str_starts_with($slug, 'desiderio-powermail/') => 'extensions/powermail/forms/' . substr($slug, strlen('desiderio-powermail/')),
+                str_starts_with($slug, 'desiderio-powermail-jev/') => 'extensions/powermail/forms/jev/' . substr($slug, strlen('desiderio-powermail-jev/')),
                 default => $slug,
             };
             $pageUid = $this->findLivePageUidBelow($rootPid, '/' . $path);

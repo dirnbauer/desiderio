@@ -4,7 +4,7 @@
         {
             "name": "frontend-feature-desiderio-theme-presets",
             "kind": "frontend",
-            "url": "/themes",
+            "url": "/desiderio/themes",
             "viewport": "1600x1000",
             "steps": [
                 {
@@ -31,7 +31,7 @@
         {
             "name": "frontend-feature-desiderio-chapter-pricing",
             "kind": "frontend",
-            "url": "/content-types/plans-pricing",
+            "url": "/desiderio/content-elements/plans-pricing",
             "viewport": "1600x1000",
             "steps": [
                 {
@@ -180,7 +180,7 @@
         {
             "name": "frontend-feature-solr-suggest",
             "kind": "frontend",
-            "url": "/content-types",
+            "url": "/desiderio/content-elements",
             "viewport": "1440x900",
             "steps": [
                 {

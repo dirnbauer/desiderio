@@ -57,7 +57,8 @@ final class ShowcaseTalkPages
         return [
             'title' => 'Ten usability slogans',
             'navTitle' => 'Usability slogans (talk)',
-            'slug' => '/usability-slogans',
+            'slug' => '/resources/usability-slogans',
+            'formerSlugs' => ['/usability-slogans'],
             'seoTitle' => 'Ten usability slogans, explained by Kurt Dirnbauer',
             'abstract' => 'Kurt Dirnbauer’s five-minute talk on ten usability slogans after Jakob Nielsen, with transcript, and what they mean for editors.',
             'description' => 'Jakob Nielsen’s ten usability slogans and what each one asks of a product team, in a five-minute talk by Kurt Dirnbauer, with transcript.',
@@ -95,7 +96,7 @@ final class ShowcaseTalkPages
                     'header' => 'How in-house teams publish without tickets',
                     'description' => 'Campaign pages from finished elements, with backend previews and inline editing. Your developers build the site once.',
                     'cta_text' => 'See in-house details',
-                    'cta_link' => '{{page:target-groups/for-inhouse-teams}}',
+                    'cta_link' => '{{page:pricing/packages/for-inhouse-teams}}',
                     'bg_style' => 'primary',
                 ]),
             ],

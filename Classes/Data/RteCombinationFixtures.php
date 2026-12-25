@@ -255,7 +255,7 @@ final class RteCombinationFixtures
             'A soft&shy;hyphen gives an exceptionally long interoperability term a safe wrapping opportunity.',
             'The first thought ends here.<br>The second line checks an intentional soft return inside the same block.',
             'Special characters sit in the line like normal text: ©, €, →, ×, “quotes” and an en dash – all belong in editorial copy.',
-            'This deliberately longer passage combines <strong>strong importance</strong>, <em>gentle emphasis</em> and a <a href="{{page:features/visual-editor}}">linked phrase</a> in one continuous piece of editorial text. It is long enough to wrap across several lines on narrow screens. That is where awkward spacing, overflow, underlines and line-height behaviour show up. A short placeholder would never reveal them. Read the passage at several widths and compare it with the shorter blocks around it.',
+            'This deliberately longer passage combines <strong>strong importance</strong>, <em>gentle emphasis</em> and a <a href="{{page:extensions/visual-editor}}">linked phrase</a> in one continuous piece of editorial text. It is long enough to wrap across several lines on narrow screens. That is where awkward spacing, overflow, underlines and line-height behaviour show up. A short placeholder would never reveal them. Read the passage at several widths and compare it with the shorter blocks around it.',
         ];
 
         return $fixtures[$index % count($fixtures)];

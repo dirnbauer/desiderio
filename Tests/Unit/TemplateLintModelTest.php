@@ -56,7 +56,7 @@ final class TemplateLintModelTest extends TestCase
         self::assertFalse($options->isRuleEnabled(LintRule::PartialResolves));
     }
 
-    public function testReportFiltersBySeverityAndByRule(): void
+    public function testReportFiltersBySeverity(): void
     {
         $report = new LintReport();
         $report->countFile();
@@ -66,10 +66,9 @@ final class TemplateLintModelTest extends TestCase
 
         self::assertCount(3, $report->findings());
         self::assertCount(1, $report->findings(LintSeverity::Error));
+        self::assertSame(LintRule::Parse, $report->findings(LintSeverity::Error)[0]->rule);
         self::assertCount(1, $report->findings(LintSeverity::Warning));
         self::assertCount(1, $report->findings(LintSeverity::Skipped));
-        self::assertSame('broken', $report->findingsForRule(LintRule::Parse)[0]->message);
-        self::assertSame([], $report->findingsForRule(LintRule::ComponentArguments));
         self::assertTrue($report->hasErrors());
         self::assertSame(1, $report->getFilesScanned());
     }

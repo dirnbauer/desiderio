@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Captures screenshots of an external web app (T3 Ops, Ledger, ...) for the
- * /features and /software pages: the sibling of capture-feature-screenshots.mjs
+ * /extensions and /software pages: the sibling of capture-feature-screenshots.mjs
  * for apps that are not the TYPO3 lab.
  *
  *   node Build/Scripts/capture-app-screenshots.mjs --base <url> --shots <file> [--state <file>] [--only <name-prefix>] [--list]

@@ -14,8 +14,8 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseSuiteCompanionPage
 {
-    public const string SLUG = '/target-groups/for-typo3-suite-buyers';
-    public const string LINK = '{{page:target-groups/for-typo3-suite-buyers}}';
+    public const string SLUG = '/pricing/packages/for-typo3-suite-buyers';
+    public const string LINK = '{{page:pricing/packages/for-typo3-suite-buyers}}';
     public const string OFFICIAL_SUITE_URL = 'https://suite.typo3.com/de';
 
     /** @return ShowcasePage */
@@ -30,7 +30,7 @@ final class ShowcaseSuiteCompanionPage
             'seoTitle' => 'Suite Companion: independent webconsulting support',
             'abstract' => 'An independent add-on for TYPO3 Suite buyers: free webconsulting software and optional Studio support. The official Suite is purchased separately.',
             'description' => sprintf('For TYPO3 Suite buyers: free webconsulting tools and optional Studio support at %s a year plus VAT. Not an official TYPO3 product.', $plan['price']),
-            'parentSlug' => 'target-groups',
+            'parentSlug' => 'pricing/packages',
             'content' => [
                 ShowcaseBlocks::block('desiderio_headersection', [
                     'eyebrow' => 'For Suite buyers',
@@ -77,7 +77,7 @@ final class ShowcaseSuiteCompanionPage
                     'content' => '<p>Desiderio brings 244 content elements and 15 theme presets. Editors assemble pages and use our Visual Editor tools to change fields and manage entries on the page.</p><p>Use the public releases yourself, or bring your questions to us with Studio. We help you choose the right elements and understand the next steps for your project.</p>',
                     'media_rounded' => 1,
                     'button_text' => 'Explore the editor',
-                    'button_link' => '{{page:features/visual-editor}}',
+                    'button_link' => '{{page:extensions/visual-editor}}',
                     'media' => ShowcaseBlocks::screenshot('feature-visual-editor-entries-936063d6.webp', 'Entries in the Visual Editor', 'The Visual Editor entry list with compact controls for editing and adding accordion items.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_howtosteps', [

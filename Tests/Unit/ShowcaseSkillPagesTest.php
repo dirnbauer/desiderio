@@ -162,7 +162,8 @@ final class ShowcaseSkillPagesTest extends TestCase
         foreach (ShowcaseSkillGroups::otherSkills() as $skill) {
             $others[$skill['name']] = $skill['group'];
         }
-        $all = [...$featured, ...array_keys(ShowcaseSkillGroups::writingSkills()), ...array_keys($others), ...ShowcaseSkillGroups::unlistedSkills()];
+        $unlisted = ['webconsulting-branding', 'legal-impressum'];
+        $all = [...$featured, ...array_keys(ShowcaseSkillGroups::writingSkills()), ...array_keys($others), ...$unlisted];
 
         self::assertCount(47, $featured);
         self::assertSame(self::OTHERS, $others);

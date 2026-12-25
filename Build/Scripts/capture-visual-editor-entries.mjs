@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Product screenshots of the Visual Editor Enhancements 1.6 entries workflow on
- * the showcase page /content-types/visual-editor-inline (lab uid 8430). Only
+ * the showcase page /desiderio/content-elements/visual-editor-inline (lab uid 8430). Only
  * hovers and opens panels and forms; it never saves, adds or removes an entry.
  *
  * Session, never a password: either

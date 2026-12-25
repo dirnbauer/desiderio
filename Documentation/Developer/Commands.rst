@@ -83,14 +83,14 @@ translate run afterwards takes hours. When only a few fixtures changed,
     :caption: Reseed two pages, then re-create their translations
 
     vendor/bin/typo3 desiderio:styleguide:seed --parent=505 \
-        --pages=/pricing/how-we-earn,content-types/hero-landing-intros
+        --pages=/pricing/how-we-earn,desiderio/content-elements/hero-landing-intros
     # last line: Reseeded pages: 1012,1013
     vendor/bin/typo3 sitepackage:content:translate --pages=1012,1013
 
 A selector is a page uid or a slug as the seeder writes it, with or without
 the leading or trailing slash: ``/pricing/how-we-earn``,
 ``pricing/how-we-earn/``, a chapter such as
-``/content-types/hero-landing-intros``, ``/content-types`` for the hub, and
+``/desiderio/content-elements/hero-landing-intros``, ``/desiderio/content-elements`` for the hub, and
 ``home`` or ``/`` for the ``--parent`` page. A URL or path copied from the
 browser works too; the site base path (``/desiderio/``) is stripped. A
 selector names one page, never its subpages.
@@ -105,7 +105,7 @@ selector names one page, never its subpages.
 *   The Powermail and news demos, the legacy page cleanup and the menu
     placement belong to a full seed and are skipped. Blog categories and
     tags, adopted heroes (``/downloads``), adopted menu texts
-    (``/innesto-demo``) and former-slug redirects are written for selected
+    (``/desiderio/innesto/demo``) and former-slug redirects are written for selected
     pages only.
 *   Replacing a page's content removes its translated content too. The last
     line, ``Reseeded pages: <uids>``, is the list to pass to
@@ -157,7 +157,7 @@ once every seeded page exists:
         - A content-type chapter, for example ``{{page:chapter-pricing}}``.
     *   - ``{{page:<slug>}}``
         - The seeded page with that slug (without the leading slash), for
-          example ``{{page:technical-features}}``, or any other live page with
+          example ``{{page:desiderio/technology}}``, or any other live page with
           that slug below the root, such as the Powermail demo pages
           (``{{page:desiderio-powermail/callback}}``).
     *   - ``{{page:<slug>|<fallback>}}``

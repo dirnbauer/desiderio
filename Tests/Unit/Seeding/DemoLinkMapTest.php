@@ -18,17 +18,17 @@ final class DemoLinkMapTest extends TestCase
     /** @return iterable<string, array{string, ?string}> */
     public static function urls(): iterable
     {
-        yield 'docs' => ['https://example.com/desiderio/docs', '{{page:technical-features}}'];
+        yield 'docs' => ['https://example.com/desiderio/docs', '{{page:desiderio/technology}}'];
         yield 'install' => ['https://example.com/desiderio/docs/install', '{{page:downloads}}'];
-        yield 'components tab' => ['https://example.com/desiderio/components?tab=atoms', '{{page:technical-features}}'];
-        yield 'hero chapter' => ['https://example.com/desiderio/content-elements/hero', '{{page:content-types/hero-landing-intros}}'];
-        yield 'pricing chapter' => ['https://example.com/desiderio/content-elements/pricing', '{{page:content-types/plans-pricing}}'];
+        yield 'components tab' => ['https://example.com/desiderio/components?tab=atoms', '{{page:desiderio/technology}}'];
+        yield 'hero chapter' => ['https://example.com/desiderio/content-elements/hero', '{{page:desiderio/content-elements/hero-landing-intros}}'];
+        yield 'pricing chapter' => ['https://example.com/desiderio/content-elements/pricing', '{{page:desiderio/content-elements/plans-pricing}}'];
         yield 'pricing' => ['https://example.com/desiderio/pricing', '{{page:pricing}}'];
         yield 'how we earn' => ['https://example.org/desiderio/pricing/how-we-earn/', '{{page:pricing/how-we-earn}}'];
         yield 'privacy' => ['https://example.com/privacy/cookies', '{{page:privacy}}'];
         yield 'imprint' => ['https://example.com/imprint', '{{page:imprint}}'];
         yield 'home' => ['https://example.com/desiderio/', '{{page:home}}'];
-        yield 'booking' => ['https://example.com/desiderio/booking', '{{page:content-types/leads-conversion}}'];
+        yield 'booking' => ['https://example.com/desiderio/booking', '{{page:desiderio/content-elements/leads-conversion}}'];
         yield 'blog post' => ['https://example.com/blog/per-page-theme-presets', '{{page:news}}'];
         yield 'terms: no page' => ['https://example.com/terms', ''];
         yield 'job application: no page' => ['https://example.com/desiderio/apply_link_2', ''];
@@ -48,7 +48,7 @@ final class DemoLinkMapTest extends TestCase
     #[Test]
     public function typolinksAndRichTextAreRewritten(): void
     {
-        self::assertSame('{{page:technical-features}} - - "Docs"', DemoLinkMap::rewrite('https://example.com/desiderio/docs - - "Docs"'));
+        self::assertSame('{{page:desiderio/technology}} - - "Docs"', DemoLinkMap::rewrite('https://example.com/desiderio/docs - - "Docs"'));
         self::assertSame('', DemoLinkMap::rewrite('https://example.com/terms'));
         self::assertSame(
             '<p>Read <a href="{{page:privacy}}">privacy</a> and the terms. Mail hello@example.com.</p>',
@@ -73,7 +73,7 @@ final class DemoLinkMapTest extends TestCase
     public function theElementLibraryGetsSiteLinksOrPlainText(): void
     {
         // The library has no {{page:}} step: resolve() maps and resolves at once.
-        $pages = ['technical-features' => 1149, 'home' => 505];
+        $pages = ['desiderio/technology' => 1149, 'home' => 505];
         $pageUid = static fn(string $slug): ?int => $pages[$slug] ?? null;
         self::assertSame('t3://page?uid=1149 - - "Docs"', DemoLinkMap::resolve('https://example.com/desiderio/docs - - "Docs"', $pageUid));
         self::assertSame('', DemoLinkMap::resolve('https://example.com/desiderio/pricing', $pageUid), 'no pricing page in this site: plain text');

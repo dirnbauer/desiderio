@@ -64,7 +64,8 @@ final class ShowcaseStrategyPages
         return [
             'title' => 'GEO: visibility in AI search',
             'navTitle' => 'Visibility in AI search (GEO)',
-            'slug' => '/geo-ai-search',
+            'slug' => '/ai/geo-ai-search',
+            'formerSlugs' => ['/geo-ai-search'],
             'abstract' => 'What Generative Engine Optimisation (GEO) means for a Desiderio site. The page covers what AI answers change, the chances, the risks and what the package includes.',
             'description' => 'How semantic markup, a clean heading order, FAQ elements and page metadata in Desiderio prepare a TYPO3 site for AI Overviews and AI citations.',
             'parentSlug' => 'ai',
@@ -144,8 +145,8 @@ final class ShowcaseStrategyPages
         return [
             'title' => 'TYPO3 v14 and AI agents: our strategy',
             'navTitle' => 'Strategy: TYPO3 v14 and AI agents',
-            'slug' => '/typo3-v14-strategy',
-            'formerSlugs' => ['/desiderio/typo3-v14-strategy'],
+            'slug' => '/ai/typo3-v14-strategy',
+            'formerSlugs' => ['/typo3-v14-strategy', '/desiderio/typo3-v14-strategy'],
             'seoTitle' => 'TYPO3 v14 AI strategy: 10 principles',
             'abstract' => 'Our blueprint for running AI agents safely inside TYPO3 v14: clear permissions, automated checks and editors in control.',
             'description' => 'Webconsulting’s TYPO3 v14 strategy for AI agents: 10 principles, durable bots, vendor-agnostic models, lab status and roadmap to 2030.',
@@ -199,7 +200,7 @@ final class ShowcaseStrategyPages
                         ],
                         [
                             'title' => 'Keep editors in charge of publishing',
-                            'description' => '<p>Give each agent narrow permissions. Editors compare every proposed draft in a <a href="{{page:features/easy-workspace}}">TYPO3 workspace</a> and decide which changes go live.</p>',
+                            'description' => '<p>Give each agent narrow permissions. Editors compare every proposed draft in a <a href="{{page:extensions/easy-workspace}}">TYPO3 workspace</a> and decide which changes go live.</p>',
                         ],
                         [
                             'title' => 'Turn fixes into automated checks',

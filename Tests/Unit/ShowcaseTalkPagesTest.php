@@ -28,13 +28,13 @@ final class ShowcaseTalkPagesTest extends TestCase
 
         self::assertCount(1, $pages);
         $page = $pages[0];
-        self::assertSame('/usability-slogans', $page['slug']);
+        self::assertSame('/resources/usability-slogans', $page['slug']);
         self::assertSame('resources', $page['parentSlug']);
         self::assertSame('Ten usability slogans', $page['title']);
         self::assertSame('Usability slogans (talk)', $page['navTitle']);
         self::assertSame('Ten usability slogans, explained by Kurt Dirnbauer', $page['seoTitle'] ?? null);
         self::assertFalse($page['hideInNav'] ?? false, 'The talk is in the menu below Lab and resources.');
-        self::assertArrayNotHasKey('formerSlugs', $page, 'The page is new and redirects nothing.');
+        self::assertSame(['/usability-slogans'], $page['formerSlugs'] ?? null);
         self::assertNotSame('', trim($page['abstract']));
         self::assertLessThanOrEqual(160, mb_strlen($page['abstract']));
         self::assertLessThanOrEqual(160, mb_strlen($page['description']));
@@ -44,7 +44,7 @@ final class ShowcaseTalkPagesTest extends TestCase
     {
         $slugs = array_column(StyleguideShowcasePages::subpages(), 'slug');
         $parent = array_search('/resources', $slugs, true);
-        $talk = array_search('/usability-slogans', $slugs, true);
+        $talk = array_search('/resources/usability-slogans', $slugs, true);
 
         self::assertIsInt($parent);
         self::assertSame($parent + 1, $talk);
@@ -73,7 +73,7 @@ final class ShowcaseTalkPagesTest extends TestCase
         self::assertIsArray($media, 'The editors block shows the Visual Editor.');
         self::assertSame('Resources/Public/Styleguide/Backend/backend-visual-editor-7f9bffd8.webp', $media['file'] ?? null);
 
-        self::assertSame('{{page:target-groups/for-inhouse-teams}}', $content[3]['fields']['cta_link'] ?? null);
+        self::assertSame('{{page:pricing/packages/for-inhouse-teams}}', $content[3]['fields']['cta_link'] ?? null);
     }
 
     public function testEveryLinkGoesToAShowcasePageOrAFullUrl(): void

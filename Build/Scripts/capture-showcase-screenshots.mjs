@@ -37,15 +37,15 @@ const OUT = join(ROOT, 'Resources/Public/Styleguide/Frontend');
  * just above the `scrollTo` element.
  */
 const SHOTS = [
-    { name: 'frontend-gallery-parallax-hero', path: '/content-types/hero-landing-intros', selector: '.hero-parallax', preset: 'forest', width: 1440 },
-    { name: 'frontend-gallery-bento-features', path: '/content-types/features-benefits', selector: '.feature-bento', width: 1440 },
-    { name: 'frontend-gallery-toggle-pricing', path: '/content-types/plans-pricing', selector: '.pricing-toggle', width: 1440 },
-    { name: 'frontend-gallery-testimonial-wall', path: '/content-types/trust-social-proof', selector: '.testimonial-wall', width: 1440 },
-    { name: 'frontend-gallery-demo-request', path: '/content-types/leads-conversion', selector: '.demo-request', width: 1440 },
+    { name: 'frontend-gallery-parallax-hero', path: '/desiderio/content-elements/hero-landing-intros', selector: '.hero-parallax', preset: 'forest', width: 1440 },
+    { name: 'frontend-gallery-bento-features', path: '/desiderio/content-elements/features-benefits', selector: '.feature-bento', width: 1440 },
+    { name: 'frontend-gallery-toggle-pricing', path: '/desiderio/content-elements/plans-pricing', selector: '.pricing-toggle', width: 1440 },
+    { name: 'frontend-gallery-testimonial-wall', path: '/desiderio/content-elements/trust-social-proof', selector: '.testimonial-wall', width: 1440 },
+    { name: 'frontend-gallery-demo-request', path: '/desiderio/content-elements/leads-conversion', selector: '.demo-request', width: 1440 },
     { name: 'frontend-hero-lagoon', path: '/', preset: 'lagoon', width: 1600, height: 1000 },
-    { name: 'frontend-dashboards-forest', path: '/content-types/data-dashboards', preset: 'forest', width: 1600, height: 1000 },
-    { name: 'frontend-features-ember-mobile', path: '/content-types/features-benefits', preset: 'ember', width: 390, height: 1000 },
-    { name: 'frontend-themes-overview', path: '/themes', scrollTo: '.preset-grid', width: 1600, height: 1000 },
+    { name: 'frontend-dashboards-forest', path: '/desiderio/content-elements/data-dashboards', preset: 'forest', width: 1600, height: 1000 },
+    { name: 'frontend-features-ember-mobile', path: '/desiderio/content-elements/features-benefits', preset: 'ember', width: 390, height: 1000 },
+    { name: 'frontend-themes-overview', path: '/desiderio/themes', scrollTo: '.preset-grid', width: 1600, height: 1000 },
 ];
 
 /** Files that quote screenshot names. */

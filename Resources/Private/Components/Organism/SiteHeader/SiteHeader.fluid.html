@@ -45,7 +45,10 @@
                 desiderio.js section 6b): click, Enter and Space everywhere,
                 hover-intent with a safe pointer path on desktop. In the
                 burger panel and in the Priority+ "More" panel every level
-                expands inline. d-menu-surface carries the menu colour and
+                expands inline. When "Menu separator" pages group the
+                subpages (MenuGroupsProcessor), the dropdown spans the header
+                and shows every group at once, with the page's subtitle as a
+                hint below each link; deeper levels stay on the pages. d-menu-surface carries the menu colour and
                 menu accent of the create page on ui.shadcn.com; d-menu-popover
                 the popover chrome (01-menu-surface.css).
             </f:comment>
@@ -53,7 +56,7 @@
                 <f:if condition="{mainMenu}">
                     <ul class="desiderio-header__nav-list" role="list">
                         <f:for each="{mainMenu}" as="item" iteration="navIteration">
-                            <li class="desiderio-header__nav-item{f:if(condition: '{ctaSlug} && {item.data.slug} == {ctaSlug}', then: ' desiderio-header__nav-item--cta')}" data-d-nav-level="1" {f:if(condition: item.children, then: 'data-d-nav-sub')}>
+                            <li class="desiderio-header__nav-item{f:if(condition: '{ctaSlug} && {item.data.slug} == {ctaSlug}', then: ' desiderio-header__nav-item--cta')}{f:if(condition: item.groups, then: ' desiderio-header__nav-item--groups')}" data-d-nav-level="1" {f:if(condition: item.children, then: 'data-d-nav-sub')}>
                                 <f:if condition="{item.children}">
                                     <f:then>
                                         <span class="desiderio-header__nav-trigger">
@@ -75,8 +78,15 @@
                                                 <d:atom.icon name="chevron-down" size="xs" class="desiderio-header__subnav-chevron"/>
                                             </button>
                                         </span>
-                                        <div id="desiderio-subnav-{navIteration.cycle}" class="desiderio-header__subnav d-menu-surface--wide d-menu-popover">
-                                            <f:render section="Subnav" arguments="{items: item.children, level: 2, parentId: 'desiderio-subnav-{navIteration.cycle}'}"/>
+                                        <div id="desiderio-subnav-{navIteration.cycle}" class="desiderio-header__subnav{f:if(condition: item.groups, then: ' desiderio-header__subnav--groups')} d-menu-surface--wide d-menu-popover">
+                                            <f:if condition="{item.groups}">
+                                                <f:then>
+                                                    <f:render section="Groups" arguments="{groups: item.groups, overview: item.groupOverview, parentId: 'desiderio-subnav-{navIteration.cycle}'}"/>
+                                                </f:then>
+                                                <f:else>
+                                                    <f:render section="Subnav" arguments="{items: item.children, level: 2, parentId: 'desiderio-subnav-{navIteration.cycle}'}"/>
+                                                </f:else>
+                                            </f:if>
                                         </div>
                                     </f:then>
                                     <f:else>
@@ -277,6 +287,46 @@
     </d:layout.container>
 </header>
 
+<f:section name="Groups">
+    <div class="desiderio-header__groups{f:if(condition: overview, then: ' desiderio-header__groups--split')}" data-columns="{groups -> f:count()}">
+        <f:if condition="{overview}">
+            <f:then>
+                <div class="desiderio-header__overview" role="group" aria-labelledby="{parentId}-overview">
+                    <div id="{parentId}-overview" class="desiderio-header__overview-title">
+                        <f:render section="SubnavLink" arguments="{item: overview, showArrow: 1}"/>
+                    </div>
+                    <div class="desiderio-header__group-columns">
+                        <f:render section="GroupLists" arguments="{groups: overview.groups, parentId: '{parentId}-overview'}"/>
+                    </div>
+                </div>
+                <div class="desiderio-header__group-columns">
+                    <f:render section="GroupLists" arguments="{groups: groups, parentId: parentId}"/>
+                </div>
+            </f:then>
+            <f:else>
+                <f:render section="GroupLists" arguments="{groups: groups, parentId: parentId}"/>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+
+<f:section name="GroupLists">
+    <f:for each="{groups}" as="group" iteration="iteration">
+        <div class="desiderio-header__group">
+            <f:if condition="{group.title}">
+                <p id="{parentId}-group-{iteration.cycle}" class="desiderio-header__group-title">{group.title}</p>
+            </f:if>
+            <ul class="desiderio-header__group-list" role="list" {f:if(condition: group.title, then: 'aria-labelledby="{parentId}-group-{iteration.cycle}"')}>
+                <f:for each="{group.items}" as="item">
+                    <li>
+                        <f:render section="SubnavLink" arguments="{item: item, hint: item.data.subtitle}"/>
+                    </li>
+                </f:for>
+            </ul>
+        </div>
+    </f:for>
+</f:section>
+
 <f:section name="Subnav">
     <ul class="desiderio-header__subnav-list" role="list">
         <f:for each="{items}" as="item" iteration="iteration">
@@ -318,7 +368,17 @@
         class="desiderio-header__subnav-link {f:if(condition: '{item.active}', then: 'desiderio-header__subnav-link--active')}"
         additionalAttributes="{f:if(condition: '{item.current}', then: '{aria-current: \'page\'}')}"
     >
-        {item.title}
+        <f:if condition="{hint}">
+            <f:then>
+                <span class="desiderio-header__subnav-name">{item.title}</span>
+                <span class="desiderio-header__subnav-hint">{hint}</span>
+            </f:then>
+            <f:else if="{showArrow}">
+                <span class="desiderio-header__subnav-name">{item.title}</span>
+                <d:atom.icon name="arrow-right" size="sm"/>
+            </f:else>
+            <f:else>{item.title}</f:else>
+        </f:if>
     </f:link.typolink>
 </f:section>
 

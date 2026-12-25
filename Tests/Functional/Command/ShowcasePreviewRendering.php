@@ -42,8 +42,8 @@ trait ShowcasePreviewRendering
         $this->importCSVDataSet(__DIR__ . '/Fixtures/SeedingBase.csv');
         $connection = $this->getConnectionPool()->getConnectionForTable('pages');
         $connection->insert('be_users', ['uid' => 1, 'pid' => 0, 'username' => 'admin', 'password' => 'x', 'admin' => 1]);
-        $connection->insert('pages', ['pid' => 1, 'title' => 'Content types', 'slug' => '/content-types', 'doktype' => 1]);
-        foreach (['/content-types/rte-combinations', '/pricing/order', '/privacy', '/imprint', '/terms', '/accessibility'] as $slug) {
+        $connection->insert('pages', ['pid' => 1, 'title' => 'Content types', 'slug' => '/desiderio/content-elements', 'doktype' => 1]);
+        foreach (['/desiderio/content-elements/rte-combinations', '/pricing/order', '/privacy', '/imprint', '/terms', '/accessibility'] as $slug) {
             $connection->insert('pages', ['pid' => 1, 'title' => $slug, 'slug' => $slug, 'doktype' => 1]);
         }
         $tester = new CommandTester($this->get(SeedStyleguidePagesCommand::class));

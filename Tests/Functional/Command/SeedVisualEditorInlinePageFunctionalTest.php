@@ -34,11 +34,11 @@ final class SeedVisualEditorInlinePageFunctionalTest extends FunctionalTestCase
         self::assertSame(3, $GLOBALS['TCA']['tt_content']['types']['desiderio_pricingthreetier']['columnsOverrides']['desiderio_pricingthreetier_plans']['config']['maxitems']);
         $this->importCSVDataSet(__DIR__ . '/Fixtures/SeedingBase.csv');
         $connection = $this->getConnectionPool()->getConnectionForTable('pages');
-        $connection->insert('pages', ['pid' => 1, 'title' => 'Content types', 'slug' => '/content-types', 'doktype' => 1]);
+        $connection->insert('pages', ['pid' => 1, 'title' => 'Content types', 'slug' => '/desiderio/content-elements', 'doktype' => 1]);
         $parentUid = (int)$connection->lastInsertId();
         $connection->insert('tt_content', ['pid' => $parentUid, 'CType' => 'text', 'header' => 'Keep me']);
         $foreignUid = (int)$connection->lastInsertId();
-        foreach (['/content-types/rte-combinations', '/pricing/order', '/privacy', '/imprint', '/accessibility'] as $slug) {
+        foreach (['/desiderio/content-elements/rte-combinations', '/pricing/order', '/privacy', '/imprint', '/accessibility'] as $slug) {
             $connection->insert('pages', ['pid' => 1, 'title' => $slug, 'slug' => $slug, 'doktype' => 1]);
         }
         $command = $this->get(SeedStyleguidePagesCommand::class);

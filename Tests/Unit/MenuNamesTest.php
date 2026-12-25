@@ -48,7 +48,7 @@ final class MenuNamesTest extends TestCase
     public function testEverySuccessStoryIsNamedAsAnExample(): void
     {
         foreach (StyleguideShowcasePages::subpages() as $page) {
-            if ($page['parentSlug'] !== 'success-stories' || ($page['hideInNav'] ?? false)) {
+            if ($page['parentSlug'] !== 'resources/success-stories' || ($page['hideInNav'] ?? false)) {
                 continue;
             }
             self::assertStringStartsWith('Example: ', $page['navTitle'], $page['slug']);

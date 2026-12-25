@@ -6,11 +6,11 @@
     "nav_items": [
         {
             "label": "Components",
-            "link": "{{page:content-types}}"
+            "link": "{{page:desiderio/content-elements}}"
         },
         {
             "label": "Themes",
-            "link": "{{page:themes}}"
+            "link": "{{page:desiderio/themes}}"
         },
         {
             "label": "Pricing",
@@ -18,7 +18,7 @@
         },
         {
             "label": "Docs",
-            "link": "{{page:technical-features}}"
+            "link": "{{page:desiderio/technology}}"
         }
     ],
     "button_text": "Get started free",

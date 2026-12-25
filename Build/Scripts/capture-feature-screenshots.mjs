@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Captures the screenshots of the /features pages from the running lab.
+ * Captures the screenshots of the /extensions pages from the running lab.
  *
  *   node Build/Scripts/capture-feature-screenshots.mjs [--base <url>] [--shots <file>] [--state <file>] [--http-credentials <file>] [--only <name-prefix>] [--rewrite] [--manifest <file>] [--headed] [--list]
  *   node Build/Scripts/capture-feature-screenshots.mjs --relink

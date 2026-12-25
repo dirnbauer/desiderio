@@ -13,7 +13,7 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseVisualEditorInlinePage
 {
-    public const string SLUG = '/content-types/visual-editor-inline';
+    public const string SLUG = '/desiderio/content-elements/visual-editor-inline';
 
     /** @return ShowcasePage */
     public static function page(): array
@@ -22,7 +22,7 @@ final class ShowcaseVisualEditorInlinePage
             'title' => 'Inline records in the Visual Editor',
             'navTitle' => 'Inline records',
             'slug' => self::SLUG,
-            'parentSlug' => 'content-types',
+            'parentSlug' => 'desiderio/content-elements',
             'abstract' => 'Try collection entries in cards, compact lists and nested tables. Rich text, shared child tables and media use the same records as backend forms.',
             'description' => 'Try Visual Editor collections in cards, lists, tables and nested pricing plans. Includes rich text, shared records and media examples.',
             'hideInNav' => true,
@@ -41,7 +41,7 @@ final class ShowcaseVisualEditorInlinePage
             'bodytext' => '<p>Enable Edit collection entries in your Visual Editor user settings. Then use Add entry in an element’s toolbar, or open Entries to rename, reorder, show or hide its entries.</p>'
                 . '<p>Adding, removing and moving save immediately; Reset does not undo them. Renaming and visibility save with the page. New entries start hidden; show them with the eye, then Save.</p>'
                 . '<p>Use the backend form for required media and for removing entries with nested lists. This page also covers translations and shared tables. '
-                . '<a href="{{page:content-types/rte-combinations}}">Explore more rich-text combinations.</a></p>',
+                . '<a href="{{page:desiderio/content-elements/rte-combinations}}">Explore more rich-text combinations.</a></p>',
         ])];
         // Ordered matrix: cards, RTE, compact/spacious lists, shared tables,
         // two-level tables/pricing and media-only or required-file fallbacks.

@@ -28,24 +28,24 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
     ];
 
     private const array CONTENT_TYPE_PRESETS_BY_SLUG = [
-        '/content-types/visual-editor-inline' => '',
-        '/content-types/hero-landing-intros' => 'lagoon',
-        '/content-types/navigation-wayfinding' => 'gold',
-        '/content-types/content-editorial' => 'aurora',
-        '/content-types/features-benefits' => 'ember',
-        '/content-types/plans-pricing' => 'midnight',
-        '/content-types/trust-social-proof' => 'blossom',
-        '/content-types/people-team' => 'citrus',
-        '/content-types/data-dashboards' => 'b27GcrRo',
-        '/content-types/leads-conversion' => 'marine',
-        '/content-types/footers-utility-areas' => 'bloom',
+        '/desiderio/content-elements/visual-editor-inline' => '',
+        '/desiderio/content-elements/hero-landing-intros' => 'lagoon',
+        '/desiderio/content-elements/navigation-wayfinding' => 'gold',
+        '/desiderio/content-elements/content-editorial' => 'aurora',
+        '/desiderio/content-elements/features-benefits' => 'ember',
+        '/desiderio/content-elements/plans-pricing' => 'midnight',
+        '/desiderio/content-elements/trust-social-proof' => 'blossom',
+        '/desiderio/content-elements/people-team' => 'citrus',
+        '/desiderio/content-elements/data-dashboards' => 'b27GcrRo',
+        '/desiderio/content-elements/leads-conversion' => 'marine',
+        '/desiderio/content-elements/footers-utility-areas' => 'bloom',
     ];
 
     private const array CONTENT_TYPE_SUPPORT_PAGE_SLUGS = [
-        '/content-types/navigation-wayfinding/wayfinding-patterns',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
     ];
 
     private const array LEGACY_ROOT_PAGE_SLUGS = [
@@ -108,15 +108,15 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
         self::assertSame(Command::SUCCESS, $exitCode, $tester->getDisplay());
         self::assertSame($expectedTopLevelPages, $this->countRows('pages', 'pid = 1 AND deleted = 0'));
         self::assertSame($expectedPages, $this->countRows('pages', 'uid <> 1 AND deleted = 0'));
-        $contentTypesUid = $this->intValue($this->fetchPageBySlug('/content-types'), 'uid');
+        $contentTypesUid = $this->intValue($this->fetchPageBySlug('/desiderio/content-elements'), 'uid');
         self::assertSame(
-            ['/content-types/rte-combinations', ...array_keys(self::CONTENT_TYPE_PRESETS_BY_SLUG)],
+            ['/desiderio/content-elements/rte-combinations', ...array_keys(self::CONTENT_TYPE_PRESETS_BY_SLUG)],
             $this->fetchChildSlugs($contentTypesUid)
         );
         foreach (self::CONTENT_TYPE_SUPPORT_PAGE_SLUGS as $slug) {
             self::assertSame(1, $this->countRows('pages', "deleted = 0 AND slug = '" . $slug . "'"), $slug);
         }
-        $rtePage = $this->fetchPageBySlug('/content-types/rte-combinations');
+        $rtePage = $this->fetchPageBySlug('/desiderio/content-elements/rte-combinations');
         $rtePageUid = $this->intValue($rtePage, 'uid');
         self::assertSame($contentTypesUid, $this->intValue($rtePage, 'pid'));
         self::assertSame('RTE.config.tt_content.bodytext.types.text.preset = desiderio', $rtePage['TSconfig']);
@@ -126,9 +126,9 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
             ->fetchAssociative();
         self::assertIsArray($rteContent);
         self::assertSame('text', $rteContent['CType']);
-        $visualEditorUid = $this->intValue($this->fetchPageBySlug('/features/visual-editor'), 'uid');
+        $visualEditorUid = $this->intValue($this->fetchPageBySlug('/extensions/visual-editor'), 'uid');
         self::assertSame(
-            str_replace('{{page:features/visual-editor}}', 't3://page?uid=' . $visualEditorUid, RteCombinationFixtures::bodytext()),
+            str_replace('{{page:extensions/visual-editor}}', 't3://page?uid=' . $visualEditorUid, RteCombinationFixtures::bodytext()),
             $rteContent['bodytext']
         );
         self::assertSame(
@@ -136,7 +136,7 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
             $this->countRows('tt_content', "deleted = 0 AND CType LIKE 'desiderio_%'")
         );
         self::assertSame($expectedSupportElements, $this->countRows('tt_content', "deleted = 0 AND CType = 'text'"));
-        $extensionsUid = $this->intValue($this->fetchPageBySlug('/desiderio/extensions'), 'uid');
+        $extensionsUid = $this->intValue($this->fetchPageBySlug('/extensions'), 'uid');
         self::assertSame(1, $this->countRows('tt_content', "deleted = 0 AND pid = $extensionsUid AND CType = 'menu_subpages'"));
         self::assertSame(
             $expectedSupportElements + $this->countShowcaseElements('menu_subpages'),
@@ -169,12 +169,12 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
         $tester = $this->createCommandTester();
         self::assertSame(Command::SUCCESS, $tester->execute(['--parent' => '1', '--skip-powermail' => true]), $tester->getDisplay());
 
-        $contentTypesUid = $this->intValue($this->fetchPageBySlug('/content-types'), 'uid');
+        $contentTypesUid = $this->intValue($this->fetchPageBySlug('/desiderio/content-elements'), 'uid');
         $presetsBySlug = $this->getConnectionPool()
             ->getConnectionForTable('pages')
             ->executeQuery(
                 'SELECT slug, tx_desiderio_shadcn_preset FROM pages WHERE pid = ? AND deleted = 0 AND slug <> ? ORDER BY sorting',
-                [$contentTypesUid, '/content-types/rte-combinations']
+                [$contentTypesUid, '/desiderio/content-elements/rte-combinations']
             )
             ->fetchAllKeyValue();
 
@@ -188,33 +188,33 @@ final class SeedStyleguidePagesCommandFunctionalTest extends FunctionalTestCase
      */
     public function testSeedWritesMenuNamesAndAbstracts(): void
     {
-        $innestoUid = $this->insertPage(1, 'Innesto demo (all elements)', '/innesto-demo');
-        $formsUid = $this->insertPage(1, 'Powermail Lab', '/desiderio/forms');
+        $innestoUid = $this->insertPage(1, 'Innesto demo (all elements)', '/desiderio/innesto/demo');
+        $formsUid = $this->insertPage(1, 'Powermail Lab', '/extensions/powermail/forms');
         $tester = $this->createCommandTester();
         self::assertSame(Command::SUCCESS, $tester->execute(['--parent' => '1', '--skip-powermail' => true, '--skip-news' => true]), $tester->getDisplay());
 
-        $contentTypes = $this->fetchPageBySlug('/content-types');
+        $contentTypes = $this->fetchPageBySlug('/desiderio/content-elements');
         self::assertSame('244 Content elements', $contentTypes['nav_title']);
         self::assertSame('Content types', $contentTypes['title']);
 
-        $heroChapter = $this->fetchPageBySlug('/content-types/hero-landing-intros');
+        $heroChapter = $this->fetchPageBySlug('/desiderio/content-elements/hero-landing-intros');
         $heroMenu = StyleguideContentGroups::chapterPage('hero');
         self::assertNotNull($heroMenu);
         self::assertSame('Hero & Landing Intros', $heroChapter['title']);
         self::assertSame($heroMenu['navTitle'], $heroChapter['nav_title']);
         self::assertSame($heroMenu['abstract'], $heroChapter['abstract']);
 
-        self::assertSame('Single sign-on with WorkOS', $this->fetchPageBySlug('/features/workos')['nav_title']);
+        self::assertSame('Single sign-on with WorkOS', $this->fetchPageBySlug('/extensions/workos')['nav_title']);
 
-        $innesto = $this->fetchPageBySlug('/innesto-demo');
+        $innesto = $this->fetchPageBySlug('/desiderio/innesto/demo');
         self::assertSame($innestoUid, $this->intValue($innesto, 'uid'));
         self::assertSame($this->intValue($this->fetchPageBySlug('/desiderio/innesto'), 'uid'), $this->intValue($innesto, 'pid'));
-        self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/innesto-demo']['navTitle'], $innesto['nav_title']);
-        self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/innesto-demo']['abstract'], $innesto['abstract']);
+        self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/desiderio/innesto/demo']['navTitle'], $innesto['nav_title']);
+        self::assertSame(StyleguideShowcasePages::adoptedMenuTexts()['/desiderio/innesto/demo']['abstract'], $innesto['abstract']);
 
-        $forms = $this->fetchPageBySlug('/desiderio/forms');
+        $forms = $this->fetchPageBySlug('/extensions/powermail/forms');
         self::assertSame($formsUid, $this->intValue($forms, 'uid'));
-        self::assertSame($this->intValue($this->fetchPageBySlug('/desiderio/extensions/powermail'), 'uid'), $this->intValue($forms, 'pid'));
+        self::assertSame($this->intValue($this->fetchPageBySlug('/extensions/powermail'), 'uid'), $this->intValue($forms, 'pid'));
     }
 
     /**

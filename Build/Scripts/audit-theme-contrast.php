@@ -23,7 +23,8 @@ declare(strict_types=1);
  *    foreground at 86-88% over the band, from 07-content-frames.css.
  *  - PAGE: colours the base layer composes (22-modern-base.css) — the glass
  *    header over scrolling content and the chart-hued horizon behind the
- *    opening section — with their text on top.
+ *    opening section — with their text on top. In dark mode the horizon and
+ *    the light that falls from the header come from 31-dark-lustre.css.
  *  - MENUS: menuColor "inverted" (26-menu-surface-tokens.css) gives the
  *    language, colour-scheme and header menus the preset's dark scheme on a
  *    light page. Each preset's menu is measured as a theme of its own, with
@@ -41,6 +42,7 @@ declare(strict_types=1);
 const THEME_CSS = __DIR__ . '/../../Resources/Public/Css/shadcn-theme.css';
 const FRAMES_CSS = __DIR__ . '/../../Resources/Private/Css/desiderio/07-content-frames.css';
 const BASE_CSS = __DIR__ . '/../../Resources/Private/Css/desiderio/22-modern-base.css';
+const LUSTRE_CSS = __DIR__ . '/../../Resources/Private/Css/desiderio/31-dark-lustre.css';
 const MENU_CSS = __DIR__ . '/../../Resources/Private/Css/desiderio/26-menu-surface-tokens.css';
 
 /**
@@ -520,6 +522,30 @@ preg_match_all(
     $glows,
     PREG_SET_ORDER,
 );
+// Dark mode replaces that horizon with the light of --d-lustre and adds the
+// spill under the header. Each glow is [hue shift, floor, factor, cap].
+$lustreCss = (string)@file_get_contents(LUSTRE_CSS);
+$lustreGlows = static function (string $selector) use ($lustreCss): array {
+    $rule = preg_match('/' . preg_quote($selector, '/') . '\s*\{([^}]*)\}/', $lustreCss, $match) === 1 ? $match[1] : '';
+    preg_match_all(
+        '/radial-gradient\((?:[^,()]|\([^()]*\))+,\s*oklch\(from var\(--d-lustre\) l c (?:h|calc\(h ([+-]) (\d+)\)) \/ clamp\(([0-9.]+), c \* ([0-9.]+), ([0-9.]+)\)\)/',
+        $rule,
+        $found,
+        PREG_SET_ORDER,
+    );
+
+    return array_map(
+        static fn (array $glow): array => [(float)($glow[1] . $glow[2]), (float)$glow[3], (float)$glow[4], (float)$glow[5]],
+        $found,
+    );
+};
+$darkHorizon = $lustreGlows('.dark .desiderio-main::before');
+$darkSpill = $lustreGlows('.dark body:not([data-header-style="transparent"]) .desiderio-header::before');
+$lustreDefault = preg_match('/\.dark body\s*\{[^}]*--d-lustre:\s*([^;]+);/', $lustreCss, $match) === 1 ? $match[1] : null;
+if (count($darkHorizon) !== 3 || count($darkSpill) !== 1 || $lustreDefault === null) {
+    fwrite(STDERR, "Could not find the horizon, the spill or --d-lustre in 31-dark-lustre.css — has the file structure changed?\n");
+    exit(2);
+}
 // The opening section (and breadcrumb, page title) pull their lead and
 // eyebrow inks toward --foreground; without such a rule they use the plain
 // tokens.
@@ -867,10 +893,37 @@ foreach ($presets as $preset) {
         // whose alpha is the hue's chroma times a factor, capped. Upper bound:
         // all of them at full strength on the same spot.
         $horizon = $page;
-        foreach ($glows as [, $token, $factor, $cap]) {
-            $glow = resolve($token, $scope) ?? resolve('primary', $scope);
-            if ($glow !== null) {
-                $horizon = paint([$glow[0], $glow[1], $glow[2], max(0.0, min((float)$cap, $glow[1] * (float)$factor))], $horizon);
+        if ($mode === 'dark') {
+            $lustre = resolveValue($scope['d-lustre'] ?? $lustreDefault, $scope);
+            if ($lustre === null) {
+                $skipped[] = sprintf('%s/%s: dark lustre', $preset, $mode);
+                continue;
+            }
+            $light = static function (array $glows, array $surface) use ($lustre): array {
+                foreach ($glows as [$shift, $floor, $factor, $cap]) {
+                    $alpha = max($floor, min($cap, $lustre[1] * $factor));
+                    $surface = paint([$lustre[0], $lustre[1], $lustre[2] + $shift, $alpha], $surface);
+                }
+
+                return $surface;
+            };
+            $horizon = $light($darkHorizon, $page);
+            // Content scrolls through the spill with the page's plain inks,
+            // and the light lies on top of ink and page alike.
+            foreach (['foreground' => $foreground, 'muted-foreground' => $mutedInk, 'd-link' => $linkInk] as $name => $ink) {
+                $record(
+                    ['preset' => $preset, 'mode' => $mode, 'pair' => sprintf('--%s under the header light', $name), 'what' => 'text scrolling through the light below the header'],
+                    contrastRatio($light($darkSpill, paint($ink, $page)), $light($darkSpill, $page)),
+                    4.5,
+                    REQUIRED,
+                );
+            }
+        } else {
+            foreach ($glows as [, $token, $factor, $cap]) {
+                $glow = resolve($token, $scope) ?? resolve('primary', $scope);
+                if ($glow !== null) {
+                    $horizon = paint([$glow[0], $glow[1], $glow[2], max(0.0, min((float)$cap, $glow[1] * (float)$factor))], $horizon);
+                }
             }
         }
         $opening = array_merge($scope, ['d-muted-ink' => literal($mutedInk), 'd-link-ink' => literal($linkInk)]);

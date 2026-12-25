@@ -1,10 +1,10 @@
 {
-    "_note": "Stills of /typo3-v14-strategy for the strategy film (lab site package films/strategy.mjs). Light, 1440x900 = 16:10; each scrolls to its section heading. Capture from the lab root: node packages/desiderio/Build/Scripts/capture-feature-screenshots.mjs --base https://webconsulting-typo3-lab.ddev.site --shots packages/desiderio/Build/Data/feature-screenshots.strategy.json",
+    "_note": "Stills of /ai/typo3-v14-strategy for the strategy film (lab site package films/strategy.mjs). Light, 1440x900 = 16:10; each scrolls to its section heading. Capture from the lab root: node packages/desiderio/Build/Scripts/capture-feature-screenshots.mjs --base https://webconsulting-typo3-lab.ddev.site --shots packages/desiderio/Build/Data/feature-screenshots.strategy.json",
     "shots": [
         {
             "name": "frontend-feature-strategy-hero",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [
@@ -18,7 +18,7 @@
         {
             "name": "frontend-feature-strategy-points",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [
@@ -32,7 +32,7 @@
         {
             "name": "frontend-feature-strategy-layers",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [
@@ -46,7 +46,7 @@
         {
             "name": "frontend-feature-strategy-today",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [
@@ -60,7 +60,7 @@
         {
             "name": "frontend-feature-strategy-roadmap",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [
@@ -74,7 +74,7 @@
         {
             "name": "frontend-feature-strategy-readiness",
             "kind": "frontend",
-            "url": "/typo3-v14-strategy",
+            "url": "/ai/typo3-v14-strategy",
             "viewport": "1440x900",
             "colorScheme": "light",
             "steps": [

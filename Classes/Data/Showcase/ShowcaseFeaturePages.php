@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\Desiderio\Data\Showcase;
 
 /**
- * The /features, /ai and /software sections: three hubs that list the
+ * The /extensions, /ai and /software sections: three hubs that list the
  * features and products built in the lab, by category, and one page per
  * feature. Every feature page has the same blocks, so the pages read alike and
  * a new one is a definition, not a layout:
@@ -36,26 +36,27 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  */
 final class ShowcaseFeaturePages
 {
-    // The tools catalogue also links to the design system and its integrations.
+    // Pages of the Extensions hub that sit in the design system, or have a shorter menu name.
     private const array DESIDERIO_PAGES = [
-        'desiderio' => ['desiderio/design-system', 'Design system'],
+        'desiderio' => ['desiderio/design-system', 'Desiderio at a glance'],
         'innesto' => ['desiderio/innesto', 'Innesto'],
-        'blog' => ['desiderio/extensions/blog', 'Blog'],
-        'news' => ['desiderio/extensions/news', 'News'],
-        'solr' => ['desiderio/extensions/solr', 'Solr search'],
-        'powermail' => ['desiderio/extensions/powermail', 'Powermail'],
+        'astryx' => ['desiderio/astryx', 'Astryx'],
+        'blog' => ['extensions/blog', 'Blog'],
+        'news' => ['extensions/news', 'News'],
+        'solr' => ['extensions/solr', 'Solr search'],
+        'powermail' => ['extensions/powermail', 'Powermail'],
     ];
 
     public static function featurePath(string $section, string $slug): string
     {
-        if ($section === 'features' && isset(self::DESIDERIO_PAGES[$slug])) {
+        if ($section === 'extensions' && isset(self::DESIDERIO_PAGES[$slug])) {
             return self::DESIDERIO_PAGES[$slug][0];
         }
         return $section . '/' . $slug;
     }
 
     /**
-     * Every section: Features first, then AI, then Software.
+     * Every section: Extensions first, then AI, then Software.
      *
      * @return array<int, ShowcasePage>
      */
@@ -65,13 +66,13 @@ final class ShowcaseFeaturePages
     }
 
     /**
-     * The Features hub and the pages of the website tools.
+     * The Extensions hub and the pages of the website tools.
      *
      * @return array<int, ShowcasePage>
      */
     public static function websitePages(): array
     {
-        return self::section(ShowcaseFeatureDefinitions::hub(), ShowcaseFeatureDefinitions::categories(), 'features', null);
+        return self::section(ShowcaseFeatureDefinitions::hub(), ShowcaseFeatureDefinitions::categories(), 'extensions', 'features');
     }
 
     /**
@@ -148,6 +149,7 @@ final class ShowcaseFeaturePages
             'title' => $hub['title'],
             'navTitle' => $hub['navTitle'],
             'slug' => '/' . $section,
+            ...($section === 'extensions' ? ['formerSlugs' => ['/features']] : []),
             'seoTitle' => $hub['seoTitle'],
             'abstract' => $hub['abstract'],
             'description' => $hub['description'],
@@ -296,12 +298,14 @@ final class ShowcaseFeaturePages
             'parentSlug' => dirname($path),
             'content' => $content,
         ];
-        if ($section === 'features' && isset(self::DESIDERIO_PAGES[$feature['slug']])) {
+        if ($section === 'extensions' && isset(self::DESIDERIO_PAGES[$feature['slug']])) {
             $page['navTitle'] = self::DESIDERIO_PAGES[$feature['slug']][1];
-            $formerSection = 'features';
         }
         if ($formerSection !== null) {
             $page['formerSlugs'] = ['/' . $formerSection . '/' . $feature['slug']];
+            if ($section === 'extensions') {
+                $page['formerSlugs'][] = '/desiderio/extensions/' . $feature['slug'];
+            }
         }
 
         return $page;

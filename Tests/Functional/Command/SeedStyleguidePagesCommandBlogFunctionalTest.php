@@ -61,7 +61,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
             $tester->getDisplay()
         );
 
-        $listPage = $this->fetchPageBySlug('/success-stories');
+        $listPage = $this->fetchPageBySlug('/resources/success-stories');
         self::assertSame(1, $this->intValue($listPage, 'doktype'), 'The blog list page stays a standard page.');
         self::assertSame(BlogPageTreeSeeder::DEFAULT_BACKEND_LAYOUT, $listPage['backend_layout']);
         self::assertSame(BlogPageTreeSeeder::DEFAULT_BACKEND_LAYOUT, $listPage['backend_layout_next_level']);
@@ -116,7 +116,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
         self::assertSame($distinctTags, $this->countRows('tx_blog_domain_model_tag', 'deleted = 0 AND pid = ' . $listPageUid));
 
         // Hidden helper pages carry the category/tag listing plugins.
-        foreach (['/success-stories/category' => 'blog_category', '/success-stories/tag' => 'blog_tag'] as $slug => $ctype) {
+        foreach (['/resources/success-stories/category' => 'blog_category', '/resources/success-stories/tag' => 'blog_tag'] as $slug => $ctype) {
             $helperPage = $this->fetchPageBySlug($slug);
             self::assertSame($listPageUid, $this->intValue($helperPage, 'pid'), $slug);
             self::assertSame(1, $this->intValue($helperPage, 'nav_hide'), $slug);
@@ -149,7 +149,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
         foreach ($this->blogShowcasePages() as $page) {
             $allCategories = array_merge($allCategories, $page['blog']['categories']);
             $allTags = array_merge($allTags, $page['blog']['tags']);
-            if ($page['slug'] === '/success-stories/an-ai-lab') {
+            if ($page['slug'] === '/resources/success-stories/an-ai-lab') {
                 $aiLabStory = $page;
             }
         }
@@ -157,7 +157,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
         self::assertSame(count(array_unique($allCategories)), $this->countRows('sys_category', 'deleted = 0'));
         self::assertSame(count(array_unique($allTags)), $this->countRows('tx_blog_domain_model_tag', 'deleted = 0'));
 
-        $post = $this->fetchPageBySlug('/success-stories/an-ai-lab');
+        $post = $this->fetchPageBySlug('/resources/success-stories/an-ai-lab');
         self::assertSame(count($aiLabStory['blog']['categories']), $this->countRows('sys_category_record_mm', sprintf(
             "uid_foreign = %d AND tablenames = 'pages' AND fieldname = 'categories'",
             $this->intValue($post, 'uid')
@@ -175,8 +175,8 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
     {
         $firstRun = $this->createCommandTester();
         self::assertSame(Command::SUCCESS, $firstRun->execute(['--parent' => '1', '--skip-powermail' => true, '--skip-news' => true]));
-        $selectedUid = $this->intValue($this->fetchPageBySlug('/success-stories/an-ai-lab'), 'uid');
-        $otherUid = $this->intValue($this->fetchPageBySlug('/success-stories/a-space-company'), 'uid');
+        $selectedUid = $this->intValue($this->fetchPageBySlug('/resources/success-stories/an-ai-lab'), 'uid');
+        $otherUid = $this->intValue($this->fetchPageBySlug('/resources/success-stories/a-space-company'), 'uid');
         $selectedCategories = $this->fetchCategoryTitles($selectedUid);
         $selectedTags = $this->fetchTagTitles($selectedUid);
         self::assertNotSame([], $selectedCategories);
@@ -188,7 +188,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
         }
 
         $filteredRun = $this->createCommandTester();
-        self::assertSame(Command::SUCCESS, $filteredRun->execute(['--parent' => '1', '--pages' => '/success-stories/an-ai-lab']), $filteredRun->getDisplay());
+        self::assertSame(Command::SUCCESS, $filteredRun->execute(['--parent' => '1', '--pages' => '/resources/success-stories/an-ai-lab']), $filteredRun->getDisplay());
 
         self::assertStringContainsString('Reseeded pages: ' . $selectedUid . "\n", $filteredRun->getDisplay());
         self::assertSame($selectedCategories, $this->fetchCategoryTitles($selectedUid));
@@ -205,7 +205,7 @@ final class SeedStyleguidePagesCommandBlogFunctionalTest extends FunctionalTestC
         // Translations made while the success stories used the previous blog
         // template keep their own copy of it.
         $translations = [];
-        foreach (['/success-stories', '/success-stories/an-ai-lab'] as $slug) {
+        foreach (['/resources/success-stories', '/resources/success-stories/an-ai-lab'] as $slug) {
             $page = $this->fetchPageBySlug($slug);
             $connection = $this->getConnectionPool()->getConnectionForTable('pages');
             $connection->insert('pages', [

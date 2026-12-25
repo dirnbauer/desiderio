@@ -59,7 +59,7 @@ final class ShowcaseSoftwareDefinitions
                         . '<p>' . ShowcaseStrategyPages::standardLine('each product') . '</p>',
                     'variant' => 'bordered',
                     'alignment' => 'center',
-                    'link' => '{{page:typo3-v14-strategy}}',
+                    'link' => '{{page:ai/typo3-v14-strategy}}',
                     'link_text' => 'Read our strategy',
                 ]),
             ],

@@ -9,7 +9,7 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  * (the elements, themes, tech facts and Innesto below it) and Lab and
  * resources (the lab overview, the other sites of the installation, news, the
  * Powermail Lab, the usability talk and the documentation).
- * Features and AI are built in ShowcaseFeaturePages, Solutions in
+ * Extensions and AI are built in ShowcaseFeaturePages, the packages in
  * ShowcaseAudiencePages, Pricing in ShowcasePricingPages.
  *
  * Every hub opens with the same sales hero and a photo in the same style.
@@ -26,7 +26,7 @@ final class ShowcaseHubPages
     {
         return [
             'title' => 'Desiderio',
-            'navTitle' => 'Desiderio',
+            'navTitle' => 'Design system',
             'slug' => '/desiderio',
             'formerSlugs' => ['/product'],
             'seoTitle' => 'The design system for TYPO3 v14',
@@ -38,8 +38,8 @@ final class ShowcaseHubPages
                     'One Composer package',
                     'Everything a TYPO3 client site needs',
                     'Elements, components, themes and templates for the extensions you already use, tested together and themed at runtime.',
-                    ['text' => 'Browse the elements', 'link' => '{{page:content-types}}'],
-                    ['text' => 'Compare the themes', 'link' => '{{page:themes}}'],
+                    ['text' => 'Browse the elements', 'link' => '{{page:desiderio/content-elements}}'],
+                    ['text' => 'Compare the themes', 'link' => '{{page:desiderio/themes}}'],
                     ShowcaseHeroPhotos::for('product'),
                 ),
                 ShowcaseBlocks::block('desiderio_featurestats', [
@@ -58,10 +58,10 @@ final class ShowcaseHubPages
                     'subheadline' => 'Start where your project starts: the elements, the look, the code or your own components.',
                     'columns' => '2',
                     'items' => [
-                        ['icon' => 'layout-grid', 'title' => 'Content types', 'description' => 'All 244 elements in 10 chapters, each chapter in its own theme preset.', 'link' => '{{page:content-types}}'],
-                        ['icon' => 'sun', 'title' => 'Themes', 'description' => 'All 15 presets side by side, rendered live, with the fonts and colours of each.', 'link' => '{{page:themes}}'],
-                        ['icon' => 'code', 'title' => 'Tech facts', 'description' => 'Typed components, design tokens, accessibility checks and the quality gates of the build.', 'link' => '{{page:technical-features}}'],
-                        ['icon' => 'component', 'title' => 'Innesto', 'description' => 'Turn a shadcn/ui registry component into a new Desiderio element with one command.', 'link' => '{{page:innesto-demo}}'],
+                        ['icon' => 'layout-grid', 'title' => 'Content types', 'description' => 'All 244 elements in 10 chapters, each chapter in its own theme preset.', 'link' => '{{page:desiderio/content-elements}}'],
+                        ['icon' => 'sun', 'title' => 'Themes', 'description' => 'All 15 presets side by side, rendered live, with the fonts and colours of each.', 'link' => '{{page:desiderio/themes}}'],
+                        ['icon' => 'code', 'title' => 'Tech facts', 'description' => 'Typed components, design tokens, accessibility checks and the quality gates of the build.', 'link' => '{{page:desiderio/technology}}'],
+                        ['icon' => 'component', 'title' => 'Innesto', 'description' => 'Turn a shadcn/ui registry component into a new Desiderio element with one command.', 'link' => '{{page:desiderio/innesto/demo}}'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_featurechecklist', [
@@ -100,20 +100,6 @@ final class ShowcaseHubPages
         ];
     }
 
-    /** @return ShowcasePage */
-    public static function extensionsPage(): array
-    {
-        return [
-            'title' => 'TYPO3 extensions styled for Desiderio',
-            'navTitle' => 'Styled extensions',
-            'slug' => '/desiderio/extensions',
-            'parentSlug' => 'desiderio',
-            'abstract' => 'TYPO3 extensions with templates that follow your Desiderio theme.',
-            'description' => 'Explore live examples of TYPO3 extensions with Desiderio templates for publishing, search, forms and member accounts.',
-            'content' => [ShowcaseBlocks::block('menu_subpages', ['header' => 'Explore the extensions'])],
-        ];
-    }
-
     /**
      * The lab: what this TYPO3 installation runs, with the lab overview film
      * after the hero (the films seeder places it there, so the hero stays
@@ -125,7 +111,7 @@ final class ShowcaseHubPages
     {
         return [
             'title' => 'Lab and resources',
-            'navTitle' => 'Lab',
+            'navTitle' => 'Resources',
             'slug' => '/resources',
             'seoTitle' => 'The webconsulting TYPO3 lab and resources',
             'abstract' => 'What this TYPO3 v14 lab runs: Desiderio, Astryx, our software and ten template sites, plus news, demo forms and a usability talk.',
@@ -137,7 +123,7 @@ final class ShowcaseHubPages
                     'The webconsulting TYPO3 lab',
                     'One TYPO3 v14 installation runs Desiderio, Astryx, our software and ten template sites. Everything here is live, free and seeded by command.',
                     ['text' => 'Request a demo', 'link' => '{{page:desiderio-powermail/callback}}'],
-                    ['text' => 'Read the strategy', 'link' => '{{page:typo3-v14-strategy}}'],
+                    ['text' => 'Read the strategy', 'link' => '{{page:ai/typo3-v14-strategy}}'],
                     ShowcaseHeroPhotos::for('resources'),
                 ),
                 self::labOverviewCards('Four groups, each with an overview page that leads to every tool, product and template.'),
@@ -151,9 +137,9 @@ final class ShowcaseHubPages
                         ['icon' => 'rss', 'title' => 'News', 'description' => 'Releases, new elements and what changes for your projects.', 'link' => '{{page:news}}'],
                         ['icon' => 'mail', 'title' => 'Powermail Lab', 'description' => 'Every demo form, with validation, conditions and spam protection.', 'link' => '{{page:desiderio-powermail-lab}}'],
                         ['icon' => 'book-open', 'title' => 'Documentation', 'description' => 'Installation, site sets, theming and seeding, on GitHub.', 'link' => ShowcaseBlocks::REPO_URL],
-                        ['icon' => 'quote', 'title' => 'Example stories', 'description' => 'Invented organisations that show what the features do in practice.', 'link' => '{{page:success-stories}}'],
-                        ['icon' => 'trending-up', 'title' => 'Our TYPO3 v14 strategy', 'description' => 'How we build for TYPO3 v14 and AI agents, and why.', 'link' => '{{page:typo3-v14-strategy}}'],
-                        ['icon' => 'monitor', 'title' => 'Kurt’s usability talk', 'description' => 'Ten usability slogans after Jakob Nielsen, five minutes, with transcript.', 'link' => '{{page:usability-slogans}}'],
+                        ['icon' => 'quote', 'title' => 'Example stories', 'description' => 'Invented organisations that show what the features do in practice.', 'link' => '{{page:resources/success-stories}}'],
+                        ['icon' => 'trending-up', 'title' => 'Our TYPO3 v14 strategy', 'description' => 'How we build for TYPO3 v14 and AI agents, and why.', 'link' => '{{page:ai/typo3-v14-strategy}}'],
+                        ['icon' => 'monitor', 'title' => 'Kurt’s usability talk', 'description' => 'Ten usability slogans after Jakob Nielsen, five minutes, with transcript.', 'link' => '{{page:resources/usability-slogans}}'],
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_ctabanner', [
@@ -182,7 +168,7 @@ final class ShowcaseHubPages
             'subheadline' => $subheadline,
             'columns' => '4',
             'items' => [
-                ['title' => 'Website tools', 'count' => sprintf('%d tools', count(ShowcaseFeaturePages::websitePages()) - 1), 'description' => 'Themes, editing, search, forms, login and paid access: the extensions this site runs.', 'link' => '{{page:features}}'],
+                ['title' => 'Website tools', 'count' => sprintf('%d tools', count(ShowcaseFeaturePages::websitePages()) - 1), 'description' => 'Themes, editing, search, forms, login and paid access: the extensions this site runs.', 'link' => '{{page:extensions}}'],
                 ['title' => 'AI and agents', 'count' => sprintf('%d tools', count(ShowcaseFeaturePages::aiPages()) - 1), 'description' => 'AI for editors, skills with safety checks, and tools that open a site to outside agents.', 'link' => '{{page:ai}}'],
                 ['title' => 'Software', 'count' => sprintf('%d products', count(ShowcaseFeaturePages::softwarePages()) - 1), 'description' => 'T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and the Civilization Atlas, built by webconsulting.', 'link' => '{{page:software}}'],
                 ['title' => 'Website templates', 'count' => '10 templates', 'description' => 'Ten complete websites for TYPO3 v14, free under the MIT licence and live in this lab.', 'link' => '{{page:templates}}'],

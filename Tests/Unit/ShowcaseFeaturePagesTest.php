@@ -31,7 +31,7 @@ final class ShowcaseFeaturePagesTest extends TestCase
      */
     public static function sections(): iterable
     {
-        yield 'features' => [ShowcaseFeaturePages::websitePages(), '/features'];
+        yield 'features' => [ShowcaseFeaturePages::websitePages(), '/extensions'];
         yield 'ai' => [ShowcaseFeaturePages::aiPages(), '/ai'];
         yield 'software' => [ShowcaseFeaturePages::softwarePages(), '/software'];
     }
@@ -106,9 +106,11 @@ final class ShowcaseFeaturePagesTest extends TestCase
             self::assertSame(['/features/' . substr($page['slug'], strlen('/ai/'))], $page['formerSlugs'] ?? null, $page['slug']);
         }
         foreach ([...ShowcaseFeaturePages::websitePages(), ...ShowcaseFeaturePages::softwarePages()] as $page) {
-            if (str_starts_with($page['slug'], '/desiderio/')) {
+            if ($page['slug'] === '/extensions') {
+                self::assertSame(['/features'], $page['formerSlugs'] ?? null);
+            } elseif (str_starts_with($page['slug'], '/desiderio/') || str_starts_with($page['slug'], '/extensions/')) {
                 $name = $page['slug'] === '/desiderio/design-system' ? 'desiderio' : basename($page['slug']);
-                self::assertSame(['/features/' . $name], $page['formerSlugs'] ?? null, $page['slug']);
+                self::assertSame(['/features/' . $name, '/desiderio/extensions/' . $name], $page['formerSlugs'] ?? null, $page['slug']);
             } else {
                 self::assertArrayNotHasKey('formerSlugs', $page, $page['slug']);
             }
@@ -121,7 +123,7 @@ final class ShowcaseFeaturePagesTest extends TestCase
         $installed = [];
         $sections = [];
         $opening = [];
-        foreach (['features' => ShowcaseFeatureDefinitions::categories(), 'ai' => ShowcaseFeatureDefinitions::aiCategories(), 'software' => ShowcaseSoftwareDefinitions::categories()] as $section => $categories) {
+        foreach (['extensions' => ShowcaseFeatureDefinitions::categories(), 'ai' => ShowcaseFeatureDefinitions::aiCategories(), 'software' => ShowcaseSoftwareDefinitions::categories()] as $section => $categories) {
             foreach ($categories as $category) {
                 foreach ($category['features'] as $feature) {
                     $slug = '/' . ShowcaseFeaturePages::featurePath($section, $feature['slug']);

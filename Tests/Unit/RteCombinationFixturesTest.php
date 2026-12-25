@@ -56,7 +56,7 @@ final class RteCombinationFixturesTest extends TestCase
     /**
      * Headings descend without a gap: after the element's own h2 header, no
      * heading is more than one level below the heading before it (found by a crawl of
-     * the showcase on 2026-12-05: h2 to h5 and h6 on /content-types/rte-combinations).
+     * the showcase on 2026-12-05: h2 to h5 and h6 on /desiderio/content-elements/rte-combinations).
      */
     public function testNoHeadingSkipsALevel(): void
     {
@@ -82,7 +82,7 @@ final class RteCombinationFixturesTest extends TestCase
     public function testTheLongPassageLinksAPageOfTheDemoSite(): void
     {
         self::assertStringNotContainsString('example.com', RteCombinationFixtures::bodytext());
-        self::assertStringContainsString('<a href="{{page:features/visual-editor}}">linked phrase</a>', RteCombinationFixtures::bodytext());
+        self::assertStringContainsString('<a href="{{page:extensions/visual-editor}}">linked phrase</a>', RteCombinationFixtures::bodytext());
     }
 
     public function testBodytextContainsVariedInlineStylesAndTextLengths(): void
@@ -128,9 +128,9 @@ final class RteCombinationFixturesTest extends TestCase
 
     public function testStyleguidePageWiresTheFixtureToAnEditableCoreTextElement(): void
     {
-        $page = array_find(StyleguideShowcasePages::subpages(), fn($candidate) => $candidate['slug'] === '/content-types/rte-combinations');
+        $page = array_find(StyleguideShowcasePages::subpages(), fn($candidate) => $candidate['slug'] === '/desiderio/content-elements/rte-combinations');
         self::assertIsArray($page);
-        self::assertSame('content-types', $page['parentSlug']);
+        self::assertSame('desiderio/content-elements', $page['parentSlug']);
         self::assertSame('RTE.config.tt_content.bodytext.types.text.preset = desiderio', $page['pageTsConfig'] ?? null);
         self::assertTrue($page['hideInNav'] ?? false);
         self::assertCount(1, $page['content']);
@@ -229,16 +229,6 @@ final class RteCombinationFixturesTest extends TestCase
             ['text-start', 'text-center', 'text-end', 'text-justify'],
             array_column($alignmentOptions, 'className')
         );
-
-        $testPreset = Yaml::parseFile(__DIR__ . '/../../Configuration/RTE/DesiderioTest.yaml');
-        self::assertSame([
-            'imports' => [
-                ['resource' => 'EXT:desiderio/Configuration/RTE/Desiderio.yaml'],
-            ],
-        ], $testPreset);
-
-        $extLocalconf = (string)file_get_contents(__DIR__ . '/../../ext_localconf.php');
-        self::assertStringContainsString("['desiderio_test']", $extLocalconf);
 
         $setup = (string)file_get_contents(__DIR__ . '/../../Configuration/Sets/Desiderio/setup.typoscript');
         self::assertSame(1, preg_match('/allowTags\\s*=\\s*([^\\r\\n]+)/', $setup, $allowTagsMatch));

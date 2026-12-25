@@ -82,7 +82,7 @@ const colors = {};
 for (const mode of wanted('charts') ? ['light', 'dark'] : []) {
     const ctx = await context(mode);
     const page = await ctx.newPage();
-    await open(page, '/content-types/data-dashboards/', { calm: false });
+    await open(page, '/desiderio/content-elements/data-dashboards/', { calm: false });
     for (const preset of mode === 'light' ? PRESETS : DARK) {
         await applyPreset(page, preset);
         await page.evaluate(() => {
@@ -124,7 +124,7 @@ if (wanted('wall')) {
     const page = await ctx.newPage();
     let tile = 0;
     for (const category of CATALOG) {
-        await open(page, `/content-types/${category}/`);
+        await open(page, `/desiderio/content-elements/${category}/`);
         const picks = await page.evaluate(() => [...document.querySelectorAll('a[id^="c"]')]
             .map((anchor, index) => {
                 const element = anchor.nextElementSibling;

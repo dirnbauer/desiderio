@@ -54,7 +54,7 @@ $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['desiderio'] = 'EXT:desiderio/Conf
 
 // Backward-compatible alias for RTE styleguide pages seeded before the normal
 // Desiderio preset gained the complete heading and semantic-style feature set.
-$GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['desiderio_test'] = 'EXT:desiderio/Configuration/RTE/DesiderioTest.yaml';
+$GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['desiderio_test'] = 'EXT:desiderio/Configuration/RTE/Desiderio.yaml';
 
 // Powermail double-opt-in and disclaimer mails link with the record uid and a
 // sha256 hash in the route path; the appended ?cHash= adds ~70 characters and

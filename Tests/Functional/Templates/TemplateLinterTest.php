@@ -45,7 +45,7 @@ final class TemplateLinterTest extends FunctionalTestCase
         $report = $this->lint('unknown-viewhelper.html');
 
         self::assertTrue($report->hasErrors());
-        $errors = $report->findingsForRule(LintRule::Parse);
+        $errors = $this->findingsForRule($report, LintRule::Parse);
         self::assertCount(1, $errors);
         self::assertSame(LintSeverity::Error, $errors[0]->severity);
         self::assertStringContainsString('<f:format.doesNotExist>', $errors[0]->message);
@@ -56,7 +56,7 @@ final class TemplateLinterTest extends FunctionalTestCase
     {
         $report = $this->lint('unknown-argument.html');
 
-        $errors = $report->findingsForRule(LintRule::Parse);
+        $errors = $this->findingsForRule($report, LintRule::Parse);
         self::assertNotSame([], $errors);
         self::assertStringContainsString('Undeclared ViewHelper argument', $errors[0]->message);
         self::assertStringContainsString('nope', $errors[0]->message);
@@ -69,14 +69,14 @@ final class TemplateLinterTest extends FunctionalTestCase
 
         $messages = array_map(
             static fn(LintFinding $finding): string => $finding->line . ': ' . $finding->message,
-            $report->findingsForRule(LintRule::ComponentArguments),
+            $this->findingsForRule($report, LintRule::ComponentArguments),
         );
         self::assertCount(3, $messages, implode("\n", $messages));
         self::assertStringContainsString('<d:atom.button> does not declare the argument(s) colour', $messages[0]);
         self::assertStringStartsWith('5:', $messages[0]);
         self::assertStringContainsString('<d:atom.icon> is called without the required argument(s) name', $messages[1]);
         self::assertStringContainsString('Unknown component <d:atom.doesNotExist>', $messages[2]);
-        self::assertSame([], $report->findingsForRule(LintRule::Parse), 'The parser duplicates are folded into the component-arguments rule');
+        self::assertSame([], $this->findingsForRule($report, LintRule::Parse), 'The parser duplicates are folded into the component-arguments rule');
     }
 
     #[Test]
@@ -84,7 +84,7 @@ final class TemplateLinterTest extends FunctionalTestCase
     {
         $report = $this->lint('undeclared-namespace.html');
 
-        $findings = $report->findingsForRule(LintRule::NamespaceUsage);
+        $findings = $this->findingsForRule($report, LintRule::NamespaceUsage);
         $errors = array_values(array_filter($findings, static fn(LintFinding $finding): bool => $finding->severity === LintSeverity::Error));
         self::assertCount(1, $errors, implode("\n", $this->messages($report)));
         self::assertSame(5, $errors[0]->line);
@@ -100,7 +100,7 @@ final class TemplateLinterTest extends FunctionalTestCase
     {
         $report = $this->lint('orphan-partial.html');
 
-        $errors = $report->findingsForRule(LintRule::PartialResolves);
+        $errors = $this->findingsForRule($report, LintRule::PartialResolves);
         self::assertCount(2, $errors, implode("\n", $this->messages($report)));
         self::assertStringContainsString('Partial "Does/NotExist" does not resolve', $errors[0]->message);
         self::assertStringContainsString('Partial "Nor/DoesThis" does not resolve', $errors[1]->message);
@@ -113,7 +113,7 @@ final class TemplateLinterTest extends FunctionalTestCase
     {
         $report = $this->lint('deprecated-constructs.html');
 
-        $messages = array_map(static fn(LintFinding $finding): string => $finding->message, $report->findingsForRule(LintRule::DeprecatedConstructs));
+        $messages = array_map(static fn(LintFinding $finding): string => $finding->message, $this->findingsForRule($report, LintRule::DeprecatedConstructs));
         self::assertCount(2, $messages, implode("\n", $messages));
         self::assertStringContainsString('{namespace}', $messages[0]);
         self::assertStringContainsString('f:widget.*', $messages[1]);
@@ -168,6 +168,17 @@ final class TemplateLinterTest extends FunctionalTestCase
     private function lint(string $fixture, bool $strict = false, array $rules = []): LintReport
     {
         return $this->get(TemplateLinter::class)->lint(new LintOptions([self::FIXTURES . '/' . $fixture], $strict, $rules));
+    }
+
+    /**
+     * @return list<LintFinding>
+     */
+    private function findingsForRule(LintReport $report, LintRule $rule): array
+    {
+        return array_values(array_filter(
+            $report->findings(),
+            static fn(LintFinding $finding): bool => $finding->rule === $rule,
+        ));
     }
 
     /**

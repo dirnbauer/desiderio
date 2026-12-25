@@ -107,17 +107,6 @@ final class ShowcaseSkillGroups
     }
 
     /**
-     * The two skills of the collection the page leaves out: they serve
-     * webconsulting's own brand and Austrian legal notices.
-     *
-     * @return list<string>
-     */
-    public static function unlistedSkills(): array
-    {
-        return ['webconsulting-branding', 'legal-impressum'];
-    }
-
-    /**
      * Five community talks the skills build on, oldest first: expert talks
      * at the Munich TYPO3 User Group (MTUG) and sessions of TYPO3camp
      * München. The titles stay in German, as the speakers gave them.

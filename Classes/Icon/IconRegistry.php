@@ -114,16 +114,6 @@ final class IconRegistry
         return $aliases[$key] ?? (isset(self::icons()[$key]) ? $key : 'sparkles');
     }
 
-    /**
-     * @return array{label: string, group: string, paths: string}
-     */
-    public static function icon(string $key): array
-    {
-        $key = self::normalizeKey($key);
-
-        return self::icons()[$key];
-    }
-
     public static function paths(string $key, string $library): string
     {
         $key = self::normalizeKey($key);

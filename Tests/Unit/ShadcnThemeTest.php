@@ -231,6 +231,34 @@ final class ShadcnThemeTest extends TestCase
         self::assertMatchesRegularExpression('/body\[data-shadcn-preset="lagoon"\][^}]*--d-ring-width: 1px;/s', $themeCss);
     }
 
+    public function testHousePresetsTintTheirDarkSurfacesWithTheirOwnHue(): void
+    {
+        $themeCss = (string)file_get_contents(__DIR__ . '/../../Resources/Public/Css/shadcn-theme.css');
+        $hues = ['aurora' => 293, 'marine' => 259, 'forest' => 158, 'ember' => 55, 'bloom' => 12, 'lagoon' => 185, 'gold' => 85, 'midnight' => 275, 'blossom' => 350, 'citrus' => 130];
+
+        foreach ($hues as $preset => $hue) {
+            self::assertSame(1, preg_match('/\.dark body\[data-shadcn-preset="' . $preset . '"\] \{([^}]*)\}/', $themeCss, $block));
+            foreach (['background', 'card', 'popover', 'secondary', 'muted'] as $surface) {
+                self::assertMatchesRegularExpression(
+                    '/--' . $surface . ': oklch\([\d.]+ 0\.0\d+ ' . $hue . '\);/',
+                    $block[1],
+                    sprintf('The dark --%s of "%s" lost its hue. Run: npm run build:presets', $surface, $preset),
+                );
+            }
+        }
+    }
+
+    public function testDarkLustreNamesNoColour(): void
+    {
+        $css = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Css/desiderio/31-dark-lustre.css');
+
+        // The light is derived from the preset, so it follows every theme,
+        // including ones imported later from the create page.
+        self::assertStringContainsString('--d-lustre: var(--chart-1, var(--primary));', $css);
+        self::assertDoesNotMatchRegularExpression('/oklch\(\s*[\d.]|#[0-9a-f]{6}\b|hsl\(/i', $css);
+        self::assertStringContainsString('@media (prefers-reduced-motion: no-preference)', $css);
+    }
+
     public function testTailwindBuildScansFluidComponentsAndContentBlocks(): void
     {
         $tailwindCss = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Tailwind/desiderio.css');

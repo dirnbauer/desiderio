@@ -1,2 +1,14 @@
 backup-*/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 backup-*/*.sql.gz filter=lfs diff=lfs merge=lfs -text
+
+/Build export-ignore
+/scripts export-ignore
+/Tests export-ignore
+/.ddev export-ignore
+/.github export-ignore
+/.python-version export-ignore
+/package*.json export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.php-cs-fixer.* export-ignore
+/phpstan.* export-ignore

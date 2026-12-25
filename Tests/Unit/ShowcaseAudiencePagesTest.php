@@ -21,9 +21,9 @@ use Webconsulting\Desiderio\Data\Showcase\ShowcaseSuiteCompanionPage;
 final class ShowcaseAudiencePagesTest extends TestCase
 {
     private const array SUBPAGES = [
-        '/target-groups/for-agencies',
-        '/target-groups/for-inhouse-teams',
-        '/target-groups/for-freelancers',
+        '/pricing/packages/for-agencies',
+        '/pricing/packages/for-inhouse-teams',
+        '/pricing/packages/for-freelancers',
     ];
 
     private const array OUTLINE = [
@@ -51,11 +51,11 @@ final class ShowcaseAudiencePagesTest extends TestCase
     {
         $pages = ShowcaseAudiencePages::pages();
 
-        self::assertSame(['/target-groups', ...self::SUBPAGES, ShowcaseSuiteCompanionPage::SLUG], array_column($pages, 'slug'));
-        self::assertNull($pages[0]['parentSlug']);
+        self::assertSame(['/pricing/packages', ...self::SUBPAGES, ShowcaseSuiteCompanionPage::SLUG], array_column($pages, 'slug'));
+        self::assertSame('pricing', $pages[0]['parentSlug']);
         self::assertSame('Packages', $pages[0]['navTitle']);
         foreach (array_slice($pages, 1) as $page) {
-            self::assertSame('target-groups', $page['parentSlug'], $page['slug']);
+            self::assertSame('pricing/packages', $page['parentSlug'], $page['slug']);
         }
     }
 

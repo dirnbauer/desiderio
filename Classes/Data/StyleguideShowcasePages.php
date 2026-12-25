@@ -48,14 +48,12 @@ final class StyleguideShowcasePages
      */
     public static function subpages(): array
     {
-        // The first-level pages come in menu order: Product, Features, AI,
-        // Software, Solutions, Pricing, Lab and resources (Download is the site
-        // package's); the talk page follows its parent, Lab and resources.
+        // First-level pages: Design system, Extensions, AI, Software,
+        // Resources, Pricing. Parents come before their pages.
         return [
             ShowcaseHubPages::productPage(),
             self::contentTypesHubPage(),
             self::themesPage(),
-            ShowcaseHubPages::extensionsPage(),
             self::technicalFeaturesPage(),
             self::rteCombinationsPage(),
             ShowcaseVisualEditorInlinePage::page(),
@@ -64,11 +62,11 @@ final class StyleguideShowcasePages
             ...ShowcaseStrategyPages::pages(),
             ...ShowcaseSkillPages::pages(),
             ...ShowcaseFeaturePages::softwarePages(),
-            ...ShowcaseAudiencePages::pages(),
-            ...ShowcaseSuccessStories::pages(),
-            ...ShowcasePricingPages::pages(),
             ShowcaseHubPages::resourcesPage(),
             ...ShowcaseTalkPages::pages(),
+            ...ShowcaseSuccessStories::pages(),
+            ...ShowcasePricingPages::pages(),
+            ...ShowcaseAudiencePages::pages(),
             ...ShowcaseLegalPages::pages(),
         ];
     }
@@ -106,7 +104,7 @@ final class StyleguideShowcasePages
     public static function adoptedMenuTexts(): array
     {
         return [
-            '/innesto-demo' => [
+            '/desiderio/innesto/demo' => [
                 'navTitle' => 'shadcn/ui elements with Innesto',
                 'abstract' => 'Six Innesto elements, live: shadcn/ui registry components turned into TYPO3 content elements, one command each.',
             ],
@@ -206,13 +204,13 @@ final class StyleguideShowcasePages
                         'title' => 'Add it as your custom preset',
                         'description' => 'Paste the generated tokens into shadcn-theme.css, then choose Custom in the site settings. The 15 included presets need no file change.',
                         'image' => ShowcaseBlocks::screenshot('backend-page-properties-theme-12e5b64a.png', 'Theme preset in the page properties', 'TYPO3 page properties with the Desiderio theme preset field.'),
-                        'link' => '{{page:technical-features}}',
+                        'link' => '{{page:desiderio/technology}}',
                     ],
                     [
                         'title' => 'Give each page tree its own look',
                         'description' => 'Any page can have its own preset, and its subpages inherit it. This site shows it: each chapter page uses a different theme.',
                         'image' => ShowcaseBlocks::screenshot('frontend-feature-pricing-dark-e982b218.webp', 'Support plans in dark mode', 'The Desiderio pricing page in dark mode with the Community, Studio, Agency and Partner plans.'),
-                        'link' => '{{page:themes}}',
+                        'link' => '{{page:desiderio/themes}}',
                     ],
                 ],
             ]),
@@ -286,17 +284,17 @@ final class StyleguideShowcasePages
                     [
                         'title' => 'Agencies and integrators',
                         'description' => sprintf('Deliver fixed-price projects faster, with a theme per client. Free to start, Agency at %s a year, Care per site when you want it.', self::planPrice('agency')),
-                        'link' => '{{page:target-groups/for-agencies}}',
+                        'link' => '{{page:pricing/packages/for-agencies}}',
                     ],
                     [
                         'title' => 'In-house marketing and product teams',
                         'description' => sprintf('Build campaign pages without a developer ticket. Free to start, Studio at %s a year, Care when no one in-house runs TYPO3.', self::planPrice('studio')),
-                        'link' => '{{page:target-groups/for-inhouse-teams}}',
+                        'link' => '{{page:pricing/packages/for-inhouse-teams}}',
                     ],
                     [
                         'title' => 'Freelancers and solo developers',
                         'description' => sprintf('A complete design system with quality checks, for %s. Studio at %s a year from the first live client site.', self::planPrice('community'), self::planPrice('studio')),
-                        'link' => '{{page:target-groups/for-freelancers}}',
+                        'link' => '{{page:pricing/packages/for-freelancers}}',
                     ],
                 ],
             ]),
@@ -333,7 +331,7 @@ final class StyleguideShowcasePages
                 'header' => 'Not only TYPO3',
                 'description_text' => ShowcaseStrategyPages::standardLine(),
                 'cta_text' => 'Watch the film',
-                'cta_link' => '{{page:typo3-v14-strategy}}',
+                'cta_link' => '{{page:ai/typo3-v14-strategy}}',
             ]),
 
             // ------------------------------------------------- lab overview
@@ -430,7 +428,8 @@ final class StyleguideShowcasePages
         return [
             'title' => 'Themes',
             'navTitle' => 'Themes',
-            'slug' => '/themes',
+            'slug' => '/desiderio/themes',
+            'formerSlugs' => ['/themes'],
             'backendLayout' => 'pagets__DesiderioThemes',
             'abstract' => 'All 15 Desiderio theme presets side by side. Each card is shown in its own preset, with its colours, fonts, corner radius, density, focus ring and icons.',
             'description' => 'Compare the 15 Desiderio theme presets: colours, fonts, corner radius and density. Switch them per site or per page tree, without a rebuild.',
@@ -441,7 +440,7 @@ final class StyleguideShowcasePages
                     'content' => '<p>A preset is a set of OKLCH design tokens. Selecting one sets a single <code>data-shadcn-preset</code> attribute on the body tag. Every element then takes its colours from that preset, with no Tailwind build, no deployment and no change to content. The same tokens also work on a single card, which is how this page shows all 15 presets at once.</p><p>Every page has this field too. Set <strong>Theme preset</strong> in the page properties, and all pages below follow. A campaign site, a product section and the blog can each have their own look in one installation.</p>',
                     'variant' => 'muted',
                     'alignment' => 'left',
-                    'link' => '{{page:technical-features}}',
+                    'link' => '{{page:desiderio/technology}}',
                     'link_text' => 'See the features',
                 ]),
                 ShowcaseBlocks::block('desiderio_ctabanner', [
@@ -463,10 +462,11 @@ final class StyleguideShowcasePages
         return [
             'title' => 'RTE combinations',
             'navTitle' => 'RTE combinations',
-            'slug' => '/content-types/rte-combinations',
+            'slug' => '/desiderio/content-elements/rte-combinations',
+            'formerSlugs' => ['/content-types/rte-combinations'],
             'abstract' => 'A test page with 100 rich-text blocks in a fixed order. Every block type follows every other at least once, with inline styles from the editor.',
             'description' => 'Visual regression test for Desiderio rich text. 100 fixed blocks combine p, h2–h6, ul, ol and blockquote in every order, with short, long, linked, bold and italic text.',
-            'parentSlug' => 'content-types',
+            'parentSlug' => 'desiderio/content-elements',
             'pageTsConfig' => 'RTE.config.tt_content.bodytext.types.text.preset = desiderio',
             'hideInNav' => true,
             'content' => [
@@ -488,7 +488,8 @@ final class StyleguideShowcasePages
         return [
             'title' => 'Technical features',
             'navTitle' => 'Technology & quality',
-            'slug' => '/technical-features',
+            'slug' => '/desiderio/technology',
+            'formerSlugs' => ['/technical-features'],
             'abstract' => 'Every main technical feature of Desiderio in one list: Fluid 5.3 components, translations, the theme engine, CSS, integrations and quality checks.',
             'description' => 'How Desiderio works: typed Fluid 5.3 components, a runtime theme engine, Content Blocks 2.2 and PHPStan level 8. All of it is on GitHub.',
             'parentSlug' => 'desiderio',
@@ -500,7 +501,7 @@ final class StyleguideShowcasePages
                     'primary_button_text' => 'Read the source',
                     'primary_button_link' => ShowcaseBlocks::REPO_URL,
                     'secondary_button_text' => 'See every element',
-                    'secondary_button_link' => '{{page:content-types}}',
+                    'secondary_button_link' => '{{page:desiderio/content-elements}}',
                     'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-bcb44df4.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 66 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_contentgrid', [
@@ -508,7 +509,7 @@ final class StyleguideShowcasePages
                     'columns' => '3',
                     'items' => [
                         ['title' => 'Fluid 5.3 components', 'content' => '66 typed Fluid 5.3 components make up the d: namespace. Arguments are declared with f:argument, so a wrong type fails at render time, not in production.', 'link' => 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components'],
-                        ['title' => 'Runtime theme engine', 'content' => '15 presets of OKLCH design tokens switch per site or per page tree, without a rebuild. A contrast solver meets WCAG 2.2 in light and dark mode.', 'link' => '{{page:themes}}'],
+                        ['title' => 'Runtime theme engine', 'content' => '15 presets of OKLCH design tokens switch per site or per page tree, without a rebuild. A contrast solver meets WCAG 2.2 in light and dark mode.', 'link' => '{{page:desiderio/themes}}'],
                         ['title' => 'Measured quality', 'content' => 'PHPStan level 8, unit and functional tests on PHP 8.4 and 8.5, and a template audit. CI fails when the generated CSS no longer matches the templates.', 'link' => 'https://github.com/dirnbauer/desiderio/actions/workflows/ci.yml'],
                     ],
                 ]),
@@ -575,11 +576,11 @@ final class StyleguideShowcasePages
                         ['icon' => 'sparkles', 'title' => 'shadcn/ui — shadcn', 'description' => 'Components, design tokens, the OKLCH theme model and the preset format all come from shadcn/ui. Desiderio follows it one to one. Thank you.', 'link' => 'https://ui.shadcn.com'],
                         ['icon' => 'zap', 'title' => 'Tailwind CSS — Tailwind Labs', 'description' => 'Tailwind v4 compiles the whole CSS bundle with @source scanning and cascade layers. Nothing runs in the browser. Thank you, Tailwind Labs.', 'link' => 'https://tailwindcss.com'],
                         ['icon' => 'message-circle', 'title' => 'The AI layer — Netresearch', 'description' => 'nr_llm and nr_vault add LLM access and an encrypted vault for API keys. Thank you, Netresearch DTT GmbH (now Lufox Digital GmbH).', 'link' => 'https://github.com/lufox-digital'],
-                        ['icon' => 'book-open', 'title' => 'The integration extensions', 'description' => 'The template sets cover Powermail by in2code, News by Georg Ringer, Blog by TYPO3 GmbH and Apache Solr for TYPO3 by dkd. Thank you all.', 'link' => '{{page:features}}'],
+                        ['icon' => 'book-open', 'title' => 'The integration extensions', 'description' => 'The template sets cover Powermail by in2code, News by Georg Ringer, Blog by TYPO3 GmbH and Apache Solr for TYPO3 by dkd. Thank you all.', 'link' => '{{page:extensions}}'],
                         ['icon' => 'shield-check', 'title' => 'Friendly Captcha — Studio Mitte', 'description' => 'Bot protection without tracking, based on proof of work. Studio Mitte made it available for TYPO3. Thank you, and thanks to Friendly Captcha for the service.', 'link' => 'https://friendlycaptcha.com'],
                         ['icon' => 'monitor', 'title' => 'Prism and highlight.js', 'description' => 'Prism, by Lea Verou and contributors, highlights code blocks. highlight.js detects the language of snippets without a label. Thank you to both projects.', 'link' => 'https://prismjs.com'],
                         ['icon' => 'settings', 'title' => 'Alpine.js — Caleb Porzio', 'description' => 'Early versions used Alpine.js for accordions, tabs and alerts. A few lines of plain JavaScript now do the same job. Thank you, Caleb Porzio.', 'link' => 'https://alpinejs.dev'],
-                        ['icon' => 'file', 'title' => 'Fonts and icon sets', 'description' => 'Geist by Vercel, Inter by Rasmus Andersson and JetBrains Mono by JetBrains. Icons come from Lucide, Tabler, HugeIcons, Phosphor and Remix. Thank you to every maintainer.', 'link' => '{{page:themes}}'],
+                        ['icon' => 'file', 'title' => 'Fonts and icon sets', 'description' => 'Geist by Vercel, Inter by Rasmus Andersson and JetBrains Mono by JetBrains. Icons come from Lucide, Tabler, HugeIcons, Phosphor and Remix. Thank you to every maintainer.', 'link' => '{{page:desiderio/themes}}'],
                         ['icon' => 'database', 'title' => 'TYPO3 — the community', 'description' => 'TYPO3 provides the permissions, records, workspaces, translations and file handling that everything above builds on. Thank you to the TYPO3 community.', 'link' => 'https://typo3.org'],
                     ],
                 ]),
@@ -661,7 +662,8 @@ final class StyleguideShowcasePages
         return [
             'title' => 'Content types',
             'navTitle' => '244 Content elements',
-            'slug' => '/content-types',
+            'slug' => '/desiderio/content-elements',
+            'formerSlugs' => ['/content-types'],
             'abstract' => 'All 244 Desiderio content elements in 10 groups. Each one has a backend preview, demo content and accessible markup.',
             'description' => '244 content elements in 10 groups, from heroes and navigation to charts, forms and footers. Each group is shown live in its own theme preset.',
             'parentSlug' => 'desiderio',

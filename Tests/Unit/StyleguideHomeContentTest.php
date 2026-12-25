@@ -100,7 +100,7 @@ final class StyleguideHomeContentTest extends TestCase
 
         self::assertSame('desiderio_ctainline', $cta['ctype']);
         self::assertSame('Watch the film', $cta['fields']['cta_text'] ?? null);
-        self::assertSame('{{page:typo3-v14-strategy}}', $cta['fields']['cta_link'] ?? null);
+        self::assertSame('{{page:ai/typo3-v14-strategy}}', $cta['fields']['cta_link'] ?? null);
     }
 
     public function testTheLabCardsLeadToTheLabPage(): void
@@ -125,18 +125,18 @@ final class StyleguideHomeContentTest extends TestCase
         $page = ShowcaseHubPages::resourcesPage();
 
         self::assertSame('Lab and resources', $page['title']);
-        self::assertSame('Lab', $page['navTitle']);
+        self::assertSame('Resources', $page['navTitle']);
         self::assertSame('/resources', $page['slug']);
         self::assertSame('desiderio_hero', $page['content'][0]['ctype'], 'The films seeder places the lab film after the hero.');
         $hero = $page['content'][0]['fields'];
-        self::assertSame(['{{page:desiderio-powermail/callback}}', '{{page:typo3-v14-strategy}}'], [$hero['primary_button_link'] ?? null, $hero['secondary_button_link'] ?? null]);
+        self::assertSame(['{{page:desiderio-powermail/callback}}', '{{page:ai/typo3-v14-strategy}}'], [$hero['primary_button_link'] ?? null, $hero['secondary_button_link'] ?? null]);
         self::assertSame(['Request a demo', 'Read the strategy'], [$hero['primary_button_text'] ?? null, $hero['secondary_button_text'] ?? null]);
         self::assertSame(
             ['Everything in this lab', 'More sites on this TYPO3 installation', 'Where to go next', 'Questions before you start?'],
             array_map(static fn(array $block): mixed => $block['fields']['header'] ?? null, array_slice($page['content'], 1)),
         );
         $next = self::blockWithHeader($page['content'], 'Where to go next');
-        self::assertContains('{{page:usability-slogans}}', array_column($next['fields']['items'], 'link'));
+        self::assertContains('{{page:resources/usability-slogans}}', array_column($next['fields']['items'], 'link'));
         self::assertSame('3', $next['fields']['columns'] ?? null);
         self::assertSame(0, count($next['fields']['items']) % 3, 'Three columns, no orphan row.');
     }

@@ -31,9 +31,9 @@ final class DemoLinkMap
      */
     private const RULES = [
         ['#^/(desiderio/?)?$#', 'home'],
-        ['#content-elements/hero#', 'content-types/hero-landing-intros'],
-        ['#content-elements/data#', 'content-types/data-dashboards'],
-        ['#content-elements/pricing#', 'content-types/plans-pricing'],
+        ['#content-elements/hero#', 'desiderio/content-elements/hero-landing-intros'],
+        ['#content-elements/data#', 'desiderio/content-elements/data-dashboards'],
+        ['#content-elements/pricing#', 'desiderio/content-elements/plans-pricing'],
         ['#imprint#', 'imprint'],
         ['#privacy|cookie#', 'privacy'],
         ['#terms#', ''],
@@ -41,16 +41,16 @@ final class DemoLinkMap
         ['#how-we-earn#', 'pricing/how-we-earn'],
         ['#signup|primary_button_link|/pricing#', 'pricing'],
         ['#tour|secondary_button_link#', 'desiderio/design-system'],
-        ['#themes#', 'themes'],
+        ['#themes#', 'desiderio/themes'],
         ['#docs/install|step=install#', 'downloads'],
-        ['#content-elements|styleguide|/elements#', 'content-types'],
-        ['#components|docs/(atoms|molecules|layout)#', 'technical-features'],
-        ['#integrations/forms|booking|office-hours|quote#', 'content-types/leads-conversion'],
+        ['#content-elements|styleguide|/elements#', 'desiderio/content-elements'],
+        ['#components|docs/(atoms|molecules|layout)#', 'desiderio/technology'],
+        ['#integrations/forms|booking|office-hours|quote#', 'desiderio/content-elements/leads-conversion'],
         ['#integrations/news|/blog/#', 'news'],
-        ['#integrations/solr#', 'desiderio/extensions/solr'],
-        ['#integrations/visual-editor|rte-link#', 'features/visual-editor'],
-        ['#integrations#', 'features'],
-        ['#docs#', 'technical-features'],
+        ['#integrations/solr#', 'extensions/solr'],
+        ['#integrations/visual-editor|rte-link#', 'extensions/visual-editor'],
+        ['#integrations#', 'extensions'],
+        ['#docs#', 'desiderio/technology'],
     ];
 
     /** The reserved example domains (RFC 2606). */

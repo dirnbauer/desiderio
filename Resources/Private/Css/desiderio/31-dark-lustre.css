@@ -1,0 +1,140 @@
+/* Dark lustre — the one piece of jewellery the dark scheme wears.
+
+   Light mode keeps its palette band along the top edge. At night that band
+   becomes a single lit thread at the lower edge of the header, and every
+   other effect here is the light of that thread: the spill under it, the
+   horizon behind the opening section, the bright rim on cards and panels
+   that face it, the glow of a control under the pointer. One light source,
+   so nothing competes with it.
+
+   Like 22-modern-base.css this file never names a colour. --d-lustre is the
+   light (the preset's first chart colour unless the preset says otherwise),
+   and its two companions sit 45 degrees to either side: violet runs from
+   blue to magenta, amber from copper to lemon. A grey preset keeps a little
+   chroma in the companions and none in the light itself, which gives the
+   overtones of a pearl: white, with lilac on one side and peach on the other.
+
+   Alphas follow the hue's chroma, as the horizon in 22-modern-base.css does,
+   so a neutral preset gets the thread but no coloured page.
+   Build/Scripts/audit-theme-contrast.php measures text on the
+   horizon and under the spill. */
+
+/* The bright spot of the thread, as a position along the header. */
+@property --d-lustre-x {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 73%;
+}
+
+/* On <body>, where the presets set their colours. */
+.dark body {
+    --d-lustre: var(--chart-1, var(--primary));
+    --d-panel-rim: linear-gradient(90deg, transparent 4%, oklch(from var(--d-lustre) l c h / 0.5) 73%, transparent 98%) 0 0 / 100% 1px no-repeat;
+}
+
+/* ------------------------------------------------------------------ */
+/*  The thread and its spill                                           */
+/* ------------------------------------------------------------------ */
+
+/* The bar over a photo (transparent header) keeps the band at the top: a
+   light needs a dark surface to fall on. */
+.dark body:not([data-header-style="transparent"]) .desiderio-header::before {
+    inset: 100% 0 auto 0;
+    height: 2.25rem;
+    background:
+        radial-gradient(ellipse 11% 1.5px at var(--d-lustre-x, 73%) 0, oklch(from var(--d-lustre) max(l, 0.94) calc(c * 0.35) h), transparent) no-repeat,
+        linear-gradient(90deg,
+            transparent 2%,
+            oklch(from var(--d-lustre) l max(c, 0.05) calc(h - 45) / 0.55) calc(var(--d-lustre-x, 73%) - 38%),
+            var(--d-lustre) var(--d-lustre-x, 73%),
+            oklch(from var(--d-lustre) l max(c, 0.05) calc(h + 45) / 0.75) calc(var(--d-lustre-x, 73%) + 16%),
+            transparent 99%) 0 0 / 100% 1px no-repeat,
+        radial-gradient(ellipse 30% 100% at var(--d-lustre-x, 73%) 0, oklch(from var(--d-lustre) l c h / clamp(0.07, c * 1.6, 0.26)), transparent) no-repeat;
+}
+
+/* Jewellery catches the light when its wearer moves: the bright spot glides
+   along the thread as the page scrolls. Tied to the scroll position, so it
+   never moves on its own. */
+@keyframes d-lustre-glide {
+    from { --d-lustre-x: 73%; }
+    to { --d-lustre-x: 24%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        .dark body:not([data-header-style="transparent"]) .desiderio-header::before {
+            animation: d-lustre-glide linear both;
+            animation-timeline: scroll(root block);
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/*  The horizon                                                        */
+/* ------------------------------------------------------------------ */
+
+.dark .desiderio-main::before {
+    height: clamp(18rem, 40vw, 36rem);
+    background:
+        radial-gradient(ellipse 50% 84% at 73% 0, oklch(from var(--d-lustre) l c h / clamp(0, c * 0.7, 0.115)), transparent),
+        radial-gradient(ellipse 34% 60% at 100% 0, oklch(from var(--d-lustre) l c calc(h + 45) / clamp(0, c * 0.3, 0.05)), transparent),
+        radial-gradient(ellipse 46% 50% at 32% 0, oklch(from var(--d-lustre) l c calc(h - 45) / clamp(0, c * 0.25, 0.04)), transparent);
+}
+
+/* The corporate templates hold the opening section one level deeper than
+   22-modern-base.css looks. Its opaque background cut the light off in a
+   straight edge below the breadcrumb. */
+.dark .desiderio-corporate-template__content > .desiderio-section.bg-background:first-of-type,
+.dark .desiderio-corporate-template__content > ve-content-element:first-of-type > .desiderio-section.bg-background {
+    background-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Surfaces that face the light                                       */
+/* ------------------------------------------------------------------ */
+
+.dark .desiderio-section [data-slot="card"] {
+    box-shadow:
+        0 0 0 1px color-mix(in oklch, var(--foreground) 9%, transparent),
+        var(--d-surface-shadow, 0 0 #0000),
+        inset 0 1px 0 oklch(from var(--d-lustre) max(l, 0.8) calc(c * 0.6) h / 0.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dark .desiderio-section [data-slot="card"]:not(form *):has(a[href]:not([data-slot="button"])):hover {
+        box-shadow:
+            0 0 0 1px oklch(from var(--d-lustre) l c h / 0.55),
+            0 0 2.25rem -0.5rem oklch(from var(--d-lustre) l c h / 0.4),
+            var(--d-raised-shadow, var(--shadow-md, 0 8px 24px -12px rgb(0 0 0 / 0.25))),
+            inset 0 1px 0 oklch(from var(--d-lustre) max(l, 0.9) calc(c * 0.6) h / 0.5);
+    }
+}
+
+/* The primary button is lit from within: a faint halo at rest, a clear one
+   under the pointer. Alpha follows chroma, so a white button stays a white
+   button. */
+.dark :is([data-slot="button"][data-variant="default"], .btn--default) {
+    box-shadow:
+        inset 0 1px 0 oklch(from var(--primary) 0.97 calc(c * 0.4) h / 0.45),
+        0 0.375rem 1.5rem -0.5rem oklch(from var(--primary) l c h / clamp(0, c * 3, 0.4));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dark :is([data-slot="button"][data-variant="default"], .btn--default):not(:disabled):hover {
+        box-shadow:
+            inset 0 1px 0 oklch(from var(--primary) 0.97 calc(c * 0.4) h / 0.6),
+            0 0.375rem 2rem -0.375rem oklch(from var(--primary) l c h / clamp(0.18, c * 5, 0.7));
+    }
+}
+
+/* The dot in the brand mark is the pearl: a highlight up and to the left,
+   and the faintest glow around it. */
+.dark .desiderio-header__brand-mark-inner {
+    background: radial-gradient(circle at 34% 28%, oklch(from var(--primary) 0.97 calc(c * 0.25) h), var(--primary) 62%);
+    box-shadow: 0 0 0.75rem oklch(from var(--primary) l c h / 0.5);
+}
+
+/* The capsule between two sections picks the thread up again. */
+.dark body:not([data-section-seam="dots"]) {
+    --d-seam-mark-shadow: 0 0 0.875rem 0 oklch(from var(--d-lustre) l c h / 0.55);
+}

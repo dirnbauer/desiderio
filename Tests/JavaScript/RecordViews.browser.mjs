@@ -12,16 +12,16 @@ const page = await context.newPage();
 const failures = [];
 const records = '.d-record-card [data-variant=title]';
 const views = [
-    ['events', '/de/features/events/list/', records],
-    ['event-search', '/de/features/events/search/'],
-    ['jobs', '/de/features/jobs/list/', records],
-    ['addresses', '/de/features/addresses/directory/', records],
-    ['glossary', '/de/features/glossary/terms/', records],
+    ['events', '/de/extensions/events/list/', records],
+    ['event-search', '/de/extensions/events/search/'],
+    ['jobs', '/de/extensions/jobs/list/', records],
+    ['addresses', '/de/extensions/addresses/directory/', records],
+    ['glossary', '/de/extensions/glossary/terms/', records],
     ['news', '/de/resources/news/', records],
     ['blog', '/blog/', 'article a[rel=bookmark], article h2 a'],
     ['modern', '/14/', 'article h2 a'],
     ['search', '/de/suche/?tx_solr%5Bq%5D=KI'],
-    ['address-search', '/de/features/addresses/search/'],
+    ['address-search', '/de/extensions/addresses/search/'],
 ];
 async function check(name, path, requireGrid = false) {
     const response = await page.goto(path, {waitUntil:'domcontentloaded'});
@@ -69,11 +69,11 @@ async function check(name, path, requireGrid = false) {
 }
 try {
     if (process.env.RECORD_MEMBER && process.env.RECORD_PASSWORD) {
-        await page.goto('/de/features/login/');
+        await page.goto('/de/extensions/login/');
         await page.fill('#tx-felogin-input-username', process.env.RECORD_MEMBER);
         await page.fill('#tx-felogin-input-password', process.env.RECORD_PASSWORD);
         await Promise.all([page.waitForNavigation(), page.locator('form:has(#tx-felogin-input-password) button[type=submit]').click()]);
-        views.push(['members','/de/features/members/directory/',records], ['registrations','/de/features/events/my-registrations/',records]);
+        views.push(['members','/de/extensions/members/directory/',records], ['registrations','/de/extensions/events/my-registrations/',records]);
     }
     for (const [name, path, selector] of views) {
         if (process.env.RECORD_FILTER && !new RegExp(process.env.RECORD_FILTER).test(name)) continue;

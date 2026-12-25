@@ -46,7 +46,7 @@ final class TrendAndImagePriorityTest extends TestCase
         self::assertStringContainsString('<d:atom.icon name="trending-flat" size="sm" />', $stat);
         self::assertStringNotContainsString('name="minus"', $stat);
         self::assertContains('trending-flat', IconRegistry::keys());
-        self::assertSame('Status', IconRegistry::icon('trending-flat')['group']);
+        self::assertSame('Status', array_column(IconRegistry::selectItems(), 'group', 'value')['trending-flat'] ?? null);
     }
 
     public function testSplitTextMediaLoadsThePictureThatOpensThePageAtOnce(): void

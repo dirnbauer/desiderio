@@ -67,7 +67,7 @@ final readonly class PowermailDemoSeeder
         $rootUid = $this->upsertPage(
             $parentPid,
             'Powermail Lab',
-            '/desiderio/forms',
+            '/extensions/powermail/forms',
             8192,
             $now,
             $pageColumns,
@@ -79,7 +79,7 @@ final readonly class PowermailDemoSeeder
         $rootTranslationUid = $this->upsertPage(
             $parentPid,
             'Powermail Labor',
-            '/desiderio/forms',
+            '/extensions/powermail/forms',
             8193,
             $now,
             $pageColumns,
@@ -136,7 +136,7 @@ final readonly class PowermailDemoSeeder
             $formPageUid = $this->upsertPage(
                 $rootUid,
                 $form['pageTitleEn'],
-                '/desiderio/forms/' . $form['slug'],
+                '/extensions/powermail/forms/' . $form['slug'],
                 $sorting,
                 $now,
                 $pageColumns,
@@ -145,7 +145,7 @@ final readonly class PowermailDemoSeeder
             $this->upsertPage(
                 $rootUid,
                 $form['pageTitleDe'],
-                '/desiderio/forms/' . $form['slug'] . '-de',
+                '/extensions/powermail/forms/' . $form['slug'] . '-de',
                 $sorting + 1,
                 $now,
                 $pageColumns,
@@ -158,7 +158,7 @@ final readonly class PowermailDemoSeeder
             $thankUid = $this->upsertPage(
                 $formPageUid,
                 $form['thankTitleEn'],
-                '/desiderio/forms/' . $form['slug'] . '/thank-you',
+                '/extensions/powermail/forms/' . $form['slug'] . '/thank-you',
                 $sorting + 128,
                 $now,
                 $pageColumns,
@@ -170,7 +170,7 @@ final readonly class PowermailDemoSeeder
             $this->upsertPage(
                 $formPageUid,
                 $form['thankTitleDe'],
-                '/desiderio/forms/' . $form['slug'] . '/danke',
+                '/extensions/powermail/forms/' . $form['slug'] . '/danke',
                 $sorting + 129,
                 $now,
                 $pageColumns,
@@ -682,9 +682,9 @@ final readonly class PowermailDemoSeeder
      */
     private function findOwnedChildPageUids(?array $languageUids = null): array
     {
-        // Jev manages its own pages below /desiderio/forms/jev/.
+        // Jev manages its own pages below /extensions/powermail/forms/jev/.
         $where = ['deleted = 0', 'slug LIKE :slug', 'slug NOT LIKE :jev'];
-        $parameters = ['slug' => '/desiderio/forms/%', 'jev' => '/desiderio/forms/jev/%'];
+        $parameters = ['slug' => '/extensions/powermail/forms/%', 'jev' => '/extensions/powermail/forms/jev/%'];
         $types = ['slug' => ParameterType::STRING, 'jev' => ParameterType::STRING];
         if ($languageUids !== null) {
             $where[] = 'sys_language_uid IN (' . implode(',', $languageUids) . ')';

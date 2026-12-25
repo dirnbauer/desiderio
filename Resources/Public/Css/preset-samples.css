@@ -565,6 +565,7 @@
   --d-link: var(--primary);
   --d-input-subtle: oklch(1 0 0 / 15%);
   --d-primary-hover: color-mix(in oklch, var(--primary), oklch(1 0 none) 14%);
+  --d-lustre: var(--primary);
 }
 
 /* Mist dashboard — b3IWPgRwnI */
@@ -702,6 +703,7 @@
   --d-link: var(--primary);
   --d-input-subtle: oklch(1 0 0 / 15%);
   --d-primary-hover: color-mix(in oklch, var(--primary), oklch(1 0 none) 14%);
+  --d-lustre: var(--primary);
 }
 
 /* Aurora — aurora */
@@ -793,18 +795,18 @@
 }
 
 .dark [data-shadcn-preset-sample="aurora"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 293);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 293);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 293);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.715 0.18 293);
   --primary-foreground: oklch(0.317 0.035 293);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 293);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 293);
+  --muted-foreground: oklch(0.725 0.022 293);
   --accent: oklch(0.33 0.045 293);
   --accent-foreground: oklch(0.96 0.02 293);
   --destructive: a field's message, an
@@ -815,7 +817,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 293 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 293);
   --chart-1: oklch(0.715 0.18 293);
@@ -823,13 +825,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 293);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.715 0.18 293);
   --sidebar-primary-foreground: oklch(0.317 0.035 293);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 293 / 13%);
   --sidebar-ring: oklch(0.715 0.18 293);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -936,18 +938,18 @@
 }
 
 .dark [data-shadcn-preset-sample="marine"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 259);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 259);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 259);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.71 0.18 259);
   --primary-foreground: oklch(0.319 0.035 259);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 259);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 259);
+  --muted-foreground: oklch(0.725 0.022 259);
   --accent: oklch(0.33 0.045 259);
   --accent-foreground: oklch(0.96 0.02 259);
   --destructive: a field's message, an
@@ -958,7 +960,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 259 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 259);
   --chart-1: oklch(0.71 0.18 259);
@@ -966,13 +968,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 259);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.71 0.18 259);
   --sidebar-primary-foreground: oklch(0.319 0.035 259);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 259 / 13%);
   --sidebar-ring: oklch(0.71 0.18 259);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1079,18 +1081,18 @@
 }
 
 .dark [data-shadcn-preset-sample="forest"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 158);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 158);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 158);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.677 0.18 158);
   --primary-foreground: oklch(0.319 0.035 158);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 158);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 158);
+  --muted-foreground: oklch(0.725 0.022 158);
   --accent: oklch(0.33 0.045 158);
   --accent-foreground: oklch(0.96 0.02 158);
   --destructive: a field's message, an
@@ -1101,7 +1103,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 158 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 158);
   --chart-1: oklch(0.677 0.18 158);
@@ -1109,13 +1111,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 158);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.677 0.18 158);
   --sidebar-primary-foreground: oklch(0.319 0.035 158);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 158 / 13%);
   --sidebar-ring: oklch(0.677 0.18 158);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1222,18 +1224,18 @@
 }
 
 .dark [data-shadcn-preset-sample="ember"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 55);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 55);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 55);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.71 0.18 55);
   --primary-foreground: oklch(0.318 0.035 55);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 55);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 55);
+  --muted-foreground: oklch(0.725 0.022 55);
   --accent: oklch(0.33 0.045 55);
   --accent-foreground: oklch(0.96 0.02 55);
   --destructive: a field's message, an
@@ -1244,7 +1246,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 55 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 55);
   --chart-1: oklch(0.71 0.18 55);
@@ -1252,13 +1254,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 55);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.71 0.18 55);
   --sidebar-primary-foreground: oklch(0.318 0.035 55);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 55 / 13%);
   --sidebar-ring: oklch(0.71 0.18 55);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1365,18 +1367,18 @@
 }
 
 .dark [data-shadcn-preset-sample="bloom"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 12);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 12);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 12);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.716 0.18 12);
   --primary-foreground: oklch(0.317 0.035 12);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 12);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 12);
+  --muted-foreground: oklch(0.725 0.022 12);
   --accent: oklch(0.33 0.045 12);
   --accent-foreground: oklch(0.96 0.02 12);
   --destructive: a field's message, an
@@ -1387,7 +1389,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 12 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 12);
   --chart-1: oklch(0.716 0.18 12);
@@ -1395,13 +1397,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 12);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.716 0.18 12);
   --sidebar-primary-foreground: oklch(0.317 0.035 12);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 12 / 13%);
   --sidebar-ring: oklch(0.716 0.18 12);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1508,18 +1510,18 @@
 }
 
 .dark [data-shadcn-preset-sample="lagoon"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 185);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 185);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 185);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.661 0.18 185);
   --primary-foreground: oklch(0.32 0.035 185);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 185);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 185);
+  --muted-foreground: oklch(0.725 0.022 185);
   --accent: oklch(0.33 0.045 185);
   --accent-foreground: oklch(0.96 0.02 185);
   --destructive: a field's message, an
@@ -1530,7 +1532,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 185 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 185);
   --chart-1: oklch(0.661 0.18 185);
@@ -1538,13 +1540,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 185);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.661 0.18 185);
   --sidebar-primary-foreground: oklch(0.32 0.035 185);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 185 / 13%);
   --sidebar-ring: oklch(0.661 0.18 185);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1651,18 +1653,18 @@
 }
 
 .dark [data-shadcn-preset-sample="gold"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.0084 85);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.0114 85);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.0126 85);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.7 0.17 85);
   --primary-foreground: oklch(0.319 0.05 85);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.0156 85);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.0144 85);
+  --muted-foreground: oklch(0.725 0.0132 85);
   --accent: oklch(0.33 0.045 85);
   --accent-foreground: oklch(0.96 0.02 85);
   --destructive: a field's message, an
@@ -1673,7 +1675,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 85 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 85);
   --chart-1: oklch(0.7 0.17 85);
@@ -1681,13 +1683,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.0114 85);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.7 0.17 85);
   --sidebar-primary-foreground: oklch(0.319 0.05 85);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 85 / 13%);
   --sidebar-ring: oklch(0.7 0.17 85);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1794,18 +1796,18 @@
 }
 
 .dark [data-shadcn-preset-sample="midnight"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 275);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 275);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 275);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.716 0.18 275);
   --primary-foreground: oklch(0.318 0.035 275);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 275);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 275);
+  --muted-foreground: oklch(0.725 0.022 275);
   --accent: oklch(0.33 0.045 275);
   --accent-foreground: oklch(0.96 0.02 275);
   --destructive: a field's message, an
@@ -1816,7 +1818,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 275 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 275);
   --chart-1: oklch(0.716 0.18 275);
@@ -1824,13 +1826,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 275);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.716 0.18 275);
   --sidebar-primary-foreground: oklch(0.318 0.035 275);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 275 / 13%);
   --sidebar-ring: oklch(0.716 0.18 275);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -1937,18 +1939,18 @@
 }
 
 .dark [data-shadcn-preset-sample="blossom"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.014 350);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.019 350);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.021 350);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.716 0.18 350);
   --primary-foreground: oklch(0.317 0.035 350);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.026 350);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.024 350);
+  --muted-foreground: oklch(0.725 0.022 350);
   --accent: oklch(0.33 0.045 350);
   --accent-foreground: oklch(0.96 0.02 350);
   --destructive: a field's message, an
@@ -1959,7 +1961,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 350 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 350);
   --chart-1: oklch(0.716 0.18 350);
@@ -1967,13 +1969,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.019 350);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.716 0.18 350);
   --sidebar-primary-foreground: oklch(0.317 0.035 350);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 350 / 13%);
   --sidebar-ring: oklch(0.716 0.18 350);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
@@ -2080,18 +2082,18 @@
 }
 
 .dark [data-shadcn-preset-sample="citrus"] {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.145 0.0084 130);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.2 0.0114 130);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.205 0.0126 130);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.69 0.17 130);
   --primary-foreground: oklch(0.319 0.05 130);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.269 0.0156 130);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.269 0.0144 130);
+  --muted-foreground: oklch(0.725 0.0132 130);
   --accent: oklch(0.33 0.045 130);
   --accent-foreground: oklch(0.96 0.02 130);
   --destructive: a field's message, an
@@ -2102,7 +2104,7 @@
      Material's dark error colour does. */
   --destructive: oklch(0.73 0.165 22.216);
   --destructive-foreground: oklch(0.205 0 0);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(0.86 0.05 130 / 13%);
   --input: oklch(0.61 0 0);
   --ring: oklch(0.77 0.13 130);
   --chart-1: oklch(0.69 0.17 130);
@@ -2110,13 +2112,13 @@
   --chart-3: oklch(0.71 0 0);
   --chart-4: oklch(0.61 0 0);
   --chart-5: oklch(0.535 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.2 0.0114 130);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.69 0.17 130);
   --sidebar-primary-foreground: oklch(0.319 0.05 130);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: oklch(0.86 0.05 130 / 13%);
   --sidebar-ring: oklch(0.69 0.17 130);
   --d-shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);
   --d-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.15);

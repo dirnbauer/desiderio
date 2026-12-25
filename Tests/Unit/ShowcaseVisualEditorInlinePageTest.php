@@ -17,7 +17,7 @@ final class ShowcaseVisualEditorInlinePageTest extends TestCase
     {
         $page = ShowcaseVisualEditorInlinePage::page();
         self::assertContains($page, StyleguideShowcasePages::subpages());
-        self::assertSame('content-types', $page['parentSlug']);
+        self::assertSame('desiderio/content-elements', $page['parentSlug']);
         self::assertTrue($page['hideInNav'] ?? false);
         self::assertTrue($page['noSearch'] ?? false);
         self::assertCount(23, $page['content']);

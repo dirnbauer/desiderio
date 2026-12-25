@@ -82,7 +82,7 @@ final class SeedStyleguidePagesCommandPageFilterFunctionalTest extends Functiona
     {
         $this->seedFully();
         $this->ageAllRows();
-        $chapterUid = $this->pageUid('/content-types/hero-landing-intros');
+        $chapterUid = $this->pageUid('/desiderio/content-elements/hero-landing-intros');
         $contentBefore = $this->liveContentUidsByPid();
 
         $tester = $this->createCommandTester();
@@ -135,7 +135,7 @@ final class SeedStyleguidePagesCommandPageFilterFunctionalTest extends Functiona
     {
         $this->seedFully();
         $this->ageAllRows();
-        $chapterUid = $this->pageUid('/content-types/hero-landing-intros');
+        $chapterUid = $this->pageUid('/desiderio/content-elements/hero-landing-intros');
         $howWeEarnUid = $this->pageUid('/pricing/how-we-earn');
 
         $tester = $this->createCommandTester();
@@ -148,7 +148,7 @@ final class SeedStyleguidePagesCommandPageFilterFunctionalTest extends Functiona
             static fn(string $line): bool => str_starts_with($line, '* ')
         ));
         self::assertCount(2, $items, $display);
-        self::assertStringContainsString('(/content-types/hero-landing-intros, uid ' . $chapterUid . '): ', $items[0]);
+        self::assertStringContainsString('(/desiderio/content-elements/hero-landing-intros, uid ' . $chapterUid . '): ', $items[0]);
         self::assertStringContainsString('(/pricing/how-we-earn, uid ' . $howWeEarnUid . '): ', $items[1]);
         self::assertSame(
             $this->countRows('tt_content', 'deleted = 0 AND pid = ' . $chapterUid),

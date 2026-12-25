@@ -6,8 +6,8 @@ design system to TYPO3 14.3. Editors work with **244 Desiderio Content Blocks**.
 Developers compose the same **76 Fluid components** in their own templates.
 
 [Explore the live demo](https://typo3-lab.webconsulting.at/) ·
-[Browse the content elements](https://typo3-lab.webconsulting.at/content-types/) ·
-[Compare themes](https://typo3-lab.webconsulting.at/themes/) ·
+[Browse the content elements](https://typo3-lab.webconsulting.at/desiderio/content-elements/) ·
+[Compare themes](https://typo3-lab.webconsulting.at/desiderio/themes/) ·
 [Read the changelog](CHANGELOG.md)
 
 ## What you can build

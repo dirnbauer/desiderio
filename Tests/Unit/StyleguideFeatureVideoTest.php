@@ -13,8 +13,8 @@ final class StyleguideFeatureVideoTest extends TestCase
     {
         $featurePages = array_filter(
             StyleguideShowcasePages::subpages(),
-            static fn(array $page): bool => $page['slug'] === '/features'
-                || str_starts_with($page['slug'], '/features/'),
+            static fn(array $page): bool => $page['slug'] === '/extensions'
+                || str_starts_with($page['slug'], '/extensions/'),
         );
 
         self::assertNotEmpty($featurePages);

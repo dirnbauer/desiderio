@@ -466,6 +466,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const navHoverMedia = window.matchMedia('(hover: hover) and (min-width: 1025px)');
   const navWideMedia = window.matchMedia('(min-width: 1025px)');
   const NAV_OPEN_DELAY = 60;
+  // A grouped dropdown covers the page: a pointer that only crosses the
+  // menu on its way to something else must not open it.
+  const NAV_OPEN_DELAY_WIDE = 250;
   const NAV_CLOSE_DELAY = 140;
   // How long the pointer may travel from a row towards its flyout across
   // the neighbouring rows (Radix uses the same 300 ms grace).
@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
         later(item, () => {
           closeAll(item);
           setOpen(item, true);
-        }, NAV_OPEN_DELAY);
+        }, item.classList.contains('desiderio-header__nav-item--groups') ? NAV_OPEN_DELAY_WIDE : NAV_OPEN_DELAY);
       });
 
       item.addEventListener('pointerleave', event => {
@@ -2638,7 +2641,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // on narrow screens (28-richtext-defaults.css, data-slot=table-container),
   // but that markup carries no tabindex, so keyboard users could not reach
   // the hidden columns (WCAG 2.1.1, axe scrollable-region-focusable, found on
-  // /content-types/rte-combinations/ and /de/content-types/features-benefits/
+  // /desiderio/content-elements/rte-combinations/ and /de/desiderio/content-elements/features-benefits/
   // at 320 px). While a frame actually scrolls it becomes a tab stop and gets
   // the shared [data-d-scroll-region] ring; a frame that fits again leaves
   // the tab order. Frames that hold a link or control already receive focus,

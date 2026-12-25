@@ -6,7 +6,7 @@
 Inline record showcase
 ======================
 
-``/content-types/visual-editor-inline`` contains 23 blocks for exercising
+``/desiderio/content-elements/visual-editor-inline`` contains 23 blocks for exercising
 collection editing: cards, compact and spacious lists, shared child tables,
 rich text, two-level table/pricing relations and media fallbacks. It renders
 anonymously without Visual Editor controls. The page is hidden in navigation
@@ -29,8 +29,8 @@ with a complete site seed just to add the playground.
 
 ..  code-block:: shell
 
-    vendor/bin/typo3 desiderio:styleguide:seed --pages=/content-types/visual-editor-inline --dry-run
-    vendor/bin/typo3 desiderio:styleguide:seed --pages=/content-types/visual-editor-inline
+    vendor/bin/typo3 desiderio:styleguide:seed --pages=/desiderio/content-elements/visual-editor-inline --dry-run
+    vendor/bin/typo3 desiderio:styleguide:seed --pages=/desiderio/content-elements/visual-editor-inline
 
 The final ``Reseeded pages:`` line gives the UID for page-scoped translation.
 Reseeding replaces this page's content and translations, including collection

@@ -11,17 +11,17 @@ try {
     const visitor = await browser.newContext({baseURL, ignoreHTTPSErrors: true});
     const page = await editor.newPage();
     const cases = [
-        ['/features/events/list/', 'tx_sfeventmgt_domain_model_event', 'title', 'description'],
-        ['/de/features/events/list/', 'tx_sfeventmgt_domain_model_event', 'title', 'description'],
-        ['/features/jobs/list/', 'tx_jobapplications_domain_model_posting', 'title', 'job_description'],
-        ['/features/glossary/terms/', 'tx_dpnglossary_domain_model_term', 'name', 'tooltiptext'],
-        ['/features/addresses/directory/', 'tt_address', 'last_name', 'city'],
+        ['/extensions/events/list/', 'tx_sfeventmgt_domain_model_event', 'title', 'description'],
+        ['/de/extensions/events/list/', 'tx_sfeventmgt_domain_model_event', 'title', 'description'],
+        ['/extensions/jobs/list/', 'tx_jobapplications_domain_model_posting', 'title', 'job_description'],
+        ['/extensions/glossary/terms/', 'tx_dpnglossary_domain_model_term', 'name', 'tooltiptext'],
+        ['/extensions/addresses/directory/', 'tt_address', 'last_name', 'city'],
         ['/resources/news/', 'tx_news_domain_model_news', 'title', 'bodytext'],
         ['/blog/', 'pages', 'title', 'abstract'],
         ['/14/', 'pages', 'title', 'abstract'],
     ];
     if ((await editor.cookies(baseURL)).some(cookie => cookie.name === 'fe_typo_user')) {
-        cases.push(['/features/members/directory/', 'fe_users', 'last_name', 'company']);
+        cases.push(['/extensions/members/directory/', 'fe_users', 'last_name', 'company']);
     }
 
     // Parse the response without running the editor's top-level redirect to the backend.

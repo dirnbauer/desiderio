@@ -8,8 +8,13 @@ lib.desiderioPageDataProcessing {
     # Three levels: the header's dropdowns open level-3 flyouts.
     levels = 3
     expandAll = 1
+    # "Menu separator" pages become the group headings of a wide dropdown.
+    includeSpacer = 1
     titleField = nav_title // title
   }
+
+  12 = Webconsulting\Desiderio\DataProcessing\MenuGroupsProcessor
+  12.menu = mainMenu
 
   20 = menu
   20 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\Desiderio\Tests\Functional\Cache;
 
-use Composer\InstalledVersions;
+use PHPUnit\Framework\Attributes\RequiresClass;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
@@ -18,18 +18,11 @@ use TYPO3Fluid\Fluid\Core\Rendering\RenderingContext;
 use Webconsulting\Desiderio\Jobs\LocationRepository;
 use Webconsulting\Desiderio\ViewHelpers\Jobs\LocationsViewHelper;
 
+#[RequiresClass('ITX\Jobapplications\Domain\Model\Posting')]
 final class JobLocationsCacheTagsTest extends FunctionalTestCase
 {
     protected array $coreExtensionsToLoad = ['fluid_styled_content', 'form', 'workspaces'];
     protected array $testExtensionsToLoad = ['webconsulting/desiderio', 'itx/jobapplications'];
-
-    protected function setUp(): void
-    {
-        if (!InstalledVersions::isInstalled('itx/jobapplications')) {
-            self::markTestSkipped('Requires optional EXT:jobapplications.');
-        }
-        parent::setUp();
-    }
 
     public function testOnlyDesideriosFallbackQueryAddsPageDependencies(): void
     {

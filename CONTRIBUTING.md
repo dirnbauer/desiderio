@@ -53,6 +53,32 @@ Desiderio targets **TYPO3 14.3.6+ and PHP 8.4–8.5**. Use the
    when changing seed commands, shared services, or finishers. Update the
    relevant manual page when a command or configuration contract changes.
 
+## Releases
+
+Push the candidate commit to GitHub `main` on its own. Never include a tag
+in that push. Wait for **CI** and **Browser QA** on the exact commit, then
+run the following from the candidate checkout with Python 3 and Git LFS.
+
+```bash
+candidate=$(git rev-parse HEAD)
+python3 Build/Scripts/check_release.py "$candidate" &&
+  git tag -a vX.Y.Z "$candidate" -m "Desiderio X.Y.Z" &&
+  git push origin refs/tags/vX.Y.Z
+```
+
+Substitute the release version for `X.Y.Z`. The pre-push hook checks the
+commit behind each tag again. It uses GitHub HTTPS credentials or
+`GH_TOKEN` / `GITHUB_TOKEN` if available. Missing results, errors and
+incomplete runs block publication. Rerun failed jobs on the main push.
+Publish release notes only for the existing green tag.
+
+GitHub enforces required checks on tag creation. Keep the tag ruleset and
+the `release-readiness` dependencies in sync with CI and Browser QA when
+adding or renaming jobs. Keep tags out of branch pushes to mirrors too.
+For the private GitLab mirror, the local hook also requires the identical
+tag object to be published on GitHub first. Enable the hooks in every clone
+used for releases. GitLab does not enforce this local check.
+
 ## Coding standards
 
 - PHP 8.4+ with `declare(strict_types=1);` on every PHP file; formatting is

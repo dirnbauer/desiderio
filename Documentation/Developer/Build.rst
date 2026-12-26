@@ -212,6 +212,7 @@ Running the checks
     ddev exec Build/Scripts/runTests.sh -s phpstan
     ddev exec Build/Scripts/runTests.sh unit
     ddev exec Build/Scripts/runTests.sh -s functional
+    ddev exec Build/Scripts/runTests.sh -s optional
     ddev exec Build/Scripts/runTests.sh -s audit
     ddev exec Build/Scripts/runTests.sh -s assets
     ddev exec Build/Scripts/runTests.sh -p 8.5 -s functional
@@ -231,3 +232,9 @@ security audit, PHPStan level 8, unit and functional tests, and the generated
 assets check. The `browser QA workflow
 <https://github.com/dirnbauer/desiderio/blob/main/.github/workflows/browser-qa.yml>`__
 additionally checks the seeded previews at three widths in light and dark mode.
+
+The ``optional`` suite creates a temporary standalone Composer installation.
+It checks that the address and job location cache tests skip cleanly without
+their extensions. It then installs both extensions and requires the tests
+to run on SQLite. The suite leaves the local dependencies and lock file
+untouched. It runs in the default local suite and as an independent CI job.

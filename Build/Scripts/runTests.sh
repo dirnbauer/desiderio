@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the same checks locally and in CI. The default suite runs every gate.
 # Usage: Build/Scripts/runTests.sh [-s SUITE] [-p 8.4|8.5] [SUITE]
-# Suites: all, phpstan, unit (or phpunit), functional, audit, validate, assets, iconfonts, powermail
+# Suites: all, phpstan, unit (or phpunit), functional, optional, audit, validate, assets, iconfonts, powermail
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -27,11 +27,12 @@ export PHP
 echo "Using $("$PHP" -r 'echo PHP_VERSION;')"
 
 SUITES=("$SUITE")
-[[ "$SUITE" != all ]] || SUITES=(phpstan unit functional validate iconfonts powermail richtext assets)
+[[ "$SUITE" != all ]] || SUITES=(phpstan unit optional functional validate iconfonts powermail richtext assets)
 for suite in "${SUITES[@]}"; do
     case "$suite" in
         phpstan) "$PHP" -d memory_limit=2G vendor/bin/phpstan analyse --no-progress ;;
         phpunit|unit) "$PHP" vendor/bin/phpunit -c Build/phpunit/UnitTests.xml ;;
+        optional) Build/Scripts/check-optional-integrations.sh ;;
         functional) Build/Scripts/runFunctionalTests.sh ;;
         audit) "$PHP" vendor/bin/phpunit -c Build/phpunit/UnitTests.xml --filter ContentElementAuditTest ;;
         validate)

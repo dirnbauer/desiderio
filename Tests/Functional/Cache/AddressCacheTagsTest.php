@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\Desiderio\Tests\Functional\Cache;
 
-use Composer\InstalledVersions;
+use PHPUnit\Framework\Attributes\RequiresClass;
 use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Cache\CacheManager;
@@ -13,6 +13,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use Webconsulting\Desiderio\Address\AddressProfileFactory;
 
+#[RequiresClass('FriendsOfTYPO3\TtAddress\Domain\Model\Address')]
 final class AddressCacheTagsTest extends FunctionalTestCase
 {
     protected array $coreExtensionsToLoad = ['fluid_styled_content', 'form', 'workspaces', 'install'];
@@ -20,14 +21,6 @@ final class AddressCacheTagsTest extends FunctionalTestCase
     protected array $configurationToUseInTestInstance = [
         'SYS' => ['caching' => ['cacheConfigurations' => ['pages' => ['backend' => Typo3DatabaseBackend::class]]]],
     ];
-
-    protected function setUp(): void
-    {
-        if (!InstalledVersions::isInstalled('friendsoftypo3/tt-address')) {
-            self::markTestSkipped('Requires optional EXT:tt_address.');
-        }
-        parent::setUp();
-    }
 
     public function testProfileDependsOnItsIndustryAndServicesIncludingTranslations(): void
     {

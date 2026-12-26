@@ -280,3 +280,32 @@ jobs:
       - name: Show the stale diff
         if: failure()
         run: git diff -- Resources/Public
+
+  optional-integrations:
+    name: Optional cache integrations (absent and installed)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/composer
+          key: composer-8.5-${{ hashFiles('composer.json') }}
+      - run: python3 -m unittest Tests.Python.ReleaseGateTest
+      - run: Build/Scripts/check-optional-integrations.sh
+
+  release-readiness:
+    name: Desiderio CI passed
+    if: always()
+    needs: [lint, cgl, phpstan, unit-tests, functional-tests, theme-contrast, generated-assets, optional-integrations]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every CI job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$RESULTS"

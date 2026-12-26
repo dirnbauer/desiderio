@@ -1,0 +1,20 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="marketingInfos" type="array" optional="{true}" />
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="mailMeta" type="array" optional="{true}" />
+
+<f:if condition="{vh:condition.isMarketingInformationActive(marketingInformation: marketingInfos, settings: settings)}">
+<f:variable name="font" value="{f:if(condition: mailMeta.font, then: mailMeta.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="highlight" value="{f:if(condition: mailMeta.palette.highlight, then: mailMeta.palette.highlight, else: '#e8f4f8')}" />
+<f:variable name="border" value="{f:if(condition: mailMeta.palette.border, then: mailMeta.palette.border, else: '#c9dde4')}" />
+<f:variable name="sectionHeading" value="{f:if(condition: mailMeta.palette.sectionHeading, then: mailMeta.palette.sectionHeading, else: '#15637b')}" />
+<f:variable name="labelText" value="{f:if(condition: mailMeta.palette.labelText, then: mailMeta.palette.labelText, else: '#48616a')}" />
+<f:variable name="valueText" value="{f:if(condition: mailMeta.palette.valueText, then: mailMeta.palette.valueText, else: '#103846')}" />
+<f:variable name="linkColor" value="{f:if(condition: mailMeta.palette.link, then: mailMeta.palette.link, else: '#116780')}" />
+<f:spaceless><tr><td class="pad" bgcolor="{highlight}" style="padding:21px 36px;background:{highlight};border-bottom:1px solid {border};color:{valueText};font:16px/24px {font};overflow-wrap:anywhere;word-break:break-word"><h2 style="margin:0 0 10px;font:bold 12px/18px {font};letter-spacing:1.4px;text-transform:uppercase;color:{sectionHeading}"><f:translate key="MarketingInformation" extensionName="Powermail" default="Marketing Information" /></h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-collapse:collapse"><f:for each="{marketingInfos}" as="value" key="key"><tr><td style="padding:9px 0;border-top:1px solid {border};font:14px/21px {font};color:{labelText};overflow-wrap:anywhere;word-break:break-word"><f:translate key="\In2code\Powermail\Domain\Model\Mail.marketing{vh:string.upper(string: '{key}')}" extensionName="Powermail" default="{key}" /><br /><strong style="font-size:15px;line-height:22px;color:{valueText}"><f:if condition="{vh:condition.isArray(val: '{value}')}"><f:then><f:for each="{value}" as="subvalue" iteration="index"><f:link.page pageUid="{subvalue}" absolute="1" style="color:{linkColor};text-decoration:underline"><vh:getter.getPageNameFromUid uid="{subvalue}" /></f:link.page><f:if condition="{index.isLast}"><f:else> &gt; </f:else></f:if></f:for></f:then><f:else>{value}</f:else></f:if></strong></td></tr></f:for></table></td></tr></f:spaceless>
+</f:if>
+</html>

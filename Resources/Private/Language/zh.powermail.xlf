@@ -139,5 +139,89 @@
         <target>需要输入的字符图片</target>
       </segment>
     </unit>
+    <unit id="powermail.mail.kicker.form">
+      <segment state="final">
+        <source>Form</source>
+        <target>表单</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.kind.sender">
+      <segment state="final">
+        <source>Confirmation</source>
+        <target>提交确认</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.kind.receiver">
+      <segment state="final">
+        <source>New submission</source>
+        <target>新表单提交</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.kind.optin">
+      <segment state="final">
+        <source>Confirmation required</source>
+        <target>需要确认</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.kind.disclaimer">
+      <segment state="final">
+        <source>Withdrawn submission</source>
+        <target>已撤回提交</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.section.senderEntries">
+      <segment state="final">
+        <source>Your submission</source>
+        <target>您填写的内容</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.section.receiverEntries">
+      <segment state="final">
+        <source>Submitted data</source>
+        <target>表单填写内容</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.section.optin">
+      <segment state="final">
+        <source>Confirm email address</source>
+        <target>确认电子邮箱</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.optin.button">
+      <segment state="final">
+        <source>Confirm submission</source>
+        <target>确认提交</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromPage">
+      <segment state="final">
+        <source>Submitted via {siteName} ({pageTitle}).</source>
+        <target>通过 {siteName}（{pageTitle}）提交。</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromSite">
+      <segment state="final">
+        <source>Submitted via {siteName}.</source>
+        <target>通过 {siteName} 提交。</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.footer.formPage">
+      <segment state="final">
+        <source>Open form page</source>
+        <target>打开表单页面</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.message">
+      <segment state="final">
+        <source>Was this email a mistake and you want to delete your submission?</source>
+        <target>如果您误收了此邮件并希望删除提交的数据？</target>
+      </segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.link">
+      <segment state="final">
+        <source>Delete submitted data</source>
+        <target>删除已提交的数据</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

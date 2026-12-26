@@ -1,0 +1,80 @@
+<f:argument name="email" type="array" optional="{true}" />
+<f:argument name="mail" type="object" optional="{true}" />
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="mailMeta" type="array" optional="{true}" />
+<f:variable name="lang" value="{f:if(condition: mailMeta.lang, then: mailMeta.lang, else: 'en')}" />
+<f:variable name="font" value="{f:if(condition: mailMeta.font, then: mailMeta.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="canvas" value="{f:if(condition: mailMeta.palette.canvas, then: mailMeta.palette.canvas, else: '#f0f7fa')}" />
+<f:variable name="surface" value="{f:if(condition: mailMeta.palette.surface, then: mailMeta.palette.surface, else: '#ffffff')}" />
+<f:variable name="headerBg" value="{f:if(condition: mailMeta.palette.headerBg, then: mailMeta.palette.headerBg, else: '#103846')}" />
+<f:variable name="headerAccent" value="{f:if(condition: mailMeta.palette.headerAccent, then: mailMeta.palette.headerAccent, else: '#66c4e1')}" />
+<f:variable name="headerKicker" value="{f:if(condition: mailMeta.palette.headerKicker, then: mailMeta.palette.headerKicker, else: '#c5e8f2')}" />
+<f:variable name="headerText" value="{f:if(condition: mailMeta.palette.headerText, then: mailMeta.palette.headerText, else: '#ffffff')}" />
+<f:variable name="linkColor" value="{f:if(condition: mailMeta.palette.link, then: mailMeta.palette.link, else: '#116780')}" />
+<f:variable name="footerBg" value="{f:if(condition: mailMeta.palette.footerBg, then: mailMeta.palette.footerBg, else: '#103846')}" />
+<f:variable name="footerText" value="{f:if(condition: mailMeta.palette.footerText, then: mailMeta.palette.footerText, else: '#daeaf0')}" />
+<f:variable name="footerLink" value="{f:if(condition: mailMeta.palette.footerLink, then: mailMeta.palette.footerLink, else: '#a4def2')}" />
+<f:variable name="brandName" value="{f:if(condition: mailMeta.brandName, then: mailMeta.brandName, else: 'webconsulting')}" />
+<f:variable name="siteName" value="{f:if(condition: mailMeta.siteName, then: mailMeta.siteName, else: brandName)}" />
+<f:variable name="footerName" value="{f:if(condition: mailMeta.footerName, then: mailMeta.footerName, else: brandName)}" />
+<f:variable name="formTitle" value="{f:if(condition: mailMeta.formTitle, then: mailMeta.formTitle, else: mail.form.title)}" />
+<f:variable name="kickerLeft"><f:if condition="{formTitle}"><f:then>{formTitle}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.kicker.form" /></f:else></f:if></f:variable>
+<f:variable name="kickerRight"><f:render section="kicker" optional="true" /></f:variable>
+<f:variable name="title"><f:if condition="{mailMeta.title}"><f:then>{mailMeta.title}</f:then><f:else><f:if condition="{email.subject}"><f:then>{email.subject}</f:then><f:else>{kickerLeft -> f:format.trim()}</f:else></f:if></f:else></f:if></f:variable>
+<f:variable name="sourcePageLabel"><f:if condition="{mailMeta.sourcePageTitle}"><f:then>{mailMeta.sourcePageTitle}</f:then><f:else><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.footer.formPage" /></f:else></f:if></f:variable>
+<f:spaceless><!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light only" />
+<title>{title -> f:format.trim()}</title>
+<style>
+table { border-collapse: collapse; }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin: 0 0 6px; }
+a { color: {linkColor}; }
+@media only screen and (max-width: 560px) {
+  .pad { padding-left: 20px !important; padding-right: 20px !important; }
+  .title { font-size: 27px !important; line-height: 32px !important; }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background:{canvas}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="{canvas}">
+<tr>
+<td align="center" style="padding:16px 0">
+<!--[if mso]><table role="presentation" width="620" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="{surface}" style="max-width:620px;width:100%;table-layout:fixed;margin:auto;text-align:left">
+<tr>
+<td class="pad" bgcolor="{headerBg}" style="padding:24px 36px;background:{headerBg};border-top:5px solid {headerAccent};color:{headerText};font:16px/24px {font}">
+<f:if condition="{mailMeta.logoUrl}">
+<f:then><img src="{mailMeta.logoUrl}" width="{mailMeta.logoWidth}" height="{mailMeta.logoHeight}" alt="{brandName}" style="display:block;border:0;width:{mailMeta.logoWidth}px;max-width:100%;height:auto;color:{headerText};font:bold 22px/30px Arial,sans-serif" /></f:then>
+<f:else><p style="margin:0;color:{headerText};font:bold 22px/30px {font};letter-spacing:-0.3px">{brandName}</p></f:else>
+</f:if>
+<p style="margin:24px 0 5px;color:{headerKicker};font-size:12px;line-height:18px;letter-spacing:1.4px;text-transform:uppercase">{kickerLeft -> f:format.trim()}<f:if condition="{kickerRight -> f:format.trim()}"> / {kickerRight -> f:format.trim()}</f:if></p>
+<h1 class="title" style="margin:0;font-size:32px;line-height:38px;letter-spacing:-0.6px;color:{headerText}">{title -> f:format.trim()}</h1>
+</td>
+</tr>
+<f:render section="main" />
+<tr>
+<td class="pad" bgcolor="{footerBg}" style="padding:20px 36px;background:{footerBg};color:{footerText};font:13px/21px {font}">
+<strong style="color:{headerText}">{footerName}</strong>
+<f:if condition="{mailMeta.footerLines}">
+<f:then><f:for each="{mailMeta.footerLines}" as="footerLine"><br />{footerLine}</f:for></f:then>
+<f:else><f:if condition="{mailMeta.sourcePageTitle}"><f:then><br /><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.footer.sentFromPage" arguments="{siteName: siteName, pageTitle: mailMeta.sourcePageTitle}" /></f:then><f:else><br /><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.footer.sentFromSite" arguments="{siteName: siteName}" /></f:else></f:if></f:else>
+</f:if>
+<f:if condition="{mailMeta.siteUrl} || {mailMeta.sourcePageUrl}">
+<br /><f:if condition="{mailMeta.siteUrl}"><a href="{mailMeta.siteUrl}" style="color:{footerLink}">{f:if(condition: mailMeta.siteHost, then: mailMeta.siteHost, else: mailMeta.siteUrl)}</a></f:if><f:if condition="{mailMeta.sourcePageUrl} && {mailMeta.sourcePageUrl} != {mailMeta.siteUrl}"><f:if condition="{mailMeta.siteUrl}"> · </f:if><a href="{mailMeta.sourcePageUrl}" style="color:{footerLink}">{sourcePageLabel -> f:format.trim()}</a></f:if>
+</f:if>
+</td>
+</tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td>
+</tr>
+</table>
+</body>
+</html></f:spaceless>

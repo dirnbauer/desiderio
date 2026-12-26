@@ -1,0 +1,41 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Mail" />
+
+<f:argument name="mail" type="object" optional="{true}" />
+<f:argument name="email" type="array" optional="{true}" />
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="powermail_rte" type="string" optional="{true}" default="" />
+<f:argument name="powermail_all" type="string" optional="{true}" default="" />
+<f:argument name="marketingInfos" type="array" optional="{true}" />
+<f:argument name="mailMeta" type="array" optional="{true}" />
+
+<f:section name="kicker"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.kind.receiver" /></f:section>
+
+<f:section name="main">
+<f:variable name="font" value="{f:if(condition: mailMeta.font, then: mailMeta.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="surface" value="{f:if(condition: mailMeta.palette.surface, then: mailMeta.palette.surface, else: '#ffffff')}" />
+<f:variable name="border" value="{f:if(condition: mailMeta.palette.border, then: mailMeta.palette.border, else: '#c9dde4')}" />
+<f:variable name="sectionHeading" value="{f:if(condition: mailMeta.palette.sectionHeading, then: mailMeta.palette.sectionHeading, else: '#15637b')}" />
+<f:variable name="bodyText" value="{f:if(condition: mailMeta.palette.bodyText, then: mailMeta.palette.bodyText, else: '#2d4149')}" />
+<f:variable name="hasRteIntro" value="{f:if(condition: mailMeta, then: mailMeta.hasRteIntro, else: powermail_rte)}" />
+<f:variable name="showEntriesSection" value="{f:if(condition: mailMeta, then: mailMeta.showEntriesSection, else: 0)}" />
+<f:variable name="entriesMarkup">{powermail_all -> f:format.trim()}</f:variable>
+<f:spaceless>
+<f:if condition="{hasRteIntro}">
+<tr>
+<td class="pad" bgcolor="{surface}" style="padding:21px 36px;background:{surface};border-bottom:1px solid {border};color:{bodyText};font:16px/24px {font};overflow-wrap:anywhere;word-break:break-word"><vh:misc.variables mail="{mail}" type="mail" function="receiver"><f:format.html parseFuncTSPath="lib.parseFunc_powermail">{powermail_rte}</f:format.html></vh:misc.variables></td>
+</tr>
+</f:if>
+<f:if condition="{showEntriesSection} && {entriesMarkup}">
+<tr>
+<td class="pad" bgcolor="{surface}" style="padding:21px 36px;background:{surface};border-bottom:1px solid {border};color:{bodyText};font:16px/24px {font};overflow-wrap:anywhere;word-break:break-word"><h2 style="margin:0 0 10px;font:bold 12px/18px {font};letter-spacing:1.4px;text-transform:uppercase;color:{sectionHeading}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.section.receiverEntries" /></h2>{entriesMarkup -> f:format.raw()}</td>
+</tr>
+</f:if>
+<f:render partial="Misc/MarketingInformation" arguments="{marketingInfos: marketingInfos, settings: settings, mailMeta: mailMeta}" />
+</f:spaceless>
+</f:section>
+</html>

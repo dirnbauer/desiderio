@@ -1,0 +1,43 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Mail" />
+
+<f:argument name="mail" type="object" optional="{true}" />
+<f:argument name="email" type="array" optional="{true}" />
+<f:argument name="hash" type="string" optional="{true}" default="" />
+<f:argument name="hashDisclaimer" type="string" optional="{true}" default="" />
+<f:argument name="L" type="int" optional="{true}" default="0" />
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="powermail_all" type="string" optional="{true}" default="" />
+<f:argument name="mailMeta" type="array" optional="{true}" />
+
+<f:section name="kicker"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.kind.optin" /></f:section>
+
+<f:section name="main">
+<f:variable name="font" value="{f:if(condition: mailMeta.font, then: mailMeta.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="surface" value="{f:if(condition: mailMeta.palette.surface, then: mailMeta.palette.surface, else: '#ffffff')}" />
+<f:variable name="highlight" value="{f:if(condition: mailMeta.palette.highlight, then: mailMeta.palette.highlight, else: '#e8f4f8')}" />
+<f:variable name="border" value="{f:if(condition: mailMeta.palette.border, then: mailMeta.palette.border, else: '#c9dde4')}" />
+<f:variable name="sectionHeading" value="{f:if(condition: mailMeta.palette.sectionHeading, then: mailMeta.palette.sectionHeading, else: '#15637b')}" />
+<f:variable name="bodyText" value="{f:if(condition: mailMeta.palette.bodyText, then: mailMeta.palette.bodyText, else: '#2d4149')}" />
+<f:variable name="labelText" value="{f:if(condition: mailMeta.palette.labelText, then: mailMeta.palette.labelText, else: '#48616a')}" />
+<f:variable name="linkColor" value="{f:if(condition: mailMeta.palette.link, then: mailMeta.palette.link, else: '#116780')}" />
+<f:variable name="buttonBg" value="{f:if(condition: mailMeta.palette.buttonBg, then: mailMeta.palette.buttonBg, else: '#155d73')}" />
+<f:variable name="buttonText" value="{f:if(condition: mailMeta.palette.buttonText, then: mailMeta.palette.buttonText, else: '#ffffff')}" />
+<f:variable name="confirmUrl">{f:uri.action(action: 'optinConfirm', absolute: 1, arguments: {hash: hash, mail: mail})}</f:variable>
+<f:variable name="entriesMarkup">{powermail_all -> f:format.trim()}</f:variable>
+<f:spaceless>
+<tr>
+<td class="pad" bgcolor="{highlight}" style="padding:21px 36px;background:{highlight};border-bottom:1px solid {border};color:{bodyText};font:16px/24px {font};overflow-wrap:anywhere;word-break:break-word"><h2 style="margin:0 0 10px;font:bold 12px/18px {font};letter-spacing:1.4px;text-transform:uppercase;color:{sectionHeading}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.section.optin" /></h2><p style="margin:0 0 18px;color:{bodyText};font:16px/24px {font}"><f:translate key="optin_mail_link" extensionName="Powermail" /></p><p style="margin:0 0 16px"><a href="{confirmUrl}" style="display:inline-block;background:{buttonBg};padding:12px 18px;color:{buttonText};font:bold 16px/22px {font};text-decoration:none"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.optin.button" /> →</a></p><p style="margin:0;color:{labelText};font:13px/20px {font};word-break:break-all"><a href="{confirmUrl}" style="color:{linkColor};text-decoration:underline">{confirmUrl}</a></p></td>
+</tr>
+<f:if condition="{entriesMarkup}">
+<tr>
+<td class="pad" bgcolor="{surface}" style="padding:21px 36px;background:{surface};border-bottom:1px solid {border};color:{bodyText};font:16px/24px {font};overflow-wrap:anywhere;word-break:break-word"><h2 style="margin:0 0 10px;font:bold 12px/18px {font};letter-spacing:1.4px;text-transform:uppercase;color:{sectionHeading}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.section.senderEntries" /></h2>{entriesMarkup -> f:format.raw()}</td>
+</tr>
+</f:if>
+<f:render partial="Mail/DisclaimerLink" arguments="{_all}" />
+</f:spaceless>
+</f:section>
+</html>

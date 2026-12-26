@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="mail" type="object" optional="{true}" />
+<f:argument name="hashDisclaimer" type="string" optional="{true}" default="" />
+<f:argument name="L" type="int" optional="{true}" default="0" />
+<f:argument name="mailMeta" type="array" optional="{true}" />
+
+<f:if condition="{settings.sender.addDisclaimerLink} && {mail.uid}">
+<f:variable name="font" value="{f:if(condition: mailMeta.font, then: mailMeta.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="surface" value="{f:if(condition: mailMeta.palette.surface, then: mailMeta.palette.surface, else: '#ffffff')}" />
+<f:variable name="border" value="{f:if(condition: mailMeta.palette.border, then: mailMeta.palette.border, else: '#c9dde4')}" />
+<f:variable name="labelText" value="{f:if(condition: mailMeta.palette.labelText, then: mailMeta.palette.labelText, else: '#48616a')}" />
+<f:variable name="linkColor" value="{f:if(condition: mailMeta.palette.link, then: mailMeta.palette.link, else: '#116780')}" />
+<f:spaceless><tr><td class="pad" bgcolor="{surface}" style="padding:16px 36px;background:{surface};border-bottom:1px solid {border};color:{labelText};font:14px/21px {font}"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.disclaimer.message" /> <f:link.action action="disclaimer" absolute="1" arguments="{mail: mail, hash: hashDisclaimer}" additionalParams="{L: L}" style="color:{linkColor};text-decoration:underline;font-weight:bold"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.disclaimer.link" /></f:link.action></td></tr></f:spaceless>
+</f:if>
+</html>

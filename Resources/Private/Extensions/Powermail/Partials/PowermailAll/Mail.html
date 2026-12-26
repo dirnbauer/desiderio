@@ -1,0 +1,17 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="answer" type="object" />
+<f:argument name="type" type="string" optional="{true}" />
+<f:argument name="settings" type="array" optional="{true}" />
+
+<f:variable name="font" value="{f:if(condition: settings.desiderio.mail.font, then: settings.desiderio.mail.font, else: 'Hanken Grotesk, Helvetica Neue, Arial, sans-serif')}" />
+<f:variable name="border" value="{f:if(condition: settings.desiderio.mail.palette.border, then: settings.desiderio.mail.palette.border, else: '#c9dde4')}" />
+<f:variable name="labelText" value="{f:if(condition: settings.desiderio.mail.palette.labelText, then: settings.desiderio.mail.palette.labelText, else: '#48616a')}" />
+<f:variable name="valueText" value="{f:if(condition: settings.desiderio.mail.palette.valueText, then: settings.desiderio.mail.palette.valueText, else: '#103846')}" />
+<f:variable name="linkColor" value="{f:if(condition: settings.desiderio.mail.palette.link, then: settings.desiderio.mail.palette.link, else: '#116780')}" />
+
+<f:spaceless><tr><td style="padding:9px 0;border-top:1px solid {border};font:14px/21px {font};color:{labelText};overflow-wrap:anywhere;word-break:break-word"><vh:string.escapeLabels>{answer.field.title}</vh:string.escapeLabels><br /><f:if condition="{vh:condition.isArray(val: answer.value)}"><f:then><strong style="font-size:16px;line-height:24px;color:{valueText}"><f:for each="{answer.value}" as="subValue" iteration="index"><f:if condition="{subValue}"><vh:misc.manipulateValueWithTypoScript answer="{answer}" type="{type}">{subValue}</vh:misc.manipulateValueWithTypoScript><f:if condition="{index.isLast}"><f:else>, </f:else></f:if></f:if></f:for></strong></f:then><f:else><f:if condition="{answer.field.type} == 'textarea'"><f:then><span style="display:inline-block;margin-top:2px;font-size:16px;line-height:24px;color:{valueText}"><f:format.nl2br><vh:misc.manipulateValueWithTypoScript answer="{answer}" type="{type}">{answer.value}</vh:misc.manipulateValueWithTypoScript></f:format.nl2br></span></f:then><f:else><f:if condition="{answer.field.senderEmail}"><f:then><a href="mailto:{answer.value}" style="font-size:16px;line-height:24px;color:{linkColor};text-decoration:underline;font-weight:bold"><vh:misc.manipulateValueWithTypoScript answer="{answer}" type="{type}">{answer.value}</vh:misc.manipulateValueWithTypoScript></a></f:then><f:else><strong style="font-size:16px;line-height:24px;color:{valueText}"><f:format.nl2br><vh:misc.manipulateValueWithTypoScript answer="{answer}" type="{type}">{answer.value}</vh:misc.manipulateValueWithTypoScript></f:format.nl2br></strong></f:else></f:if></f:else></f:if></f:else></f:if></td></tr></f:spaceless>
+</html>

@@ -76,5 +76,47 @@
         <target>Bild mit den Zeichen zum Eintippen</target>
       </segment>
     </unit>
+    <unit id="powermail.mail.kicker.form">
+      <segment state="final"><source>Form</source><target>Formular</target></segment>
+    </unit>
+    <unit id="powermail.mail.kind.sender">
+      <segment state="final"><source>Confirmation</source><target>Eingangsbestätigung</target></segment>
+    </unit>
+    <unit id="powermail.mail.kind.receiver">
+      <segment state="final"><source>New submission</source><target>Neue Anfrage</target></segment>
+    </unit>
+    <unit id="powermail.mail.kind.optin">
+      <segment state="final"><source>Confirmation required</source><target>Bestätigung erforderlich</target></segment>
+    </unit>
+    <unit id="powermail.mail.kind.disclaimer">
+      <segment state="final"><source>Withdrawn submission</source><target>Widerrufene Anfrage</target></segment>
+    </unit>
+    <unit id="powermail.mail.section.senderEntries">
+      <segment state="final"><source>Your submission</source><target>Ihre Angaben</target></segment>
+    </unit>
+    <unit id="powermail.mail.section.receiverEntries">
+      <segment state="final"><source>Submitted data</source><target>Formularangaben</target></segment>
+    </unit>
+    <unit id="powermail.mail.section.optin">
+      <segment state="final"><source>Confirm email address</source><target>E-Mail-Adresse bestätigen</target></segment>
+    </unit>
+    <unit id="powermail.mail.optin.button">
+      <segment state="final"><source>Confirm submission</source><target>Anfrage bestätigen</target></segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromPage">
+      <segment state="final"><source>Submitted via {siteName} ({pageTitle}).</source><target>Gesendet über {siteName} ({pageTitle}).</target></segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromSite">
+      <segment state="final"><source>Submitted via {siteName}.</source><target>Gesendet über {siteName}.</target></segment>
+    </unit>
+    <unit id="powermail.mail.footer.formPage">
+      <segment state="final"><source>Open form page</source><target>Formularseite öffnen</target></segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.message">
+      <segment state="final"><source>Was this email a mistake and you want to delete your submission?</source><target>Haben Sie diese Anfrage versehentlich erhalten und möchten die Daten löschen?</target></segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.link">
+      <segment state="final"><source>Delete submitted data</source><target>Übermittelte Daten löschen</target></segment>
+    </unit>
   </file>
 </xliff>

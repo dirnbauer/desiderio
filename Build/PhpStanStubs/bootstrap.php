@@ -13,3 +13,6 @@ if (!class_exists(\Solarium\Core\Client\Request::class)) {
 if (!interface_exists(\Webconsulting\WebconNewsletter\Contract\SubscriptionServiceInterface::class)) {
     require_once __DIR__ . '/WebconNewsletter.php';
 }
+if (!class_exists(\In2code\Powermail\Events\SendMailServiceCreateEmailBodyEvent::class)) {
+    require_once __DIR__ . '/Powermail.php';
+}

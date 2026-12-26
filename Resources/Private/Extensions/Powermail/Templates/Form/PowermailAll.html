@@ -1,0 +1,40 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:vh="http://typo3.org/ns/In2code/Powermail/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="PowermailAll" />
+
+<f:argument name="mail" type="object" optional="{true}" />
+<f:argument name="settings" type="array" optional="{true}" />
+<f:argument name="section" type="string" optional="{true}" default="web" />
+<f:argument name="type" type="string" optional="{true}" />
+
+<f:section name="web">
+    <table class="table table-striped table-hover table-responsive">
+        <f:for each="{mail.answers}" as="answer">
+            <f:if condition="{vh:condition.isNotExcludedFromPowermailAll(answer: answer, type: type, settings: settings)}">
+                <f:if condition="{settings.misc.showOnlyFilledValues}">
+                    <f:then>
+                        <f:if condition="{vh:condition.isNotEmpty(val: '{answer.value}')}">
+                            <f:render partial="PowermailAll/Web" arguments="{_all}" />
+                        </f:if>
+                    </f:then>
+                    <f:else>
+                        <f:render partial="PowermailAll/Web" arguments="{_all}" />
+                    </f:else>
+                </f:if>
+            </f:if>
+        </f:for>
+    </table>
+</f:section>
+
+<f:section name="mail">
+    <f:variable name="rows"><f:for each="{mail.answers}" as="answer"><f:if condition="{vh:condition.isNotExcludedFromPowermailAll(answer: answer, type: type, settings: settings)}"><f:if condition="{settings.misc.showOnlyFilledValues}"><f:then><f:if condition="{vh:condition.isNotEmpty(val: '{answer.value}')}"><f:render partial="PowermailAll/Mail" arguments="{_all}" /></f:if></f:then><f:else><f:render partial="PowermailAll/Mail" arguments="{_all}" /></f:else></f:if></f:if></f:for></f:variable>
+    <f:if condition="{rows -> f:format.trim()}">
+        <table role="presentation" class="powermail_all" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-collapse:collapse">
+            {rows -> f:format.raw()}
+        </table>
+    </f:if>
+</f:section>
+</html>

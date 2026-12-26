@@ -72,5 +72,47 @@
         <source>Image with the characters to type in</source>
       </segment>
     </unit>
+    <unit id="powermail.mail.kicker.form">
+      <segment><source>Form</source></segment>
+    </unit>
+    <unit id="powermail.mail.kind.sender">
+      <segment><source>Confirmation</source></segment>
+    </unit>
+    <unit id="powermail.mail.kind.receiver">
+      <segment><source>New submission</source></segment>
+    </unit>
+    <unit id="powermail.mail.kind.optin">
+      <segment><source>Confirmation required</source></segment>
+    </unit>
+    <unit id="powermail.mail.kind.disclaimer">
+      <segment><source>Withdrawn submission</source></segment>
+    </unit>
+    <unit id="powermail.mail.section.senderEntries">
+      <segment><source>Your submission</source></segment>
+    </unit>
+    <unit id="powermail.mail.section.receiverEntries">
+      <segment><source>Submitted data</source></segment>
+    </unit>
+    <unit id="powermail.mail.section.optin">
+      <segment><source>Confirm email address</source></segment>
+    </unit>
+    <unit id="powermail.mail.optin.button">
+      <segment><source>Confirm submission</source></segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromPage">
+      <segment><source>Submitted via {siteName} ({pageTitle}).</source></segment>
+    </unit>
+    <unit id="powermail.mail.footer.sentFromSite">
+      <segment><source>Submitted via {siteName}.</source></segment>
+    </unit>
+    <unit id="powermail.mail.footer.formPage">
+      <segment><source>Open form page</source></segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.message">
+      <segment><source>Was this email a mistake and you want to delete your submission?</source></segment>
+    </unit>
+    <unit id="powermail.mail.disclaimer.link">
+      <segment><source>Delete submitted data</source></segment>
+    </unit>
   </file>
 </xliff>

@@ -55,6 +55,31 @@ plugin.tx_powermail {
         showOnlyFilledValues = 1
       }
 
+      excludeFromPowermailAllMarker {
+        confirmationPage.excludeFromFieldTypes = friendlycaptcha
+        submitPage.excludeFromFieldTypes = friendlycaptcha
+        receiverMail.excludeFromFieldTypes = password, friendlycaptcha
+        senderMail.excludeFromFieldTypes = password, friendlycaptcha
+        optinMail.excludeFromFieldTypes = password, friendlycaptcha
+      }
+
+      desiderio {
+        mail {
+          # Append the submitted form values to confirmation emails sent to
+          # visitors when the plugin's sender.body does not embed {powermail_all}.
+          includeEntriesInSenderMail = 1
+          # Leave empty to use EXT:desiderio/Resources/Public/Images/webconsulting-mail-logo.png
+          # (or the site wordmark when desiderio.brand.wordmark names another brand).
+          # Set to "none" to render the text wordmark only.
+          logoUrl =
+          logoWidth = 222
+          logoHeight = 30
+          brandName =
+          footerName =
+          footerLines =
+        }
+      }
+
       validation {
         # Error overview modes:
         # after-submit = show the overview only when submit/server validation

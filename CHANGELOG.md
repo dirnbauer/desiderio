@@ -6,6 +6,34 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.0] — 2026-12-26
+
+### Added
+
+- Branded Powermail email templates in the `webconsulting/desiderio-powermail`
+  site set (`Layouts/Mail.html`, `Templates/Mail/SenderMail.html`,
+  `ReceiverMail.html`, `OptinMail.html`, `DisclaimedNotificationMail.html`,
+  `Templates/Form/PowermailAll.html`, `Partials/PowermailAll/Mail.html`,
+  `Partials/Mail/DisclaimerLink.html`, and
+  `Partials/Misc/MarketingInformation.html`), using a 620 px Outlook-compatible
+  slate-teal layout (`#103846` header/footer with `#66c4e1` accent stripe,
+  `#f0f7fa` canvas, uppercase section headings, and stacked label/value form
+  entry rows).
+- `PreparePowermailMailView` listener on Powermail’s
+  `SendMailServiceCreateEmailBodyEvent` to supply language, published logo URL
+  (or custom site wordmark), clean source page links, configurable palette and
+  footer overrides under `plugin.tx_powermail.settings.setup.desiderio.mail.*`,
+  and automatic inclusion of submitted form entries in sender confirmation
+  emails when `sender.body` omits `{powermail_all}`.
+- English, German, Chinese, and Hungarian XLIFF 2.0 translations for all
+  Powermail email headings, kinds, disclaimer links, and footer labels.
+
+### Changed
+
+- Excluded `friendlycaptcha` fields from `{powermail_all}` in
+  `DesiderioPowermail` so spam-protection tokens do not appear in form
+  confirmation screens or emails.
+
 ## [4.46.11] — 2026-12-25
 
 ### Changed

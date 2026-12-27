@@ -2,70 +2,92 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers">
 <f:layout name="SystemEmail" />
+<f:section name="Kicker"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.kicker.form">Form</f:translate> / <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.kind.receiver">New submission</f:translate></f:section>
 <f:section name="Title">{title}</f:section>
 <f:section name="Main">
     <f:variable name="sourceType" value="website" />
     <f:if condition="{sourcePageTitle}">
         <f:variable name="sourceType" value="page" />
     </f:if>
-    <p style="margin-top: 0;">
-        <f:translate
-            key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.intro"
-            arguments="{title: title, sourceType: sourceType, sourcePageTitle: sourcePageTitle, sourcePageUrl: sourcePageUrl}"
-        >
-            A new {title} form submission was sent from {sourceType, select, page {the page {sourcePageTitle}} other {the website}} ({sourcePageUrl}).
-        </f:translate>
-    </p>
-    <f:if condition="{messageBefore}">
-        <div>{messageBefore -> f:sanitize.html() -> f:format.html()}</div>
-    </f:if>
+    <tr>
+        <td class="pad" bgcolor="#ffffff" style="padding:21px 36px;background:#ffffff;border-bottom:1px solid #c9dde4;color:#2d4149;font:16px/24px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;overflow-wrap:anywhere;word-break:break-word">
+            <p style="margin:0">
+                <f:translate
+                    key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.intro"
+                    arguments="{title: title, sourceType: sourceType, sourcePageTitle: sourcePageTitle, sourcePageUrl: sourcePageUrl}"
+                >
+                    A new {title} form submission was sent from {sourceType, select, page {the page {sourcePageTitle}} other {the website}} ({sourcePageUrl}).
+                </f:translate>
+            </p>
+            <f:if condition="{messageBefore}">
+                <div style="margin-top:12px">{messageBefore -> f:sanitize.html() -> f:format.html()}</div>
+            </f:if>
+        </td>
+    </tr>
     <f:if condition="!{hideFormValues}">
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 30px 0 28px; border-top: 1px solid #e6e6e6;">
-            <formvh:renderAllFormValues renderable="{form.formDefinition}" as="formValue">
-                <tr>
-                    <f:if condition="{formValue.isSection}">
-                        <f:then>
-                            <td colspan="2" style="padding: 18px 0 10px; color: #1a1a1a; font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700;">
-                                {formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey)}
-                            </td>
-                        </f:then>
-                        <f:else>
-                            <td valign="top" align="left" style="width: 34%; padding: 16px 18px 16px 0; border-bottom: 1px solid #e6e6e6; color: #666666; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.45;">
-                                {formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey) -> f:sanitize.html() -> f:transform.html()}
-                            </td>
-                            <td valign="top" align="left" style="padding: 16px 0; border-bottom: 1px solid #e6e6e6; color: #1a1a1a; font-family: Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.45;">
-                                <f:if condition="{formValue.value}">
-                                    <f:then>
-                                        <f:if condition="{formValue.isMultiValue}">
+        <tr>
+            <td class="pad" bgcolor="#ffffff" style="padding:21px 36px;background:#ffffff;border-bottom:1px solid #c9dde4;color:#2d4149;font:16px/24px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;overflow-wrap:anywhere;word-break:break-word">
+                <h2 style="margin:0 0 10px;font:bold 12px/18px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#15637b">
+                    <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/powermail.xlf:powermail.mail.section.receiverEntries">Submitted data</f:translate>
+                </h2>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout:fixed;border-collapse:collapse">
+                    <formvh:renderAllFormValues renderable="{form.formDefinition}" as="formValue">
+                        <tr>
+                            <f:if condition="{formValue.isSection}">
+                                <f:then>
+                                    <td style="padding:14px 0 6px;border-top:1px solid #c9dde4;font:bold 12px/18px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#15637b">
+                                        {formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey)}
+                                    </td>
+                                </f:then>
+                                <f:else>
+                                    <td style="padding:9px 0;border-top:1px solid #c9dde4;font:14px/21px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;color:#48616a;overflow-wrap:anywhere;word-break:break-word">
+                                        {formvh:translateElementProperty(element: formValue.element, property: 'label', languageKey: languageKey) -> f:sanitize.html() -> f:transform.html()}<br />
+                                        <f:if condition="{formValue.value}">
                                             <f:then>
-                                                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
-                                                    <f:for each="{formValue.processedValue}" as="value">
-                                                        <tr>
-                                                            <td style="padding: 0 0 6px; color: #1a1a1a; font-family: Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.45;">{value}</td>
-                                                        </tr>
-                                                    </f:for>
-                                                </table>
+                                                <f:if condition="{formValue.isMultiValue}">
+                                                    <f:then>
+                                                        <strong style="font-size:16px;line-height:24px;color:#103846"><f:for each="{formValue.processedValue}" as="value" iteration="idx">{value}<f:if condition="!{idx.isLast}">, </f:if></f:for></strong>
+                                                    </f:then>
+                                                    <f:else>
+                                                        <f:if condition="{formValue.element.type} == 'Textarea'">
+                                                            <f:then>
+                                                                <span style="display:inline-block;margin-top:2px;font-size:16px;line-height:24px;color:#103846"><f:format.nl2br>{formValue.processedValue}</f:format.nl2br></span>
+                                                            </f:then>
+                                                            <f:else>
+                                                                <f:if condition="{formValue.element.type} == 'Email'">
+                                                                    <f:then>
+                                                                        <a href="mailto:{formValue.processedValue}" style="font-size:16px;line-height:24px;color:#116780;text-decoration:underline;font-weight:bold">{formValue.processedValue}</a>
+                                                                    </f:then>
+                                                                    <f:else>
+                                                                        <strong style="font-size:16px;line-height:24px;color:#103846"><f:format.nl2br>{formValue.processedValue}</f:format.nl2br></strong>
+                                                                    </f:else>
+                                                                </f:if>
+                                                            </f:else>
+                                                        </f:if>
+                                                    </f:else>
+                                                </f:if>
                                             </f:then>
-                                            <f:else>
-                                                <f:format.nl2br>{formValue.processedValue}</f:format.nl2br>
-                                            </f:else>
+                                            <f:else><strong style="font-size:16px;line-height:24px;color:#103846">-</strong></f:else>
                                         </f:if>
-                                    </f:then>
-                                    <f:else>-</f:else>
-                                </f:if>
-                            </td>
-                        </f:else>
-                    </f:if>
-                </tr>
-            </formvh:renderAllFormValues>
-        </table>
+                                    </td>
+                                </f:else>
+                            </f:if>
+                        </tr>
+                    </formvh:renderAllFormValues>
+                </table>
+            </td>
+        </tr>
     </f:if>
-    <f:if condition="{messageAfter}">
-        <div>{messageAfter -> f:sanitize.html() -> f:format.html()}</div>
-    </f:if>
-    <p style="margin: 0;">
-        <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.goodbye">Best regards,</f:translate><br>
-        <strong><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.signature">webconsulting &amp; Desiderio</f:translate></strong>
-    </p>
+    <tr>
+        <td class="pad" bgcolor="#ffffff" style="padding:21px 36px;background:#ffffff;border-bottom:1px solid #c9dde4;color:#2d4149;font:16px/24px Hanken Grotesk, Helvetica Neue, Arial, sans-serif;overflow-wrap:anywhere;word-break:break-word">
+            <f:if condition="{messageAfter}">
+                <div style="margin-bottom:14px">{messageAfter -> f:sanitize.html() -> f:format.html()}</div>
+            </f:if>
+            <p style="margin:0">
+                <f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.goodbye">Best regards,</f:translate><br />
+                <strong style="color:#103846"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:email.form.signature">webconsulting &amp; Desiderio</f:translate></strong>
+            </p>
+        </td>
+    </tr>
 </f:section>
 </html>

@@ -566,15 +566,23 @@ final class ContentRenderingTemplateTest extends TestCase
         $german = (string)file_get_contents(__DIR__ . '/../../Resources/Private/Language/de.labels.xlf');
         $labelPath = 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:';
 
-        self::assertFileExists(__DIR__ . '/../../Resources/Public/Images/webconsulting-logo.svg');
+        self::assertFileExists(__DIR__ . '/../../Resources/Public/Images/webconsulting-mail-logo.png');
         self::assertStringContainsString('EMAIL_TEMPLATE_ROOT_PATH', $listener);
         self::assertStringContainsString('EMAIL_LAYOUT_ROOT_PATH', $listener);
         self::assertStringContainsString('sourcePageTitle', $listener);
         self::assertStringContainsString('sourcePageUrl', $listener);
+        self::assertStringContainsString('emailBrandName', $listener);
+        self::assertStringContainsString('emailUseDefaultLogo', $listener);
+        self::assertStringContainsString('emailLogoUrl', $listener);
 
-        self::assertStringContainsString('webconsulting-logo.svg', $htmlLayout);
-        self::assertStringContainsString('#ff8700', $htmlLayout);
-        self::assertStringContainsString('color: #ffffff', $htmlLayout);
+        self::assertStringContainsString('webconsulting-mail-logo.png', $htmlLayout);
+        self::assertStringContainsString('emailLogoUrl', $htmlLayout);
+        self::assertStringContainsString('#103846', $htmlLayout);
+        self::assertStringContainsString('#66c4e1', $htmlLayout);
+        self::assertStringContainsString('#f0f7fa', $htmlLayout);
+        self::assertStringContainsString('<!--[if mso]>', $htmlLayout);
+        self::assertStringContainsString('max-width:620px', $htmlLayout);
+        self::assertStringContainsString('color:#ffffff', $htmlLayout);
         self::assertStringContainsString('&copy;', $htmlLayout);
         self::assertStringContainsString('webconsulting gmbh', $htmlLayout);
         self::assertStringContainsString('Desiderio', $htmlLayout);
@@ -586,6 +594,9 @@ final class ContentRenderingTemplateTest extends TestCase
         self::assertStringContainsString('sourcePageTitle', $htmlTemplate);
         self::assertStringContainsString('sourcePageUrl', $htmlTemplate);
         self::assertStringContainsString('formvh:renderAllFormValues', $htmlTemplate);
+        self::assertStringContainsString('border-top:1px solid #c9dde4', $htmlTemplate);
+        self::assertStringContainsString('color:#15637b', $htmlTemplate);
+        self::assertStringContainsString('mailto:{formValue.processedValue}', $htmlTemplate);
         self::assertStringContainsString('Best regards', $htmlTemplate);
         self::assertStringContainsString('sourcePageTitle', $textTemplate);
         self::assertStringContainsString('Best regards', $textTemplate);

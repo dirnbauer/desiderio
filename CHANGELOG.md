@@ -6,6 +6,22 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.1] — 2026-12-27
+
+### Changed
+
+- Unified the TYPO3 Form Framework (`ext:form`) HTML email layout and template
+  (`Resources/Private/Form/Email/Layouts/SystemEmail.fluid.html` and
+  `Templates/Default.fluid.html`) with Desiderio’s 620 px slate-teal
+  transactional email design (`#103846` header/footer, `#66c4e1` accent stripe,
+  `#f0f7fa` canvas, Outlook MSO wrapper, PNG retina logo or custom site
+  wordmark, uppercase `#15637b` section headings, and stacked label/value form
+  entry rows with clickable `mailto:` links).
+- Extended `ConfigureDesiderioFormEmailFinisher` to provide the active site
+  language (`emailLang`), custom site brand wordmark (`emailBrandName`,
+  `emailUseDefaultLogo`), and a published absolute logo URL (`emailLogoUrl`) via
+  `SystemResourcePublisherInterface`.
+
 ## [4.47.0] — 2026-12-26
 
 ### Added

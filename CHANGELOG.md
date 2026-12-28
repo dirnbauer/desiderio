@@ -6,6 +6,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The team element's demo text now names the 76 shipped components.
+
 ## [4.47.2] — 2026-12-28
 
 ### Changed

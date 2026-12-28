@@ -26,7 +26,7 @@ final class ShowcaseStrategyPages
 
     /**
      * The short version for the home page and the product pages. The
-     * strategy page shows how to apply these principles in ten decisions.
+     * strategy page shows how to apply these principles in eleven decisions.
      *
      * @return list<array{title: string, description_text: string}>
      */
@@ -133,7 +133,7 @@ final class ShowcaseStrategyPages
     }
 
     /**
-     * The TYPO3 v14 AI strategy: a concise opening, the core thesis, ten
+     * The TYPO3 v14 AI strategy: a concise opening, the core thesis, eleven
      * logically ordered principles, how they work in TYPO3 (interfaces,
      * execution model, durability, verification, sovereignty), current lab
      * status, adoption roadmap and safeguards.
@@ -147,9 +147,9 @@ final class ShowcaseStrategyPages
             'navTitle' => 'Strategy: TYPO3 v14 and AI agents',
             'slug' => '/ai/typo3-v14-strategy',
             'formerSlugs' => ['/typo3-v14-strategy', '/desiderio/typo3-v14-strategy'],
-            'seoTitle' => 'TYPO3 v14 AI strategy: 10 principles',
+            'seoTitle' => 'TYPO3 v14 AI strategy: 11 principles',
             'abstract' => 'Our blueprint for running AI agents safely inside TYPO3 v14: clear permissions, automated checks and editors in control.',
-            'description' => 'Webconsulting’s TYPO3 v14 strategy for AI agents: 10 principles, durable bots, vendor-agnostic models, lab status and roadmap to 2030.',
+            'description' => 'Webconsulting’s TYPO3 v14 strategy for AI agents: 11 principles, durable bots, vendor-agnostic models, lab status and roadmap to 2030.',
             'parentSlug' => 'ai',
             'content' => [
                 // ------------------------------------------------ 1. Opening
@@ -157,7 +157,7 @@ final class ShowcaseStrategyPages
                     'Strategy 2026–2030',
                     'TYPO3 v14 for editors and AI agents',
                     'Our plan for running AI agents safely inside TYPO3 v14. Agents take on routine work such as translations, updates and checks, while editors decide what goes live.',
-                    ['text' => 'Read 10 principles', 'link' => '#principles'],
+                    ['text' => 'Read 11 principles', 'link' => '#principles'],
                     ['text' => 'See lab status', 'link' => '#lab-status'],
                     self::strategyImage('strategy-why-now-e77b0626.webp', 'Page proofs on an editorial desk', 'Printed page layouts, a pencil and a closed laptop on a bright wooden desk.')
                 ),
@@ -172,11 +172,11 @@ final class ShowcaseStrategyPages
                     'link_text' => '',
                 ]),
 
-                // ------------------------------------------ 3. Ten principles
+                // ------------------------------------------ 3. Eleven principles
                 ShowcaseBlocks::block('desiderio_featurenumbered', [
                     'tx_desiderio_anchor' => 'principles',
-                    'header' => 'Our strategy in 10 principles',
-                    'subheadline' => 'Ten rules that guide how we design TYPO3 v14 interfaces, APIs and bots from first draft to live release.',
+                    'header' => 'Our strategy in 11 principles',
+                    'subheadline' => 'Eleven rules that guide how we design TYPO3 v14 interfaces, APIs and bots from first draft to live release.',
                     'items' => [
                         [
                             'title' => 'Offer chat in every view',
@@ -184,7 +184,7 @@ final class ShowcaseStrategyPages
                         ],
                         [
                             'title' => '“Do it for the agents.”',
-                            'description' => '<p>Following <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a>, every UI action needs a typed, documented API, CLI or MCP tool. A drafting token must never allow publishing.</p>',
+                            'description' => '<p>Following <a href="https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf">Guillermo Rauch</a>, every UI action needs a typed, documented API, CLI or MCP tool. A drafting token must never allow publishing, and a key must stop working when its site is copied to staging or a test machine.</p>',
                         ],
                         [
                             'title' => 'Use code before prompts',
@@ -217,6 +217,10 @@ final class ShowcaseStrategyPages
                         [
                             'title' => 'Measure cost per approved result',
                             'description' => '<p>Count retries, review time and corrections alongside token spend. Cap runtime and budget per job and <a href="#roadmap">compare against manual work</a>.</p>',
+                        ],
+                        [
+                            'title' => 'Watch from outside and treat silence as failure',
+                            'description' => '<p>Check every site from <a href="{{page:software/t3-ops}}">a system that does not depend on it</a>, because a site that is down reports nothing. If an expected report is missing, raise an alarm instead of showing the last good result.</p>',
                         ],
                     ],
                 ]),

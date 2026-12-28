@@ -21,6 +21,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The data table demo now gives the Leads & Conversion group its 24 elements.
+- The strategy page links to the software factories page at its current address
+  again instead of falling back to the resources page.
 
 ## [4.47.3] — 2026-12-28
 

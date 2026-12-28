@@ -22,7 +22,8 @@
  * A shot: name (a "frontend-" prefix files it under Frontend, the rest under
  * Backend), kind (frontend | backend | frontend-auth), url, viewport ("WxH",
  * default 1440x900), colorScheme (light or dark, including backend shots), css (top document),
- * frameCss (module iframe), steps, settle (ms before the shot, default 800),
+ * frameCss (module iframe), fromTop (scroll the module back up after the steps),
+ * steps, settle (ms before the shot, default 800),
  * clip, padding and aspect. A step is one of click, hover, fill [selector, value],
  * select [selector, value], check, press, waitFor, goto, evaluate or scroll,
  * with frame (true or an iframe chain), optional, wait and timeout. Selectors
@@ -141,6 +142,14 @@ try {
                 if (!step.optional) {
                     throw error;
                 }
+            }
+        }
+        if (shot.frameCss) {
+            // A step that saves module settings reloads the iframe without the style and may leave it scrolled.
+            const frame = await moduleFrame(page);
+            await frame?.addStyleTag({ content: STILL + shot.frameCss });
+            if (shot.fromTop) {
+                await frame?.evaluate(() => document.querySelectorAll('html,body,.module,.module-body').forEach((element) => element.scrollTo(0, 0)));
             }
         }
         if (shot.kind === 'backend') {

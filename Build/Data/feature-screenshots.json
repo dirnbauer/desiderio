@@ -230,44 +230,6 @@
       "clip": ".opblock-tag-section:has(#operations-tag-tt_content)"
     },
     {
-      "name": "feature-records-list-grid",
-      "kind": "backend",
-      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=grid",
-      "viewport": "1920x1100",
-      "steps": [
-        {
-          "waitFor": ".module-body",
-          "frame": true,
-          "timeout": 120000
-        },
-        {
-          "wait": 2500
-        }
-      ],
-      "clip": "frame:.module",
-      "padding": 0,
-      "frameCss": ".gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}"
-    },
-    {
-      "name": "feature-records-list-compact",
-      "kind": "backend",
-      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=compact",
-      "viewport": "1920x1100",
-      "steps": [
-        {
-          "waitFor": ".module-body",
-          "frame": true,
-          "timeout": 120000
-        },
-        {
-          "wait": 2500
-        }
-      ],
-      "clip": "frame:.module",
-      "padding": 0,
-      "frameCss": ".gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}"
-    },
-    {
       "name": "feature-records-list-teaser",
       "kind": "backend",
       "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=teaser",
@@ -284,7 +246,7 @@
       ],
       "clip": "frame:.module",
       "padding": 0,
-      "frameCss": ".gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}"
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}.gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}"
     },
     {
       "name": "feature-records-list-catalog",
@@ -303,26 +265,7 @@
       ],
       "clip": "frame:.module",
       "padding": 0,
-      "frameCss": "[class*=image-hint]{display:none!important}section.recordlist-filters-block{display:none!important}"
-    },
-    {
-      "name": "feature-records-list-list",
-      "kind": "backend",
-      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=list",
-      "viewport": "1920x1100",
-      "steps": [
-        {
-          "waitFor": ".module-body",
-          "frame": true,
-          "timeout": 120000
-        },
-        {
-          "wait": 2500
-        }
-      ],
-      "clip": "frame:.module",
-      "padding": 0,
-      "frameCss": ".gridview-card__image-hint{display:none!important}"
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}[class*=image-hint]{display:none!important}section.recordlist-filters-block{display:none!important}"
     },
     {
       "name": "feature-records-list-canvas",
@@ -344,14 +287,173 @@
           "wait": 600
         },
         {
-          "click": ".canvasview-zone[data-table=\"tx_news_domain_model_news\"] .canvasview-card",
+          "click": ".canvasview-zone[data-table=\"tx_news_domain_model_news\"] .canvasview-card__subline",
           "frame": true,
           "wait": 800
         }
       ],
       "clip": "frame:.module",
       "padding": 0,
-      "frameCss": "#typo3-agentation-root,[data-agentation-portal],agentation-toolbar,[data-feedback-toolbar],.typo3-messages,.alert.alert-info{display:none!important}"
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}#typo3-agentation-root,[data-agentation-portal],agentation-toolbar,[data-feedback-toolbar],.typo3-messages,.alert.alert-info{display:none!important}"
+    },
+    {
+      "name": "feature-records-list-grid",
+      "kind": "backend",
+      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=grid",
+      "viewport": "1920x1100",
+      "steps": [
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": "typo3-backend-column-selector-button",
+          "frame": true
+        },
+        {
+          "waitFor": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "dialog [data-action=\"select-none\"]",
+          "optional": true
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-teaser\"]"
+        },
+        {
+          "click": "dialog .t3js-modal-footer .btn-primary",
+          "wait": 2500
+        },
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "hover": ".module-docheader",
+          "frame": true,
+          "wait": 1500
+        }
+      ],
+      "clip": "frame:.module",
+      "padding": 0,
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}.gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}",
+      "fromTop": true
+    },
+    {
+      "name": "feature-records-list-compact",
+      "kind": "backend",
+      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=compact",
+      "viewport": "1920x1100",
+      "steps": [
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": "typo3-backend-column-selector-button",
+          "frame": true
+        },
+        {
+          "waitFor": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "dialog [data-action=\"select-none\"]",
+          "optional": true
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-teaser\"]"
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-istopnews\"]"
+        },
+        {
+          "click": "dialog .t3js-modal-footer .btn-primary",
+          "wait": 2500
+        },
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "hover": ".module-docheader",
+          "frame": true,
+          "wait": 1500
+        }
+      ],
+      "clip": "frame:.module",
+      "padding": 0,
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}.gridview-card__image-hint{display:none!important}section.recordlist-filters-block{display:none!important}",
+      "fromTop": true
+    },
+    {
+      "name": "feature-records-list-list",
+      "kind": "backend",
+      "url": "/typo3/module/content/records?id=44&table=tx_news_domain_model_news&displayMode=list",
+      "viewport": "2300x1320",
+      "steps": [
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "click": "typo3-backend-column-selector-button",
+          "frame": true
+        },
+        {
+          "waitFor": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "dialog [data-action=\"select-none\"]",
+          "optional": true
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-datetime\"]"
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-teaser\"]"
+        },
+        {
+          "click": "label[for=\"select-column-tx_news_domain_model_news-istopnews\"]"
+        },
+        {
+          "click": "dialog .t3js-modal-footer .btn-primary",
+          "wait": 2500
+        },
+        {
+          "waitFor": ".module-body",
+          "frame": true,
+          "timeout": 120000
+        },
+        {
+          "hover": ".module-docheader",
+          "frame": true,
+          "wait": 1500
+        }
+      ],
+      "clip": "frame:.module",
+      "padding": 0,
+      "frameCss": "typo3-backend-editable-page-title{margin-top:0!important}.gridview-card__image-hint{display:none!important}",
+      "fromTop": true
     },
     {
       "name": "feature-nr-llm-manual-overview",

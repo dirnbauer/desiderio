@@ -6,12 +6,17 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.4] — 2026-12-28
+
 ### Changed
 
 - The TYPO3 v14 strategy page has an eleventh principle: watch every site from
   outside and treat a missing report as a failure. Principle 2 now also says
   that a key must stop working when its site is copied. Sites with their own
   translations of this page need the changed strings.
+- The Records List page shows six new screenshots of Records List Types 2.2.0.
+  The Canvas picture has a corrected alternative text; sites with their own
+  translations need the changed string.
 
 ### Fixed
 

@@ -8,6 +8,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Http\Uri;
@@ -85,6 +86,21 @@ final class BlogViewHelperCacheTagsTest extends FunctionalTestCase
         }
     }
 
+    public function testCountPreservesTheAutomaticCategoryAndPostLifetimes(): void
+    {
+        $this->assignCategory(2);
+        $collector = new CacheDataCollector();
+        $category = new CacheTag('sys_category_5', 90);
+        $post = new CacheTag('pages_2', 30);
+        $collector->addCacheTags($category, $post);
+        $count = new CategoryPostCountViewHelper($this->getConnectionPool());
+        $count->setRenderingContext($this->context($collector));
+        $count->setArguments(['category' => 5, 'storagePid' => '1']);
+        self::assertSame(1, $count->render());
+        self::assertSame(30, $collector->resolveLifetime());
+        self::assertEquals([$category, $post, new CacheTag('pageId_1')], $collector->getCacheTags());
+    }
+
     public function testMovingAPostInvalidatesBothFolders(): void
     {
         $this->assignCategory(2);
@@ -135,6 +151,28 @@ final class BlogViewHelperCacheTagsTest extends FunctionalTestCase
         $this->getConnectionPool()->getConnectionForTable('sys_category_record_mm')->insert('sys_category_record_mm', [
             'uid_local' => 5, 'uid_foreign' => $uid, 'tablenames' => 'pages', 'fieldname' => 'categories',
         ]);
+    }
+
+    public function testEmptyContentNeedsOnlyThePageTagUntilTextIsAdded(): void
+    {
+        $pool = $this->getConnectionPool();
+        $pool->getConnectionForTable('tt_content')->insert('tt_content', ['uid' => 10, 'pid' => 2, 'CType' => 'text']);
+        $collector = new CacheDataCollector();
+        $helper = new ReadingTimeViewHelper($pool);
+        $helper->setRenderingContext($this->context($collector));
+        $helper->setArguments(['page' => 2]);
+        self::assertSame(1, $helper->render());
+        $tags = array_column($collector->getCacheTags(), 'name');
+        self::assertSame(['pageId_2'], $tags);
+        $cache = $this->get(CacheManager::class)->getCache('pages');
+        $cache->set('minutes', 'one', $tags);
+        $edit = $this->get(DataHandler::class);
+        $edit->start(['tt_content' => [10 => ['bodytext' => str_repeat('word ', 250)]]], [], $this->setUpBackendUser(1));
+        $edit->process_datamap();
+        self::assertSame([], $edit->errorLog);
+        self::assertFalse($cache->has('minutes'));
+        self::assertSame(2, $helper->render());
+        self::assertSame(['pageId_2', 'tt_content_10'], array_column($collector->getCacheTags(), 'name'));
     }
 
     public function testMovingTextInvalidatesTheOriginalAndDestinationReadingTimes(): void

@@ -45,7 +45,6 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
         if ($categoryUid <= 0) {
             return 0;
         }
-        $this->addPageCacheTags('sys_category_' . $categoryUid);
         $language = $this->request()?->getAttribute('language');
         $languageId = $language instanceof SiteLanguage ? $language->getLanguageId() : 0;
 
@@ -76,16 +75,18 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
             GeneralUtility::intExplode(',', $this->stringArgument('storagePid'), true),
             static fn(int $pid): bool => $pid > 0,
         );
+        $categoryTag = 'sys_category_' . $categoryUid;
         if ($folders === []) {
             // Callers without a storage folder still count across the entire page tree.
-            $this->addPageCacheTags('pages');
+            $this->addPageCacheTags($categoryTag, 'pages');
             return (int)$queryBuilder->selectLiteral('COUNT(DISTINCT ' . $queryBuilder->quoteIdentifier('p.uid') . ')')
                 ->executeQuery()->fetchOne();
         }
 
         // Even a count of zero depends on the folder where the first post can appear.
+        $tags = [$categoryTag];
         foreach ($folders as $pid) {
-            $this->addPageCacheTags('pageId_' . $pid);
+            $tags[] = 'pageId_' . $pid;
         }
         $queryBuilder->andWhere($queryBuilder->expr()->in(
             'p.pid',
@@ -98,11 +99,12 @@ final class CategoryPostCountViewHelper extends AbstractRequestAwareViewHelper
         foreach ($queryBuilder->executeQuery()->iterateAssociative() as $row) {
             $uid = (int)$row['uid'];
             $posts[$uid] = true;
-            $this->addPageCacheTags('pages_' . $uid);
+            $tags[] = 'pages_' . $uid;
             if (isset($row['translation_uid'])) {
-                $this->addPageCacheTags('pages_' . (int)$row['translation_uid']);
+                $tags[] = 'pages_' . (int)$row['translation_uid'];
             }
         }
+        $this->addPageCacheTags(...$tags);
         return count($posts);
     }
 }

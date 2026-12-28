@@ -6,8 +6,8 @@ namespace Webconsulting\Desiderio\ViewHelpers;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
-use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
+use Webconsulting\Desiderio\Utility\PageCacheTags;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -49,9 +49,7 @@ abstract class AbstractRequestAwareViewHelper extends AbstractViewHelper
     {
         $collector = $this->request()?->getAttribute('frontend.cache.collector');
         if ($collector instanceof CacheDataCollectorInterface) {
-            foreach ($names as $name) {
-                $collector->addCacheTags(new CacheTag($name));
-            }
+            PageCacheTags::addMissing($collector, ...$names);
         }
     }
 

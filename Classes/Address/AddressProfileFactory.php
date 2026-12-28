@@ -6,12 +6,12 @@ namespace Webconsulting\Desiderio\Address;
 
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
-use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use Webconsulting\Desiderio\Utility\MapLocation;
+use Webconsulting\Desiderio\Utility\PageCacheTags;
 
 /**
  * What Desiderio adds to an address of EXT:tt_address, ready to print: the
@@ -102,9 +102,7 @@ final readonly class AddressProfileFactory
             return [];
         }
         // Hidden categories can become visible without an address edit.
-        foreach ($uids as $uid) {
-            $collector?->addCacheTags(new CacheTag('sys_category_' . $uid));
-        }
+        $tags = array_map(static fn(int $uid): string => 'sys_category_' . $uid, $uids);
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_category');
         $rows = $queryBuilder->select('*')->from('sys_category')
             ->where($queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($uids, Connection::PARAM_INT_ARRAY)))
@@ -117,13 +115,14 @@ final readonly class AddressProfileFactory
                 // watch the category folder for the first translation.
                 $translation = (int)($overlay['_LOCALIZED_UID'] ?? 0);
                 $pid = (int)($row['pid'] ?? 0);
-                $collector?->addCacheTags(new CacheTag($translation > 0
+                $tags[] = $translation > 0
                     ? 'sys_category_' . $translation
-                    : ($pid > 0 ? 'pageId_' . $pid : 'sys_category')));
+                    : ($pid > 0 ? 'pageId_' . $pid : 'sys_category');
             }
             $titles[$uid] = is_string($overlay['title'] ?? null) ? $overlay['title'] : '';
         }
 
+        PageCacheTags::addMissing($collector, ...$tags);
         return array_values(array_filter(
             array_map(static fn(int $uid): string => $titles[$uid] ?? '', $uids),
             static fn(string $title): bool => $title !== '',

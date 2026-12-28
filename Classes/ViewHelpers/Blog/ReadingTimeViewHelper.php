@@ -42,8 +42,6 @@ final class ReadingTimeViewHelper extends AbstractRequestAwareViewHelper
         if ($pageUid <= 0) {
             return 1;
         }
-        // A card depends on every text on the post, including the first one added.
-        $this->addPageCacheTags('pageId_' . $pageUid);
         $wordsPerMinute = max(1, $this->intArgument('wordsPerMinute', 200));
 
         $language = $this->request()?->getAttribute('language');
@@ -86,18 +84,20 @@ final class ReadingTimeViewHelper extends AbstractRequestAwareViewHelper
             ->executeQuery()
             ->fetchAllAssociative();
 
+        // The page covers new text. Only elements contributing text need a
+        // record tag so moving one away also refreshes the original post.
+        $tags = ['pageId_' . $pageUid];
         $texts = [];
         foreach ($rows as $row) {
-            // Moving an element changes its parent. The record tag still
-            // invalidates the reading time on the original post.
-            $this->addPageCacheTags('tt_content_' . (int)$row['uid']);
             foreach (['header', 'subheader', 'bodytext'] as $field) {
                 $value = $row[$field] ?? '';
                 if (is_string($value) && $value !== '') {
                     $texts[] = $value;
+                    $tags[(int)$row['uid']] = 'tt_content_' . (int)$row['uid'];
                 }
             }
         }
+        $this->addPageCacheTags(...$tags);
 
         return $texts;
     }

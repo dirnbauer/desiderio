@@ -39,14 +39,12 @@ final class AddressProfileViewHelper extends AbstractRequestAwareViewHelper
             return null;
         }
         $uid = $address->_getProperty('_localizedUid');
-        $uid = is_int($uid) && $uid > 0 ? $uid : (int)$address->getUid();
-        $this->addPageCacheTags('tt_address_' . $uid, 'tt_address_' . $address->getUid());
         $collector = $this->request()?->getAttribute('frontend.cache.collector');
         $language = $this->request()?->getAttribute('language');
         $aspect = $this->context->getAspect('language');
 
         return $this->factory->create(
-            $uid,
+            is_int($uid) && $uid > 0 ? $uid : (int)$address->getUid(),
             $language instanceof SiteLanguage ? (string)$language->getLocale() : 'en',
             $aspect instanceof LanguageAspect ? $aspect : new LanguageAspect(),
             $collector instanceof CacheDataCollectorInterface ? $collector : null,

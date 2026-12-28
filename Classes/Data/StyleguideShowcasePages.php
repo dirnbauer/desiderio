@@ -502,7 +502,7 @@ final class StyleguideShowcasePages
                     'primary_button_link' => ShowcaseBlocks::REPO_URL,
                     'secondary_button_text' => 'See every element',
                     'secondary_button_link' => '{{page:desiderio/content-elements}}',
-                    'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-bcb44df4.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 76 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
+                    'dashboard_image' => ShowcaseBlocks::screenshot('frontend-technical-features-hero-9cacbd92.webp', 'One element, three cards', 'The 3-Column Feature Grid element on a Desiderio page: cards for 244 content elements, 76 Fluid components and 15 theme presets.', 'Live screenshot from the TYPO3 v14 lab.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_contentgrid', [
                     'header' => 'Components, themes and quality checks',

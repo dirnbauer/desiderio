@@ -1,32 +1,32 @@
 {
     "_type": "stats",
-    "header": "What a relaunch on Desiderio looks like",
-    "period_label": "First 30 days",
+    "header": "Verified Desiderio facts at a glance",
+    "period_label": "Desiderio 4.47",
     "items": [
         {
-            "label": "Lighthouse performance",
-            "value": "98",
-            "change": "+3 points since relaunch",
+            "label": "Content elements",
+            "value": "244",
+            "change": "In 10 element groups",
+            "trend": "neutral"
+        },
+        {
+            "label": "Fluid 5 components",
+            "value": "76",
+            "change": "19 atoms, 47 molecules",
             "trend": "up"
         },
         {
-            "label": "Accessibility score",
-            "value": "100",
-            "change": "+2 points",
-            "trend": "up"
+            "label": "Theme presets",
+            "value": "15",
+            "change": "5 shadcn + 10 house",
+            "trend": "neutral"
         },
         {
-            "label": "CSS payload",
-            "value": "38.4 KB",
-            "change": "-4.2% since relaunch",
-            "trend": "down"
-        },
-        {
-            "label": "Cumulative layout shift",
-            "value": "0.01",
-            "change": "Stable",
+            "label": "Automated axe violations",
+            "value": "0",
+            "change": "10-page WCAG 2.2 AA sample",
             "trend": "neutral"
         }
     ],
-    "summary": "<p>Demo numbers from the seeded Desiderio styleguide. <a href=\"https://tailwindcss.com\">Tailwind v4</a> drops unused tokens, so the CSS stays small while performance and accessibility scores rise.</p>"
+    "summary": "<p>Verified figures from the Desiderio 4.47 repository and the 10-page WCAG 2.2 AA baseline audit. <a href=\"https://tailwindcss.com\">Tailwind v4</a> ships only the tokens your site uses.</p>"
 }

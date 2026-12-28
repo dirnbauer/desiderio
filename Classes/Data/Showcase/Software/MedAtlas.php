@@ -73,7 +73,7 @@ final class MedAtlas
                         'tab' => 'Start',
                         'title' => 'Today’s supply status on the start page',
                         'description' => 'Search by product, substance, registration number or PZN. Beside it: 622 active shortages and 287 substances affected on 4 November 2026.',
-                        'image' => self::shot('frontend-feature-medatlas-home-a00945dc.webp', 'Today’s supply status on the start page', 'MedAtlas start page with a search field and the supply status of 4 November 2026: 622 shortages, 287 substances, 140 reports.'),
+                        'image' => self::shot('frontend-feature-medatlas-home-a00945dc.webp', 'Today’s supply status on the start page', 'MedAtlas start page with a search field and the supply status of 4 November 2026: 622 shortages, 287 substances, 140 reports in 30 days.'),
                     ],
                     [
                         'tab' => 'Finder',
@@ -263,7 +263,7 @@ final class MedAtlas
                     ],
                     [
                         'title' => 'Reports per month',
-                        'description' => '15 to 133 reports per month since August 2026, with a table view and a CSV download.',
+                        'description' => '15 to 133 reports per month in 2026 (116 to 133 from August to October), with a table view and a CSV download.',
                         'link' => '',
                         'image' => self::shot('frontend-feature-medatlas-statistics-chart-dark-10b6c4c7.webp', 'Reports per month', 'Column chart of shortage reports per month over 24 months, in dark mode, rising to 133 in October 2026.'),
                     ],

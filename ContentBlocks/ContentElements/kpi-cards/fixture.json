@@ -12,9 +12,9 @@
             "trend": "positive"
         },
         {
-            "value": "66",
+            "value": "76",
             "label": "Fluid 5 components",
-            "detail_text": "19 atoms, 39 molecules, 4 layouts and 4 organisms",
+            "detail_text": "19 atoms, 47 molecules, 6 layouts and 4 organisms",
             "trend": "positive"
         },
         {
@@ -24,10 +24,10 @@
             "trend": "neutral"
         },
         {
-            "value": "7",
-            "label": "Open issues",
-            "detail_text": "Reviewed every week",
-            "trend": "caution"
+            "value": "9",
+            "label": "Ready forms",
+            "detail_text": "TYPO3 Form Framework forms, ready to place",
+            "trend": "positive"
         }
     ]
 }

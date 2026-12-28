@@ -1,12 +1,12 @@
 {
     "_type": "team",
     "header": "The people who decide the roadmap",
-    "subheadline": "Three maintainers at webconsulting studio decide what goes into each Desiderio release.",
+    "subheadline": "Three maintainers at Example Studio GmbH decide what goes into each Desiderio release.",
     "members": [
         {
             "name": "Sofia Berg",
             "title": "Project Lead",
-            "affiliation": "webconsulting studio",
+            "affiliation": "Example Studio GmbH",
             "bio": "<p>Has led every release since 1.0, including the move to <strong>244 content elements</strong> and theme presets per page.</p>",
             "image": {
                 "file": "Resources/Public/Styleguide/People/sofia-berg-portrait-45f96b53.jpg",
@@ -18,7 +18,7 @@
         {
             "name": "Noah Ritter",
             "title": "Accessibility Lead",
-            "affiliation": "webconsulting studio",
+            "affiliation": "Example Studio GmbH",
             "bio": "<p>Reviews focus states, ARIA attributes and screen-reader text before any element ships.</p>",
             "image": {
                 "file": "Resources/Public/Styleguide/People/noah-ritter-portrait-15da9f4d.jpg",
@@ -30,7 +30,7 @@
         {
             "name": "Lea Fischer",
             "title": "Quality Lead",
-            "affiliation": "webconsulting studio",
+            "affiliation": "Example Studio GmbH",
             "bio": "<p>Runs the <strong>automated template audit</strong> and the PHPStan level 8 check that every pull request must pass.</p>",
             "image": {
                 "file": "Resources/Public/Styleguide/People/lea-fischer-portrait-37ccec1c.jpg",

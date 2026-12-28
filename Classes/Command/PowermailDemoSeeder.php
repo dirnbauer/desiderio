@@ -78,7 +78,7 @@ final readonly class PowermailDemoSeeder
         );
         $rootTranslationUid = $this->upsertPage(
             $parentPid,
-            'Powermail Labor',
+            'Powermail Lab',
             '/extensions/powermail/forms',
             8193,
             $now,

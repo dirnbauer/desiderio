@@ -156,7 +156,7 @@ final class StyleguideContentGroups
             'social-proof' => ['25 trust elements', 'Testimonials, logos and case studies', 'Testimonial walls, logo clouds, case studies, awards and ratings. Each one follows the active theme preset.'],
             'team' => ['24 team elements', 'Introduce the people behind the work', 'Team grids, organisation charts, founder stories and advisor boards. They share one set of design tokens, so no layout work is needed.'],
             'data' => ['29 data elements', 'Charts that render on the server', 'KPI cards, charts, status boards and changelogs, with nine chart types. They render on the server, without React, and include accessible data tables.'],
-            'conversion' => ['24 conversion elements', 'Turn visits into leads without a developer', 'Calls to action, forms, lead magnets and pricing prompts. Every form is a real TYPO3 form with validation, spam protection and CRM sync.'],
+            'conversion' => ['24 conversion elements', 'Turn visits into leads without a developer', 'Calls to action, forms, lead magnets and pricing prompts. Every form is a real TYPO3 form with validation and Friendly Captcha spam protection.'],
             'footer' => ['23 footer elements', 'The parts every site needs', 'Footers, cookie banners, legal sections, breadcrumbs and utility bars. They follow your theme and are accessible from the start.'],
         ];
         if (!isset($intros[$groupId])) {

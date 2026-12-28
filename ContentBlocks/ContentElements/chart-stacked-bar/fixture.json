@@ -1,8 +1,8 @@
 {
-    "header": "What each release adds, by type",
-    "description": "<p>New elements, improvements and fixes per Desiderio release. The number of fixes falls with each release, while improvements grow.</p>",
+    "header": "Example changes by category",
+    "description": "<p>Illustrative stacked bar chart with fictional sample values across four quarters.</p>",
     "series_labels": "New elements, Improvements, Fixes",
-    "chart_data": "v2.3 | 12 | 18 | 9\nv2.4 | 16 | 22 | 7\nv2.5 | 9 | 27 | 5\nv2.6 | 14 | 31 | 3",
+    "chart_data": "Q1 | 12 | 18 | 9\nQ2 | 16 | 22 | 7\nQ3 | 9 | 27 | 5\nQ4 | 14 | 31 | 3",
     "unit": "changes",
     "palette": "brand",
     "show_legend": 1

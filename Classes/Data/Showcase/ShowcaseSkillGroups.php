@@ -22,7 +22,7 @@ namespace Webconsulting\Desiderio\Data\Showcase;
  * The talks are other people's work: the speakers are named, and every
  * talk links its own materials. webconsulting gave none of them.
  *
- * @phpstan-type SkillEntry array{name: string, owner: string, upstream: string, superfeature: bool, icon: string, title: string, line: string, headline: string, can: string, cool: string, why: string, say: string}
+ * @phpstan-type SkillEntry array{name: string, owner: string, upstream: string, adapted?: bool, superfeature: bool, icon: string, title: string, line: string, headline: string, can: string, cool: string, why: string, say: string}
  * @phpstan-type SkillGroup array{slug: string, title: string, abstract: string, description: string, header: string, pitch: string, skills: non-empty-list<SkillEntry>}
  * @phpstan-type OtherSkill array{name: string, owner: string, line: string, group: string}
  * @phpstan-type CommunityTalk array{date: string, topic: string, title: string, kind: string, speaker: string, at: string, event: string, eventUrl: string, materials: string, extra: array{text: string, url: string}|null, skills: non-empty-list<string>}
@@ -987,6 +987,7 @@ final class ShowcaseSkillGroups
                     'name' => 'typo3-simplify',
                     'owner' => 'Anthropic',
                     'upstream' => 'https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier',
+                    'adapted' => true,
                     'superfeature' => false,
                     'icon' => 'sparkles',
                     'title' => 'Clean up, same behaviour',

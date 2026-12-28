@@ -6,6 +6,22 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.2] — 2026-12-28
+
+### Changed
+
+- Corrected the component counts in demo content and showcase pages to the
+  shipped 76 Fluid components: 19 atoms, 47 molecules, 6 layouts and 4 organisms.
+- Replaced unverified figures in the demo content (sign-up numbers, Lighthouse
+  scores, time savings, test and team counts) with counted package facts, or
+  labelled them as fictional sample data.
+- Demo companies are now called “Example Studio GmbH”. Copyright lines name
+  webconsulting GmbH.
+- Revised the German labels and messages of the Powermail demo forms, and named
+  the German overview page “Powermail Lab”.
+- Clarified the T3 Ops, MedAtlas and skill pages: dedicated Coolify hosting,
+  covered TYPO3 versions, reporting periods and adapted upstream skills.
+
 ## [4.47.1] — 2026-12-27
 
 ### Changed

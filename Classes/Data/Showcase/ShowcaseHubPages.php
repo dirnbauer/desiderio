@@ -30,8 +30,8 @@ final class ShowcaseHubPages
             'slug' => '/desiderio',
             'formerSlugs' => ['/product'],
             'seoTitle' => 'The design system for TYPO3 v14',
-            'abstract' => 'What is in Desiderio: 244 content elements, 66 typed components, 15 theme presets and templates for the extensions you already use.',
-            'description' => 'Desiderio for TYPO3 v14: 244 content elements, 66 typed components, 15 runtime theme presets and templates for Solr, News, Blog and Powermail.',
+            'abstract' => 'What is in Desiderio: 244 content elements, 76 typed components, 15 theme presets and templates for the extensions you already use.',
+            'description' => 'Desiderio for TYPO3 v14: 244 content elements, 76 typed components, 15 runtime theme presets and templates for Solr, News, Blog and Powermail.',
             'parentSlug' => null,
             'content' => [
                 ShowcaseBlocks::salesHero(
@@ -47,7 +47,7 @@ final class ShowcaseHubPages
                     'description' => 'Numbers you can check in the code on GitHub.',
                     'items' => [
                         ['value' => '244', 'label' => 'Content elements', 'description_text' => 'In 10 groups, each with a backend preview and a live demo page.'],
-                        ['value' => '66', 'label' => 'Typed components', 'description_text' => '19 atoms, 39 molecules, 4 layouts and 4 organisms in Fluid 5.'],
+                        ['value' => '76', 'label' => 'Typed components', 'description_text' => '19 atoms, 47 molecules, 6 layouts and 4 organisms in Fluid 5.'],
                         ['value' => '15', 'label' => 'Theme presets', 'description_text' => 'Switch at runtime, per site or per page tree, in light and dark mode.'],
                         ['value' => '8', 'label' => 'PHPStan level', 'description_text' => 'With unit and functional tests on PHP 8.4 and 8.5.'],
                     ],

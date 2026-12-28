@@ -220,6 +220,9 @@ final class ShowcaseSkillPages
         if ($skill['upstream'] === '') {
             return ($skill['superfeature'] ? 'Superfeature, maintained' : 'Maintained') . ' in the collection by webconsulting.';
         }
+        if ($skill['adapted'] ?? false) {
+            return sprintf('Adapted from %s (<a href="%s">upstream repository</a>), maintained in this collection by webconsulting.', self::text($skill['owner']), $skill['upstream']);
+        }
 
         return sprintf('By %s, vendored unchanged. Changes belong in its <a href="%s">upstream repository</a>.', self::text($skill['owner']), $skill['upstream']);
     }
@@ -238,7 +241,7 @@ final class ShowcaseSkillPages
 
         $byOwner = [];
         foreach ($group['skills'] as $skill) {
-            if ($skill['upstream'] !== '') {
+            if ($skill['upstream'] !== '' && !($skill['adapted'] ?? false)) {
                 $byOwner[$skill['owner']][] = '<a href="' . $skill['upstream'] . '">' . $skill['name'] . '</a>';
             }
         }

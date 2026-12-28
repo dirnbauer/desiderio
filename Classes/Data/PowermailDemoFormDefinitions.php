@@ -38,7 +38,7 @@ final class PowermailDemoFormDefinitions
                 'thankTitleEn' => 'Contact request received',
                 'thankTitleDe' => 'Kontaktanfrage erhalten',
                 'thankBodyEn' => 'Thank you. We have received your contact request.',
-                'thankBodyDe' => 'Danke. Ihre Kontaktanfrage wurde empfangen.',
+                'thankBodyDe' => 'Vielen Dank. Wir haben Ihre Kontaktanfrage erhalten.',
                 'moresteps' => false,
                 'pages' => [
                     [
@@ -60,15 +60,15 @@ final class PowermailDemoFormDefinitions
             [
                 'slug' => 'newsletter',
                 'titleEn' => 'Newsletter sign-up',
-                'titleDe' => 'Newsletter Anmeldung',
+                'titleDe' => 'Newsletter-Anmeldung',
                 'pageTitleEn' => 'Powermail 02: Newsletter sign-up',
-                'pageTitleDe' => 'Powermail 02: Newsletter Anmeldung',
+                'pageTitleDe' => 'Powermail 02: Newsletter-Anmeldung',
                 'introEn' => 'A short newsletter sign-up with email validation, a choice of topics and consent.',
                 'introDe' => 'Eine kompakte Newsletter-Anmeldung mit E-Mail-Validierung, Interessenauswahl und Zustimmung.',
                 'thankTitleEn' => 'Newsletter sign-up received',
-                'thankTitleDe' => 'Newsletter Anmeldung erhalten',
+                'thankTitleDe' => 'Newsletter-Anmeldung erhalten',
                 'thankBodyEn' => 'Thank you for signing up. We have received your newsletter request.',
-                'thankBodyDe' => 'Danke für die Anmeldung. Ihre Newsletter-Anfrage wurde empfangen.',
+                'thankBodyDe' => 'Vielen Dank für Ihre Anmeldung. Wir haben Ihre Newsletter-Anmeldung erhalten.',
                 'moresteps' => false,
                 'pages' => [
                     [
@@ -91,11 +91,11 @@ final class PowermailDemoFormDefinitions
                 'pageTitleEn' => 'Powermail 03: Callback request',
                 'pageTitleDe' => 'Powermail 03: Rückrufanfrage',
                 'introEn' => 'A callback form for visitors who prefer a phone call.',
-                'introDe' => 'Ein Rückruf-Formular für Nutzerinnen und Nutzer, die eine telefonische Rückmeldung bevorzugen.',
+                'introDe' => 'Ein Rückrufformular für alle, die lieber telefonisch kontaktiert werden.',
                 'thankTitleEn' => 'Callback request received',
                 'thankTitleDe' => 'Rückrufanfrage erhalten',
                 'thankBodyEn' => 'Thank you. We have received your callback request.',
-                'thankBodyDe' => 'Danke. Ihre Rückrufanfrage wurde empfangen.',
+                'thankBodyDe' => 'Vielen Dank. Wir haben Ihre Rückrufanfrage erhalten.',
                 'moresteps' => false,
                 'pages' => [
                     [
@@ -124,7 +124,7 @@ final class PowermailDemoFormDefinitions
                 'thankTitleEn' => 'Appointment request received',
                 'thankTitleDe' => 'Terminanfrage erhalten',
                 'thankBodyEn' => 'Thank you. We have received your appointment request.',
-                'thankBodyDe' => 'Danke. Ihre Terminanfrage wurde empfangen.',
+                'thankBodyDe' => 'Vielen Dank. Wir haben Ihre Terminanfrage erhalten.',
                 'moresteps' => true,
                 'pages' => [
                     [
@@ -162,12 +162,12 @@ final class PowermailDemoFormDefinitions
                 'thankTitleEn' => 'Support request received',
                 'thankTitleDe' => 'Supportanfrage erhalten',
                 'thankBodyEn' => 'Thank you. We have received your support request.',
-                'thankBodyDe' => 'Danke. Ihre Supportanfrage wurde empfangen.',
+                'thankBodyDe' => 'Vielen Dank. Wir haben Ihre Supportanfrage erhalten.',
                 'moresteps' => true,
                 'pages' => [
                     [
                         'titleEn' => 'Your details',
-                        'titleDe' => 'Anfragende Person',
+                        'titleDe' => 'Ihre Angaben',
                         'fields' => [
                             self::field('input', 'name', 'Name', 'Name', ['mandatory' => true, 'sender_name' => true]),
                             self::field('input', 'email', 'Email', 'E-Mail', ['mandatory' => true, 'validation' => 1, 'sender_email' => true]),
@@ -179,7 +179,7 @@ final class PowermailDemoFormDefinitions
                         'titleEn' => 'Issue',
                         'titleDe' => 'Problem',
                         'fields' => [
-                            self::field('select', 'affected_area', 'Affected area', 'Betroffener Bereich', ['mandatory' => true, 'options' => [['Website', 'Website', 'website'], ['Backend', 'Backend', 'backend'], ['Email delivery', 'E-Mail Versand', 'mail'], ['Other', 'Sonstiges', 'other']]]),
+                            self::field('select', 'affected_area', 'Affected area', 'Betroffener Bereich', ['mandatory' => true, 'options' => [['Website', 'Website', 'website'], ['Backend', 'Backend', 'backend'], ['Email delivery', 'E-Mail-Versand', 'mail'], ['Other', 'Sonstiges', 'other']]]),
                             self::field('textarea', 'description', 'Description', 'Beschreibung', ['mandatory' => true]),
                             self::field('file', 'attachment', 'Attachment', 'Anhang'),
                             self::field('check', 'privacy', 'Privacy', 'Datenschutz', ['mandatory' => true, 'options' => [['I agree that this request may be processed.', 'Ich stimme der Verarbeitung dieser Anfrage zu.', 'accepted']]]),
@@ -197,11 +197,11 @@ final class PowermailDemoFormDefinitions
                 'pageTitleEn' => 'Powermail 06: Project request',
                 'pageTitleDe' => 'Powermail 06: Projektanfrage',
                 'introEn' => 'A project request in four steps: contact details, project scope, budget and timing, and a final step with consent.',
-                'introDe' => 'Ein vierstufiger Projektanfrage-Assistent: Kontaktdaten, Projektumfang, Budget und Zeitplan sowie ein Abschluss-Schritt mit Zustimmung.',
+                'introDe' => 'Eine Projektanfrage in vier Schritten: Kontaktdaten, Projektumfang, Budget und Zeitplan sowie Abschluss mit Zustimmung.',
                 'thankTitleEn' => 'Project request received',
                 'thankTitleDe' => 'Projektanfrage erhalten',
                 'thankBodyEn' => 'Thank you. We have received your project request and will reply within 2 working days.',
-                'thankBodyDe' => 'Danke. Ihre Projektanfrage wurde empfangen, wir melden uns innerhalb von zwei Werktagen.',
+                'thankBodyDe' => 'Vielen Dank. Wir haben Ihre Projektanfrage erhalten und melden uns innerhalb von 2 Werktagen.',
                 'moresteps' => true,
                 'pages' => [
                     [

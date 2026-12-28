@@ -13,14 +13,14 @@ use Webconsulting\Desiderio\Data\Showcase\ShowcaseStrategyPages;
  * Plan: docs/plans/2026-11-04-software-ai-features-plan.md in the lab, section
  * 4.2 (page copy), 3.2 (title, nav title, abstract), 1.4 (what the page may
  * claim) and 5.2 (screenshots). The page follows the shared feature outline;
- * product-specific blocks (security problems, the Mini-Mi hosting offer,
+ * product-specific blocks (security problems, the dedicated Coolify hosting offer,
  * Cloudflare, monitoring, backups) go into 'sections'.
  *
  * Every screen comes from the T3 Ops demo with fictional sites on .example
  * hosts (Build/Data/feature-screenshots.software-t3ops.json). The numbers the
  * copy states are the product's own: 4 security checks a day, findings cleared
  * within 5 minutes, 64 hardening items in 7 groups, 6 months of evidence,
- * batches of up to 25 projects. Mini-Mi is webconsulting's hosting offer
+ * batches of up to 25 projects. Dedicated Coolify hosting is webconsulting's hosting offer
  * around T3 Ops, not a feature of the product: customer sites stay on their
  * own hosting unless they take the offer.
  *
@@ -103,7 +103,7 @@ final class T3Ops
                 'items' => [
                     ['icon' => 'shield-check', 'title' => 'Security problems found the same day', 'description' => 'Four checks a day against TER, Packagist advisories with CVE ids, the TYPO3 security feed and ELTS. Findings clear within five minutes of the update.'],
                     ['icon' => 'git-branch', 'title' => 'Updates proven on staging', 'description' => 'A snapshot, baseline screenshots and a staging copy with outgoing mail switched off. Composer runs on a branch, then visual, smoke and click-path checks run.'],
-                    ['icon' => 'file-text', 'title' => 'Evidence you can show the client', 'description' => 'Each run keeps before, after and difference screenshots for six months. The ticket is booked only after a verified production release.'],
+                    ['icon' => 'file-text', 'title' => 'Evidence you can show the client', 'description' => 'Each run keeps before, after and difference screenshots for six months. The maintenance ticket is booked only after a verified production release.'],
                     ['icon' => 'list-checks', 'title' => 'Hardening with a checklist', 'description' => '64 items in seven groups, from TYPO3 configuration and backend accounts to HTTPS headers and operations. Release levels go from Report only to Strict.'],
                 ],
             ],
@@ -120,8 +120,8 @@ final class T3Ops
                     ],
                 ]),
                 ShowcaseBlocks::block('desiderio_featuresplit', [
-                    'header' => 'Mini-Mi: one Coolify per customer',
-                    'description' => '<p>Mini-Mi, said like mini me, is our hosting offer: your own Coolify on your own VPS, like a very small Mittwald.</p>',
+                    'header' => 'Dedicated hosting: one Coolify per customer',
+                    'description' => '<p>Our dedicated hosting offer gives you your own Coolify instance on your own VPS, cleanly isolated from other customers.</p>',
                     'image' => self::illustration('frontend-feature-t3ops-illustration-workspace-c2b92d21.svg', 'T3 Ops at a glance', 'Diagram: a project with one GitLab repository feeds staging and production, with monitoring and runs with evidence below.'),
                     'items' => [
                         ['title' => 'T3 Ops as the control plane', 'description_text' => 'T3 Ops runs the updates, checks and backups. Nothing on the VPS is shared with another customer.'],
@@ -157,7 +157,7 @@ final class T3Ops
                     'eyebrow' => 'Backups',
                     'header' => 'Backups that are read back every day',
                     'items' => [
-                        ['title' => 'Every night, encrypted', 'description_text' => 'Restic backs up the servers T3 Ops runs on in full, encrypted, in a window from 23:00.'],
+                        ['title' => 'Every night, encrypted', 'description_text' => 'Restic backs up webconsulting’s own servers where T3 Ops runs in full, encrypted, in a window from 23:00.'],
                         ['title' => 'Stored in two places', 'description_text' => 'Each backup goes to Hetzner object storage and to Google Drive.'],
                         ['title' => 'Read back in full', 'description_text' => 'After writing, the whole backup is read back, and a check at 09:00 every day raises an alert when one fails.'],
                         ['title' => 'No update without a backup', 'description_text' => 'When the backup fails, the nightly updates of those servers wait.'],
@@ -168,10 +168,10 @@ final class T3Ops
                 'header' => 'Questions about T3 Ops',
                 'subheadline' => 'Hosting, releases, findings and versions.',
                 'items' => [
-                    ['question' => 'Do my sites have to move servers?', 'answer' => 'No. T3 Ops deploys over SSH to the hosting your sites already use. Mini-Mi is our offer for teams who want a platform of their own.'],
+                    ['question' => 'Do my sites have to move servers?', 'answer' => 'No. T3 Ops deploys over SSH to the hosting your sites already use. For teams who want a platform of their own, we offer a dedicated Coolify instance on your own VPS.'],
                     ['question' => 'Does T3 Ops release to production alone?', 'answer' => 'No. Every update goes to a staging copy first, and a person releases it. The production gate backs up the database and deploys the exact commit that passed on staging.'],
                     ['question' => 'What does a security finding look like?', 'answer' => 'One digest email per check, with the versions from and to, the advisory and the CVE ids. Its button opens a single-use link, valid for 24 hours, that only prepares a merge request.'],
-                    ['question' => 'Which TYPO3 and PHP versions does it handle?', 'answer' => 'Runner images cover PHP 8.2 to 8.5. Minor updates run in batches of up to 25 projects. A major upgrade gets a plan and a work order for our upgrade skill, not an automatic upgrade.'],
+                    ['question' => 'Which TYPO3 and PHP versions does it handle?', 'answer' => 'Monitoring and security checks cover active TYPO3 LTS and ELTS lines (v11.5 to v14.3). Runner images cover PHP 8.2 to 8.5. Minor updates run in batches of up to 25 projects. A major upgrade gets a plan and a work order for our upgrade skill, not an automatic upgrade.'],
                 ],
             ],
             'install' => null,

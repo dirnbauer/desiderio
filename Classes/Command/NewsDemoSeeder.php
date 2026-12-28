@@ -212,7 +212,7 @@ final class NewsDemoSeeder
             [
                 'title' => 'Desiderio stays free and open source',
                 'teaser' => 'The core package stays GPL-2.0, with the full source on GitHub. Paid plans buy the maintainers\' time, never basic features.',
-                'bodytext' => '<p>There are no feature gates and no paid-only core. Every element, preset and integration is in the free package. The paid offers, Pro, Agency and the services, buy speed, support and the makers\' time.</p><p>You can star it, fork it and audit it. That is the idea.</p>',
+                'bodytext' => '<p>There are no feature gates and no paid-only core. Every element, preset and integration is in the free package. The paid offers, Studio, Agency and the services, buy speed, support and the makers\' time.</p><p>You can star it, fork it and audit it. That is the idea.</p>',
                 'daysAgo' => 70,
                 'istopnews' => false,
             ],
@@ -383,7 +383,7 @@ final class NewsDemoSeeder
             ['value' => '244', 'label' => 'Content elements', 'description_text' => 'Each one has a backend preview, demo content and audited markup.'],
             ['value' => '15', 'label' => 'Theme presets', 'description_text' => 'They switch at runtime, for a whole site or for one page tree.'],
             ['value' => '8', 'label' => 'PHPStan level', 'description_text' => 'Static analysis with strict rules. CI runs on PHP 8.4 and 8.5.'],
-            ['value' => '66', 'label' => 'Fluid components', 'description_text' => '19 atoms, 39 molecules, 4 layouts and 4 organisms, all with typed arguments.'],
+            ['value' => '76', 'label' => 'Fluid components', 'description_text' => '19 atoms, 47 molecules, 6 layouts and 4 organisms, all with typed arguments.'],
             ['value' => '0', 'label' => 'Audit findings', 'description_text' => 'The template audit checks every element on each commit.'],
             ['value' => '2', 'label' => 'Colour modes', 'description_text' => 'Light and dark mode ship together, and both pass the contrast check.'],
             ['value' => '5', 'label' => 'Icon libraries', 'description_text' => 'You switch the library for the whole site. Content keeps its icon keys.'],

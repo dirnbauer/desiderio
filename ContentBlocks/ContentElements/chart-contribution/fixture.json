@@ -1,25 +1,49 @@
 {
-    "header": "Weekly commits to the Desiderio repository",
-    "subheadline": "Commits per week to components, presets and the template audit. Desiderio is in active development.",
-    "metric_label": "Commits",
-    "unit": "commits",
-    "badge_text": "+41.7% month-on-month",
+    "header": "Example weekly editorial updates",
+    "subheadline": "Illustrative eight-week sample series showing how the contribution chart displays trends and badges. Fictional demo data.",
+    "metric_label": "Updates",
+    "unit": "updates",
+    "badge_text": "Sample trend",
     "points": [
-        { "point_label": "W31", "point_value": 42 },
-        { "point_label": "W32", "point_value": 57 },
-        { "point_label": "W33", "point_value": 49 },
-        { "point_label": "W34", "point_value": 63 },
-        { "point_label": "W35", "point_value": 71 },
-        { "point_label": "W36", "point_value": 66 },
-        { "point_label": "W37", "point_value": 78 },
-        { "point_label": "W38", "point_value": 84 }
+        {
+            "point_label": "W31",
+            "point_value": 42
+        },
+        {
+            "point_label": "W32",
+            "point_value": 57
+        },
+        {
+            "point_label": "W33",
+            "point_value": 49
+        },
+        {
+            "point_label": "W34",
+            "point_value": 63
+        },
+        {
+            "point_label": "W35",
+            "point_value": 71
+        },
+        {
+            "point_label": "W36",
+            "point_value": 66
+        },
+        {
+            "point_label": "W37",
+            "point_value": 78
+        },
+        {
+            "point_label": "W38",
+            "point_value": 84
+        }
     ],
-    "left_stat_label": "Commits this week",
+    "left_stat_label": "Peak week (sample)",
     "left_stat_value": "84",
-    "left_stat_detail": "The busiest week of the v2.6 cycle, twice the count of eight weeks ago.",
-    "right_stat_label": "Avg. weekly growth",
-    "right_stat_value": "+10.4%",
-    "right_stat_detail": "Compounded week on week over the last eight ISO weeks.",
+    "left_stat_detail": "Highest sample week in this eight-week illustration.",
+    "right_stat_label": "Sample series",
+    "right_stat_value": "8 weeks",
+    "right_stat_detail": "Illustrative demo values, not repository measurements.",
     "primary_button_text": "View on GitHub",
     "primary_button_link": "https://github.com/dirnbauer/desiderio"
 }

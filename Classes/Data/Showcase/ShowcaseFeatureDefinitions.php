@@ -199,7 +199,7 @@ final class ShowcaseFeatureDefinitions
                 'header' => 'Questions before you install',
                 'subheadline' => 'Setup, requirements, licence and data.',
                 'items' => [
-                    ['question' => 'What makes Desiderio a design system?', 'answer' => 'Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 66 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens.'],
+                    ['question' => 'What makes Desiderio a design system?', 'answer' => 'Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 76 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens.'],
                     ['question' => 'How much work is the setup?', 'answer' => 'Add the GitHub repositories to Composer, require the package and run extension:setup. Then enable the Desiderio site sets for your site. One command seeds a demo page tree with every element.'],
                     ['question' => 'Which TYPO3 and PHP versions does it need?', 'answer' => 'TYPO3 v14.3.6 or newer on the 14.3 LTS branch, with PHP 8.4 or 8.5. Innesto needs TYPO3 v14.3.7 and Content Blocks 2.4. Neither installs on TYPO3 v13.'],
                     ['question' => 'What does it cost?', 'answer' => 'Nothing. Desiderio and Innesto are free under GPL-2.0-or-later, with no licence key and no locked features. The bundled icon fonts keep their own licences.'],
@@ -1484,7 +1484,7 @@ final class ShowcaseFeatureDefinitions
                 'subheadline' => 'Skillspector checks each skill for prompt injection, secrets, dangerous commands and licence problems. You see the evidence and decide what to hide.',
                 'primaryButton' => ['text' => 'Get Skillspector', 'link' => 'https://github.com/dirnbauer/typo3-skillspector'],
                 'secondaryButton' => ['text' => 'Read the manual', 'link' => 'https://github.com/dirnbauer/typo3-skillspector/tree/main/Documentation'],
-                'image' => ShowcaseBlocks::screenshot('feature-skillspector-overview-867fea83.webp', 'Every skill with its review level', 'Skills Inspector module in TYPO3 listing 60 skills with review-level filters, licence badges and SkillSpector results.', 'Live screenshot from the TYPO3 v14 lab.'),
+                'image' => ShowcaseBlocks::screenshot('feature-skillspector-overview-867fea83.webp', 'Every skill with its review level', 'Skills Inspector module in TYPO3 listing reviewed skills with review-level filters, licence badges and SkillSpector results.', 'Live screenshot from the TYPO3 v14 lab.'),
             ],
             'problem' => ['header' => 'Skills are instructions from strangers', 'content' => '<p>A skill is text your AI agent will follow, often copied from a public repository. One hidden line can leak a key, pipe a script into a shell or skip confirmations. Nobody reads every line before switching it on.</p>'],
             'tour' => [

@@ -1,11 +1,11 @@
 {
     "_type": "stats",
-    "header": "244 elements, with more in each release",
-    "description": "<p>The count grew from 140 in v1.9 to 244 today. A composer update brings every new element, free under <a href=\"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html\">GPL-2.0-or-later</a>.</p>",
-    "points": "v1.9 | 140\nv2.0 | 162\nv2.1 | 178\nv2.2 | 196\nv2.3 | 214\nv2.4 | 228\nv2.5 | 241\nv2.6 | 244",
+    "header": "244 elements across ten groups",
+    "description": "<p>Cumulative count across all ten element groups in Desiderio 4.47. Every element is free under <a href=\"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html\">GPL-2.0-or-later</a>.</p>",
+    "points": "Hero | 21\nNavigation | 45\nContent | 69\nFeatures | 94\nPricing | 119\nSocial proof | 144\nTeam | 168\nData | 197\nConversion | 221\nFooters | 244",
     "unit": "elements",
-    "series_name": "Ready-made content elements",
-    "chart_data": "[{\"label\":\"v1.9\",\"value\":140},{\"label\":\"v2.0\",\"value\":162},{\"label\":\"v2.1\",\"value\":178},{\"label\":\"v2.2\",\"value\":196},{\"label\":\"v2.3\",\"value\":214},{\"label\":\"v2.4\",\"value\":228},{\"label\":\"v2.5\",\"value\":241},{\"label\":\"v2.6\",\"value\":244}]",
+    "series_name": "Cumulative content elements",
+    "chart_data": "[{\"label\":\"Hero\",\"value\":21},{\"label\":\"Navigation\",\"value\":45},{\"label\":\"Content\",\"value\":69},{\"label\":\"Features\",\"value\":94},{\"label\":\"Pricing\",\"value\":119},{\"label\":\"Social proof\",\"value\":144},{\"label\":\"Team\",\"value\":168},{\"label\":\"Data\",\"value\":197},{\"label\":\"Conversion\",\"value\":221},{\"label\":\"Footers\",\"value\":244}]",
     "color_variant": "primary",
     "fill_opacity": "strong"
 }

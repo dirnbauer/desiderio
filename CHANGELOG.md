@@ -6,6 +6,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The data table demo now gives the Leads & Conversion group its 24 elements.
+
 ## [4.47.3] — 2026-12-28
 
 ### Fixed

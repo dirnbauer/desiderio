@@ -370,7 +370,7 @@ final class StyleguideShowcasePages
                     [
                         'title' => 'Publish',
                         'content' => 'Editors build pages in the content wizard, check the backend preview and edit inline in the Visual Editor.',
-                        'image' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-3c95b392.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
+                        'image' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-437e52b2.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
                     ],
                 ],
             ]),

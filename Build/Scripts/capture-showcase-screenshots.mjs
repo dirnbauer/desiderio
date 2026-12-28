@@ -43,7 +43,7 @@ const SHOTS = [
     { name: 'frontend-gallery-testimonial-wall', path: '/desiderio/content-elements/trust-social-proof', selector: '.testimonial-wall', width: 1440 },
     { name: 'frontend-gallery-demo-request', path: '/desiderio/content-elements/leads-conversion', selector: '.demo-request', width: 1440 },
     { name: 'frontend-hero-lagoon', path: '/', preset: 'lagoon', width: 1600, height: 1000 },
-    { name: 'frontend-dashboards-forest', path: '/desiderio/content-elements/data-dashboards', preset: 'forest', width: 1600, height: 1000 },
+    { name: 'frontend-dashboards-forest', path: '/desiderio/content-elements/data-dashboards', preset: 'forest', scrollTo: '.metric-dashboard', width: 1600, height: 1000 },
     { name: 'frontend-features-ember-mobile', path: '/desiderio/content-elements/features-benefits', preset: 'ember', width: 390, height: 1000 },
     { name: 'frontend-themes-overview', path: '/desiderio/themes', scrollTo: '.preset-grid', width: 1600, height: 1000 },
 ];

@@ -126,7 +126,7 @@ final class ShowcaseAudiencePages
                     'media_rounded' => 1,
                     'button_text' => 'See freelancer details',
                     'button_link' => '{{page:pricing/packages/for-freelancers}}',
-                    'media' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-3c95b392.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
+                    'media' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-437e52b2.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
                 ]),
                 // The page ends on a next step, like every other hub.
                 ShowcaseBlocks::block('desiderio_ctabanner', [
@@ -358,7 +358,7 @@ final class ShowcaseAudiencePages
                     'media_rounded' => 1,
                     'button_text' => 'See all elements',
                     'button_link' => '{{page:chapter-hero}}',
-                    'media' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-3c95b392.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
+                    'media' => ShowcaseBlocks::screenshot('frontend-hero-lagoon-437e52b2.png', 'Published Desiderio site', 'The Desiderio demo site in the Lagoon theme preset.'),
                 ]),
                 ShowcaseBlocks::block('desiderio_benefitcards', [
                     'header' => 'What changes for a one-person studio',

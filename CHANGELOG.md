@@ -10,6 +10,16 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 - The title picture of the Technology page showed 67 Fluid components. A new
   screenshot shows the current 76.
+- Eight more demo pictures show the current pages and numbers: the homepage,
+  the dashboard, the llms.txt and AGENTS.md files with their backend fields,
+  and the search results. The Solr and homepage pictures have a corrected
+  alternative text; sites with their own translations need the changed strings.
+
+### Added
+
+- `Build/Scripts/refresh-feature-screenshots.php` also exchanges PNG pictures
+  and covers the homepage, dashboard and llms.txt pictures. The list for this
+  release is `Build/Data/feature-screenshots.refresh-20261228.manifest.json`.
 
 ## [4.47.4] — 2026-12-28
 

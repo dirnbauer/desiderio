@@ -135,7 +135,7 @@
             "viewport": "1440x1200",
             "steps": [
                 {
-                    "evaluate": "(async () => { const e = document.querySelector('.d-solr-create'); document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const r = e.getBoundingClientRect(); const W = 1152; const H = 720; const x0 = Math.round(r.left) + 0; const y0 = Math.round(r.top) + 10; const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:' + x0 + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px'; document.body.appendChild(m); })()",
+                    "evaluate": "(async () => { const e = document.querySelector('.d-solr-create'); document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }); await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); const r = e.getBoundingClientRect(); const W = 1200; const H = 750; const x0 = Math.round(r.left) - 24; const y0 = Math.round(r.top) - 20; const m = document.createElement('div'); m.id = 'shot-frame'; m.style.cssText = 'position:fixed;pointer-events:none;opacity:0;z-index:-1;left:' + x0 + 'px;top:' + y0 + 'px;width:' + W + 'px;height:' + H + 'px'; document.body.appendChild(m); })()",
                     "wait": 400
                 }
             ],

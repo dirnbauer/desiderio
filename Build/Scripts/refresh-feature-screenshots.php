@@ -58,6 +58,10 @@ const ALLOWED_SHOTS = [
     'frontend-feature-llms-txt-llms',
     'frontend-feature-llms-txt-agents-md',
     'frontend-feature-llms-txt-per-language',
+    'feature-llms-txt-source-fields',
+    'frontend-technical-features-hero',
+    'frontend-hero-lagoon',
+    'frontend-dashboards-forest',
     'feature-visual-editor-field-chooser',
     'feature-visual-editor-rte-toolbar',
     'feature-visual-editor-link-helper',
@@ -93,7 +97,7 @@ if (PHP_SAPI !== 'cli') {
 }
 $options = getopt('', ['manifest:', 'bootstrap-root:', 'assets:', 'report:', 'page:', 'apply']);
 if (!isset($options['manifest']) || !is_string($options['manifest'])) {
-    fwrite(STDERR, "Required: --manifest=<captures.json> [--bootstrap-root=<TYPO3 project>] [--assets=<WebP folder>] [--report=<json>] [--page=<uid>] [--apply]\n");
+    fwrite(STDERR, "Required: --manifest=<captures.json> [--bootstrap-root=<TYPO3 project>] [--assets=<screenshot folder>] [--report=<json>] [--page=<uid>] [--apply]\n");
     exit(2);
 }
 $packageRoot = dirname(__DIR__, 2);
@@ -120,7 +124,7 @@ foreach ($manifest as $shot) {
     $name = $shot['name'] ?? null;
     $file = $shot['file'] ?? null;
     if (!is_string($name) || !in_array($name, ALLOWED_SHOTS, true) || isset($sources[$name])
-        || !is_string($file) || !preg_match('/^' . preg_quote($name, '/') . '-([0-9a-f]{8})\.webp$/D', $file, $match)
+        || !is_string($file) || !preg_match('/^' . preg_quote($name, '/') . '-([0-9a-f]{8})\.(webp|png)$/D', $file, $match)
     ) {
         throw new RuntimeException('The manifest contains a duplicate or unsupported screenshot.');
     }
@@ -130,9 +134,9 @@ foreach ($manifest as $shot) {
     }
     if (!is_file($source) || !is_readable($source)
         || substr((string)hash_file('sha256', $source), 0, 8) !== $match[1]
-        || (@getimagesize($source)['mime'] ?? '') !== 'image/webp'
+        || (@getimagesize($source)['mime'] ?? '') !== 'image/' . $match[2]
     ) {
-        throw new RuntimeException('Missing, invalid or incorrectly hashed WebP: ' . $file);
+        throw new RuntimeException('Missing, invalid or incorrectly hashed screenshot: ' . $file);
     }
     foreach (['alternatives', 'titles'] as $field) {
         if (array_key_exists($field, $shot) && !is_array($shot[$field])) {

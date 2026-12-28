@@ -6,8 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.3] — 2026-12-28
+
 ### Fixed
 
+- Desiderio now preserves the cache lifetimes TYPO3 sets for records when
+  adding dependencies for Blog category counts, addresses, events and jobs.
+- Address profiles use the original and translated record tags supplied by
+  tt_address. Blog reading times skip record tags for elements without text
+  and still refresh when an editor adds text or moves it to another post.
 - The team element's demo text now names the 76 shipped components.
 
 ## [4.47.2] — 2026-12-28

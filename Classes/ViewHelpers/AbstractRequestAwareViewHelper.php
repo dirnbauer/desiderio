@@ -7,8 +7,8 @@ namespace Webconsulting\Desiderio\ViewHelpers;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
 use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
-use Webconsulting\Desiderio\Utility\PageCacheTags;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
+use Webconsulting\Desiderio\Utility\PageCacheTags;
 
 /**
  * Base for the Desiderio ViewHelpers that need the PSR-7 request or have to

@@ -75,6 +75,7 @@ const ALLOWED_SHOTS = [
     'feature-docx-editor-review',
     'feature-docx-editor-import-pages',
     'feature-agentation-backend-note',
+    'feature-records-list-canvas',
     'backend-visual-editor',
     'backend-page-module-hero',
     'feature-desiderio-page-module',

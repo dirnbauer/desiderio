@@ -513,7 +513,7 @@ final class ShowcaseFeatureDefinitions
                         'tab' => 'Canvas',
                         'title' => 'Canvas view: tables and relations together',
                         'description' => '<strong>Canvas view</strong> puts every table on a zoomable board, links related records with lines and saves each editor’s arrangement.',
-                        'image' => ShowcaseBlocks::screenshot('feature-records-list-canvas-60f3efc5.webp', 'Canvas view: tables and relations together', 'Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.', 'Live screenshot from the TYPO3 v14 lab.'),
+                        'image' => ShowcaseBlocks::screenshot('feature-records-list-canvas-29540d91.webp', 'Canvas view: tables and relations together', 'Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.', 'Live screenshot from the TYPO3 v14 lab.'),
                     ],
                     [
                         'tab' => 'List',

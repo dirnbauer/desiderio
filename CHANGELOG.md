@@ -6,6 +6,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.5] — 2026-12-30
+
 ### Fixed
 
 - The title picture of the Technology page showed 67 Fluid components. A new

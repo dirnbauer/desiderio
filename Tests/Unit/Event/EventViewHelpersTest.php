@@ -93,6 +93,43 @@ final class EventViewHelpersTest extends TestCase
         ]], $data['offers'] ?? null);
         self::assertSame(['@type' => 'Place', 'name' => 'Sample hall', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Vienna']], $data['location'] ?? null);
         self::assertArrayNotHasKey('organizer', $data);
+        self::assertArrayNotHasKey('image', $data);
+    }
+
+    #[Test]
+    public function structuredDataNamesImagesAndTheAddressOfTheOrganiser(): void
+    {
+        $event = self::event();
+        $event->organisator = new \stdClass();
+        $event->organisator->name = 'Sample organiser';
+        $event->images = [
+            self::image('/fileadmin/hall.jpg'),
+            self::image('fileadmin/stage.jpg'),
+            self::image('https://cdn.example.org/city.jpg'),
+            self::image('/fileadmin/hall.jpg'),
+            self::image(null),
+        ];
+
+        $data = StructuredDataViewHelper::data($event, 'https://example.org/event?id=1', '', false, 'offline', 'https://organiser.example.org/');
+
+        self::assertSame([
+            'https://example.org/fileadmin/hall.jpg',
+            'https://example.org/fileadmin/stage.jpg',
+            'https://cdn.example.org/city.jpg',
+        ], $data['image'] ?? null);
+        self::assertSame(['@type' => 'Organization', 'name' => 'Sample organiser', 'url' => 'https://organiser.example.org/'], $data['organizer'] ?? null);
+    }
+
+    #[Test]
+    public function anOrganiserLinkThatIsNoWebAddressStaysOut(): void
+    {
+        $event = self::event();
+        $event->organisator = new \stdClass();
+        $event->organisator->name = 'Sample organiser';
+
+        $data = StructuredDataViewHelper::data($event, 'https://example.org/event', '', false, 'offline', 'mailto:office@example.org');
+
+        self::assertSame(['@type' => 'Organization', 'name' => 'Sample organiser'], $data['organizer'] ?? null);
     }
 
     #[Test]
@@ -102,6 +139,15 @@ final class EventViewHelpersTest extends TestCase
 
         self::assertSame('https://schema.org/EventCancelled', $data['eventStatus'] ?? null);
         self::assertArrayNotHasKey('offers', $data);
+    }
+
+    private static function image(?string $publicUrl): object
+    {
+        $image = new \stdClass();
+        $image->originalResource = new \stdClass();
+        $image->originalResource->publicUrl = $publicUrl;
+
+        return $image;
     }
 
     private static function event(): object

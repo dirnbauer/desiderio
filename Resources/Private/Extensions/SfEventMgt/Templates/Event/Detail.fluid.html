@@ -20,10 +20,14 @@
     </f:if>
     <f:if condition="{settings.structuredData.enabled}">
         <f:variable name="onSiteMode" value="{dv:event.hasCategory(event: event, slug: settings.categories.hybrid, then: 'mixed', else: 'offline')}" />
+        <f:if condition="{event.organisator.link}">
+            <f:variable name="organizerUrl" value="{f:uri.typolink(parameter: event.organisator.link, absolute: 1)}" />
+        </f:if>
         <dv:event.structuredData
             event="{event}"
             url="{f:uri.action(action: 'detail', controller: 'Event', pluginName: 'Pieventdetail', pageUid: settings.detailPid, arguments: {event: event}, absolute: 1)}"
             registrationUrl="{registrationUrl}"
+            organizerUrl="{organizerUrl}"
             cancelled="{cancelled}"
             attendance="{dv:event.hasCategory(event: event, slug: settings.categories.online, then: 'online', else: onSiteMode)}" />
     </f:if>

@@ -9,9 +9,9 @@ use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
 /**
  * schema.org Event as JSON-LD for the detail page of EXT:sf_event_mgt, with
- * Place, Organization, Person and one Offer per price.
+ * Place, Organization, Person, the images of the event and one Offer per price.
  *
- *     <dv:event.structuredData event="{event}" url="{url}" registrationUrl="{registrationUrl}" cancelled="{cancelled}"/>
+ *     <dv:event.structuredData event="{event}" url="{url}" registrationUrl="{registrationUrl}" organizerUrl="{organizerUrl}" cancelled="{cancelled}"/>
  *
  * The extension stores local time without a time zone. The dates therefore go
  * out without an offset, which schema.org reads as local time at the place.
@@ -25,6 +25,7 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
         $this->registerArgument('event', 'object', 'The event.', true);
         $this->registerArgument('url', 'string', 'Absolute URL of the detail page.', true);
         $this->registerArgument('registrationUrl', 'string', 'Absolute URL of the registration form.', false, '');
+        $this->registerArgument('organizerUrl', 'string', 'Absolute URL of the organiser. Only http and https addresses go out.', false, '');
         $this->registerArgument('cancelled', 'bool', 'The event does not take place.', false, false);
         $this->registerArgument('attendance', 'string', 'offline, online or mixed.', false, 'offline');
     }
@@ -41,6 +42,7 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
             $this->stringArgument('registrationUrl'),
             (bool)($this->arguments['cancelled'] ?? false),
             $this->stringArgument('attendance', 'offline'),
+            $this->stringArgument('organizerUrl'),
         );
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRESERVE_ZERO_FRACTION);
 
@@ -54,7 +56,7 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
      *
      * @internal public for the unit test
      */
-    public static function data(object $event, string $url, string $registrationUrl, bool $cancelled, string $attendance): array
+    public static function data(object $event, string $url, string $registrationUrl, bool $cancelled, string $attendance, string $organizerUrl = ''): array
     {
         $places = self::value($event, 'maxParticipants');
         $places = is_numeric($places) ? (int)$places : 0;
@@ -65,6 +67,7 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
             'name' => self::text($event, 'title'),
             'description' => self::text($event, 'teaser'),
             'url' => $url,
+            'image' => self::images($event, $url),
             'startDate' => self::date($event, 'startdate'),
             'endDate' => self::date($event, 'enddate'),
             'eventStatus' => 'https://schema.org/' . ($cancelled ? 'EventCancelled' : 'EventScheduled'),
@@ -75,7 +78,7 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
             },
             'maximumAttendeeCapacity' => $places > 0 ? $places : null,
             'location' => self::place($event),
-            'organizer' => self::organization($event),
+            'organizer' => self::organization($event, $organizerUrl),
             'performer' => self::people($event),
             'offers' => $cancelled ? [] : self::offers($event, $registrationUrl !== '' ? $registrationUrl : $url),
         ]);
@@ -115,12 +118,48 @@ final class StructuredDataViewHelper extends AbstractRequestAwareViewHelper
     /**
      * @return array<string, mixed>
      */
-    private static function organization(object $event): array
+    private static function organization(object $event, string $url): array
     {
         $organisator = self::value($event, 'organisator');
         $name = is_object($organisator) ? self::text($organisator, 'name') : '';
 
-        return $name === '' ? [] : ['@type' => 'Organization', 'name' => $name];
+        return $name === '' ? [] : self::filled([
+            '@type' => 'Organization',
+            'name' => $name,
+            'url' => self::isWebAddress($url) ? $url : '',
+        ]);
+    }
+
+    /**
+     * The images of the event as absolute addresses. TYPO3 returns the path of
+     * a local file without a host, so it takes the host of the detail page.
+     *
+     * @return list<string>
+     */
+    private static function images(object $event, string $pageUrl): array
+    {
+        $host = preg_match('~^https?://[^/?#]+~i', $pageUrl, $match) === 1 ? $match[0] : '';
+        $images = self::value($event, 'images');
+        $urls = [];
+        foreach (is_iterable($images) ? $images : [] as $image) {
+            $file = is_object($image) ? self::value($image, 'originalResource') : null;
+            $url = is_object($file) ? self::value($file, 'publicUrl') : null;
+            if (!is_string($url) || $url === '') {
+                continue;
+            }
+            if (self::isWebAddress($url)) {
+                $urls[] = $url;
+            } elseif ($host !== '') {
+                $urls[] = $host . '/' . ltrim($url, '/');
+            }
+        }
+
+        return array_values(array_unique($urls));
+    }
+
+    private static function isWebAddress(string $url): bool
+    {
+        return preg_match('~^https?://~i', $url) === 1;
     }
 
     /**

@@ -90,8 +90,10 @@ that follows the link changes nothing.
 Structured data
 ===============
 
-An event carries schema.org ``Event`` data with place, organiser, speakers and
-one offer per valid price. The extension stores local time without a time zone,
+An event carries schema.org ``Event`` data with place, organiser, speakers,
+images and one offer per valid price. Google recommends three fields that come
+from the records: the image of the event, its price and the link of the
+organiser. A cancelled event has no offers. The extension stores local time without a time zone,
 so the dates have no offset. Turn the output off with
 ``desiderio.seo.structuredDataEnabled``.
 

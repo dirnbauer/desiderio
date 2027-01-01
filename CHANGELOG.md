@@ -6,6 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.47.6] — 2027-01-01
+
+### Fixed
+
+- The structured data of an event had no image and no address of its organiser.
+  Google Search Console reported both as missing. Both now come from the
+  records: the images of the event and the link of the organiser.
+
 ## [4.47.5] — 2026-12-30
 
 ### Fixed

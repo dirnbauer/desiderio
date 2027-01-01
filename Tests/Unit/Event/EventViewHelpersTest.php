@@ -150,7 +150,7 @@ final class EventViewHelpersTest extends TestCase
         return $image;
     }
 
-    private static function event(): object
+    private static function event(): \stdClass
     {
         $event = new \stdClass();
         $event->title = 'Sample event';
